@@ -506,9 +506,16 @@ body {
   margin-bottom: 6px;
 }
 
-.thinking-box ol, .thinking-box ul {
+.thinking-box ol {
   margin: 6px 0 0;
-  padding-left: 20px;
+  padding-left: 22px;
+  list-style-type: decimal;
+}
+
+.thinking-box ul {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  list-style-type: disc;
 }
 
 .thinking-box li {
@@ -602,9 +609,16 @@ body {
   gap: 8px;
 }
 
-.sol-card ol, .sol-card ul {
+.sol-card ol {
   margin: 8px 0;
-  padding-left: 20px;
+  padding-left: 22px;
+  list-style-type: decimal;
+}
+
+.sol-card ul {
+  margin: 8px 0;
+  padding-left: 22px;
+  list-style-type: disc;
 }
 
 .sol-card li {

@@ -5,7 +5,7 @@
 (function () {
   const problems = window.PROBLEMS_DATA || [];
   const levels = window.LEVEL_METADATA || {};
-  let currentId = problems.length ? problems[0].id : 101;
+  let currentId = null;       // Must start null so initial selectProblem always renders both problem & visualizer!
   let gradeFilter = '6';
   let subExam = 1;            // 1 = Đề 1 (Bài mẫu 3 cách giải), 2 = Đề 2 (Thực chiến nâng cao)
   let activeSolIdx = 'all';   // Default 'all' so ALL 3 detailed solutions are immediately visible!
@@ -155,12 +155,19 @@
         btn.classList.toggle('active', btn.getAttribute('data-gfilter') === gradeFilter);
       });
     }
-    if (history.replaceState) history.replaceState(null, '', `#bai-${id}`);
+    try {
+      if (window.history && window.history.replaceState && location.protocol !== 'about:') {
+        window.history.replaceState(null, '', `#bai-${id}`);
+      }
+    } catch (_) {
+      // Safe fallback inside sandboxed srcdoc / file:// iframes
+    }
 
     renderStrip();
     renderProblemContent(prob);
-    if (changedProblem || !document.getElementById('viz-mount').hasChildNodes()) {
-      window.mountVisualizer(prob.vizId, document.getElementById('viz-mount'));
+    const vizMountEl = document.getElementById('viz-mount');
+    if (changedProblem || !vizMountEl || vizMountEl.children.length === 0) {
+      window.mountVisualizer(prob.vizId, vizMountEl);
     }
 
     const vg = document.getElementById('viz-guide');
@@ -366,16 +373,16 @@
           <td style="padding:7px 9px;font-weight:700;white-space:nowrap;">${p.code}</td>
           <td style="padding:7px 9px;font-size:12.5px;color:var(--muted);">${p.topic.replace(/^Dạng\s*\d+:\s*/i, '')}</td>
           <td style="padding:7px 9px;">
-            <a href="#bai-${p.id}" onclick="jumpFromCatalog(${p.id}, 1); return false;" style="color:var(--blue);font-weight:700;text-decoration:none;">
+            <button type="button" onclick="jumpFromCatalog(${p.id}, 1)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:13px;">
               📘 Đề 1: ${p.shortTitle}
-            </a>
+            </button>
             <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.finalAnswerHtml}</div>
           </td>
           <td style="padding:7px 9px;">
             ${p.exam2 ? `
-              <a href="#bai-${p.id}" onclick="jumpFromCatalog(${p.id}, 2); return false;" style="color:var(--amber);font-weight:700;text-decoration:none;">
+              <button type="button" onclick="jumpFromCatalog(${p.id}, 2)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--amber);font-weight:700;font-size:13px;">
                 🔥 ${p.exam2.title}
-              </a>
+              </button>
               <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam2.finalAnswerHtml}</div>
             ` : '—'}
           </td>
@@ -454,11 +461,14 @@
     }
   };
 
-  window.addEventListener('DOMContentLoaded', () => {
+  function bootApp() {
     updateThemeBtn();
-    document.getElementById('ans-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') window.checkUserAnswer();
-    });
+    const ansInp = document.getElementById('ans-input');
+    if (ansInp) {
+      ansInp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') window.checkUserAnswer();
+      });
+    }
 
     const m = (location.hash || '').match(/#bai-(\d+)/);
     const hashId = m ? parseInt(m[1], 10) : null;
@@ -471,6 +481,16 @@
       selectProblem(found.id, 1);
     } else {
       setGradeFilter('6');
+      const firstList = filteredProblems();
+      if (firstList.length && currentId === null) {
+        selectProblem(firstList[0].id, 1);
+      }
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', bootApp);
+  } else {
+    bootApp();
+  }
 })();
