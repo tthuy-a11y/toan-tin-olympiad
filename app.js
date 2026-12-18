@@ -1,5 +1,6 @@
 /* ==========================================================================
-   MAIN CONTROLLER V3 — CẤP ĐỘ → DẠNG TOÁN → BỘ ĐỀ → Ý TƯỞNG & BÀI GIẢI ĐẦY ĐỦ
+   MAIN CONTROLLER V4 — STEP-BY-STEP VISUAL & SOLUTION STORYBOARD (STAGE 0..4)
+   Initial clean problem diagram -> progressive step buttons -> final answer
    ========================================================================== */
 
 (function () {
@@ -8,10 +9,190 @@
   let currentId = null;       // Must start null so initial selectProblem always renders both problem & visualizer!
   let gradeFilter = '6';
   let subExam = 1;            // 1 = Đề 1 (Bài mẫu 3 cách giải), 2 = Đề 2 (Thực chiến nâng cao)
-  let activeSolIdx = 'all';   // Default 'all' so ALL 3 detailed solutions are immediately visible!
-  let showSolutions = true;   // Default ON ("tôi cần cả bài giải kèm theo")
+  let activeSolIdx = 'all';   // 'all' or 0, 1, 2
+  let currentStage = 0;       // 0 = Hình gốc & Đề bài, 1 = Ý tưởng & Bước 1, 2 = Cách 1 & Bước 2, 3 = Đa cách giải/Bẫy & Bước 3, 4 = Đáp án cuối
+  let walkthroughTimer = null;
   let hintOpen = false;
   let solvedSet = new Set();  // Stores keys like "101-1", "101-2"
+
+  const STAGE_PILL_LABELS = [
+    '0. Hình gốc',
+    '1. Bước 1',
+    '2. Bước 2',
+    '3. Bước 3',
+    '4. Đáp án'
+  ];
+
+  const VIZ_STAGE_CAPTIONS = {
+    g6_lockers: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Cả 100 chiếc tủ từ #1 đến #100 đều đang <b>ĐÓNG</b> trước khi học sinh đi qua.',
+      '👣 <b>Bước 1/4:</b> Học sinh #1 đi qua mở toàn bộ 100 chiếc tủ (mọi bội số của 1).',
+      '🔎 <b>Bước 2/4:</b> Sau lượt HS #10, xét Tủ #9 — các ước bắt cặp <code>(1,9)</code> còn ước <code>(3×3)★</code> đứng lẻ một mình làm tủ <b>MỞ</b>!',
+      '⚖️ <b>Bước 3/4:</b> Xét Tủ #24 sau lượt HS #36 — có 8 ước đi đủ 4 cặp <code>(1,24), (2,12), (3,8), (4,6)</code> nên Mở rồi Đóng triệt tiêu!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Sau đủ 100 lượt, chỉ đúng <b>10 tủ số chính phương</b> (1, 4, 9, 16, 25, 36, 49, 64, 81, 100) còn MỞ!'
+    ],
+    g6_telescope: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Phân số đầu tiên <code>1/(1×2) = 1 − 1/2</code> phủ đúng nửa bên phải <code>[1/2, 1]</code> của thanh đơn vị.',
+      '👣 <b>Bước 1/4:</b> Ghép thêm mảnh thứ hai <code>1/(2×3) = 1/2 − 1/3</code> nối khít vào mốc <code>1/2</code>, triệt tiêu <code>−1/2 + 1/2</code>!',
+      '🔎 <b>Bước 2/4:</b> Ghép tới <code>N = 4</code> mảnh — toàn bộ các vách nối ở giữa triệt tiêu dây chuyền, chỉ còn trống đoạn đỏ <code>[0, 1/5]</code>.',
+      '📐 <b>Bước 3/4:</b> Mở rộng tới <code>N = 15</code> mảnh — tổng độ dài luôn bằng <code>1</code> trừ đi mẩu đỏ còn thiếu <code>1/(N+1)</code> ở đầu trái.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Tại <code>N = 99</code>, các số hạng giữa khử sạch, còn lại <b>S = 1 − 1/100 = 99/100</b>!'
+    ],
+    g6_venn: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Lớp có 40 bạn: CLB Toán 25 bạn, CLB Python 22 bạn và 5 bạn chỉ chơi Cờ vua ở bên ngoài.',
+      '👣 <b>Bước 1/4:</b> Tách 5 bạn Cờ vua ra khỏi vùng xét ⇒ Hợp hai vòng tròn <code>|Toán ∪ Python|</code> có đúng <code>40 − 5 = 35</code> bạn.',
+      '🔎 <b>Bước 2/4:</b> Đối chiếu thanh độ dài: tổng <code>25 + 22 = 47</code> vượt quá <code>35</code> là vì phần giao ở giữa bị cộng lặp 2 lần!',
+      '📐 <b>Bước 3/4:</b> Số bạn ở phần giao chính bằng phần đếm thừa: <code>47 − 35 = 12</code> bạn (suy ra Chỉ Toán = 13, Chỉ Python = 10).',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Có đúng <b>12 học sinh</b> tham gia cả hai CLB (kiểm chứng: <code>13 + 12 + 10 + 5 = 40</code>)!'
+    ],
+    g6_drone: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tại <code>t = 0h</code>, An (8 km/h) và Bình (7 km/h) cách nhau 30 km; Drone (20 km/h) bắt đầu xuất phát từ xe An.',
+      '👣 <b>Bước 1/4:</b> Drone bay tới gặp xe Bình lần đầu tại <code>t ≈ 1.11 giờ</code> rồi lập tức quay đầu bay ngược về phía An.',
+      '🔎 <b>Bước 2/4:</b> Drone gặp lại An tại <code>t ≈ 1.59 giờ</code> — thay vì cộng vô hạn đoạn zíc-zắc, hãy nhìn trục thời gian tổng!',
+      '📐 <b>Bước 3/4:</b> Hai xe đạp tiến lại gần nhau với vận tốc gộp <code>8 + 7 = 15 km/h</code> nên sẽ chạm mặt sau đúng <code>30 / 15 = 2 giờ</code>.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Drone bay đều 20 km/h liên tục suốt đúng 2.00 giờ ⇒ Tổng quãng đường = <b>20 × 2 = 40 km</b>!'
+    ],
+    g6_modlcm: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Minh họa xếp hàng theo nhóm 3, nhóm 4, nhóm 5 với một sĩ số thử ban đầu (chưa thỏa thiếu đều 1 người).',
+      '👣 <b>Bước 1/4:</b> Ý tưởng đột phá — Mượn thêm <b>"+1 Học sinh ảo"</b> (vòng tròn vàng) đứng lấp vào ô trống ở hàng cuối!',
+      '🔎 <b>Bước 2/4:</b> Khi có thêm 1 học sinh ảo, cả 3 kiểu xếp hàng 3, 4, 5 đều phải vừa khít không dư ⇒ <code>N + 1</code> là bội chung của 3, 4, 5.',
+      '📐 <b>Bước 3/4:</b> Ta có <code>BCNN(3, 4, 5) = 60</code>; trong khoảng từ 100 đến 150 chỉ có duy nhất bội chung <code>N + 1 = 120</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Trả lại 1 học sinh ảo ⇒ Sĩ số thật của khối là <b>N = 120 − 1 = 119 học sinh</b>!'
+    ],
+    g6_twosquares: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hình vuông trái cạnh 8 cm đặt sát hình vuông phải cạnh <code>x</code> chưa biết. Cần tìm diện tích tam giác xanh <code>ACF</code>.',
+      '👣 <b>Bước 1/4:</b> Kẻ đường chéo phụ <code>BF</code> — cả <code>AC</code> và <code>BF</code> đều tạo góc 45° với đáy nên <b>BF song song với đáy AC</b>!',
+      '🔎 <b>Bước 2/4:</b> Khi cạnh <code>x</code> thay đổi, đỉnh <code>F</code> chỉ trượt dọc đường ray song song với <code>AC</code> nên chiều cao hạ xuống <code>AC</code> không đổi!',
+      '🧲 <b>Bước 3/4:</b> Kéo trượt chậm đỉnh <code>F</code> trùng khít về <code>B</code> (<code>x → 0</code>) — tam giác <code>ACF</code> giữ nguyên diện tích và biến thành <code>△ABC</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> <b>S(ACF) = S(ABC) = (8 × 8) / 2 = 32 cm²</b> (bất biến với mọi giá trị <code>x</code>)!'
+    ],
+    g7_pigeonhole: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Ba khay phân loại màu (Đỏ, Xanh, Đen) đang trống 0 chiếc; vạch đứt xanh là mục tiêu 6 chiếc (3 đôi) cùng màu.',
+      '👣 <b>Bước 1/4:</b> Kịch bản xấu nhất — 3 chiếc đầu tiên rơi rải đều mỗi màu 1 chiếc <code>[1, 1, 1]</code>, chưa ghép được đôi nào.',
+      '🔎 <b>Bước 2/4:</b> Tiếp tục bốc xấu nhất lên 9 chiếc <code>[3, 3, 3]</code> — số tất luôn bị san phẳng để cản không cho cột nào bứt lên 6.',
+      '⚠️ <b>Bước 3/4:</b> Trạng thái kẹt cực đại tại <b>15 chiếc</b> <code>[5, 5, 5]</code> — cả 3 cột đều sát nút vạch 6 chiếc nhưng vẫn chưa đủ 3 đôi cùng màu!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Bốc thêm chiếc thứ <b>16</b> bắt buộc rơi vào 1 trong 3 cột ⇒ Chắc chắn đạt <b>6 chiếc cùng màu</b> (Đáp số: <b>16</b>)!'
+    ],
+    g7_gridpaths: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Sơ đồ lưới phố từ <code>A(0,0)</code> đến <code>B(6,4)</code> (chỉ đi Đông/Bắc), ngã tư <code>X(3,2)</code> bị rào chắn công trường ✕.',
+      '👣 <b>Bước 1/4:</b> Xuất phát từ <code>A = 1</code>, cộng dồn số cách đi theo từng đường chéo tới <code>x + y = 3</code> (mỗi nút = Trái + Dưới).',
+      '🔎 <b>Bước 2/4:</b> Làn sóng chạm đường chéo <code>x + y = 5</code> chứa công trường <code>X(3,2)</code> — khóa cứng số đường đi qua <code>X</code> bằng <b>0</b>!',
+      '📐 <b>Bước 3/4:</b> Cộng dồn tiếp vòng qua công trường tới đường chéo <code>x + y = 8</code> trên bảng quy hoạch động.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Đích <code>B(6,4)</code> nhận đúng <b>110 lộ trình</b> (khớp công thức phần bù <code>C(10,4) − C(5,2)×C(5,2) = 210 − 100 = 110</code>)!'
+    ],
+    g7_lever: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Bên trái có 300 ml dung dịch A (15%), điểm tựa đặt tại nồng độ mục tiêu 25%; cần tìm lượng dung dịch B (40%) bên phải.',
+      '👣 <b>Bước 1/4:</b> Xác định độ dài hai cánh tay đòn tới điểm tựa 25%: bên trái <code>25 − 15 = 10</code>, bên phải <code>40 − 25 = 15</code>.',
+      '🔎 <b>Bước 2/4:</b> Thử rót 130 ml bình B — mô-men phải (<code>130×15 = 1950</code>) chưa đủ thắng mô-men trái (<code>300×10 = 3000</code>), thanh còn nghiêng trái.',
+      '⚖️ <b>Bước 3/4:</b> Thử rót 300 ml bình B — mô-men phải (<code>4500</code>) nặng hơn mô-men trái làm thanh đòn bẩy nghiêng hẳn sang phải.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Cân bằng mô-men <code>300 × 10 = V_B × 15</code> ⇒ Rót chính xác <b>V_B = 200 ml</b> dung dịch 40%!'
+    ],
+    g7_antbox: [
+      '🖼️ <b>Hình 3D ban đầu (Bước 0/4):</b> Hình hộp chữ nhật <code>12 × 5 × 4 cm</code>; con kiến cần bò trên bề mặt từ đỉnh <code>A</code> tới đỉnh đối diện <code>B</code>.',
+      '👣 <b>Bước 1/4:</b> Xét đường bò vượt qua điểm <code>P</code> trên cạnh chung giữa mặt trước (12×4) và mặt nắp trên (12×5).',
+      '🔎 <b>Bước 2/4:</b> Mở phẳng chậm nắp hộp 3D xuống cùng mặt phẳng 2D với mặt trước thành hình chữ nhật trải phẳng <code>12 × (4 + 5)</code>!',
+      '📐 <b>Bước 3/4:</b> Dịch điểm <code>P</code> về vị trí thẳng hàng để kéo căng đường gấp khúc <code>AP + PB</code> thành đoạn thẳng <code>AB</code> ngắn nhất!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Áp dụng Pythagore trên hình phẳng tối ưu: <b>AB = √(12² + 9²) = √225 = 15 cm</b>!'
+    ],
+    g7_laser: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Phòng gương chữ nhật <code>6 m × 4 m</code> với 4 cảm biến góc A, B, C, D; tia laser phóng góc 45° từ góc <code>A(0,0)</code>.',
+      '👣 <b>Bước 1/4:</b> Nhịp 1 — Tia laser đi chéo 45° chạm gương trên lần đầu tiên tại tọa độ <code>(4, 4)</code> (#1).',
+      '🔎 <b>Bước 2/4:</b> Nhịp 2 &amp; 3 — Tia bật sang chạm gương phải tại <code>(6, 2)</code> (#2) rồi chạm tiếp gương dưới tại <code>(4, 0)</code> (#3).',
+      '⚡ <b>Bước 3/4:</b> Nhịp 4 — Từ <code>(4, 0)</code> tia laser bắn trúng thẳng cảm biến góc <b>D(0, 4)</b> sau đúng <b>3 lần phản xạ</b>!',
+      '🎯 <b>Đáp án cuối &amp; Nhân bản gương (Bước 4/4):</b> Lật gương thành ô vuông ảo <code>BCNN(6,4) = 12 m</code> (2 ngang × 3 dọc) ⇒ Cắt <code>(2−1)+(3−1) = 3</code> vách tới góc <b>D</b>!'
+    ],
+    g7_domino: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Bàn cờ vua <code>8 × 8</code> bị cắt bỏ 2 ô ở hai góc đối diện <code>(0,0)</code> và <code>(7,7)</code>, còn lại 62 ô trống.',
+      '👣 <b>Bước 1/4:</b> Đánh dấu màu Sáng (S) và Tối (T) — hai góc đối diện cùng nằm trên đường chéo chẵn nên đều là ô <b>SÁNG</b> (còn 30 Sáng, 32 Tối)!',
+      '🚫 <b>Bước 2/4:</b> Mỗi viên Domino luôn phủ 1 Sáng + 1 Tối ⇒ Đặt tối đa 30 viên chỉ phủ được 30 Sáng + 30 Tối, luôn dư ra <b>2 ô Tối lẻ loi</b>!',
+      '✨ <b>Bước 3/4:</b> Mở rộng Định lý Gomory — nếu cắt 1 Sáng + 1 Tối bất kỳ, vẽ đường chu trình khép kín Hamilton đi qua 64 ô bàn cờ.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Bỏ 2 góc đối diện thì <b>KHÔNG THỂ lát kín</b>; còn bỏ 1 ô Sáng + 1 ô Tối bất kỳ thì luôn lát kín được 31 viên!'
+    ],
+    g8_modpower: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Khảo sát chữ số tận cùng (đồng hồ <code>mod 10</code>) của tổng <code>2ᵏ + 3ᵏ + 7ᵏ</code> bắt đầu từ <code>k = 1</code>.',
+      '👣 <b>Bước 1/4:</b> Tăng lên <code>k = 2</code>: ta có <code>2² ≡ 4</code>, <code>3² ≡ 9</code>, <code>7² ≡ 9 (mod 10)</code> ⇒ Tổng tận cùng là <code>(4+9+9) mod 10 = 2</code>.',
+      '🔎 <b>Bước 2/4:</b> Mở trọn bảng 4 cột <code>k = 1..4</code> — cả ba lũy thừa <code>2ᵏ, 3ᵏ, 7ᵏ</code> đều lặp lại chữ số tận cùng theo <b>chu kỳ 4 nhịp</b>!',
+      '📐 <b>Bước 3/4:</b> Kiểm chứng tại <code>k = 6</code> (chia 4 dư 2) — bộ ba chữ số tận cùng quay lại <code>(4, 9, 9)</code> giống hệt bậc <code>k = 2</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Vì <code>2026 = 4 × 506 + 2</code> (dư 2), chữ số tận cùng bằng đúng nhịp 2: <b>(4 + 9 + 9) mod 10 = 2</b>!'
+    ],
+    g8_sfft: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Nhánh đường cong thực <code>1/x + 1/y = 1/6</code> (hay <code>xy − 6x − 6y = 0</code>), cần lọc các điểm tọa độ nguyên dương.',
+      '👣 <b>Bước 1/4:</b> Kẻ hai đường tiệm cận vàng <code>x = 6</code> và <code>y = 6</code> — vì <code>1/x &lt; 1/6</code> nên mọi nghiệm nguyên dương đều có <code>x &gt; 6, y &gt; 6</code>.',
+      '🔎 <b>Bước 2/4:</b> Thủ thuật nhân tử Simon (SFFT) — cộng bù ô góc vuông <b>6 × 6 = 36</b> vào hai vế để đóng thành tích <code>(x − 6)(y − 6) = 36</code>!',
+      '📐 <b>Bước 3/4:</b> Số <code>36 = 2² × 3²</code> có <code>(2+1)(2+1) = 9</code> ước dương ⇒ Xuất hiện đúng 9 điểm lưới nguyên màu xanh trên đồ thị!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Phương trình có đúng <b>9 cặp nghiệm nguyên dương</b> (bấm vào từng nút nghiệm để xem hình chữ nhật diện tích tương ứng)!'
+    ],
+    g8_masspoints: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tam giác <code>ABC</code> có diện tích 120 cm², <code>BD:DC = 1:2</code>, <code>AE:EC = 3:1</code>, hai đường cắt nhau tại <code>P</code>. Tìm <code>S(ABP)</code>.',
+      '👣 <b>Bước 1/4:</b> Đặt quả nặng <code>m_C = 3</code> ⇒ Cân bằng đòn bẩy <code>BC</code> tại điểm tựa <code>D</code> suy ra <code>m_B = 6</code> và khối lượng gộp tại D là <code>m_D = 9</code>.',
+      '🔎 <b>Bước 2/4:</b> Cân bằng cạnh <code>AC</code> tại <code>E</code> cho <code>m_A = 1</code> ⇒ Trên thanh <code>AD</code> cân bằng tại P ta thu được ngay tỉ số <b>AP : PD = 9 : 1</b>!',
+      '📐 <b>Bước 3/4:</b> Ta có <code>S(ABD) = (1/3)·120 = 40 cm²</code>; mà <code>AP/AD = 9/10</code> nên <code>S(ABP) = (9/10) × 40 = 36 cm²</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> <b>S(ABP) = 36 cm²</b> (ba mảnh quanh P có diện tích 36 cm², 72 cm², 12 cm² cộng lại đúng bằng 120 cm²)!'
+    ],
+    g8_geomprob: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hình vuông tọa độ <code>60 × 60 = 3600</code> biểu diễn cặp thời điểm đến <code>(x, y)</code> ngẫu nhiên của An và Bình.',
+      '👣 <b>Bước 1/4:</b> Kẻ đường chéo tâm <code>y = x</code> — nơi hai bạn đến đúng cùng một lúc (chênh lệch 0 phút).',
+      '🔎 <b>Bước 2/4:</b> Mở rộng sang hai bên đường chéo <code>±15</code> phút để tạo thành dải lục giác xanh <code>|x − y| ≤ 15</code> (miền gặp được nhau)!',
+      '📐 <b>Bước 3/4:</b> Trừ phần bù — hai tam giác vuông màu đỏ không gặp nhau ở hai góc có cạnh <code>60 − 15 = 45</code>, ghép lại thành hình vuông <code>45² = 2025</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Xác suất gặp nhau = <b>(3600 − 2025) / 3600 = 7/16</b> (43.75%), đối chiếu trực tiếp với 500 chấm mô phỏng!'
+    ],
+    g8_cauchy: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Khảo sát đồ thị biểu thức <code>P = 4/x + 9/y</code> (với <code>x + y = 5</code>) tại một vị trí thử ban đầu <code>x = 1.20</code>.',
+      '👣 <b>Bước 1/4:</b> Thử đoán điểm đối xứng <code>x = y = 2.5</code> ⇒ Được <code>P = 5.200</code>, chấm cam vẫn nằm lệch bên phải đáy thấp nhất của đường cong!',
+      '🚫 <b>Bước 2/4:</b> Cảnh báo bẫy Cauchy sai (<code>4.80</code>) — đường đứt đỏ 4.80 nằm lơ lửng dưới đáy vì điều kiện dấu bằng <code>4/x = 9/y</code> và <code>x = y</code> xung đột!',
+      '📐 <b>Bước 3/4:</b> Dùng bất đẳng thức Cauchy–Schwarz (Titu): <code>4/x + 9/y ≥ (2+3)² / (x+y) = 25/5 = 5</code>, dấu bằng khi <code>x/2 = y/3 = 1</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giá trị nhỏ nhất <b>P_min = 5</b> đạt được chính xác tại điểm rơi <b>(x = 2, y = 3)</b>!'
+    ],
+    g8_nim: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Mô hình thu nhỏ 21 viên sỏi (cùng chia 5 dư 1 giống 2026 viên), mỗi lượt được bốc từ 1 đến 4 viên.',
+      '👣 <b>Bước 1/4:</b> Phân tích ngược từ cuối — <code>0</code> là Thua (L); từ <code>1, 2, 3, 4</code> đều bốc hết về 0 trong 1 nước nên mang nhãn Thắng (W).',
+      '🔎 <b>Bước 2/4:</b> Mở ô số <code>5</code> — bốc 1, 2, 3 hay 4 viên từ 5 đều để lại <code>{4, 3, 2, 1}</code> toàn vị trí Thắng cho đối thủ ⇒ <b>5 là Tử huyệt (L)</b>!',
+      '📐 <b>Bước 3/4:</b> Quy nạp chu kỳ 5 — mọi bội số của 5 (<code>0, 5, 10, 15, 20, ..., 2025</code>) đều là các chốt Tử huyệt (L)!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Vì <code>2026 ≡ 1 (mod 5)</code>, An (đi trước) chắc chắn thắng bằng cách <b>bốc 1 viên ở nước đầu</b> rồi luôn bốc bù tròn 5!'
+    ],
+    g9_vieta: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Parabol <code>y = x² − 4x + 1</code> cắt trục hoành tại hai nghiệm vô tỉ <code>x₁, x₂</code> với <code>x₁ + x₂ = 4</code>, <code>x₁x₂ = 1</code>.',
+      '👣 <b>Bước 1/4:</b> Khởi tạo tổng bậc 1 từ Định lý Viète: <b>S₁ = x₁ + x₂ = 4</b> (không giải nghiệm căn thức).',
+      '🔎 <b>Bước 2/4:</b> Nâng lên tổng bình phương bậc 2: <b>S₂ = S₁² − 2P = 4² − 2(1) = 14</b>.',
+      '📐 <b>Bước 3/4:</b> Dùng hệ thức truy hồi Newton <code>Sₙ = 4·Sₙ₋₁ − Sₙ₋₂</code> để tính bậc 3: <b>S₃ = 4(14) − 4 = 52</b>.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Áp dụng thêm một nhịp truy hồi cho bậc 4: <b>S₄ = x₁⁴ + x₂⁴ = 4(52) − 14 = 194</b>!'
+    ],
+    g9_circles: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hai đường tròn bán kính <code>R₁ = 9</code> và <code>R₂ = 4</code> tiếp xúc ngoài trên mặt đất; tìm bán kính viên bi nhỏ <code>r</code> kẹt ở giữa.',
+      '👣 <b>Bước 1/4:</b> Dựng hình thang vuông nối hai tâm lớn <code>O₁O₂</code> — tính theo Pythagore được đoạn tiếp điểm lớn trên đất là <code>2√(R₁R₂) = 12 cm</code>!',
+      '🔎 <b>Bước 2/4:</b> Dựng tiếp hai hình thang vuông nhỏ nối tâm viên bi <code>r</code> với hai tâm lớn ⇒ Hai đoạn tiếp điểm con là <code>2√(9r)</code> và <code>2√(4r)</code>.',
+      '📐 <b>Bước 3/4:</b> Cộng hai đoạn thẳng trên mặt đất: <code>2√(9r) + 2√(4r) = 12</code> ⇒ Chia cả hai vế cho <code>2√(36r)</code> thu được <code>1/√r = 1/3 + 1/2 = 5/6</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Từ <code>√r = 6/5</code> bình phương lên thu được bán kính viên bi <b>r = 36/25 = 1.44 cm</b>!'
+    ],
+    g9_fibbinary: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Khảo sát cơ sở tại độ dài <code>n = 2</code> bit: có <b>3 chuỗi hợp lệ</b> (<code>00, 01, 10</code>), chỉ loại chuỗi <code>11</code>.',
+      '👣 <b>Bước 1/4:</b> Xét <code>n = 3</code> bit — phân hoạch thành 2 nhánh rời nhau theo đuôi: kết thúc bằng <code>"0"</code> (3 chuỗi) + kết thúc bằng <code>"01"</code> (2 chuỗi) = <b>5 chuỗi</b>.',
+      '🔎 <b>Bước 2/4:</b> Thiết lập công thức truy hồi Fibonacci <code>F(n) = F(n−1) + F(n−2)</code> và mở bảng tới <code>n = 5</code> (<code>F(5) = 13</code>).',
+      '📐 <b>Bước 3/4:</b> Cộng dồn tuần tự từng cột lên tới <code>n = 8</code>: <code>F(6) = 21 → F(7) = 34 → F(8) = 55</code>.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Tại <code>n = 10</code> bit: <code>F(9) = 89</code> ⇒ <b>F(10) = 89 + 55 = 144 chuỗi nhị phân</b> hợp lệ!'
+    ],
+    g9_orthocenter: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tam giác nhọn <code>ABC</code> (cạnh 13, 14, 15) nội tiếp đường tròn <code>(O)</code>, ba đường cao đồng quy tại trực tâm <code>H</code>. Tìm <code>AH</code>.',
+      '👣 <b>Bước 1/4:</b> Kéo dài đường cao <code>AD</code> cắt đường tròn <code>(O)</code> tại <code>H\'</code> — chứng minh được <b>H\' đối xứng với trực tâm H qua cạnh BC</b> (<code>DH = DH\'</code>)!',
+      '🔎 <b>Bước 2/4:</b> Dùng phương tích hai dây cắt nhau tại <code>D</code>: <code>AD·DH\' = BD·DC = 5 × 9 = 45</code>; biết <code>AD = 12</code> tính ra <code>DH = 3.75 ⇒ AH = 8.25</code>!',
+      '📐 <b>Bước 3/4:</b> Kẻ thêm đường kính phụ <code>BK</code> — tứ giác <code>AHCK</code> là hình bình hành nên chứng minh được định lý bất biến <b>AH = 2·OM</b>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Thử kéo trượt đỉnh <code>A</code> trên cung tròn — hình dạng tam giác đổi nhưng <b>AH = 33/4 = 8.25</b> luôn bất biến!'
+    ],
+    g9_expdioph: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Bảng thử các số mũ tự nhiên <code>x = 0, 1, 2...</code> cho phương trình nghiệm nguyên <code>2ˣ + 57 = y²</code>.',
+      '👣 <b>Bước 1/4:</b> Bật sàng đồng dư <code>mod 3</code> — mọi ô <b>x LẺ</b> đều làm vế trái chia 3 dư 2 nên bị gạch đỏ loại sạch (vì <code>y² mod 3 ∈ {0, 1}</code>)!',
+      '🔎 <b>Bước 2/4:</b> Thay <code>x = 2k</code> (chẵn) để đưa về hiệu hai bình phương: <code>y² − (2ᵏ)² = 57 ⇔ (y − 2ᵏ)(y + 2ᵏ) = 57 = 1×57 = 3×19</code>!',
+      '📐 <b>Bước 3/4:</b> Đối chiếu góc nhìn kẹp bình phương — với mọi <code>x = 2k ≥ 10</code>, <code>2²ᵏ + 57</code> luôn bị kẹp chặt giữa <code>(2ᵏ)²</code> và <code>(2ᵏ + 1)²</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giải cặp ước <code>(3, 19)</code> được <code>2ᵏ = 8 ⇒ k = 3</code> ⇒ Nghiệm nguyên không âm duy nhất là <b>(x, y) = (6, 11)</b>!'
+    ],
+    g9_markov: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tại <code>n = 0</code> giây, con bọ xuất phát ở đỉnh <code>A</code> của tam giác <code>ABC</code> với xác suất <code>P₀ = 1</code> (100%).',
+      '👣 <b>Bước 1/4:</b> Sau <code>n = 1</code> giây, con bọ bắt buộc nhảy sang <code>B</code> hoặc <code>C</code> nên xác suất nó đứng ở <code>A</code> sụt về <b>P₁ = 0</b>.',
+      '🔎 <b>Bước 2/4:</b> Tính tiếp tới <code>n = 3</code> giây theo hệ thức truy hồi trạng thái <code>aₙ = 2ⁿ⁻¹ − aₙ₋₁</code> (số đường về A ở bước n bằng số đường không ở A bước trước).',
+      '📐 <b>Bước 3/4:</b> Dừng tại đúng mốc đề hỏi <code>n = 6</code> giây: <code>a₆ = 22</code> lộ trình về A trên không gian mẫu <code>2⁶ = 64</code> ⇒ <b>P₆ = 22/64 = 11/32</b>!',
+      '🎯 <b>Đáp án cuối &amp; Hội tụ Markov (Bước 4/4):</b> Chốt đáp án <b>11/32</b> (34.38%) và quan sát đồ thị hội tụ êm về phân phối dừng <code>1/3</code>!'
+    ]
+  };
 
   try {
     const saved = JSON.parse(localStorage.getItem('olympiad_solved_v3') || '[]');
@@ -22,6 +203,15 @@
 
   function saveSolved() {
     try { localStorage.setItem('olympiad_solved_v3', JSON.stringify(Array.from(solvedSet))); } catch (_) {}
+  }
+
+  function stopWalkthroughTimer() {
+    if (walkthroughTimer) {
+      clearInterval(walkthroughTimer);
+      walkthroughTimer = null;
+    }
+    const autoBtn = document.getElementById('btn-viz-auto');
+    if (autoBtn) autoBtn.textContent = '⏯ Tự chiếu chậm';
   }
 
   function isTypeSolved(id) {
@@ -84,10 +274,10 @@
     if (gradeFilter === 'all') {
       banner.innerHTML = `
         <div>
-          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — 24 Dạng Toán • 48 Đề Kèm Bài Giải Chi Tiết</div>
-          <div style="font-size:12.5px;color:var(--muted);">Mỗi dạng bài gồm 2 Đề (Đề mẫu 3 cách giải + Đề nâng cao thực chiến), phân tích ý tưởng, phát triển tư duy &amp; mô hình tương tác.</div>
+          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — 24 Dạng Toán • 48 Đề Kèm Hình Minh Họa &amp; Bài Giải Từng Bước</div>
+          <div style="font-size:12.5px;color:var(--muted);">Mỗi bài bắt đầu từ Hình minh họa đề bài ban đầu (Bước 0) và dẫn dắt từng bước tới Đáp án cuối (Bước 4) hoặc mở ngay toàn bộ lời giải.</div>
         </div>
-        <span class="badge badge-topic">48 Đề Toán • 96 Bài Giải Phân Tầng</span>
+        <span class="badge badge-topic">48 Đề Toán • Minh Họa Từng Bước</span>
       `;
     } else {
       const g = parseInt(gradeFilter, 10);
@@ -143,11 +333,13 @@
   window.selectProblem = function (id, examNum) {
     const prob = problems.find(p => p.id === id);
     if (!prob) return;
+    stopWalkthroughTimer();
     const changedProblem = (currentId !== id);
     currentId = id;
     subExam = examNum || 1;
     hintOpen = false;
-    activeSolIdx = 'all'; // Show all 3 ways in full!
+    activeSolIdx = 'all';
+    currentStage = 0; // Always start cleanly at Stage 0: Initial Problem Setup Figure without spoilers!
 
     if (gradeFilter !== 'all' && String(prob.grade) !== gradeFilter) {
       gradeFilter = String(prob.grade);
@@ -159,22 +351,24 @@
       if (window.history && window.history.replaceState && location.protocol !== 'about:') {
         window.history.replaceState(null, '', `#bai-${id}`);
       }
-    } catch (_) {
-      // Safe fallback inside sandboxed srcdoc / file:// iframes
-    }
+    } catch (_) {}
 
     renderStrip();
-    renderProblemContent(prob);
     const vizMountEl = document.getElementById('viz-mount');
     if (changedProblem || !vizMountEl || vizMountEl.children.length === 0) {
       window.mountVisualizer(prob.vizId, vizMountEl);
+    } else if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+      window.VIZ_ACTIVE_SET_STAGE(0);
     }
+
+    renderProblemContent(prob);
+    syncStepperUI(prob);
 
     const vg = document.getElementById('viz-guide');
     if (vg) {
       if (prob.vizGuideHtml) {
         vg.classList.remove('hidden');
-        vg.innerHTML = `🔬 <b>Hướng dẫn trực quan hóa đáp án:</b> ${prob.vizGuideHtml}`;
+        vg.innerHTML = `🔬 <b>Gợi ý tự tương tác thêm trên hình:</b> ${prob.vizGuideHtml}`;
       } else {
         vg.classList.add('hidden');
       }
@@ -182,17 +376,118 @@
   };
 
   window.switchSubExam = function (num) {
+    stopWalkthroughTimer();
     subExam = num;
     hintOpen = false;
+    currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
-    if (prob) renderProblemContent(prob);
+    if (prob) {
+      if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+        window.VIZ_ACTIVE_SET_STAGE(0);
+      }
+      renderProblemContent(prob);
+      syncStepperUI(prob);
+    }
   };
 
-  window.toggleShowSolutions = function () {
-    showSolutions = !showSolutions;
-    const prob = problems.find(p => p.id === currentId);
-    if (prob) renderProblemContent(prob);
+  window.toggleFullOrResetSolutions = function () {
+    stopWalkthroughTimer();
+    if (currentStage < 4) {
+      applyStage(4);
+    } else {
+      applyStage(0);
+    }
   };
+
+  // Keep alias for backward compatibility if called anywhere
+  window.toggleShowSolutions = window.toggleFullOrResetSolutions;
+
+  function applyStage(st) {
+    const clamped = Math.max(0, Math.min(4, st));
+    currentStage = clamped;
+    const prob = problems.find(p => p.id === currentId);
+    if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+      window.VIZ_ACTIVE_SET_STAGE(currentStage);
+    }
+    if (prob) {
+      updateStageVisibility(prob);
+      syncStepperUI(prob);
+    }
+  }
+
+  window.setWalkthroughStage = function (st) {
+    stopWalkthroughTimer();
+    applyStage(st);
+  };
+
+  window.stepWalkthrough = function (delta) {
+    stopWalkthroughTimer();
+    if (delta > 0 && currentStage >= 4) {
+      applyStage(0);
+    } else {
+      applyStage(currentStage + delta);
+    }
+  };
+
+  window.toggleSlowWalkthrough = function () {
+    if (walkthroughTimer) {
+      stopWalkthroughTimer();
+      return;
+    }
+    if (currentStage >= 4) {
+      applyStage(0);
+    }
+    const autoBtn = document.getElementById('btn-viz-auto');
+    if (autoBtn) autoBtn.textContent = '⏸ Dừng trình chiếu';
+    // Calm, deliberate 3.6 seconds per step so student reads each visual layer comfortably!
+    walkthroughTimer = setInterval(() => {
+      if (currentStage < 4) {
+        applyStage(currentStage + 1);
+        if (currentStage >= 4) {
+          stopWalkthroughTimer();
+        }
+      } else {
+        stopWalkthroughTimer();
+      }
+    }, 3600);
+  };
+
+  function syncStepperUI(prob) {
+    // 1. Right-pane stage pills
+    const pillsEl = document.getElementById('viz-stage-pills');
+    if (pillsEl) {
+      pillsEl.innerHTML = STAGE_PILL_LABELS.map((lbl, idx) => {
+        const cls = idx === currentStage ? 'stage-pill active' : (idx < currentStage ? 'stage-pill done' : 'stage-pill');
+        return `<button type="button" class="${cls}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
+      }).join('');
+    }
+
+    // 2. Right-pane Prev / Next button states & dynamic label
+    const prevVizBtn = document.getElementById('btn-viz-prev');
+    const nextVizBtn = document.getElementById('btn-viz-next');
+    if (prevVizBtn) {
+      prevVizBtn.disabled = (currentStage <= 0);
+      prevVizBtn.style.opacity = currentStage <= 0 ? '0.45' : '1';
+    }
+    if (nextVizBtn) {
+      if (currentStage < 3) {
+        nextVizBtn.textContent = `▶ Bước tiếp theo (${currentStage + 1}/4)`;
+      } else if (currentStage === 3) {
+        nextVizBtn.textContent = '🎯 Hiện Đáp án cuối (4/4)';
+      } else {
+        nextVizBtn.textContent = '↺ Xem lại từ Hình gốc (0/4)';
+      }
+    }
+
+    // 3. Right-pane stage caption
+    const capEl = document.getElementById('viz-stage-caption');
+    if (capEl && prob) {
+      const arr = VIZ_STAGE_CAPTIONS[prob.vizId];
+      capEl.innerHTML = (arr && arr[currentStage])
+        ? arr[currentStage]
+        : `<b>Bước ${currentStage}/4:</b> Quan sát sự thay đổi tương ứng trên mô hình trực quan.`;
+    }
+  }
 
   function renderProblemContent(prob) {
     const e1Btn = document.getElementById('btn-exam-1');
@@ -210,9 +505,6 @@
     } else {
       e2Btn.classList.add('hidden');
     }
-
-    const togBtn = document.getElementById('btn-toggle-sol');
-    togBtn.textContent = showSolutions ? '🙈 Tạm ẩn lời giải (Chế độ tự làm)' : '👁 Hiện trọn bộ Ý tưởng & Bài giải';
 
     const isE2 = (subExam === 2 && prob.exam2);
     const activeExamLabel = isE2 ? prob.exam2.exam : prob.exam;
@@ -240,72 +532,49 @@
     hb.innerHTML = prob.hintHtml;
 
     document.getElementById('viz-heading').textContent = prob.vizTitle;
-    document.getElementById('viz-code-badge').textContent = `${prob.code} • Mô hình tương tác`;
+    document.getElementById('viz-code-badge').textContent = `${prob.code} • Mô hình từng bước`;
 
-    // Solutions & Thinking Section
-    const fullWrap = document.getElementById('full-solution-wrap');
-    if (!showSolutions) {
-      fullWrap.classList.add('hidden');
+    // Populate solution blocks content once per problem/exam render, then control progressive reveal via updateStageVisibility
+    const thinkEl = document.getElementById('thinking-box');
+    const trapEl = document.getElementById('trap-box');
+    const mindsetEl = document.getElementById('mindset-box');
+
+    if (!isE2) {
+      thinkEl.innerHTML = prob.thinkingHtml
+        ? `<div class="thinking-title">🧭 Bước 1/4 — Phân tích Ý tưởng &amp; Con đường tìm ra lời giải</div>${prob.thinkingHtml}`
+        : `<div class="thinking-title">🧭 Bước 1/4 — Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`;
+
+      trapEl.innerHTML = prob.trapHtml;
+
+      const ansHtml = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
+      document.getElementById('top-final-ans').innerHTML = ansHtml;
+      document.getElementById('final-ans').innerHTML = ansHtml;
+
+      mindsetEl.innerHTML = `
+        <div class="mindset-title">🚀 Bước 4/4 — Phát triển Tư duy, Tổng quát hóa &amp; Liên hệ Toán – Tin</div>
+        ${prob.mindsetHtml || ''}
+        ${prob.exam2 ? `<div style="margin-top:10px;"><button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Thử sức ngay Đề 2 Nâng Cao của dạng này →</button></div>` : ''}
+      `;
     } else {
-      fullWrap.classList.remove('hidden');
-      const thinkEl = document.getElementById('thinking-box');
-      const trapEl = document.getElementById('trap-box');
-      const mindsetEl = document.getElementById('mindset-box');
-
-      if (!isE2) {
-        if (prob.thinkingHtml) {
-          thinkEl.classList.remove('hidden');
-          thinkEl.innerHTML = `<div class="thinking-title">🧭 Phân tích Ý tưởng &amp; Con đường tìm ra lời giải</div>${prob.thinkingHtml}`;
-        } else {
-          thinkEl.classList.add('hidden');
-        }
-
-        trapEl.classList.remove('hidden');
-        trapEl.innerHTML = prob.trapHtml;
-
-        renderE1Solutions(prob);
-        const ansHtml = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
-        document.getElementById('top-final-ans').innerHTML = ansHtml;
-        document.getElementById('final-ans').innerHTML = ansHtml;
-
-        if (prob.mindsetHtml) {
-          mindsetEl.classList.remove('hidden');
-          mindsetEl.innerHTML = `
-            <div class="mindset-title">🚀 Phát triển Tư duy, Tổng quát hóa &amp; Liên hệ Toán – Tin</div>
-            ${prob.mindsetHtml}
-            ${prob.exam2 ? `<div style="margin-top:10px;"><button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Thử sức ngay Đề 2 Nâng Cao của dạng này →</button></div>` : ''}
-          `;
-        } else {
-          mindsetEl.classList.add('hidden');
-        }
-      } else {
-        // Render Đề 2 Full Detailed Solution
-        thinkEl.classList.remove('hidden');
-        thinkEl.innerHTML = `
-          <div class="thinking-title">🧭 Kết nối Tư duy từ Đề 1 sang Đề 2 Thực chiến</div>
-          <p style="margin:0;">Hãy áp dụng chính cấu trúc cốt lõi của <b>${prob.topic}</b> ở Đề 1, nhưng chú ý điều kiện biên và bẫy biến thể mới trong đề thi này!</p>
-        `;
-        trapEl.classList.add('hidden');
-        document.getElementById('sol-tabs').innerHTML = '';
-        document.getElementById('sol-body').innerHTML = `
-          <div class="sol-card">
-            <h4 class="sol-card-title">✦ Bài Giải Chi Tiết Đề 2 (Từng Bước)</h4>
-            <div>${prob.exam2.solutionHtml}</div>
-          </div>
-        `;
-        const ans2Html = `<span>🎯 ${prob.exam2.finalAnswerHtml}</span>`;
-        document.getElementById('top-final-ans').innerHTML = ans2Html;
-        document.getElementById('final-ans').innerHTML = ans2Html;
-        mindsetEl.classList.remove('hidden');
-        mindsetEl.innerHTML = `
-          <div class="mindset-title">🔄 Đối chiếu lại với Đề 1</div>
-          <p style="margin:0 0 8px;">Bạn có thể thử thay đổi tham số trên mô hình đồ họa tương tác bên phải hoặc quay lại Đề 1 để so sánh hai biến thể.</p>
-          <button class="btn" onclick="switchSubExam(1)">← Quay lại Đề 1 (3 Cách Giải Mẫu)</button>
-        `;
-      }
+      thinkEl.innerHTML = `
+        <div class="thinking-title">🧭 Bước 1/4 — Kết nối Tư duy từ Đề 1 sang Đề 2 Thực chiến</div>
+        <p style="margin:0 0 8px;">Hãy áp dụng chính cấu trúc cốt lõi của <b>${prob.topic}</b> ở Đề 1, chú ý điều kiện biên và biến thể mới của đề thi này:</p>
+        <div style="font-size:13.5px;opacity:0.95;">${prob.hintHtml}</div>
+      `;
+      trapEl.innerHTML = prob.trapHtml;
+      const ans2Html = `<span>🎯 ${prob.exam2.finalAnswerHtml}</span>`;
+      document.getElementById('top-final-ans').innerHTML = ans2Html;
+      document.getElementById('final-ans').innerHTML = ans2Html;
+      mindsetEl.innerHTML = `
+        <div class="mindset-title">🔄 Bước 4/4 — Đối chiếu &amp; Tổng kết hai biến thể</div>
+        <p style="margin:0 0 8px;">Bạn có thể tự kéo thanh trượt tham số trên mô hình bên phải để kiểm chứng cả hai đề, hoặc quay lại Đề 1 xem trọn bộ 3 cách giải.</p>
+        <button class="btn" onclick="switchSubExam(1)">← Quay lại Đề 1 (3 Cách Giải Mẫu)</button>
+      `;
     }
 
-    // Bottom Prev/Next Navigation
+    updateStageVisibility(prob);
+
+    // Bottom Prev/Next Archetype Navigation
     const idx = problems.findIndex(p => p.id === prob.id);
     const prevBtn = document.getElementById('btn-prev');
     const nextBtn = document.getElementById('btn-next');
@@ -324,8 +593,136 @@
     }
   }
 
-  function renderE1Solutions(prob) {
+  function updateStageVisibility(prob) {
+    const isE2 = (subExam === 2 && prob.exam2);
+    const togBtn = document.getElementById('btn-toggle-sol');
+    if (togBtn) {
+      togBtn.textContent = currentStage < 4
+        ? '📖 Mở toàn bộ Lời giải & Đáp án'
+        : '↺ Về Bước 0 (Hình gốc & Tự làm)';
+    }
+
+    const leftBar = document.getElementById('left-step-bar');
+    if (leftBar) {
+      const stepTitles = [
+        'Bước 0/4: Đang xem Đề bài & Hình minh họa ban đầu (chưa lộ đáp án)',
+        'Bước 1/4: Đã mở Phân tích Ý tưởng & Hình vẽ bước 1',
+        'Bước 2/4: Đã mở Lời giải cốt lõi (Cách 1) & Hình vẽ bước 2',
+        'Bước 3/4: Đã mở Đa cách giải, Bẫy sai lầm & Hình vẽ bước 3',
+        'Bước 4/4: Đã mở trọn vẹn Lời giải chi tiết & Đáp án cuối cùng'
+      ];
+      leftBar.innerHTML = `
+        <span style="font-weight:700;color:${currentStage === 4 ? 'var(--primary)' : 'var(--fg)'};">
+          👣 ${stepTitles[currentStage]}
+        </span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Bước trước</button>` : ''}
+          ${currentStage < 4 ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Bước tiếp (${currentStage + 1}/4)</button>` : ''}
+          ${currentStage < 4
+            ? `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)">📖 Mở hết ngay</button>`
+            : `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)">↺ Thu về Bước 0</button>`}
+        </div>
+      `;
+    }
+
+    const fullWrap = document.getElementById('full-solution-wrap');
+    const topAns = document.getElementById('top-final-ans');
+    const thinkEl = document.getElementById('thinking-box');
+    const solSec = document.getElementById('sol-section');
+    const trapEl = document.getElementById('trap-box');
+    const botAns = document.getElementById('final-ans');
+    const mindsetEl = document.getElementById('mindset-box');
+
+    if (currentStage === 0) {
+      fullWrap.classList.add('hidden');
+    } else {
+      fullWrap.classList.remove('hidden');
+      thinkEl.classList.toggle('hidden', currentStage < 1);
+      solSec.classList.toggle('hidden', currentStage < 2);
+      trapEl.classList.toggle('hidden', currentStage < 3);
+      topAns.classList.toggle('hidden', currentStage < 4);
+      botAns.classList.toggle('hidden', currentStage < 4);
+      mindsetEl.classList.toggle('hidden', currentStage < 4);
+
+      if (currentStage >= 2) {
+        if (!isE2) {
+          renderE1Solutions(prob, currentStage === 2);
+        } else {
+          const heading = document.getElementById('sol-section-heading');
+          if (heading) heading.textContent = '✍️ Bước 2/4 — Bài Giải Chi Tiết Đề 2 Từng Bước';
+          document.getElementById('sol-tabs').innerHTML = '';
+          document.getElementById('sol-body').innerHTML = `
+            <div class="sol-card step-reveal-anim">
+              <h4 class="sol-card-title">✦ Trình Bày Chi Tiết Đề 2</h4>
+              <div>${prob.exam2.solutionHtml}</div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Progressive Next-Step Call-To-Action right underneath the latest revealed section
+    const ctaEl = document.getElementById('next-step-cta');
+    if (ctaEl) {
+      if (currentStage === 0) {
+        ctaEl.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:14px;color:var(--fg);">🔎 Sẵn sàng khám phá từng bước?</div>
+            <div style="font-size:12.5px;color:var(--muted);">Quan sát hình minh họa đề bài ban đầu ở bên phải, tự thử sức hoặc bấm mở dần từng bước suy luận!</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">▶ Hiện Bước 1/4: Ý tưởng giải &amp; Hình bước 1 →</button>
+            <button type="button" class="btn" onclick="setWalkthroughStage(4)">📖 Mở luôn toàn bộ Lời giải &amp; Đáp án</button>
+          </div>
+        `;
+      } else if (currentStage === 1) {
+        ctaEl.innerHTML = `
+          <div style="font-size:13px;font-weight:700;">✍️ Đã nắm được hướng phá băng! Tiếp theo hãy xem trình bày lời giải chi tiết &amp; bước dựng hình thứ 2:</div>
+          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">▶ Hiện Bước 2/4: Lời giải chi tiết Cách 1 &amp; Hình bước 2 →</button>
+        `;
+      } else if (currentStage === 2) {
+        const lbl2 = isE2
+          ? '▶ Hiện Bước 3/4: Kiểm tra Bẫy phòng thi &amp; Hình bước 3 →'
+          : `▶ Hiện Bước 3/4: Mở tiếp ${Math.max(1, prob.solutions.length - 1)} Cách giải khác, Bẫy sai lầm &amp; Hình bước 3 →`;
+        ctaEl.innerHTML = `
+          <div style="font-size:13px;font-weight:700;">💡 Tuyệt vời! Bấm bước tiếp để mở góc giải nâng cao, bẫy dễ mất điểm và bước hình thứ 3:</div>
+          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">${lbl2}</button>
+        `;
+      } else if (currentStage === 3) {
+        ctaEl.innerHTML = `
+          <div style="font-size:13px;font-weight:700;">🎯 Bước cuối cùng: Đối chiếu Đáp án chuẩn chốt hạ, mở rộng Toán – Tin &amp; hoàn tất mô hình!</div>
+          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">🎯 Hiện Bước 4/4: Chốt Đáp án cuối cùng &amp; Mở rộng tư duy →</button>
+        `;
+      } else {
+        ctaEl.innerHTML = `
+          <div style="font-size:13px;font-weight:700;color:var(--primary);">✅ Đã mở hoàn chỉnh cả 4/4 bước bài giải, đáp án cuối và mô hình tương tác!</div>
+          <button type="button" class="btn" onclick="setWalkthroughStage(0)">↺ Quay về Bước 0 (Hình đề bài ban đầu)</button>
+        `;
+      }
+    }
+  }
+
+  function renderE1Solutions(prob, firstWayOnly) {
+    const heading = document.getElementById('sol-section-heading');
     const tabsEl = document.getElementById('sol-tabs');
+
+    if (firstWayOnly) {
+      if (heading) heading.textContent = '✍️ Bước 2/4 — Lời Giải Cốt Lõi Từng Bước (Cách giải 1)';
+      tabsEl.innerHTML = `<span class="badge badge-topic">Đang mở Cách 1 / ${prob.solutions.length} cách</span>`;
+      const s0 = prob.solutions[0];
+      document.getElementById('sol-body').innerHTML = `
+        <div class="sol-card step-reveal-anim">
+          <h4 class="sol-card-title">
+            <span>✍️ ${s0.tab}:</span>
+            <span>${s0.title}</span>
+          </h4>
+          <div>${s0.bodyHtml}</div>
+        </div>
+      `;
+      return;
+    }
+
+    if (heading) heading.textContent = '✍️ Bước 2 & 3 — Bài Giải Chi Tiết Từng Bước & Đa Góc Tiếp Cận';
     let tHtml = `
       <button class="sol-tab ${activeSolIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">
         📖 Đầy đủ cả ${prob.solutions.length} cách giải
@@ -342,7 +739,7 @@
       ? prob.solutions.map((s, idx) => ({ s, idx }))
       : [{ s: prob.solutions[activeSolIdx], idx: activeSolIdx }];
 
-    document.getElementById('sol-body').innerHTML = list.map(({ s, idx }) => `
+    document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
       <div class="sol-card">
         <h4 class="sol-card-title">
           <span>✍️ ${s.tab}:</span>
@@ -356,7 +753,7 @@
   window.setSolTab = function (idx) {
     activeSolIdx = idx;
     const prob = problems.find(p => p.id === currentId);
-    if (prob && subExam === 1) renderE1Solutions(prob);
+    if (prob && subExam === 1) renderE1Solutions(prob, false);
   };
 
   window.toggleHint = function () {
@@ -410,6 +807,7 @@
   window.jumpFromCatalog = function (id, examNum) {
     document.getElementById('catalog-panel').classList.add('hidden');
     selectProblem(id, examNum);
+    applyStage(4); // When jumping from the full answer catalog, open full solution immediately
   };
 
   window.checkUserAnswer = function () {
@@ -431,19 +829,25 @@
     const ok = accepted.some(a => normalizeAns(a) === raw);
     fb.className = 'feedback-msg';
     if (ok) {
+      stopWalkthroughTimer();
       solvedSet.add(`${prob.id}-${subExam}`);
       saveSolved();
+      currentStage = 4;
+      if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+        window.VIZ_ACTIVE_SET_STAGE(4);
+      }
       renderStrip();
       renderProblemContent(prob);
+      syncStepperUI(prob);
       const fbNew = document.getElementById('ans-feedback');
       fbNew.className = 'feedback-msg';
       fbNew.style.background = 'var(--primary-soft)';
       fbNew.style.color = 'var(--primary)';
-      fbNew.textContent = '🎉 Chính xác tuyệt đối! Hãy đọc kỹ phần Phân tích ý tưởng, cả 3 cách giải và mục Phát triển tư duy bên dưới nhé!';
+      fbNew.textContent = '🎉 Chính xác tuyệt đối! Toàn bộ 4/4 bước lời giải, đa góc tiếp cận và hình đáp án cuối đã được mở khóa để em đối chiếu!';
     } else {
       fb.style.background = 'var(--rose-soft)';
       fb.style.color = 'var(--rose)';
-      fb.textContent = 'Chưa chính xác! Hãy thao tác thử trên mô hình bên phải hoặc xem phần Phân tích Ý tưởng & Bài giải chi tiết bên dưới.';
+      fb.textContent = 'Chưa chính xác! Hãy bấm nút "▶ Bước tiếp theo" để mở dần từng bước gợi mở trên hình vẽ & lời giải nhé!';
     }
   };
 

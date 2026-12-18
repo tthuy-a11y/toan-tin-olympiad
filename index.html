@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toán – Tin Olympiad Lab | 4 Cấp Độ • 24 Dạng • 48 Đề Chi Tiết &amp; Bài Giải Tư Duy</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -67,8 +67,8 @@
               🔥 Đề 2: Đề Thực Chiến Nâng Cao
             </button>
           </div>
-          <button id="btn-toggle-sol" class="btn" onclick="toggleShowSolutions()">
-            🙈 Tạm ẩn đáp án (Chế độ tự làm)
+          <button id="btn-toggle-sol" class="btn" onclick="toggleFullOrResetSolutions()">
+            📖 Mở toàn bộ Lời giải &amp; Đáp án
           </button>
         </div>
 
@@ -91,31 +91,39 @@
         <div id="ans-feedback" class="feedback-msg hidden"></div>
         <div id="hint-box" class="hint-box hidden"></div>
 
-        <!-- FULL PEDAGOGICAL SOLUTION SUITE (DEFAULT VISIBLE IMMEDIATELY!) -->
+        <!-- Thanh trạng thái dẫn dắt từng bước bên cột lời giải (đồng bộ với hình bên phải) -->
+        <div id="left-step-bar" class="left-step-bar"></div>
+
+        <!-- PROGRESSIVE / FULL PEDAGOGICAL SOLUTION SUITE -->
         <div id="full-solution-wrap">
 
-          <!-- Đáp án chuẩn hiển thị ngay dưới đề bài để đối chiếu tức thì -->
+          <!-- Đáp án chuẩn (chỉ mở ở Bước 4 hoặc khi bấm Mở toàn bộ để không lộ sớm ở Bước 0) -->
           <div id="top-final-ans" class="final-ans-banner" style="margin-bottom:14px;"></div>
 
-          <!-- 1. Ý tưởng giải & Phá băng tư duy -->
+          <!-- Bước 1: Ý tưởng giải & Phá băng tư duy -->
           <div id="thinking-box" class="thinking-box"></div>
 
-          <!-- 2. Bài giải chi tiết từng bước (Hiển thị trọn vẹn cả 3 cách giải mặc định) -->
-          <div class="sol-header">
-            <h3 style="margin:0; font-size:16px; font-weight:800;">✍️ Bài Giải Chi Tiết Từng Bước &amp; Đa Góc Tiếp Cận</h3>
-            <div id="sol-tabs" class="sol-tabs"></div>
+          <!-- Bước 2 & 3: Bài giải chi tiết từng bước & Đa góc tiếp cận -->
+          <div id="sol-section">
+            <div class="sol-header">
+              <h3 id="sol-section-heading" style="margin:0; font-size:16px; font-weight:800;">✍️ Bài Giải Chi Tiết Từng Bước &amp; Đa Góc Tiếp Cận</h3>
+              <div id="sol-tabs" class="sol-tabs"></div>
+            </div>
+            <div id="sol-body"></div>
           </div>
-          <div id="sol-body"></div>
 
-          <!-- 3. Bẫy sai lầm phổ biến -->
+          <!-- Bước 3: Bẫy sai lầm phổ biến -->
           <div id="trap-box" class="trap-box"></div>
 
-          <!-- 4. Đáp số chốt cuối bài -->
+          <!-- Bước 4: Đáp số chốt cuối bài -->
           <div id="final-ans" class="final-ans-banner"></div>
 
-          <!-- 5. Phát triển tư duy & Mở rộng Toán - Tin -->
+          <!-- Bước 4: Phát triển tư duy & Mở rộng Toán - Tin -->
           <div id="mindset-box" class="mindset-box"></div>
         </div>
+
+        <!-- Nút bấm mở Bước tiếp theo nằm ngay dưới phần vừa đọc -->
+        <div id="next-step-cta" class="next-step-cta"></div>
 
         <!-- Bottom Prev/Next Archetype Navigation -->
         <div class="nav-bottom">
@@ -124,7 +132,7 @@
         </div>
       </article>
 
-      <!-- RIGHT COLUMN: Sticky Interactive Visual Model + Practical Guide -->
+      <!-- RIGHT COLUMN: Sticky Interactive Visual Model + Step-by-Step Walkthrough -->
       <aside class="card sticky-lab">
         <div class="viz-header">
           <div>
@@ -132,6 +140,20 @@
             <h3 id="viz-heading" class="viz-title"></h3>
           </div>
         </div>
+
+        <!-- Bảng Điều Khiển Hình Minh Họa Từng Bước (Bước 0: Hình đề bài -> Bước 4: Đáp án cuối) -->
+        <div id="viz-stepper" class="viz-stepper-box">
+          <div id="viz-stage-pills" class="stage-pills" role="tablist" aria-label="Các bước dựng hình minh họa"></div>
+          <div class="stepper-actions">
+            <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)" title="Quay về hình minh họa ban đầu của đề bài">⏮ Hình gốc</button>
+            <button type="button" id="btn-viz-prev" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Lùi</button>
+            <button type="button" id="btn-viz-next" class="btn btn-primary stepper-btn stepper-btn-main" onclick="stepWalkthrough(1)">▶ Bước tiếp theo (1/4)</button>
+            <button type="button" id="btn-viz-auto" class="btn btn-amber stepper-btn" onclick="toggleSlowWalkthrough()">⏯ Tự chiếu chậm</button>
+            <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)" title="Mở thẳng tới hình đáp án cuối">⏭ Đáp án</button>
+          </div>
+          <div id="viz-stage-caption" class="stage-caption"></div>
+        </div>
+
         <div id="viz-mount"></div>
         <div id="viz-guide" class="viz-guide-box"></div>
       </aside>
@@ -139,15 +161,15 @@
     </section>
   </main>
 
-  <script src="data_g6.js?v=5"></script>
-  <script src="data_g7.js?v=5"></script>
-  <script src="data_g8.js?v=5"></script>
-  <script src="data_g9.js?v=5"></script>
-  <script src="data_enrichment_g6_g7.js?v=5"></script>
-  <script src="data_enrichment_g8_g9.js?v=5"></script>
-  <script src="problems_data.js?v=5"></script>
-  <script src="visualizers.js?v=5"></script>
-  <script src="visualizers_extra.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="data_g6.js?v=6"></script>
+  <script src="data_g7.js?v=6"></script>
+  <script src="data_g8.js?v=6"></script>
+  <script src="data_g9.js?v=6"></script>
+  <script src="data_enrichment_g6_g7.js?v=6"></script>
+  <script src="data_enrichment_g8_g9.js?v=6"></script>
+  <script src="problems_data.js?v=6"></script>
+  <script src="visualizers.js?v=6"></script>
+  <script src="visualizers_extra.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

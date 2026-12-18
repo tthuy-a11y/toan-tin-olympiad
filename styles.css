@@ -766,6 +766,133 @@ body {
   font-size: 12.8px;
 }
 
+/* Step-by-Step Pedagogical Walkthrough Controls (Left & Right Synchronized) */
+.viz-stepper-box {
+  background: var(--card-alt);
+  border: 1.5px solid rgba(16, 185, 129, 0.42);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.stage-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+@media (max-width: 480px) {
+  .stage-pills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stage-pill {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.18s ease;
+}
+
+.stage-pill:hover {
+  border-color: var(--blue);
+  color: var(--fg);
+}
+
+.stage-pill.done {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.stage-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.32);
+}
+
+.stepper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.stepper-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.stepper-btn-main {
+  flex: 1;
+  min-width: 145px;
+  text-align: center;
+}
+
+.stage-caption {
+  background: var(--card);
+  border-left: 3.5px solid var(--primary);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 12.8px;
+  line-height: 1.48;
+}
+
+.left-step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 13px;
+  margin-bottom: 14px;
+  font-size: 12.8px;
+}
+
+.next-step-cta {
+  background: linear-gradient(135deg, var(--primary-soft), var(--blue-soft));
+  border: 1.5px dashed var(--primary);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@keyframes stepRevealFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-reveal-anim {
+  animation: stepRevealFade 0.35s ease-out;
+}
+
 .nav-bottom {
   display: flex;
   justify-content: space-between;
