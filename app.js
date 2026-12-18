@@ -191,6 +191,62 @@
       '🔎 <b>Bước 2/4:</b> Tính tiếp tới <code>n = 3</code> giây theo hệ thức truy hồi trạng thái <code>aₙ = 2ⁿ⁻¹ − aₙ₋₁</code> (số đường về A ở bước n bằng số đường không ở A bước trước).',
       '📐 <b>Bước 3/4:</b> Dừng tại đúng mốc đề hỏi <code>n = 6</code> giây: <code>a₆ = 22</code> lộ trình về A trên không gian mẫu <code>2⁶ = 64</code> ⇒ <b>P₆ = 22/64 = 11/32</b>!',
       '🎯 <b>Đáp án cuối &amp; Hội tụ Markov (Bước 4/4):</b> Chốt đáp án <b>11/32</b> (34.38%) và quan sát đồ thị hội tụ êm về phân phối dừng <code>1/3</code>!'
+    ],
+    g6_placevalue: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Ava viết số 3 chữ số <code>N = abc</code>; Brandon viết thêm chữ số <code>d</code> vào bên phải làm số tăng đúng <code>2024</code>.',
+      '👣 <b>Bước 1/4:</b> Dịch hàng thập phân — viết thêm <code>d</code> biến <code>N</code> thành <b>10 khối N</b> cộng thêm mẩu đơn vị <code>d</code> (tức <code>10N + d</code>).',
+      '🔎 <b>Bước 2/4:</b> Trừ đi 1 khối <code>N</code> gốc ban đầu ⇒ Phần chênh lệch <code>2024</code> chính là <b>9N + d = 2024</b>!',
+      '📐 <b>Bước 3/4:</b> Vì <code>0 ≤ d ≤ 9</code> và <code>2024</code> chia <code>9</code> dư <code>8</code> (<code>2+0+2+4 = 8</code>), chữ số ghép đuôi bắt buộc là <b>d = 8</b>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Thương số <code>2016 ÷ 9 = 224</code> ⇒ Số gốc <code>224</code>, viết thêm <b>8</b> được <code>2248</code> (<code>2248 − 224 = 2024</code>)!'
+    ],
+    g6_coinstack: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Đồng xu Vàng dày <code>1 mm</code>, đồng xu Bạc dày <code>3 mm</code>. Cần xếp cột xu cao đúng <code>8 mm</code> (thứ tự có phân biệt).',
+      '👣 <b>Bước 1/4:</b> Nhóm dùng <code>0</code> xu Bạc (8 xu Vàng 1 mm): chỉ có duy nhất <b>1 cột</b>.',
+      '🔎 <b>Bước 2/4:</b> Nhóm dùng <code>1</code> xu Bạc + <code>5</code> xu Vàng (6 đồng xu): dịch chuyển xu Bạc qua 6 tầng tạo thêm <b>6 cột</b>.',
+      '📐 <b>Bước 3/4:</b> Nhóm dùng <code>2</code> xu Bạc + <code>2</code> xu Vàng (4 đồng xu): chọn 2 trong 4 vị trí đặt xu Bạc có <code>C(4,2) = 6</code> cột!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Tổng cộng có <b>1 + 6 + 6 = 13 cách xếp</b> (khớp bảng truy hồi <code>F(h) = F(h−1) + F(h−3)</code> tại <code>h = 8</code>)!'
+    ],
+    g7_mountains: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hai đỉnh núi vuông góc 90° cao <code>8 ft</code> và <code>12 ft</code> (sườn dốc 45°), tổng diện tích tranh kính là <code>183 ft²</code>.',
+      '👣 <b>Bước 1/4:</b> Tách hai ngọn núi rời nhau — mỗi tam giác vuông cân cao <code>H</code> có đáy <code>2H</code> nên diện tích là <code>H²</code> (<code>8² = 64</code> và <code>12² = 144</code>).',
+      '🔎 <b>Bước 2/4:</b> Khi hai sườn 45° giao nhau ở độ cao <code>h</code>, miền chồng lấn ở giữa cũng là tam giác vuông cân diện tích <b>h²</b>!',
+      '📐 <b>Bước 3/4:</b> Kéo trượt hai đỉnh núi lại gần tới khi diện tích hợp <code>64 + 144 − h² = 208 − h²</code> giảm về đúng <code>183 ft²</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Từ <code>208 − h² = 183 ⇒ h² = 25</code> chốt độ cao giao điểm <b>h = 5 ft</b>!'
+    ],
+    g7_infcheese: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tảng phô mai hình vuông nguyên vẹn (diện tích <code>1</code>) trước khi Sarika, Dev và Rajiv luân phiên cắt một nửa.',
+      '👣 <b>Bước 1/4:</b> Nhát cắt thứ 1 — Sarika ăn nửa bên trái (<code>1/2</code> tảng phô mai).',
+      '🔎 <b>Bước 2/4:</b> Hết Vòng 1 (3 lượt): Sarika <code>1/2</code>, Dev <code>1/4</code>, Rajiv <code>1/8</code> ⇒ Tỉ lệ phần ăn giữa ba bạn là <b>4 : 2 : 1</b>!',
+      '📐 <b>Bước 3/4:</b> Vòng 2 lặp lại tự đồng dạng y hệt trên mẩu góc <code>1/8</code> còn lại (<code>1/16</code>, <code>1/32</code>, <code>1/64</code>), giữ nguyên tỉ lệ <code>4 : 2 : 1</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Khi ăn tới vô hạn, Sarika chiếm đúng <code>4</code> phần trên <code>4 + 2 + 1 = 7</code> phần ⇒ Đáp số <b>4/7</b>!'
+    ],
+    g8_passcode: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Mật khẩu gồm 4 ô khóa lấy từ <code>{1..9}</code> (không có 0), cần đúng 1 số chẵn và đúng 1 số nguyên tố.',
+      '👣 <b>Bước 1/4:</b> Phân hoạch <code>{1..9}</code> thành 4 rổ rời nhau nhờ chữ số bản lề <b>{2}</b> (vừa chẵn vừa nguyên tố), <code>{4,6,8}</code>, <code>{3,5,7}</code> và <code>{1,9}</code>!',
+      '🔎 <b>Bước 2/4:</b> Nhánh 1 (Có số <code>2</code>): chọn 1 trong 4 ô đặt số <code>2</code>, cả 3 ô kia chỉ được lấy từ <code>{1, 9}</code> ⇒ <code>4 × 2³ = 32</code> mã.',
+      '📐 <b>Bước 3/4:</b> Nhánh 2 (Không có số <code>2</code>): đặt 1 số từ <code>{4,6,8}</code> và 1 số từ <code>{3,5,7}</code> vào <code>4×3 = 12</code> cặp ô, 2 ô còn lại từ <code>{1,9}</code> ⇒ <code>12 × 9 × 4 = 432</code> mã.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Cộng hai nhánh rời nhau: <b>32 + 432 = 464 mật khẩu</b> hợp lệ!'
+    ],
+    g8_median25: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Chia 25 số <code>1..25</code> thành 5 hàng (5 nhóm); cách chia tự nhiên đang cho trung vị của 5 trung vị là <code>M = 13</code>.',
+      '👣 <b>Bước 1/4:</b> Sắp mỗi hàng tăng dần từ trái qua phải và sắp cột trung vị (cột 3) tăng dần từ trên xuống ⇒ <code>M</code> nằm ở <b>tâm bảng (3, 3)</b>.',
+      '🔎 <b>Bước 2/4:</b> Khóa góc trái-trên <code>3 × 3</code> (9 ô màu vàng) — cả 9 ô này đều <code>≤</code> trung vị hàng của chúng và <code>≤ M</code> ⇒ Bắt buộc <b>M ≥ 9</b>!',
+      '📐 <b>Bước 3/4:</b> Dồn đúng 9 số nhỏ nhất <code>{1..9}</code> lấp đầy khối góc <code>3 × 3</code> (ba nhóm đầu có trung vị <code>3, 6, 9</code>).',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Dãy 5 trung vị <code>[3, 6, 9, 12, 17]</code> đạt cực tiểu chính xác <b>M<sub>min</sub> = 9</b>!'
+    ],
+    g9_semicircle: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Nửa đường tròn lớn đường kính <code>AB</code> có dây <code>CD = 16 ∥ AB</code> tiếp xúc với nửa đường tròn khoét bên dưới.',
+      '👣 <b>Bước 1/4:</b> Hạ <code>OM ⊥ CD</code> từ tâm lớn <code>O</code> ⇒ <code>MC = MD = 8</code>, và khoảng cách giữa hai đường song song <code>CD, AB</code> bằng đúng bán kính nhỏ <b>r</b>!',
+      '🔎 <b>Bước 2/4:</b> Dựng tam giác vuông <code>△OMC</code> có cạnh huyền <code>R</code> và hai cạnh góc vuông <code>r, 8</code> ⇒ <b>R² − r² = 8² = 64</b>!',
+      '📐 <b>Bước 3/4:</b> Thử suy biến cực hạn <code>r → 0</code>: dây <code>CD = 16</code> hạ xuống thành đường kính <code>AB = 16 (R = 8)</code> ⇒ Diện tích nửa hình tròn = <code>32π</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Diện tích phần tô đậm = <code>½π(R² − r²) = ½π(64) = <b>32π</b></code> (<b>k = 32</b> bất biến dù kéo đổi R hay dịch tâm nhỏ)!'
+    ],
+    g9_percolation: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Bảng <code>6 × 6</code> của đề Chuyên Toán Hà Nội 2024–2025: ô trắng kề cạnh <code>≥ 2</code> ô đỏ sẽ hóa đỏ ở bước kế tiếp.',
+      '👣 <b>Bước 1/4:</b> Thử <code>k = 5</code> ô chéo: chu vi ban đầu <code>P₀ = 20 &lt; 24</code> nên lan tối đa 25 ô rồi bị đóng băng — chứng tỏ Chu vi <code>P</code> không bao giờ tăng!',
+      '🔎 <b>Bước 2/4:</b> Đặt <code>k = 6</code> ô trên đường chéo chính — tổng chu vi ban đầu (viền xanh lá) đạt đúng <b>P₀ = 4 × 6 = 24</b>!',
+      '📐 <b>Bước 3/4:</b> Lan truyền qua 2 nhịp sóng — số ô đỏ tăng vọt nhưng đồng hồ <b>Chu vi P = 24</b> giữ nguyên bất biến!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Phủ đỏ kín cả <code>36/36</code> ô với <code>P = 24</code> ⇒ Giá trị nhỏ nhất cần tìm là <b>k<sub>min</sub> = 6</b>!'
     ]
   };
 
@@ -214,8 +270,23 @@
     if (autoBtn) autoBtn.textContent = '⏯ Tự chiếu chậm';
   }
 
+  let recentRegionFilter = 'all';
+  let recentGradeFilter = 'all';
+
+  function examsCountOf(p) {
+    return 1 + (p.exam2 ? 1 : 0) + (p.exam3 ? 1 : 0);
+  }
+
+  function countAllExams(list) {
+    return (list || problems).reduce((acc, p) => acc + examsCountOf(p), 0);
+  }
+
   function isTypeSolved(id) {
-    return solvedSet.has(`${id}-1`) || solvedSet.has(`${id}-2`);
+    return solvedSet.has(`${id}-1`) || solvedSet.has(`${id}-2`) || solvedSet.has(`${id}-3`);
+  }
+
+  function solvedCountOfType(id) {
+    return (solvedSet.has(`${id}-1`) ? 1 : 0) + (solvedSet.has(`${id}-2`) ? 1 : 0) + (solvedSet.has(`${id}-3`) ? 1 : 0);
   }
 
   function starsStr(n) {
@@ -250,6 +321,7 @@
     problems.filter(p => p.grade === g).forEach(p => {
       if (solvedSet.has(`${p.id}-1`)) cnt++;
       if (solvedSet.has(`${p.id}-2`)) cnt++;
+      if (solvedSet.has(`${p.id}-3`)) cnt++;
     });
     return cnt;
   }
@@ -271,18 +343,20 @@
   function renderLevelBanner() {
     const banner = document.getElementById('level-banner');
     if (!banner) return;
+    const grandTotal = countAllExams(problems);
     if (gradeFilter === 'all') {
       banner.innerHTML = `
         <div>
-          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — 24 Dạng Toán • 48 Đề Kèm Hình Minh Họa &amp; Bài Giải Từng Bước</div>
-          <div style="font-size:12.5px;color:var(--muted);">Mỗi bài bắt đầu từ Hình minh họa đề bài ban đầu (Bước 0) và dẫn dắt từng bước tới Đáp án cuối (Bước 4) hoặc mở ngay toàn bộ lời giải.</div>
+          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — ${problems.length} Dạng Toán • ${grandTotal} Đề Chi Tiết (Gồm 48 Đề Giải Trẻ 2024–2026)</div>
+          <div style="font-size:12.5px;color:var(--muted);">Mỗi dạng bài gồm 3 Đề (Đề 1 Mẫu 3 cách giải • Đề 2 Nâng cao • Đề 3 Giải Toán Trẻ 2024–2026) kèm hình minh họa dẫn dắt từng bước.</div>
         </div>
-        <span class="badge badge-topic">48 Đề Toán • Minh Họa Từng Bước</span>
+        <span class="badge badge-topic">${grandTotal} Đề Toán • Minh Họa Từng Bước</span>
       `;
     } else {
       const g = parseInt(gradeFilter, 10);
       const meta = levels[g];
-      const totalExamsG = problems.filter(p => p.grade === g).length * 2;
+      const gProbs = problems.filter(p => p.grade === g);
+      const totalExamsG = countAllExams(gProbs);
       const doneExamsG = countSolvedExamsInGrade(g);
       banner.innerHTML = `
         <div>
@@ -296,10 +370,12 @@
     [6, 7, 8, 9].forEach(g => {
       const btn = document.querySelector(`[data-gfilter="${g}"]`);
       if (btn) {
-        const totTypes = problems.filter(p => p.grade === g).length;
-        btn.textContent = `Lớp ${g} (${totTypes} dạng • ${totTypes * 2} đề)`;
+        const gProbs = problems.filter(p => p.grade === g);
+        btn.textContent = `Lớp ${g} (${gProbs.length} dạng • ${countAllExams(gProbs)} đề)`;
       }
     });
+    const allBtn = document.querySelector('[data-gfilter="all"]');
+    if (allBtn) allBtn.textContent = `Tất cả (${grandTotal} đề)`;
   }
 
   function renderStrip() {
@@ -307,14 +383,14 @@
     const list = filteredProblems();
     strip.innerHTML = list.map(p => {
       const active = p.id === currentId;
-      const d1 = solvedSet.has(`${p.id}-1`);
-      const d2 = solvedSet.has(`${p.id}-2`);
-      const checkMark = (d1 && d2) ? '✓✓' : (isTypeSolved(p.id) ? '✓' : '');
+      const sCnt = solvedCountOfType(p.id);
+      const checkMark = sCnt > 0 ? '✓'.repeat(sCnt) : '';
       const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
+      const newBadge = p.isRecent2026 ? `<span class="new-tag-2026">2024–26</span>` : '';
       return `
         <button class="prob-chip ${active ? 'active' : ''}" onclick="selectProblem(${p.id})">
           <div class="prob-chip-top">
-            <span>${p.code} ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
+            <span>${p.code}${newBadge} ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
             <span class="prob-chip-stars">${starsStr(p.stars)}</span>
           </div>
           <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
@@ -325,7 +401,7 @@
       `;
     }).join('');
 
-    const totalExams = problems.length * 2;
+    const totalExams = countAllExams(problems);
     document.getElementById('progress-pill').textContent = `Đã giải: ${solvedSet.size} / ${totalExams} đề`;
     renderLevelBanner();
   }
@@ -489,39 +565,58 @@
     }
   }
 
+  function getSubExamObj(prob) {
+    if (subExam === 3 && prob.exam3) return prob.exam3;
+    if (subExam === 2 && prob.exam2) return prob.exam2;
+    return null;
+  }
+
   function renderProblemContent(prob) {
     const e1Btn = document.getElementById('btn-exam-1');
     const e2Btn = document.getElementById('btn-exam-2');
+    const e3Btn = document.getElementById('btn-exam-3');
     const d1Done = solvedSet.has(`${prob.id}-1`) ? ' ✓' : '';
     const d2Done = solvedSet.has(`${prob.id}-2`) ? ' ✓' : '';
+    const d3Done = solvedSet.has(`${prob.id}-3`) ? ' ✓' : '';
 
-    e1Btn.textContent = `📘 Đề 1: Bài Mẫu Cốt Lõi (3 Cách Giải)${d1Done}`;
+    e1Btn.textContent = `📘 Đề 1: Bài Mẫu (3 Cách Giải)${d1Done}`;
     e1Btn.className = `exam-pill ${subExam === 1 ? 'active-e1' : ''}`;
 
     if (prob.exam2) {
       e2Btn.classList.remove('hidden');
-      e2Btn.textContent = `🔥 Đề 2: Đề Thực Chiến Nâng Cao${d2Done}`;
+      e2Btn.textContent = `🔥 Đề 2: Thực Chiến Nâng Cao${d2Done}`;
       e2Btn.className = `exam-pill ${subExam === 2 ? 'active-e2' : ''}`;
     } else {
       e2Btn.classList.add('hidden');
     }
 
-    const isE2 = (subExam === 2 && prob.exam2);
-    const activeExamLabel = isE2 ? prob.exam2.exam : prob.exam;
+    if (e3Btn) {
+      if (prob.exam3) {
+        e3Btn.classList.remove('hidden');
+        e3Btn.textContent = `🏆 Đề 3: Giải Trẻ 2024–2026${d3Done}`;
+        e3Btn.className = `exam-pill ${subExam === 3 ? 'active-e3' : ''}`;
+      } else {
+        e3Btn.classList.add('hidden');
+      }
+    }
+
+    const subObj = getSubExamObj(prob);
+    const activeExamLabel = subObj ? subObj.exam : prob.exam;
+    const diffStars = subObj ? Math.min(5, prob.stars + 1) : prob.stars;
 
     document.getElementById('p-badges').innerHTML = `
       <span class="badge badge-grade">${prob.gradeLabel}</span>
       <span class="badge badge-topic">${prob.topic}</span>
-      <span class="badge badge-exam">${activeExamLabel}</span>
-      <span class="badge badge-diff">Độ khó: ${starsStr(isE2 ? Math.min(5, prob.stars + 1) : prob.stars)}</span>
+      <span class="badge badge-exam">🏆 ${activeExamLabel}</span>
+      <span class="badge badge-diff">Độ khó: ${starsStr(diffStars)}</span>
     `;
 
-    document.getElementById('p-title').textContent = isE2 ? prob.exam2.title : prob.title;
-    document.getElementById('p-statement').innerHTML = isE2 ? prob.exam2.statementHtml : prob.statementHtml;
+    document.getElementById('p-title').textContent = subObj ? subObj.title : prob.title;
+    document.getElementById('p-statement').innerHTML = subObj ? subObj.statementHtml : prob.statementHtml;
 
     const inp = document.getElementById('ans-input');
     inp.value = '';
-    inp.placeholder = (isE2 ? prob.exam2.answerPlaceholder : prob.answerPlaceholder) || 'Nhập thử đáp số...';
+    inp.placeholder = (subObj ? subObj.answerPlaceholder : prob.answerPlaceholder) || 'Nhập thử đáp số...';
 
     const fb = document.getElementById('ans-feedback');
     fb.className = 'feedback-msg hidden';
@@ -534,12 +629,11 @@
     document.getElementById('viz-heading').textContent = prob.vizTitle;
     document.getElementById('viz-code-badge').textContent = `${prob.code} • Mô hình từng bước`;
 
-    // Populate solution blocks content once per problem/exam render, then control progressive reveal via updateStageVisibility
     const thinkEl = document.getElementById('thinking-box');
     const trapEl = document.getElementById('trap-box');
     const mindsetEl = document.getElementById('mindset-box');
 
-    if (!isE2) {
+    if (!subObj) {
       thinkEl.innerHTML = prob.thinkingHtml
         ? `<div class="thinking-title">🧭 Bước 1/4 — Phân tích Ý tưởng &amp; Con đường tìm ra lời giải</div>${prob.thinkingHtml}`
         : `<div class="thinking-title">🧭 Bước 1/4 — Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`;
@@ -553,22 +647,30 @@
       mindsetEl.innerHTML = `
         <div class="mindset-title">🚀 Bước 4/4 — Phát triển Tư duy, Tổng quát hóa &amp; Liên hệ Toán – Tin</div>
         ${prob.mindsetHtml || ''}
-        ${prob.exam2 ? `<div style="margin-top:10px;"><button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Thử sức ngay Đề 2 Nâng Cao của dạng này →</button></div>` : ''}
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+          ${prob.exam2 ? `<button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Thử sức Đề 2 Nâng Cao →</button>` : ''}
+          ${prob.exam3 ? `<button class="btn btn-recent" onclick="switchSubExam(3)">🏆 Thử sức Đề 3 Giải Trẻ (2024–2026) →</button>` : ''}
+        </div>
       `;
     } else {
+      const labelIdx = subExam === 3 ? 'Đề 3 (Giải Toán Trẻ 2024–2026)' : 'Đề 2 Thực chiến';
       thinkEl.innerHTML = `
-        <div class="thinking-title">🧭 Bước 1/4 — Kết nối Tư duy từ Đề 1 sang Đề 2 Thực chiến</div>
-        <p style="margin:0 0 8px;">Hãy áp dụng chính cấu trúc cốt lõi của <b>${prob.topic}</b> ở Đề 1, chú ý điều kiện biên và biến thể mới của đề thi này:</p>
+        <div class="thinking-title">🧭 Bước 1/4 — Kết nối Tư duy Cốt lõi sang ${labelIdx}</div>
+        <p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> vận dụng trực tiếp cấu trúc nền của <b>${prob.topic}</b>. Hãy chú ý cách chuyển hóa dữ kiện đề thi về mô hình chuẩn:</p>
         <div style="font-size:13.5px;opacity:0.95;">${prob.hintHtml}</div>
       `;
       trapEl.innerHTML = prob.trapHtml;
-      const ans2Html = `<span>🎯 ${prob.exam2.finalAnswerHtml}</span>`;
-      document.getElementById('top-final-ans').innerHTML = ans2Html;
-      document.getElementById('final-ans').innerHTML = ans2Html;
+      const ansSubHtml = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
+      document.getElementById('top-final-ans').innerHTML = ansSubHtml;
+      document.getElementById('final-ans').innerHTML = ansSubHtml;
       mindsetEl.innerHTML = `
-        <div class="mindset-title">🔄 Bước 4/4 — Đối chiếu &amp; Tổng kết hai biến thể</div>
-        <p style="margin:0 0 8px;">Bạn có thể tự kéo thanh trượt tham số trên mô hình bên phải để kiểm chứng cả hai đề, hoặc quay lại Đề 1 xem trọn bộ 3 cách giải.</p>
-        <button class="btn" onclick="switchSubExam(1)">← Quay lại Đề 1 (3 Cách Giải Mẫu)</button>
+        <div class="mindset-title">🔄 Bước 4/4 — Đối chiếu Đa Đề Thi Trong Cùng Dạng</div>
+        <p style="margin:0 0 8px;">Bạn có thể chuyển tiếp giữa 3 đề của chuyên đề này hoặc mở <b>Kho Đề Giải Trẻ 2024–2026</b> ở thanh trên cùng.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn" onclick="switchSubExam(1)">📘 Về Đề 1 (3 Cách Giải Mẫu)</button>
+          ${subExam !== 2 && prob.exam2 ? `<button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Sang Đề 2 Thực Chiến</button>` : ''}
+          ${subExam !== 3 && prob.exam3 ? `<button class="btn btn-recent" onclick="switchSubExam(3)">🏆 Sang Đề 3 Giải Trẻ 2024–2026 →</button>` : ''}
+        </div>
       `;
     }
 
@@ -594,7 +696,7 @@
   }
 
   function updateStageVisibility(prob) {
-    const isE2 = (subExam === 2 && prob.exam2);
+    const subObj = getSubExamObj(prob);
     const togBtn = document.getElementById('btn-toggle-sol');
     if (togBtn) {
       togBtn.textContent = currentStage < 4
@@ -607,8 +709,8 @@
       const stepTitles = [
         'Bước 0/4: Đang xem Đề bài & Hình minh họa ban đầu (chưa lộ đáp án)',
         'Bước 1/4: Đã mở Phân tích Ý tưởng & Hình vẽ bước 1',
-        'Bước 2/4: Đã mở Lời giải cốt lõi (Cách 1) & Hình vẽ bước 2',
-        'Bước 3/4: Đã mở Đa cách giải, Bẫy sai lầm & Hình vẽ bước 3',
+        'Bước 2/4: Đã mở Lời giải cốt lõi & Hình vẽ bước 2',
+        'Bước 3/4: Đã mở Đa góc tiếp cận, Bẫy sai lầm & Hình vẽ bước 3',
         'Bước 4/4: Đã mở trọn vẹn Lời giải chi tiết & Đáp án cuối cùng'
       ];
       leftBar.innerHTML = `
@@ -645,23 +747,23 @@
       mindsetEl.classList.toggle('hidden', currentStage < 4);
 
       if (currentStage >= 2) {
-        if (!isE2) {
+        if (!subObj) {
           renderE1Solutions(prob, currentStage === 2);
         } else {
           const heading = document.getElementById('sol-section-heading');
-          if (heading) heading.textContent = '✍️ Bước 2/4 — Bài Giải Chi Tiết Đề 2 Từng Bước';
+          const dLabel = subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`;
+          if (heading) heading.textContent = `✍️ Bước 2/4 — Bài Giải Chi Tiết ${dLabel}`;
           document.getElementById('sol-tabs').innerHTML = '';
           document.getElementById('sol-body').innerHTML = `
             <div class="sol-card step-reveal-anim">
-              <h4 class="sol-card-title">✦ Trình Bày Chi Tiết Đề 2</h4>
-              <div>${prob.exam2.solutionHtml}</div>
+              <h4 class="sol-card-title">✦ Trình Bày Lời Giải Từng Bước — ${subObj.exam}</h4>
+              <div>${subObj.solutionHtml}</div>
             </div>
           `;
         }
       }
     }
 
-    // Progressive Next-Step Call-To-Action right underneath the latest revealed section
     const ctaEl = document.getElementById('next-step-cta');
     if (ctaEl) {
       if (currentStage === 0) {
@@ -678,10 +780,10 @@
       } else if (currentStage === 1) {
         ctaEl.innerHTML = `
           <div style="font-size:13px;font-weight:700;">✍️ Đã nắm được hướng phá băng! Tiếp theo hãy xem trình bày lời giải chi tiết &amp; bước dựng hình thứ 2:</div>
-          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">▶ Hiện Bước 2/4: Lời giải chi tiết Cách 1 &amp; Hình bước 2 →</button>
+          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">▶ Hiện Bước 2/4: Lời giải chi tiết &amp; Hình bước 2 →</button>
         `;
       } else if (currentStage === 2) {
-        const lbl2 = isE2
+        const lbl2 = subObj
           ? '▶ Hiện Bước 3/4: Kiểm tra Bẫy phòng thi &amp; Hình bước 3 →'
           : `▶ Hiện Bước 3/4: Mở tiếp ${Math.max(1, prob.solutions.length - 1)} Cách giải khác, Bẫy sai lầm &amp; Hình bước 3 →`;
         ctaEl.innerHTML = `
@@ -761,38 +863,158 @@
     document.getElementById('hint-box').classList.toggle('hidden', !hintOpen);
   };
 
+  function collectRecentContestItems() {
+    const items = [];
+    problems.forEach(p => {
+      if (p.isRecent2026) {
+        items.push({
+          id: p.id, examNum: 1, grade: p.grade, code: p.code,
+          contest: p.exam, region: p.contestRegion || 'us', year: p.contestYear || 2025,
+          title: p.title, ansHtml: p.finalAnswerHtml
+        });
+        if (p.exam2) {
+          items.push({
+            id: p.id, examNum: 2, grade: p.grade, code: p.code,
+            contest: p.exam2.exam, region: p.exam2.contestRegion || 'us', year: p.exam2.contestYear || 2025,
+            title: p.exam2.title, ansHtml: p.exam2.finalAnswerHtml
+          });
+        }
+      }
+      if (p.exam3) {
+        items.push({
+          id: p.id, examNum: 3, grade: p.grade, code: p.code,
+          contest: p.exam3.exam, region: p.exam3.contestRegion || 'us', year: p.exam3.contestYear || 2025,
+          title: p.exam3.title, ansHtml: p.exam3.finalAnswerHtml
+        });
+      }
+    });
+    return items;
+  }
+
+  function renderRecentVault() {
+    const allRecent = collectRecentContestItems();
+    const filtered = allRecent.filter(it => {
+      const okR = recentRegionFilter === 'all' || it.region === recentRegionFilter;
+      const okG = recentGradeFilter === 'all' || String(it.grade) === recentGradeFilter;
+      return okR && okG;
+    });
+
+    const fEl = document.getElementById('recent-filters');
+    if (fEl) {
+      const regOpts = [
+        { k: 'all', lbl: `Tất cả giải trẻ (${allRecent.length} đề)` },
+        { k: 'us', lbl: '🇺🇸 Mỹ: AMC 8 • AMC 10 • MATHCOUNTS' },
+        { k: 'intl', lbl: '🌏 Quốc tế: Kangaroo • SASMO • MOEMS' },
+        { k: 'vn', lbl: '🇻🇳 Việt Nam: Vào 10 Chuyên & HSG 2024–2026' }
+      ];
+      const grdOpts = [
+        { k: 'all', lbl: 'Mọi cấp độ' },
+        { k: '6', lbl: 'Lớp 6' },
+        { k: '7', lbl: 'Lớp 7' },
+        { k: '8', lbl: 'Lớp 8' },
+        { k: '9', lbl: 'Lớp 9' }
+      ];
+      fEl.innerHTML =
+        regOpts.map(o => `<button type="button" class="btn stepper-btn ${recentRegionFilter === o.k ? 'btn-primary' : ''}" onclick="setRecentFilter('${o.k}', '${recentGradeFilter}')">${o.lbl}</button>`).join('') +
+        `<span style="margin:0 4px;color:var(--border);">|</span>` +
+        grdOpts.map(o => `<button type="button" class="btn stepper-btn ${recentGradeFilter === o.k ? 'btn-amber' : ''}" onclick="setRecentFilter('${recentRegionFilter}', '${o.k}')">${o.lbl}</button>`).join('');
+    }
+
+    const regionTag = (r) => r === 'us' ? '🇺🇸 Mỹ' : (r === 'vn' ? '🇻🇳 VN' : '🌏 Quốc tế');
+    const rows = filtered.map(it => `
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:7px 9px;font-weight:700;white-space:nowrap;">Lớp ${it.grade} <span style="color:var(--muted);font-weight:600;">(${it.code.split('•')[1].trim()})</span></td>
+        <td style="padding:7px 9px;white-space:nowrap;"><span class="badge badge-exam">${regionTag(it.region)} • ${it.contest}</span></td>
+        <td style="padding:7px 9px;font-weight:700;color:var(--fg);">${it.title}</td>
+        <td style="padding:7px 9px;white-space:nowrap;">
+          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 0)">👣 Giải từng bước</button>
+          <button type="button" class="btn stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 4)">📖 Xem đáp án</button>
+        </td>
+      </tr>
+    `).join('');
+
+    document.getElementById('recent-body').innerHTML = `
+      <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-bottom:6px;">Đang hiển thị: ${filtered.length} đề thi gần đây (Nhấn "👣 Giải từng bước" để mở đề &amp; hình minh họa Bước 0)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:12.8px;text-align:left;">
+        <thead>
+          <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
+            <th style="padding:7px 9px;">Khối lớp</th>
+            <th style="padding:7px 9px;">Kỳ thi &amp; Năm</th>
+            <th style="padding:7px 9px;">Đề bài tuyển chọn</th>
+            <th style="padding:7px 9px;">Thao tác mở</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  window.toggleRecentContests = function () {
+    const panel = document.getElementById('recent-panel');
+    if (!panel) return;
+    const isHidden = panel.classList.contains('hidden');
+    if (isHidden) {
+      document.getElementById('catalog-panel').classList.add('hidden');
+      renderRecentVault();
+      panel.classList.remove('hidden');
+    } else {
+      panel.classList.add('hidden');
+    }
+  };
+
+  window.setRecentFilter = function (reg, grd) {
+    recentRegionFilter = reg;
+    recentGradeFilter = grd;
+    renderRecentVault();
+  };
+
+  window.jumpFromRecent = function (id, examNum, targetStage) {
+    document.getElementById('recent-panel').classList.add('hidden');
+    selectProblem(id, examNum);
+    if (targetStage > 0) applyStage(targetStage);
+  };
+
   window.toggleCatalog = function () {
     const panel = document.getElementById('catalog-panel');
     const isHidden = panel.classList.contains('hidden');
     if (isHidden) {
+      const recPanel = document.getElementById('recent-panel');
+      if (recPanel) recPanel.classList.add('hidden');
       let rows = problems.map(p => `
         <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:7px 9px;font-weight:700;white-space:nowrap;">${p.code}</td>
-          <td style="padding:7px 9px;font-size:12.5px;color:var(--muted);">${p.topic.replace(/^Dạng\s*\d+:\s*/i, '')}</td>
-          <td style="padding:7px 9px;">
-            <button type="button" onclick="jumpFromCatalog(${p.id}, 1)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:13px;">
-              📘 Đề 1: ${p.shortTitle}
+          <td style="padding:7px 8px;font-weight:700;white-space:nowrap;">${p.code}</td>
+          <td style="padding:7px 8px;">
+            <button type="button" onclick="jumpFromCatalog(${p.id}, 1)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:12.5px;">
+              📘 Đề 1: ${p.shortTitle} (${p.exam})
             </button>
             <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.finalAnswerHtml}</div>
           </td>
-          <td style="padding:7px 9px;">
+          <td style="padding:7px 8px;">
             ${p.exam2 ? `
-              <button type="button" onclick="jumpFromCatalog(${p.id}, 2)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--amber);font-weight:700;font-size:13px;">
+              <button type="button" onclick="jumpFromCatalog(${p.id}, 2)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--amber);font-weight:700;font-size:12.5px;">
                 🔥 ${p.exam2.title}
               </button>
               <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam2.finalAnswerHtml}</div>
             ` : '—'}
           </td>
+          <td style="padding:7px 8px;">
+            ${p.exam3 ? `
+              <button type="button" onclick="jumpFromCatalog(${p.id}, 3)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--violet);font-weight:700;font-size:12.5px;">
+                🏆 ${p.exam3.title}
+              </button>
+              <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam3.finalAnswerHtml}</div>
+            ` : '—'}
+          </td>
         </tr>
       `).join('');
       document.getElementById('catalog-body').innerHTML = `
-        <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
-              <th style="padding:7px 9px;">Cấp độ</th>
-              <th style="padding:7px 9px;">Chuyên đề</th>
-              <th style="padding:7px 9px;">Đề 1 (Bài Mẫu 3 Cách Giải) &amp; Đáp Án</th>
-              <th style="padding:7px 9px;">Đề 2 (Thực Chiến Nâng Cao) &amp; Đáp Án</th>
+              <th style="padding:7px 8px;">Cấp độ</th>
+              <th style="padding:7px 8px;">Đề 1 (Bài Mẫu 3 Cách Giải)</th>
+              <th style="padding:7px 8px;">Đề 2 (Thực Chiến Nâng Cao)</th>
+              <th style="padding:7px 8px;">Đề 3 (Giải Toán Trẻ 2024–2026)</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -807,14 +1029,14 @@
   window.jumpFromCatalog = function (id, examNum) {
     document.getElementById('catalog-panel').classList.add('hidden');
     selectProblem(id, examNum);
-    applyStage(4); // When jumping from the full answer catalog, open full solution immediately
+    applyStage(4);
   };
 
   window.checkUserAnswer = function () {
     const prob = problems.find(p => p.id === currentId);
     if (!prob) return;
-    const isE2 = (subExam === 2 && prob.exam2);
-    const accepted = isE2 ? prob.exam2.acceptedAnswers : prob.acceptedAnswers;
+    const subObj = getSubExamObj(prob);
+    const accepted = subObj ? subObj.acceptedAnswers : prob.acceptedAnswers;
 
     const raw = normalizeAns(document.getElementById('ans-input').value);
     const fb = document.getElementById('ans-feedback');

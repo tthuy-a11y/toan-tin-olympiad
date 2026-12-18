@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán – Tin Olympiad Lab | 4 Cấp Độ • 24 Dạng • 48 Đề Chi Tiết &amp; Bài Giải Tư Duy</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <title>Toán – Tin Olympiad Lab | 4 Cấp Độ • 32 Dạng • 96 Đề Chi Tiết &amp; Tuyển Tập Giải Trẻ 2024–2026</title>
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -14,21 +14,22 @@
       <div class="brand-logo">∑</div>
       <div>
         <h1 class="brand-title">Toán – Tin Olympiad Lab (Lớp 6 → Lớp 9)</h1>
-        <p class="brand-sub">4 Cấp Độ • 24 Dạng Toán • 48 Đề Chi Tiết • Đáp Án, Bài Giải Đa Góc Nhìn &amp; Mô Hình Tương Tác</p>
+        <p class="brand-sub">4 Cấp Độ • 32 Dạng Toán • 96 Đề Chi Tiết • Tuyển Tập Giải Toán Trẻ Gần Đây (2024–2026) &amp; Mô Hình Từng Bước</p>
       </div>
     </div>
 
     <div class="topbar-controls">
       <div class="filter-group" role="tablist" aria-label="Chọn cấp độ khối lớp">
-        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (6 dạng • 12 đề)</button>
-        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (6 dạng • 12 đề)</button>
-        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (6 dạng • 12 đề)</button>
-        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (6 dạng • 12 đề)</button>
-        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (48 đề)</button>
+        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (8 dạng • 24 đề)</button>
+        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (8 dạng • 24 đề)</button>
+        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (8 dạng • 24 đề)</button>
+        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (8 dạng • 24 đề)</button>
+        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (96 đề)</button>
       </div>
 
-      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 48 Đề &amp; Đáp án</button>
-      <span id="progress-pill" class="progress-pill">Đã giải: 0 / 48 đề</span>
+      <button class="btn btn-recent" onclick="toggleRecentContests()">🏆 Đề Giải Trẻ 2024–2026 (48 đề mới)</button>
+      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 96 Đề &amp; Đáp án</button>
+      <span id="progress-pill" class="progress-pill">Đã giải: 0 / 96 đề</span>
       <button id="btn-theme" class="theme-btn" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
     </div>
   </header>
@@ -36,10 +37,23 @@
   <!-- Main Content -->
   <main class="container">
 
-    <!-- Toggleable Full Catalog of 48 Problems & Answers -->
+    <!-- Toggleable Recent Youth Math Competitions Vault (2024 - 2026) -->
+    <section id="recent-panel" class="card hidden" style="margin-bottom:14px;border-color:var(--violet);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;font-size:16.5px;font-weight:800;color:var(--fg);">🏆 Kho Đề Thi Các Giải Toán Trẻ Gần Đây (2024 – 2026) Theo Cấp Độ</h3>
+          <div style="font-size:12.5px;color:var(--muted);">Tuyển chọn 48 đề thực tế từ 2024–2026 AMC 8, AMC 10A/10B, MATHCOUNTS, IKMC Kangaroo, SASMO, MOEMS &amp; Tuyển sinh Chuyên Toán – Tin Việt Nam</div>
+        </div>
+        <button class="btn" onclick="toggleRecentContests()">✕ Đóng kho đề mới</button>
+      </div>
+      <div id="recent-filters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+      <div id="recent-body" style="overflow-x:auto;"></div>
+    </section>
+
+    <!-- Toggleable Full Catalog of 96 Problems & Answers -->
     <section id="catalog-panel" class="card hidden" style="margin-bottom:14px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 style="margin:0;font-size:16px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 24 Dạng Toán &amp; 48 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết)</h3>
+        <h3 style="margin:0;font-size:16px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 32 Dạng Toán &amp; 96 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết)</h3>
         <button class="btn" onclick="toggleCatalog()">✕ Đóng mục lục</button>
       </div>
       <div id="catalog-body" style="overflow-x:auto;"></div>
@@ -48,7 +62,7 @@
     <!-- Current Level Summary Banner -->
     <section id="level-banner" class="card" style="padding:10px 15px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"></section>
 
-    <!-- Tầng 2: 6 Dạng Toán trong Cấp Độ đang chọn -->
+    <!-- Tầng 2: 8 Dạng Toán trong Cấp Độ đang chọn -->
     <section id="problem-strip" class="problem-strip" aria-label="Danh sách các dạng bài toán trong cấp độ"></section>
 
     <!-- Split-Screen Workspace: Left = Đề Chi Tiết + Đáp Án + Ý Tưởng + 3 Cách Giải | Right = Mô Hình Tương Tác -->
@@ -57,7 +71,7 @@
       <!-- LEFT COLUMN -->
       <article class="card">
 
-        <!-- Tầng 3: Chọn Đề trong Dạng (Đề 1 Mẫu vs Đề 2 Thực chiến) + Nút Ẩn/Hiện Lời Giải -->
+        <!-- Tầng 3: Chọn Đề trong Dạng (Đề 1 Mẫu vs Đề 2 Thực chiến vs Đề 3 Giải Trẻ 2024-2026) + Nút Ẩn/Hiện Lời Giải -->
         <div class="exam-switcher">
           <div class="exam-pills">
             <button id="btn-exam-1" class="exam-pill active-e1" onclick="switchSubExam(1)">
@@ -65,6 +79,9 @@
             </button>
             <button id="btn-exam-2" class="exam-pill" onclick="switchSubExam(2)">
               🔥 Đề 2: Đề Thực Chiến Nâng Cao
+            </button>
+            <button id="btn-exam-3" class="exam-pill" onclick="switchSubExam(3)">
+              🏆 Đề 3: Giải Toán Trẻ 2024–2026
             </button>
           </div>
           <button id="btn-toggle-sol" class="btn" onclick="toggleFullOrResetSolutions()">
@@ -161,15 +178,18 @@
     </section>
   </main>
 
-  <script src="data_g6.js?v=6"></script>
-  <script src="data_g7.js?v=6"></script>
-  <script src="data_g8.js?v=6"></script>
-  <script src="data_g9.js?v=6"></script>
-  <script src="data_enrichment_g6_g7.js?v=6"></script>
-  <script src="data_enrichment_g8_g9.js?v=6"></script>
-  <script src="problems_data.js?v=6"></script>
-  <script src="visualizers.js?v=6"></script>
-  <script src="visualizers_extra.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="data_g6.js?v=7"></script>
+  <script src="data_g7.js?v=7"></script>
+  <script src="data_g8.js?v=7"></script>
+  <script src="data_g9.js?v=7"></script>
+  <script src="data_enrichment_g6_g7.js?v=7"></script>
+  <script src="data_enrichment_g8_g9.js?v=7"></script>
+  <script src="data_new_archetypes_2024_2026.js?v=7"></script>
+  <script src="data_exam3_recent_2024_2026.js?v=7"></script>
+  <script src="problems_data.js?v=7"></script>
+  <script src="visualizers.js?v=7"></script>
+  <script src="visualizers_extra.js?v=7"></script>
+  <script src="visualizers_recent.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
