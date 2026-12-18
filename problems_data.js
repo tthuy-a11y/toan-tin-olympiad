@@ -1,32 +1,33 @@
 /* ==========================================================================
-   AGGREGATE CURRICULUM REGISTRY — 4 CẤP ĐỘ × 8 DẠNG × 3 ĐỀ = 96 ĐỀ CÓ LỜI GIẢI
-   Tích hợp Bộ Đề Các Giải Toán Trẻ Gần Đây (2024 – 2026): AMC 8/10, MATHCOUNTS,
-   IKMC Kangaroo, SASMO, MOEMS & Tuyển sinh Chuyên Toán – Tin Việt Nam
+   AGGREGATE CURRICULUM REGISTRY — 4 CẤP ĐỘ × 8 DẠNG × 4 ĐỀ = 128 ĐỀ CÓ LỜI GIẢI
+   Mỗi dạng gồm: Đề 1 (Bài Mẫu 3 Cách Giải) • Đề 2 (Biến Đổi Thực Chiến) •
+   Đề 3 (Giải Toán Trẻ 2024–2026) • Đề 4 (Thử Thách Khó Hơn Cuối Dạng)
+   kèm Mô Hình Đồ Họa Tương Tác Riêng Cho Từng Đề!
    ========================================================================== */
 
 window.LEVEL_METADATA = {
   6: {
     grade: 6,
-    title: 'Cấp Độ Lớp 6 — Tư Duy Số Học, Quy Luật, Đẳng Tích & Tổ Hợp Xếp Chồng (8 Dạng • 24 Đề)',
-    sub: 'Cập nhật đề mới nhất: 2024–2026 AMC 8, IKMC Kangaroo Benjamin, SASMO, MOEMS-M & HSG Lớp 6',
+    title: 'Cấp Độ Lớp 6 — Tư Duy Số Học, Quy Luật, Đẳng Tích & Tổ Hợp Xếp Chồng (8 Dạng • 32 Đề)',
+    sub: 'Mỗi dạng có Bài Mẫu 3 cách giải + 3 cấp bài tương tự, đề giải trẻ 2024–2026 & thử thách biến đổi sâu',
     color: '#10b981'
   },
   7: {
     grade: 7,
-    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bù Trừ Tự Đồng Dạng, Không Gian 3D & Bất Biến (8 Dạng • 24 Đề)',
-    sub: 'Cập nhật đề mới nhất: 2024–2026 AMC 8 Câu 15–25, MATHCOUNTS Chapter/State, Kangaroo Cadet & SASMO 7',
+    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bù Trừ Tự Đồng Dạng, Không Gian 3D & Bất Biến (8 Dạng • 32 Đề)',
+    sub: 'Cập nhật đề 2024–2026 AMC 8 Câu 15–25, MATHCOUNTS, Kangaroo, SASMO & Thử thách nâng cao cuối dạng',
     color: '#3b82f6'
   },
   8: {
     grade: 8,
-    title: 'Cấp Độ Lớp 8 — Đồng Dư, Nghiệm Nguyên, Mass Points, Cực Trị & Trò Chơi (8 Dạng • 24 Đề)',
-    sub: 'Cập nhật đề mới nhất: 2024–2026 AMC 8/10A/10B, MATHCOUNTS Target/State, Kangaroo Junior & HSG Lớp 8',
+    title: 'Cấp Độ Lớp 8 — Đồng Dư, Nghiệm Nguyên, Mass Points, Cực Trị & Trò Chơi (8 Dạng • 32 Đề)',
+    sub: 'Cập nhật đề 2024–2026 AMC 8/10A/10B, MATHCOUNTS State, Kangaroo Junior & Biến đổi sâu Olympic',
     color: '#8b5cf6'
   },
   9: {
     grade: 9,
-    title: 'Cấp Độ Lớp 9 — Đa Thức Viète, Đường Tròn Bất Biến, Đệ Quy & Tổ Hợp Chuyên (8 Dạng • 24 Đề)',
-    sub: 'Cập nhật đề mới nhất: Thi vào 10 Chuyên Toán – Tin Hà Nội & Tỉnh thành 2024–2026, 2025 AMC 10A/10B & AIME',
+    title: 'Cấp Độ Lớp 9 — Đa Thức Viète, Đường Tròn Bất Biến, Đệ Quy & Tổ Hợp Chuyên (8 Dạng • 32 Đề)',
+    sub: 'Tuyển sinh vào 10 Chuyên Toán – Tin Hà Nội & Tỉnh thành 2024–2026, AMC 10/AIME & Cấp độ thử thách cuối dạng',
     color: '#f59e0b'
   }
 };
@@ -41,13 +42,30 @@ window.LEVEL_METADATA = {
   );
   const enrichMap = Object.assign({}, window.ENRICH_G6_G7 || {}, window.ENRICH_G8_G9 || {});
   const exam3Map = window.EXAM3_RECENT_2024_2026 || {};
+  const exam4Map = window.EXAM4_CHALLENGES || {};
+  const twistMap = window.VARIANT_TWIST_NOTES || {};
 
   window.PROBLEMS_DATA = raw
     .map(item => {
       const extra = enrichMap[item.id] || {};
       const merged = Object.assign({}, item, extra);
       if (!merged.exam3 && exam3Map[item.id]) {
-        merged.exam3 = exam3Map[item.id];
+        merged.exam3 = Object.assign({}, exam3Map[item.id]);
+      } else if (merged.exam3) {
+        merged.exam3 = Object.assign({}, merged.exam3);
+      }
+      if (merged.exam2) {
+        merged.exam2 = Object.assign({}, merged.exam2);
+      }
+      if (!merged.exam4 && exam4Map[item.id]) {
+        merged.exam4 = Object.assign({}, exam4Map[item.id]);
+      }
+      const tw = twistMap[item.id] || {};
+      if (merged.exam2 && !merged.exam2.twistSummary && tw.e2) {
+        merged.exam2.twistSummary = tw.e2;
+      }
+      if (merged.exam3 && !merged.exam3.twistSummary && tw.e3) {
+        merged.exam3.twistSummary = tw.e3;
       }
       return merged;
     })

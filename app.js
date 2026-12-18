@@ -272,9 +272,10 @@
 
   let recentRegionFilter = 'all';
   let recentGradeFilter = 'all';
+  let activeVizKey = null;
 
   function examsCountOf(p) {
-    return 1 + (p.exam2 ? 1 : 0) + (p.exam3 ? 1 : 0);
+    return 1 + (p.exam2 ? 1 : 0) + (p.exam3 ? 1 : 0) + (p.exam4 ? 1 : 0);
   }
 
   function countAllExams(list) {
@@ -282,11 +283,14 @@
   }
 
   function isTypeSolved(id) {
-    return solvedSet.has(`${id}-1`) || solvedSet.has(`${id}-2`) || solvedSet.has(`${id}-3`);
+    return solvedSet.has(`${id}-1`) || solvedSet.has(`${id}-2`) || solvedSet.has(`${id}-3`) || solvedSet.has(`${id}-4`);
   }
 
   function solvedCountOfType(id) {
-    return (solvedSet.has(`${id}-1`) ? 1 : 0) + (solvedSet.has(`${id}-2`) ? 1 : 0) + (solvedSet.has(`${id}-3`) ? 1 : 0);
+    return (solvedSet.has(`${id}-1`) ? 1 : 0)
+      + (solvedSet.has(`${id}-2`) ? 1 : 0)
+      + (solvedSet.has(`${id}-3`) ? 1 : 0)
+      + (solvedSet.has(`${id}-4`) ? 1 : 0);
   }
 
   function starsStr(n) {
@@ -322,6 +326,7 @@
       if (solvedSet.has(`${p.id}-1`)) cnt++;
       if (solvedSet.has(`${p.id}-2`)) cnt++;
       if (solvedSet.has(`${p.id}-3`)) cnt++;
+      if (solvedSet.has(`${p.id}-4`)) cnt++;
     });
     return cnt;
   }
@@ -347,10 +352,10 @@
     if (gradeFilter === 'all') {
       banner.innerHTML = `
         <div>
-          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — ${problems.length} Dạng Toán • ${grandTotal} Đề Chi Tiết (Gồm 48 Đề Giải Trẻ 2024–2026)</div>
-          <div style="font-size:12.5px;color:var(--muted);">Mỗi dạng bài gồm 3 Đề (Đề 1 Mẫu 3 cách giải • Đề 2 Nâng cao • Đề 3 Giải Toán Trẻ 2024–2026) kèm hình minh họa dẫn dắt từng bước.</div>
+          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — ${problems.length} Dạng Toán • ${grandTotal} Đề Chi Tiết</div>
+          <div style="font-size:12.5px;color:var(--muted);">Mỗi dạng bài gồm 4 mức lũy tiến (Đề 1 Mẫu 3 cách giải • Đề 2 Biến đổi tương tự • Đề 3 Giải Trẻ 2024–2026 • Đề 4 Thử thách khó hơn) kèm mô hình tương tác riêng từng đề.</div>
         </div>
-        <span class="badge badge-topic">${grandTotal} Đề Toán • Minh Họa Từng Bước</span>
+        <span class="badge badge-topic">${grandTotal} Đề Toán • 128 Mô Hình Tương Tác</span>
       `;
     } else {
       const g = parseInt(gradeFilter, 10);
@@ -406,11 +411,34 @@
     renderLevelBanner();
   }
 
+  function mountCurrentExamVisualizer(prob) {
+    const vizMountEl = document.getElementById('viz-mount');
+    const nextKey = `${prob.id}-${subExam}`;
+    if (activeVizKey !== nextKey || !vizMountEl || vizMountEl.children.length === 0) {
+      activeVizKey = nextKey;
+      window.mountVisualizer(prob.vizId, vizMountEl, subExam, prob);
+    } else if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+      window.VIZ_ACTIVE_SET_STAGE(0);
+    }
+
+    const vg = document.getElementById('viz-guide');
+    if (vg) {
+      if (subExam === 1 && prob.vizGuideHtml) {
+        vg.classList.remove('hidden');
+        vg.innerHTML = `🔬 <b>Gợi ý tự tương tác thêm trên hình:</b> ${prob.vizGuideHtml}`;
+      } else if (subExam >= 2) {
+        vg.classList.remove('hidden');
+        vg.innerHTML = `🔬 <b>Mô hình tương tác trực tiếp của Đề ${subExam}/4:</b> Bấm <b>▶ Bước tiếp theo</b> để mở dần từng bước dựng hình khớp với thông số của bài biến đổi này, hoặc tự kéo thanh trượt / bấm nút thử nghiệm ngay trên đồ họa!`;
+      } else {
+        vg.classList.add('hidden');
+      }
+    }
+  }
+
   window.selectProblem = function (id, examNum) {
     const prob = problems.find(p => p.id === id);
     if (!prob) return;
     stopWalkthroughTimer();
-    const changedProblem = (currentId !== id);
     currentId = id;
     subExam = examNum || 1;
     hintOpen = false;
@@ -430,25 +458,9 @@
     } catch (_) {}
 
     renderStrip();
-    const vizMountEl = document.getElementById('viz-mount');
-    if (changedProblem || !vizMountEl || vizMountEl.children.length === 0) {
-      window.mountVisualizer(prob.vizId, vizMountEl);
-    } else if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
-      window.VIZ_ACTIVE_SET_STAGE(0);
-    }
-
+    mountCurrentExamVisualizer(prob);
     renderProblemContent(prob);
     syncStepperUI(prob);
-
-    const vg = document.getElementById('viz-guide');
-    if (vg) {
-      if (prob.vizGuideHtml) {
-        vg.classList.remove('hidden');
-        vg.innerHTML = `🔬 <b>Gợi ý tự tương tác thêm trên hình:</b> ${prob.vizGuideHtml}`;
-      } else {
-        vg.classList.add('hidden');
-      }
-    }
   };
 
   window.switchSubExam = function (num) {
@@ -458,11 +470,20 @@
     currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
     if (prob) {
-      if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
-        window.VIZ_ACTIVE_SET_STAGE(0);
-      }
+      mountCurrentExamVisualizer(prob);
       renderProblemContent(prob);
       syncStepperUI(prob);
+    }
+  };
+
+  window.openVariantAndScroll = function (num, targetStage) {
+    window.switchSubExam(num);
+    if (typeof targetStage === 'number' && targetStage > 0) {
+      applyStage(targetStage);
+    }
+    const ws = document.getElementById('workspace-top');
+    if (ws && typeof ws.scrollIntoView === 'function') {
+      ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -555,10 +576,14 @@
       }
     }
 
-    // 3. Right-pane stage caption
+    // 3. Right-pane stage caption (per-variant when subExam >= 2)
     const capEl = document.getElementById('viz-stage-caption');
     if (capEl && prob) {
-      const arr = VIZ_STAGE_CAPTIONS[prob.vizId];
+      let arr = VIZ_STAGE_CAPTIONS[prob.vizId];
+      if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
+        const vMeta = window.VARIANT_STAGE_CAPTIONS[`${prob.id}-${subExam}`];
+        if (vMeta && vMeta.caps) arr = vMeta.caps;
+      }
       capEl.innerHTML = (arr && arr[currentStage])
         ? arr[currentStage]
         : `<b>Bước ${currentStage}/4:</b> Quan sát sự thay đổi tương ứng trên mô hình trực quan.`;
@@ -566,25 +591,121 @@
   }
 
   function getSubExamObj(prob) {
+    if (subExam === 4 && prob.exam4) return prob.exam4;
     if (subExam === 3 && prob.exam3) return prob.exam3;
     if (subExam === 2 && prob.exam2) return prob.exam2;
     return null;
+  }
+
+  function renderVariantLadder(prob) {
+    const box = document.getElementById('variant-ladder');
+    if (!box || !prob) return;
+
+    const tiers = [
+      {
+        num: 1,
+        obj: prob,
+        tagText: '📘 Mức 1/4 • Bài Mẫu Cốt Lõi',
+        tagBg: 'var(--blue-soft)',
+        tagColor: 'var(--blue)',
+        title: prob.shortTitle + ' — ' + prob.exam,
+        twist: 'Nền tảng phương pháp luận: Đầy đủ 3 cách giải độc lập, bẫy sai lầm, mở rộng Toán – Tin & mô hình gốc.',
+        btnCls: 'btn'
+      }
+    ];
+    if (prob.exam2) {
+      tiers.push({
+        num: 2,
+        obj: prob.exam2,
+        tagText: '🔥 Mức 2/4 • Bài Tương Tự & Biến Đổi',
+        tagBg: 'var(--amber-soft)',
+        tagColor: 'var(--amber)',
+        title: prob.exam2.title,
+        twist: prob.exam2.twistSummary || 'Biến đổi tham số và cấu trúc thực chiến từ Bài Mẫu.',
+        btnCls: 'btn btn-amber'
+      });
+    }
+    if (prob.exam3) {
+      tiers.push({
+        num: 3,
+        obj: prob.exam3,
+        tagText: '🏆 Mức 3/4 • Đề Thi Giải Trẻ 2024–2026',
+        tagBg: 'var(--violet-soft)',
+        tagColor: 'var(--violet)',
+        title: prob.exam3.title,
+        twist: prob.exam3.twistSummary || `Ứng dụng thực tế trong đề thi ${prob.exam3.exam}.`,
+        btnCls: 'btn btn-recent'
+      });
+    }
+    if (prob.exam4) {
+      tiers.push({
+        num: 4,
+        obj: prob.exam4,
+        tagText: '🔴 Mức 4/4 • Thử Thách Khó Hơn Cuối Dạng',
+        tagBg: 'var(--rose-soft)',
+        tagColor: 'var(--rose)',
+        title: prob.exam4.title,
+        twist: prob.exam4.twistSummary || 'Biến đổi sâu & nâng độ khó phân loại cuối chuyên đề.',
+        btnCls: 'btn btn-rose'
+      });
+    }
+
+    const cardsHtml = tiers.map(t => {
+      const isActive = (subExam === t.num);
+      const isDone = solvedSet.has(`${prob.id}-${t.num}`);
+      return `
+        <div class="variant-card ${isActive ? 'active-tier' : ''}">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+              <span class="variant-tier-tag" style="background:${t.tagBg};color:${t.tagColor};">${t.tagText}</span>
+              ${isDone
+                ? `<span class="badge badge-topic">✓ Đã giải đúng</span>`
+                : (isActive ? `<span class="badge badge-grade">● Đang mở</span>` : '')}
+            </div>
+            <div class="variant-card-title">${t.title}</div>
+            <div class="variant-twist-line" style="margin-top:7px;">
+              <b>Điểm biến đổi:</b> ${t.twist}
+            </div>
+          </div>
+          <div class="variant-card-actions">
+            ${isActive
+              ? `<span style="font-size:12px;font-weight:800;color:var(--primary);">👁️ Đang làm ở khung trên</span>
+                 <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 4)">📖 Xem lời giải &amp; đáp án</button>`
+              : `<button type="button" class="btn btn-primary stepper-btn" onclick="openVariantAndScroll(${t.num}, 0)">✍️ Bấm vào làm &amp; Tương tác →</button>
+                 <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 4)">📖 Lời giải</button>`}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="variant-ladder-head">
+        <div>
+          <h3 class="variant-ladder-title">🧗 Bài Tập Tương Tự, Có Biến Đổi &amp; Thử Thách Khó Hơn Cùng Dạng (${prob.code})</h3>
+          <div class="variant-ladder-sub">Mỗi bài biến đổi dưới đây đều có <b>ô tự chấm đáp số, lời giải chi tiết từng bước</b> và <b>mô hình đồ họa tương tác trực tiếp riêng</b> khi bấm vào làm!</div>
+        </div>
+        <span class="badge badge-topic"> Đã hoàn thành: ${solvedCountOfType(prob.id)} / ${tiers.length} mức</span>
+      </div>
+      <div class="variant-ladder-grid">${cardsHtml}</div>
+    `;
   }
 
   function renderProblemContent(prob) {
     const e1Btn = document.getElementById('btn-exam-1');
     const e2Btn = document.getElementById('btn-exam-2');
     const e3Btn = document.getElementById('btn-exam-3');
+    const e4Btn = document.getElementById('btn-exam-4');
     const d1Done = solvedSet.has(`${prob.id}-1`) ? ' ✓' : '';
     const d2Done = solvedSet.has(`${prob.id}-2`) ? ' ✓' : '';
     const d3Done = solvedSet.has(`${prob.id}-3`) ? ' ✓' : '';
+    const d4Done = solvedSet.has(`${prob.id}-4`) ? ' ✓' : '';
 
-    e1Btn.textContent = `📘 Đề 1: Bài Mẫu (3 Cách Giải)${d1Done}`;
+    e1Btn.textContent = `📘 Đề 1: Bài Mẫu (3 Cách)${d1Done}`;
     e1Btn.className = `exam-pill ${subExam === 1 ? 'active-e1' : ''}`;
 
     if (prob.exam2) {
       e2Btn.classList.remove('hidden');
-      e2Btn.textContent = `🔥 Đề 2: Thực Chiến Nâng Cao${d2Done}`;
+      e2Btn.textContent = `🔥 Đề 2: Tương Tự & Biến Đổi${d2Done}`;
       e2Btn.className = `exam-pill ${subExam === 2 ? 'active-e2' : ''}`;
     } else {
       e2Btn.classList.add('hidden');
@@ -600,12 +721,23 @@
       }
     }
 
+    if (e4Btn) {
+      if (prob.exam4) {
+        e4Btn.classList.remove('hidden');
+        e4Btn.textContent = `🔴 Đề 4: Thử Thách Khó Hơn${d4Done}`;
+        e4Btn.className = `exam-pill ${subExam === 4 ? 'active-e4' : ''}`;
+      } else {
+        e4Btn.classList.add('hidden');
+      }
+    }
+
     const subObj = getSubExamObj(prob);
     const activeExamLabel = subObj ? subObj.exam : prob.exam;
-    const diffStars = subObj ? Math.min(5, prob.stars + 1) : prob.stars;
+    const starBoost = subExam === 4 ? 2 : (subObj ? 1 : 0);
+    const diffStars = Math.min(5, prob.stars + starBoost);
 
     document.getElementById('p-badges').innerHTML = `
-      <span class="badge badge-grade">${prob.gradeLabel}</span>
+      <span class="badge badge-grade">${prob.gradeLabel} • Mức ${subExam}/4</span>
       <span class="badge badge-topic">${prob.topic}</span>
       <span class="badge badge-exam">🏆 ${activeExamLabel}</span>
       <span class="badge badge-diff">Độ khó: ${starsStr(diffStars)}</span>
@@ -624,10 +756,15 @@
 
     const hb = document.getElementById('hint-box');
     hb.classList.add('hidden');
-    hb.innerHTML = prob.hintHtml;
+    hb.innerHTML = (subObj && subObj.hintHtml) ? subObj.hintHtml : prob.hintHtml;
 
-    document.getElementById('viz-heading').textContent = prob.vizTitle;
-    document.getElementById('viz-code-badge').textContent = `${prob.code} • Mô hình từng bước`;
+    let vizHeadingText = prob.vizTitle;
+    if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
+      const vMeta = window.VARIANT_STAGE_CAPTIONS[`${prob.id}-${subExam}`];
+      if (vMeta && vMeta.title) vizHeadingText = vMeta.title;
+    }
+    document.getElementById('viz-heading').textContent = vizHeadingText;
+    document.getElementById('viz-code-badge').textContent = `${prob.code} • Đề ${subExam}/4 • Mô hình tương tác từng bước`;
 
     const thinkEl = document.getElementById('thinking-box');
     const trapEl = document.getElementById('trap-box');
@@ -645,35 +782,45 @@
       document.getElementById('final-ans').innerHTML = ansHtml;
 
       mindsetEl.innerHTML = `
-        <div class="mindset-title">🚀 Bước 4/4 — Phát triển Tư duy, Tổng quát hóa &amp; Liên hệ Toán – Tin</div>
+        <div class="mindset-title">🚀 Bước 4/4 — Phát triển Tư duy, Tổng quát hóa &amp; Thử Thách Tiếp Theo</div>
         ${prob.mindsetHtml || ''}
         <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
-          ${prob.exam2 ? `<button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Thử sức Đề 2 Nâng Cao →</button>` : ''}
-          ${prob.exam3 ? `<button class="btn btn-recent" onclick="switchSubExam(3)">🏆 Thử sức Đề 3 Giải Trẻ (2024–2026) →</button>` : ''}
+          ${prob.exam2 ? `<button class="btn btn-amber" onclick="openVariantAndScroll(2, 0)">🔥 Làm tiếp Đề 2 (Tương tự &amp; Biến đổi) →</button>` : ''}
+          ${prob.exam3 ? `<button class="btn btn-recent" onclick="openVariantAndScroll(3, 0)">🏆 Làm tiếp Đề 3 (Giải Trẻ 2024–2026) →</button>` : ''}
+          ${prob.exam4 ? `<button class="btn btn-rose" onclick="openVariantAndScroll(4, 0)">🔴 Chinh phục Đề 4 (Thử Thách Khó Hơn) →</button>` : ''}
         </div>
       `;
     } else {
-      const labelIdx = subExam === 3 ? 'Đề 3 (Giải Toán Trẻ 2024–2026)' : 'Đề 2 Thực chiến';
+      const labelIdx = subExam === 4
+        ? 'Đề 4 (Thử Thách Khó Hơn & Biến Đổi Sâu)'
+        : (subExam === 3 ? 'Đề 3 (Giải Toán Trẻ 2024–2026)' : 'Đề 2 (Bài Tương Tự & Biến Đổi)');
+      const twistNote = subObj.twistSummary
+        ? `<p style="margin:0 0 8px;"><b>🔄 Điểm biến đổi so với Bài Mẫu:</b> ${subObj.twistSummary}</p>`
+        : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển trực tiếp từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
+      const activeHint = subObj.hintHtml || prob.hintHtml;
+
       thinkEl.innerHTML = `
-        <div class="thinking-title">🧭 Bước 1/4 — Kết nối Tư duy Cốt lõi sang ${labelIdx}</div>
-        <p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> vận dụng trực tiếp cấu trúc nền của <b>${prob.topic}</b>. Hãy chú ý cách chuyển hóa dữ kiện đề thi về mô hình chuẩn:</p>
-        <div style="font-size:13.5px;opacity:0.95;">${prob.hintHtml}</div>
+        <div class="thinking-title">🧭 Bước 1/4 — Điểm Biến Đổi Tư Duy &amp; Phá Băng ${labelIdx}</div>
+        ${twistNote}
+        <div style="font-size:13.5px;opacity:0.96;">${activeHint}</div>
       `;
-      trapEl.innerHTML = prob.trapHtml;
+      trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
       const ansSubHtml = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
       document.getElementById('top-final-ans').innerHTML = ansSubHtml;
       document.getElementById('final-ans').innerHTML = ansSubHtml;
       mindsetEl.innerHTML = `
-        <div class="mindset-title">🔄 Bước 4/4 — Đối chiếu Đa Đề Thi Trong Cùng Dạng</div>
-        <p style="margin:0 0 8px;">Bạn có thể chuyển tiếp giữa 3 đề của chuyên đề này hoặc mở <b>Kho Đề Giải Trẻ 2024–2026</b> ở thanh trên cùng.</p>
+        <div class="mindset-title">🔄 Bước 4/4 — Chuyển Tiếp Trong Thang 4 Mức Độ Cùng Dạng</div>
+        <p style="margin:0 0 8px;">Em đã hoàn thành <b>${labelIdx}</b>! Hãy thử sức tiếp mức độ cao hơn hoặc đối chiếu với 3 cách giải nền tảng của Bài Mẫu:</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn" onclick="switchSubExam(1)">📘 Về Đề 1 (3 Cách Giải Mẫu)</button>
-          ${subExam !== 2 && prob.exam2 ? `<button class="btn btn-amber" onclick="switchSubExam(2)">🔥 Sang Đề 2 Thực Chiến</button>` : ''}
-          ${subExam !== 3 && prob.exam3 ? `<button class="btn btn-recent" onclick="switchSubExam(3)">🏆 Sang Đề 3 Giải Trẻ 2024–2026 →</button>` : ''}
+          <button class="btn" onclick="openVariantAndScroll(1, 0)">📘 Về Đề 1 (Bài Mẫu 3 Cách Giải)</button>
+          ${subExam !== 2 && prob.exam2 ? `<button class="btn btn-amber" onclick="openVariantAndScroll(2, 0)">🔥 Sang Đề 2 Biến Đổi</button>` : ''}
+          ${subExam !== 3 && prob.exam3 ? `<button class="btn btn-recent" onclick="openVariantAndScroll(3, 0)">🏆 Sang Đề 3 Giải Trẻ 2024–2026</button>` : ''}
+          ${subExam !== 4 && prob.exam4 ? `<button class="btn btn-rose" onclick="openVariantAndScroll(4, 0)">🔴 Chinh phục Đề 4 Thử Thách Khó Hơn →</button>` : ''}
         </div>
       `;
     }
 
+    renderVariantLadder(prob);
     updateStageVisibility(prob);
 
     // Bottom Prev/Next Archetype Navigation
@@ -751,7 +898,9 @@
           renderE1Solutions(prob, currentStage === 2);
         } else {
           const heading = document.getElementById('sol-section-heading');
-          const dLabel = subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`;
+          const dLabel = subExam === 4
+            ? `Đề 4 — Thử Thách Khó Hơn (${subObj.exam})`
+            : (subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`);
           if (heading) heading.textContent = `✍️ Bước 2/4 — Bài Giải Chi Tiết ${dLabel}`;
           document.getElementById('sol-tabs').innerHTML = '';
           document.getElementById('sol-body').innerHTML = `
@@ -1005,6 +1154,14 @@
               <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam3.finalAnswerHtml}</div>
             ` : '—'}
           </td>
+          <td style="padding:7px 8px;">
+            ${p.exam4 ? `
+              <button type="button" onclick="jumpFromCatalog(${p.id}, 4)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--rose);font-weight:700;font-size:12.5px;">
+                🔴 ${p.exam4.title}
+              </button>
+              <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam4.finalAnswerHtml}</div>
+            ` : '—'}
+          </td>
         </tr>
       `).join('');
       document.getElementById('catalog-body').innerHTML = `
@@ -1012,9 +1169,10 @@
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
               <th style="padding:7px 8px;">Cấp độ</th>
-              <th style="padding:7px 8px;">Đề 1 (Bài Mẫu 3 Cách Giải)</th>
-              <th style="padding:7px 8px;">Đề 2 (Thực Chiến Nâng Cao)</th>
-              <th style="padding:7px 8px;">Đề 3 (Giải Toán Trẻ 2024–2026)</th>
+              <th style="padding:7px 8px;">Đề 1 (Bài Mẫu 3 Cách)</th>
+              <th style="padding:7px 8px;">Đề 2 (Tương Tự &amp; Biến Đổi)</th>
+              <th style="padding:7px 8px;">Đề 3 (Giải Trẻ 2024–2026)</th>
+              <th style="padding:7px 8px;">Đề 4 (Thử Thách Khó Hơn)</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>

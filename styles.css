@@ -487,6 +487,118 @@ body {
   border-color: var(--violet);
 }
 
+.exam-pill.active-e4 {
+  background: var(--rose-soft);
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+.btn-rose {
+  background: var(--rose-soft);
+  color: var(--rose);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* Progressive Variant Ladder at the End of Every Problem / Archetype */
+.variant-ladder-box {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 13px;
+  background: var(--card-alt);
+  border: 1.5px solid var(--border);
+}
+
+.variant-ladder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.variant-ladder-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.variant-ladder-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.variant-ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .variant-ladder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.variant-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.variant-card:hover {
+  border-color: var(--blue);
+}
+
+.variant-card.active-tier {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.variant-tier-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.variant-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.38;
+}
+
+.variant-twist-line {
+  font-size: 12.3px;
+  color: var(--muted);
+  line-height: 1.44;
+  background: var(--card-alt);
+  border-left: 3px solid var(--amber);
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+
+.variant-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
 .btn-recent {
   background: var(--violet-soft);
   color: var(--violet);
