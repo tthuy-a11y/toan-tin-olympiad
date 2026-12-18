@@ -483,7 +483,7 @@
       contestYear: 2025,
       statementHtml: `
         <p><b>[Đề thi vào lớp 10 Chuyên Toán KHTN / Chuyên Tỉnh 2024–2025]:</b></p>
-        <p>Tìm tổng tất cả các số nguyên tố <code>p</code> sao cho giá trị của biểu thức <span class="m-inline">2<sup>p</sup> + p²</span> cũng là một <b>số nguyên tố</b>!</p>
+        <p>Tìm số nguyên tố <code>p</code> duy nhất sao cho giá trị của biểu thức <span class="m-inline">2<sup>p</sup> + p²</span> cũng là một <b>số nguyên tố</b>!</p>
       `,
       answerPlaceholder: 'Nhập kết quả...',
       acceptedAnswers: ['3', 'p=3', 'p = 3'],

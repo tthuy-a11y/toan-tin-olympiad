@@ -267,25 +267,37 @@
         <p>Bàn cờ vua <code>8 × 8</code> bị cắt bỏ <b>2 ô ở hai góc đối diện theo đường chéo</b> (còn <code>62</code> ô). Hỏi có thể dùng <code>31</code> viên gạch Domino <code>2 × 1</code> lát kín phần còn lại không? (Nhập <code>Có</code> hoặc <code>Không</code>).</p>
       `,
       answerPlaceholder: 'Nhập Có hoặc Không...',
-      acceptedAnswers: ['khong', 'không', 'no', '0'],
+      acceptedAnswers: ['khong', 'không', 'khong the', 'không thể', 'no', '0'],
       hintHtml: `<b>Gợi ý Socratic:</b> Mỗi viên Domino luôn che 1 ô Sáng và 1 ô Tối. Hai góc đối diện có cùng màu hay khác màu?`,
       trapHtml: `<div class="trap-title">⚠ Bẫy điều kiện chia hết</div><code>62 : 2 = 31</code> chỉ là điều kiện cần về diện tích, không đảm bảo sự cân bằng về cấu trúc màu!`,
-      finalAnswerHtml: `Đáp số: <b>KHÔNG</b> (còn 30 Sáng ≠ 32 Tối); nhưng nếu bỏ 1 Sáng + 1 Tối bất kỳ thì <b>LUÔN LÁT ĐƯỢC</b> nhờ Định lý Gomory!`,
+      finalAnswerHtml: `Đáp số: <b>KHÔNG THỂ</b> (còn 30 Sáng ≠ 32 Tối); nhưng nếu bỏ 1 Sáng + 1 Tối bất kỳ thì <b>LUÔN LÁT ĐƯỢC</b> nhờ Định lý Gomory!`,
       solutions: [
         {
           tab: 'Cách 1: Bất biến Tô màu ★',
-          title: 'So sánh số ô Sáng và ô Tối',
-          bodyHtml: `<p>31 Domino cần đúng 31 Sáng + 31 Tối, nhưng 2 góc đối diện cùng màu nên bàn cờ còn 30 Sáng và 32 Tối ⇒ <b>Bất khả thi</b>.</p>`
+          title: 'Chứng minh bất khả thi bằng bất biến chênh lệch ô Sáng – ô Tối',
+          bodyHtml: `
+            <p><b>Bước 1 (Thiết lập cấu trúc tô màu bàn cờ):</b> Tô màu xen kẽ 64 ô bàn cờ <code>8 × 8</code> thành <code>32</code> ô Sáng và <code>32</code> ô Tối như bàn cờ vua thực tế. Hai ô ở hai góc đối diện theo đường chéo chính (ví dụ góc trái-trên và góc phải-dưới) luôn nằm cùng loại đường chéo nên <b>có cùng một màu</b> (cùng là 2 ô Sáng).</p>
+            <p><b>Bước 2 (Đếm số lượng hai màu sau khi khoét góc):</b> Sau khi cắt bỏ 2 ô góc Sáng, phần bàn cờ 62 ô còn lại gồm đúng <b><code>30</code> ô Sáng</b> và <b><code>32</code> ô Tối</b>.</p>
+            <p><b>Bước 3 (Phát hiện bất biến của mỗi viên gạch Domino):</b> Vì hai ô kề cạnh nhau trên lưới luôn trái màu nhau, nên mỗi viên gạch Domino <code>2 × 1</code> đặt ngang hay dọc cũng đều phủ <b>đúng 1 ô Sáng và 1 ô Tối</b>. Do đó nếu xếp được <code>31</code> viên Domino thì chúng bắt buộc phải phủ đúng <code>31</code> ô Sáng và <code>31</code> ô Tối — mâu thuẫn hoàn toàn với <code>30 Sáng ≠ 32 Tối</code>! Kết luận: <b>Không thể lát kín</b>.</p>
+          `
         },
         {
           tab: 'Cách 2: Đồng dư (r + c) mod k',
-          title: 'Đại số hóa tọa độ để mở rộng cho gạch 3×1 (Tromino)',
-          bodyHtml: `<p>Hai góc <code>(0,0)</code> và <code>(7,7)</code> cùng có <code>(r + c) mod 2 = 0</code>. Với gạch <code>3 × 1</code>, ta nâng lên màu 3 sắc <code>(r + c) mod 3</code>!</p>`
+          title: 'Đại số hóa tọa độ ô vuông — Chìa khóa mở rộng lên gạch 3×1, 4×1',
+          bodyHtml: `
+            <p><b>Bước 1 (Gán nhãn tọa độ):</b> Đánh số hàng <code>r ∈ {0..7}</code> và cột <code>c ∈ {0..7}</code>, gán cho mỗi ô giá trị đồng dư <span class="m-inline">f(r, c) = (r + c) mod 2</span>. Hai ô kề cạnh có tổng <code>r + c</code> hơn kém nhau <code>1</code> nên luôn nhận một nhãn <code>0</code> và một nhãn <code>1</code>.</p>
+            <p><b>Bước 2 (Kiểm tra hai góc đối diện):</b> Góc <code>(0, 0)</code> có <code>0 + 0 = 0 (chẵn)</code>; góc đối diện <code>(7, 7)</code> có <code>7 + 7 = 14 (chẵn)</code> ⇒ Cả hai ô bị cắt đều mang nhãn <code>0</code>, làm tổng nhãn <code>0</code> hụt mất 2 đơn vị so với nhãn <code>1</code>!</p>
+            <p><b>Bước 3 (Sức mạnh mở rộng):</b> Nếu đề đổi thành lát bằng gạch thẳng <code>3 × 1</code> (Tromino), tô 2 màu sẽ thất bại; nhưng nhờ công thức tọa độ ta nâng ngay lên <b>tô 3 màu</b> <span class="m-inline">(r + c) mod 3 ∈ {0, 1, 2}</span> (mỗi thanh <code>3 × 1</code> luôn phủ đủ 3 số dư <code>0, 1, 2</code>)!</p>
+          `
         },
         {
           tab: 'Cách 3: Định lý Gomory',
-          title: 'Cắt vòng Hamilton 64 ô khi xóa 1 Sáng + 1 Tối bất kỳ',
-          bodyHtml: `<p>Xóa 1 ô Sáng và 1 ô Tối trên chu trình khép kín 64 ô luôn chia vòng tròn thành 2 đoạn có số ô <b>chẵn</b> → ghép đôi liên tiếp lát kín 100%!</p>`
+          title: 'Tại sao xóa 1 ô Sáng + 1 ô Tối BẤT KỲ lại luôn lát kín được 100%?',
+          bodyHtml: `
+            <p><b>Bước 1 (Dựng đường rắn khép kín Hamilton 64 ô):</b> Vẽ một đường đi khép kín đi qua tất cả 64 ô của bàn cờ mỗi ô đúng 1 lần rồi quay về điểm xuất phát (xem đường zíc-zắc trên mô hình bên phải). Dọc theo vòng tròn 64 ô này, màu các ô bắt buộc xen kẽ nghiêm ngặt: <code>S – T – S – T – ··· – S – T</code>.</p>
+            <p><b>Bước 2 (Cắt vòng tròn tại 1 ô Sáng và 1 ô Tối bất kỳ):</b> Khi xóa đi 1 ô Sáng và 1 ô Tối ở bất cứ vị trí nào trên bàn cờ, vòng tròn 64 ô bị tách thành 2 đoạn đường rời nhau (hoặc 1 đoạn nếu 2 ô đó kề nhau trên vòng). Vì hai đầu bị cắt khác màu nhau, nên mỗi đoạn còn lại đều bắt đầu bằng Sáng và kết thúc bằng Tối ⇒ <b>Độ dài của mỗi đoạn bắt buộc là SỐ CHẴN</b>!</p>
+            <p><b>Bước 3:</b> Một dãy các ô kề cạnh nối đuôi nhau có số lượng chẵn thì luôn lát khít 100% bằng cách đặt các viên Domino nối tiếp từng cặp 2 ô dọc theo đường đi đó!</p>
+          `
         }
       ]
     }

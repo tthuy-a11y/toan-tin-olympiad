@@ -13,6 +13,7 @@
   let currentStage = 0;       // 0 = Hình gốc & Đề bài, 1 = Ý tưởng & Bước 1, 2 = Cách 1 & Bước 2, 3 = Đa cách giải/Bẫy & Bước 3, 4 = Đáp án cuối
   let walkthroughTimer = null;
   let hintOpen = false;
+  let hintUnlocked = 1;       // 1..3 progressive Socratic hint tiers
   let solvedSet = new Set();  // Stores keys like "101-1", "101-2"
 
   const STAGE_PILL_LABELS = [
@@ -314,8 +315,52 @@
     return '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
   }
 
+  function stripViDiacritics(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D');
+  }
+
   function normalizeAns(s) {
-    return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(',', '.');
+    let out = String(s || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[−–—]/g, '-')
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/\s+/g, ' ');
+    // Convert decimal comma (e.g. 1,44 -> 1.44) without corrupting coordinate pairs like (6, 11)
+    if (!out.includes('(') && /^\-?\d+,\d+$/.test(out)) {
+      out = out.replace(',', '.');
+    } else if (out.includes('(')) {
+      out = out.replace(/\s*,\s*/g, ',');
+    }
+    return out;
+  }
+
+  function candidateNormForms(s) {
+    const base = normalizeAns(s);
+    const forms = new Set([base, stripViDiacritics(base)]);
+    // Strip optional leading variable assignment like "n = 34", "x + y = 17", "k_min = 6", "đáp số: 12"
+    const afterColon = base.replace(/^(đáp số|dap so|đs|ds|ans|answer)\s*[:=]\s*/i, '').trim();
+    forms.add(afterColon);
+    forms.add(stripViDiacritics(afterColon));
+    if (afterColon.includes('=')) {
+      const rhs = afterColon.split('=').pop().trim();
+      if (rhs) {
+        forms.add(normalizeAns(rhs));
+        forms.add(stripViDiacritics(normalizeAns(rhs)));
+      }
+    }
+    return Array.from(forms).filter(Boolean);
+  }
+
+  function parseSimpleFraction(s) {
+    const clean = normalizeAns(s);
+    const m = clean.match(/^(-?\d+)\/([1-9]\d*)$/);
+    if (!m) return null;
+    return { num: parseInt(m[1], 10), den: parseInt(m[2], 10), raw: clean };
   }
 
   function applyThemeClasses() {
@@ -541,6 +586,7 @@
     currentId = id;
     subExam = examNum || 1;
     hintOpen = false;
+    hintUnlocked = 1;
     activeSolIdx = 'all';
     currentStage = 0; // Always start cleanly at Stage 0: Initial Problem Setup Figure without spoilers!
 
@@ -566,6 +612,8 @@
     stopWalkthroughTimer();
     subExam = num;
     hintOpen = false;
+    hintUnlocked = 1;
+    activeSolIdx = 'all';
     currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
     if (prob) {
@@ -861,8 +909,8 @@
     fb.textContent = '';
 
     const hb = document.getElementById('hint-box');
-    hb.classList.add('hidden');
-    hb.innerHTML = (subObj && subObj.hintHtml) ? subObj.hintHtml : prob.hintHtml;
+    hb.classList.toggle('hidden', !hintOpen);
+    renderHintBox(prob);
 
     let vizHeadingText = prob.vizTitle;
     if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
@@ -903,12 +951,24 @@
       const twistNote = subObj.twistSummary
         ? `<p style="margin:0 0 8px;"><b>🔄 Điểm biến đổi so với Bài Mẫu:</b> ${subObj.twistSummary}</p>`
         : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển trực tiếp từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
-      const activeHint = subObj.hintHtml || prob.hintHtml;
+      let strategyBody = '';
+      if (subObj.thinkingHtml) {
+        strategyBody = subObj.thinkingHtml;
+      } else if (Array.isArray(subObj.hints) && subObj.hints.length >= 2) {
+        strategyBody = `
+          <ol>
+            <li><b>Định hướng phá băng:</b> ${subObj.hints[0]}</li>
+            <li><b>Chìa khóa biến đổi:</b> ${subObj.hints[1]}</li>
+          </ol>
+        `;
+      } else {
+        strategyBody = `<div style="font-size:14px;opacity:0.96;">${subObj.hintHtml || prob.hintHtml}</div>`;
+      }
 
       thinkEl.innerHTML = `
-        <div class="thinking-title">🧭 Bước 1/4 — Điểm Biến Đổi Tư Duy &amp; Phá Băng ${labelIdx}</div>
+        <div class="thinking-title">🧭 Bước 1/4 — Phân Tích Tư Duy &amp; Chiến Lược Phá Băng ${labelIdx}</div>
         ${twistNote}
-        <div style="font-size:13.5px;opacity:0.96;">${activeHint}</div>
+        ${strategyBody}
       `;
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
       const ansSubHtml = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
@@ -1003,18 +1063,7 @@
         if (!subObj) {
           renderE1Solutions(prob, currentStage === 2);
         } else {
-          const heading = document.getElementById('sol-section-heading');
-          const dLabel = subExam === 4
-            ? `Đề 4 — Thử Thách Khó Hơn (${subObj.exam})`
-            : (subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`);
-          if (heading) heading.textContent = `✍️ Bước 2/4 — Bài Giải Chi Tiết ${dLabel}`;
-          document.getElementById('sol-tabs').innerHTML = '';
-          document.getElementById('sol-body').innerHTML = `
-            <div class="sol-card step-reveal-anim">
-              <h4 class="sol-card-title">✦ Trình Bày Lời Giải Từng Bước — ${subObj.exam}</h4>
-              <div>${subObj.solutionHtml}</div>
-            </div>
-          `;
+          renderVariantSolutions(prob, subObj, currentStage === 2);
         }
       }
     }
@@ -1039,7 +1088,9 @@
         `;
       } else if (currentStage === 2) {
         const lbl2 = subObj
-          ? '▶ Hiện Bước 3/4: Kiểm tra Bẫy phòng thi &amp; Hình bước 3 →'
+          ? (subObj.secondWayHtml
+            ? '▶ Hiện Bước 3/4: Mở tiếp Cách giải thứ 2, Bẫy phòng thi &amp; Hình bước 3 →'
+            : '▶ Hiện Bước 3/4: Mở Góc nhìn thứ 2, Bẫy phòng thi &amp; Hình bước 3 →')
           : `▶ Hiện Bước 3/4: Mở tiếp ${Math.max(1, prob.solutions.length - 1)} Cách giải khác, Bẫy sai lầm &amp; Hình bước 3 →`;
         ctaEl.innerHTML = `
           <div style="font-size:13px;font-weight:700;">💡 Tuyệt vời! Bấm bước tiếp để mở góc giải nâng cao, bẫy dễ mất điểm và bước hình thứ 3:</div>
@@ -1107,15 +1158,164 @@
     `).join('');
   }
 
+  function renderVariantSolutions(prob, subObj, firstWayOnly) {
+    const heading = document.getElementById('sol-section-heading');
+    const tabsEl = document.getElementById('sol-tabs');
+    const dLabel = subExam === 4
+      ? `Đề 4 — Thử Thách Khó Hơn (${subObj.exam})`
+      : (subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`);
+
+    if (!subObj.secondWayHtml) {
+      if (heading) heading.textContent = `✍️ Bước 2/4 — Bài Giải Chi Tiết Từng Bước ${dLabel}`;
+      tabsEl.innerHTML = '';
+      document.getElementById('sol-body').innerHTML = `
+        <div class="sol-card step-reveal-anim">
+          <h4 class="sol-card-title">✦ Trình Bày Lời Giải Từng Bước — ${subObj.exam}</h4>
+          <div>${subObj.solutionHtml}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const vWays = [
+      {
+        tab: 'Cách 1: Lời giải chuẩn ★',
+        title: `Trình bày chuẩn từng bước — ${subObj.exam}`,
+        bodyHtml: subObj.solutionHtml
+      },
+      {
+        tab: 'Cách 2: Góc nhìn thứ 2 & Kiểm chứng',
+        title: 'Phương pháp giải nhanh / Kiểm chứng chéo độc lập',
+        bodyHtml: subObj.secondWayHtml
+      }
+    ];
+
+    if (firstWayOnly) {
+      if (heading) heading.textContent = `✍️ Bước 2/4 — Lời Giải Cốt Lõi ${dLabel}`;
+      tabsEl.innerHTML = `<span class="badge badge-topic">Đang mở Cách 1 / 2 cách</span>`;
+      document.getElementById('sol-body').innerHTML = `
+        <div class="sol-card step-reveal-anim">
+          <h4 class="sol-card-title"><span>✍️ ${vWays[0].tab}:</span> <span>${vWays[0].title}</span></h4>
+          <div>${vWays[0].bodyHtml}</div>
+        </div>
+      `;
+      return;
+    }
+
+    if (heading) heading.textContent = `✍️ Bước 2 & 3 — Bài Giải Chi Tiết & Đa Góc Tiếp Cận ${dLabel}`;
+    const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : 'all';
+    tabsEl.innerHTML = `
+      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">📖 Đầy đủ cả 2 cách giải</button>
+      <button class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].tab}</button>
+      <button class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].tab}</button>
+    `;
+    const list = safeIdx === 'all' ? vWays : [vWays[safeIdx]];
+    document.getElementById('sol-body').innerHTML = list.map(s => `
+      <div class="sol-card">
+        <h4 class="sol-card-title"><span>✍️ ${s.tab}:</span> <span>${s.title}</span></h4>
+        <div>${s.bodyHtml}</div>
+      </div>
+    `).join('');
+  }
+
   window.setSolTab = function (idx) {
     activeSolIdx = idx;
     const prob = problems.find(p => p.id === currentId);
-    if (prob && subExam === 1) renderE1Solutions(prob, false);
+    if (!prob) return;
+    const subObj = getSubExamObj(prob);
+    if (!subObj) {
+      renderE1Solutions(prob, false);
+    } else {
+      renderVariantSolutions(prob, subObj, false);
+    }
+  };
+
+  function renderHintBox(prob) {
+    const hb = document.getElementById('hint-box');
+    const hBtn = document.getElementById('btn-hint');
+    if (!hb || !prob) return;
+    const subObj = getSubExamObj(prob);
+    const activeObj = subObj || prob;
+    const hints = Array.isArray(activeObj.hints) && activeObj.hints.length > 0 ? activeObj.hints : null;
+
+    if (hBtn) {
+      const total = hints ? hints.length : 1;
+      hBtn.textContent = hintOpen
+        ? `✕ Ẩn gợi ý (${Math.min(hintUnlocked, total)}/${total})`
+        : `💡 Gợi ý Socratic (${total} tầng)`;
+    }
+
+    if (!hints) {
+      hb.innerHTML = activeObj.hintHtml || prob.hintHtml || '';
+      return;
+    }
+
+    const tierMeta = [
+      { icon: '💡', short: 'Tầng 1: Định hướng', full: 'Tầng 1/3 — Định hướng góc nhìn (Gợi mở nhẹ, chưa lộ chìa khóa)' },
+      { icon: '🔑', short: 'Tầng 2: Chìa khóa', full: 'Tầng 2/3 — Chìa khóa biến đổi / Bất biến cốt lõi' },
+      { icon: '🧭', short: 'Tầng 3: Phép tính chốt', full: 'Tầng 3/3 — Thiết lập phép tính chốt tới đáp số' }
+    ];
+    const maxT = hints.length;
+    const curU = Math.max(1, Math.min(maxT, hintUnlocked));
+
+    const tabsHtml = hints.map((_, i) => {
+      const tNum = i + 1;
+      const meta = tierMeta[i] || { icon: '💡', short: `Tầng ${tNum}` };
+      const isActive = tNum === curU;
+      const isUnlocked = tNum <= curU;
+      const lockIcon = isUnlocked ? meta.icon : '🔒';
+      const cls = `hint-tier-btn ${isActive ? 'active' : (isUnlocked ? 'unlocked' : '')}`;
+      return `<button type="button" class="${cls}" onclick="unlockHintTier(${tNum})">${lockIcon} ${meta.short}</button>`;
+    }).join('');
+
+    const cardsHtml = hints.slice(0, curU).map((hText, i) => {
+      const meta = tierMeta[i] || { icon: '💡', full: `Gợi ý tầng ${i + 1}` };
+      return `
+        <div class="hint-step-card step-reveal-anim">
+          <div class="hint-step-label">${meta.icon} ${meta.full}</div>
+          <div>${hText}</div>
+        </div>
+      `;
+    }).join('');
+
+    const footerHtml = curU < maxT
+      ? `
+        <span style="font-size:12.5px;color:var(--muted);">Hãy tự nháp thử với gợi ý trên trước; nếu vẫn bí mới bấm mở tầng tiếp theo nhé!</span>
+        <button type="button" class="btn btn-amber stepper-btn" onclick="unlockNextHint()">🔓 Mở tiếp Gợi ý Tầng ${curU + 1}/${maxT} →</button>
+      `
+      : `
+        <span style="font-size:12.5px;font-weight:700;color:var(--fg);">✨ Đã mở đủ ${maxT}/${maxT} tầng gợi ý! Hãy nhập đáp số vào ô trên để hệ thống chấm ngay.</span>
+      `;
+
+    hb.innerHTML = `
+      <div class="hint-header">
+        <span class="hint-header-title">💡 HỆ THỐNG GỢI Ý SOCRATIC TỪNG TẦNG — ĐỀ ${subExam}/4</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Đã mở: ${curU} / ${maxT} tầng</span>
+      </div>
+      <div class="hint-tier-tabs">${tabsHtml}</div>
+      <div class="hint-tier-list">${cardsHtml}</div>
+      <div class="hint-footer">${footerHtml}</div>
+    `;
+  }
+
+  window.unlockHintTier = function (tierNum) {
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    hintOpen = true;
+    hintUnlocked = Math.max(1, tierNum);
+    document.getElementById('hint-box').classList.remove('hidden');
+    renderHintBox(prob);
+  };
+
+  window.unlockNextHint = function () {
+    window.unlockHintTier(hintUnlocked + 1);
   };
 
   window.toggleHint = function () {
     hintOpen = !hintOpen;
+    const prob = problems.find(p => p.id === currentId);
     document.getElementById('hint-box').classList.toggle('hidden', !hintOpen);
+    if (prob) renderHintBox(prob);
   };
 
   function collectRecentContestItems() {
@@ -1302,7 +1502,8 @@
     const subObj = getSubExamObj(prob);
     const accepted = subObj ? subObj.acceptedAnswers : prob.acceptedAnswers;
 
-    const raw = normalizeAns(document.getElementById('ans-input').value);
+    const rawInputStr = String(document.getElementById('ans-input').value || '').trim();
+    const raw = normalizeAns(rawInputStr);
     const fb = document.getElementById('ans-feedback');
     if (!raw) {
       fb.className = 'feedback-msg';
@@ -1312,7 +1513,11 @@
       return;
     }
 
-    const ok = accepted.some(a => normalizeAns(a) === raw);
+    const userForms = candidateNormForms(rawInputStr);
+    const acceptedForms = new Set();
+    accepted.forEach(a => candidateNormForms(a).forEach(f => acceptedForms.add(f)));
+
+    const ok = userForms.some(uf => acceptedForms.has(uf));
     fb.className = 'feedback-msg';
     if (ok) {
       stopWalkthroughTimer();
@@ -1330,10 +1535,32 @@
       fbNew.style.background = 'var(--primary-soft)';
       fbNew.style.color = 'var(--primary)';
       fbNew.textContent = '🎉 Chính xác tuyệt đối! Toàn bộ 4/4 bước lời giải, đa góc tiếp cận và hình đáp án cuối đã được mở khóa để em đối chiếu!';
+      return;
+    }
+
+    // Smart coaching check: did the student enter an equal but unsimplified fraction (e.g. 22/64 for 11/32)?
+    let unsimplifiedMatch = null;
+    for (const uf of userForms) {
+      const uFrac = parseSimpleFraction(uf);
+      if (!uFrac) continue;
+      for (const a of accepted) {
+        const aFrac = parseSimpleFraction(a);
+        if (aFrac && uFrac.num * aFrac.den === aFrac.num * uFrac.den) {
+          unsimplifiedMatch = uFrac;
+          break;
+        }
+      }
+      if (unsimplifiedMatch) break;
+    }
+
+    if (unsimplifiedMatch) {
+      fb.style.background = 'var(--amber-soft)';
+      fb.style.color = 'var(--amber)';
+      fb.textContent = `💡 Giá trị phân số "${unsimplifiedMatch.raw}" của em ĐÃ ĐÚNG rồi, nhưng chưa tối giản! Trong các kỳ thi AMC / MATHCOUNTS / Chuyên Toán cần rút gọn tử và mẫu về phân số tối giản — em rút gọn rồi bấm chấm lại nhé!`;
     } else {
       fb.style.background = 'var(--rose-soft)';
       fb.style.color = 'var(--rose)';
-      fb.textContent = 'Chưa chính xác! Hãy bấm nút "▶ Bước tiếp theo" để mở dần từng bước gợi mở trên hình vẽ & lời giải nhé!';
+      fb.textContent = 'Chưa chính xác! Hãy bấm "💡 Gợi ý Socratic (3 tầng)" để xem gợi mở từng nấc, hoặc bấm "▶ Bước tiếp theo" để dò từng bước hình vẽ nhé!';
     }
   };
 

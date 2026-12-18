@@ -39,23 +39,41 @@ window.MATH_HELPERS = {
       solutions: [
         {
           tab: 'Cách 1: Hạ cỡ N = 10',
-          title: 'Chiến thuật thử quy mô nhỏ tìm quy luật trong 45 giây',
+          title: 'Chiến thuật thu nhỏ quy mô tìm quy luật & lý giải tính bất biến',
           bodyHtml: `
-            <p>Học sinh từ lượt <code>11</code> trở đi không chạm vào các tủ <code>1..10</code> nữa. Kiểm tra nhanh 10 tủ đầu thấy chỉ có tủ <b>1, 4, 9</b> mở → Quy luật là dãy số chính phương <span class="m-inline">1², 2², ..., 10² = 100</span> → Có đúng <b>10 tủ mở</b>.</p>
+            <p><b>Bước 1 (Tại sao có thể xét riêng 10 tủ đầu?):</b> Mọi học sinh mang số thứ tự <code>k ≥ 11</code> chỉ chạm vào các tủ từ <code>11</code> trở đi, tuyệt đối không làm thay đổi trạng thái của 10 tủ đầu tiên (<code>1..10</code>).</p>
+            <p><b>Bước 2 (Theo dõi trực tiếp số lần chạm trên 10 tủ đầu):</b></p>
+            <ul>
+              <li>Tủ <b>#1</b>: chỉ bị HS #1 chạm (<code>1</code> lần — lẻ) ⇒ <b>MỞ</b>.</li>
+              <li>Tủ <b>#2, #3, #5, #7</b> (số nguyên tố): bị chạm bởi <code>{1, chính nó}</code> (<code>2</code> lần — chẵn: mở rồi đóng) ⇒ Đóng.</li>
+              <li>Tủ <b>#4</b>: bị chạm bởi <code>{1, 2, 4}</code> (<code>3</code> lần — lẻ) ⇒ <b>MỞ</b>.</li>
+              <li>Tủ <b>#6, #8, #10</b>: đều có <code>4</code> ước dương (<code>4</code> lần — chẵn) ⇒ Đóng.</li>
+              <li>Tủ <b>#9</b>: bị chạm bởi <code>{1, 3, 9}</code> (<code>3</code> lần — lẻ) ⇒ <b>MỞ</b>.</li>
+            </ul>
+            <p><b>Bước 3 (Phát hiện quy luật & Đếm tới 100):</b> Các tủ mở là dãy <b>số chính phương</b> <span class="m-inline">1², 2², 3², ..., 10² = 100</span> ⇒ Có đúng <b>10 chiếc tủ mở</b>.</p>
           `
         },
         {
           tab: 'Cách 2: Ghép cặp ước số ★',
-          title: 'Bắt cặp (d, n/d) — Chứng minh không cần công thức',
+          title: 'Bắt cặp đối xứng (d, n/d) — Chứng minh chặt chẽ không cần công thức',
           bodyHtml: `
-            <p>Tủ <code>n</code> kết thúc ở trạng thái MỞ khi nó có <b>số lẻ ước dương</b>. Mọi ước <code>d</code> của <code>n</code> luôn đi kèm với ước <span class="m-inline">n/d</span> thành từng cặp. Tổng số ước chỉ lẻ khi có 1 ước đứng một mình: <span class="m-inline">d = n/d ⇔ n = d²</span> (số chính phương)!</p>
+            <p><b>Bước 1 (Điều kiện mở theo số ước):</b> Ban đầu mọi tủ đều ĐÓNG. Mỗi lần một học sinh <code>d</code> chạm vào tủ <code>n</code> (tức <code>d</code> là ước dương của <code>n</code>), trạng thái tủ đảo ngược (Đóng → Mở → Đóng...). Vậy sau 100 lượt, tủ <code>n</code> kết thúc ở trạng thái <b>MỞ khi và chỉ khi <code>n</code> có số LẺ các ước dương</b>.</p>
+            <p><b>Bước 2 (Ghép cặp các ước dương của n):</b> Với mỗi ước <code>d</code> của <code>n</code>, thương số <span class="m-inline">d' = ${frac('n', 'd')}</span> cũng là một ước dương của <code>n</code>:</p>
+            <ul>
+              <li>Nếu <code>n</code> <i>không phải</i> số chính phương: luôn có <span class="m-inline">d ≠ ${frac('n','d')}</span> với mọi ước <code>d</code>, nên toàn bộ các ước chia khít thành từng cặp 2 số khác nhau (ví dụ <code>12</code> có <code>(1,12), (2,6), (3,4)</code> = 6 ước chẵn) ⇒ Lần mở luôn bị lần đóng đối ứng triệt tiêu!</li>
+              <li>Nếu <code>n</code> <i>là</i> số chính phương (<span class="m-inline">n = k²</span>): ngoài các cặp ước khác nhau còn có đúng <b>1 ước đứng lẻ một mình</b> là <span class="m-inline">d = ${frac('n','d')} = k</span> (ví dụ <code>36</code> có <code>(1,36), (2,18), (3,12), (4,9)</code> và số <code>6</code> đứng riêng = 9 ước lẻ) ⇒ Tủ chắc chắn <b>MỞ</b>!</li>
+            </ul>
+            <p><b>Bước 3:</b> Từ 1 đến 100 có đúng <code>10</code> số chính phương (<code>1, 4, 9, 16, 25, 36, 49, 64, 81, 100</code>).</p>
           `
         },
         {
           tab: 'Cách 3: Số mũ nguyên tố',
-          title: 'Công thức tổng số ước τ(n) mở rộng mọi biến thể MATHCOUNTS',
+          title: 'Công thức tổng số ước τ(n) giải gọn mọi biến thể nâng cao',
           bodyHtml: `
-            <p>Nếu <span class="m-inline">n = p₁<sup>a₁</sup>···pₘ<sup>aₘ</sup></span> thì <span class="m-inline">τ(n) = (a₁+1)···(aₘ+1)</span> là số lẻ khi mọi <span class="m-inline">aᵢ</span> đều chẵn ⇔ <code>n</code> là số chính phương. (Mở rộng: tủ chạm đúng 3 lần là bình phương của số nguyên tố: <code>4, 9, 25, 49</code>).</p>
+            <p><b>Bước 1 (Phân tích tiêu chuẩn):</b> Mọi số nguyên dương <code>n &gt; 1</code> đều phân tích duy nhất ra thừa số nguyên tố dạng <span class="m-inline">n = p₁<sup>a₁</sup> · p₂<sup>a₂</sup> ··· pₘ<sup>aₘ</sup></span>. Khi đó tổng số ước dương của <code>n</code> là:</p>
+            <div class="math-block">τ(n) = (a₁ + 1)(a₂ + 1) ··· (aₘ + 1)</div>
+            <p><b>Bước 2 (Biện luận tính lẻ của tích):</b> Một tích các số nguyên là <b>số lẻ</b> khi và chỉ khi <b>tất cả các thừa số đều lẻ</b>, tức mọi <span class="m-inline">aᵢ + 1</span> đều lẻ ⇔ mọi số mũ <span class="m-inline">aᵢ</span> đều là <b>số chẵn</b> (<span class="m-inline">aᵢ = 2bᵢ</span>).</p>
+            <p><b>Bước 3:</b> Khi mọi số mũ đều chẵn, ta gom được <span class="m-inline">n = (p₁<sup>b₁</sup>···pₘ<sup>bₘ</sup>)² = k²</span> (cùng với <span class="m-inline">1 = 1²</span>). Từ <span class="m-inline">1 ≤ k² ≤ 100 ⇔ 1 ≤ k ≤ 10</span> chốt ngay <b>10 tủ mở</b>.</p>
           `
         }
       ]
@@ -294,24 +312,32 @@ window.MATH_HELPERS = {
       solutions: [
         {
           tab: 'Cách 1: Trượt đỉnh song song ★',
-          title: 'Biến đổi đẳng tích (Shearing) dọc hai đường chéo 45°',
+          title: 'Biến đổi đẳng tích (Shearing) dọc hai đường chéo cùng góc 45°',
           bodyHtml: `
-            <p>Đường chéo <code>BF</code> và đường chéo <code>AC</code> cùng nghiêng góc <code>45°</code> so với đáy nên <code>BF ∥ AC</code>. Trượt đỉnh <code>F</code> dọc đường thẳng <code>BF</code> về trùng với điểm <code>B</code>, chiều cao hạ xuống đáy <code>AC</code> giữ nguyên:</p>
-            <div class="math-block">S(ACF) = S(ACB) = ${frac('1','2')} × 8 × 8 = 32 cm²</div>
+            <p><b>Bước 1 (Phát hiện cặp đường thẳng song song ẩn):</b> Kẻ thêm đường chéo <code>BF</code> của hình vuông bên phải. Vì <code>ABCD</code> và <code>BEFG</code> là hai hình vuông đặt sát nhau trên cùng đường thẳng đáy <code>A–B–E</code> nên hai góc so le / đồng vị với đáy là <code>∠CAB = 45°</code> và <code>∠FBE = 45°</code>. Suy ra <b><code>BF ∥ AC</code></b>!</p>
+            <p><b>Bước 2 (Bảo toàn chiều cao khi trượt đỉnh):</b> Xét tam giác <code>△ACF</code> có cạnh đáy cố định là <code>AC</code>. Vì đường thẳng <code>BF</code> song song với đáy <code>AC</code> nên mọi điểm nằm trên đường thẳng <code>BF</code> đều có cùng khoảng cách (chiều cao) hạ xuống <code>AC</code>.</p>
+            <p><b>Bước 3 (Đưa đỉnh F về vị trí đặc biệt B):</b> Giữ nguyên đáy <code>AC</code> và trượt đỉnh <code>F</code> dọc theo đường ray <code>BF</code> về trùng với điểm <code>B</code>, diện tích tam giác hoàn toàn không đổi:</p>
+            <div class="math-block">S(ACF) = S(ACB) = ${frac('1','2')} × AB × BC = ${frac('1','2')} × 8 × 8 = <b>32 cm²</b></div>
           `
         },
         {
           tab: 'Cách 2: Cộng – Trừ diện tích',
-          title: 'Chứng minh đại số làm triệt tiêu ẩn x',
+          title: 'Chứng minh đại số tường minh làm triệt tiêu hoàn toàn ẩn số x',
           bodyHtml: `
-            <p>Ghép miền <code>ABCF</code> gồm nửa dưới hình vuông trái (<code>32</code>) cộng hình thang vuông <code>BCFG</code> diện tích <span class="m-inline">${frac('(8+x)x','2')}</span>, rồi trừ tam giác vuông trắng dưới đáy <code>AGF</code> diện tích <span class="m-inline">${frac('(8+x)x','2')}</span> → Còn lại đúng <b>32 cm²</b>!</p>
+            <p><b>Bước 1 (Bao tam giác ACF trong hình đa giác biết công thức):</b> Xét miền tứ giác lõm / hợp bởi tam giác vuông <code>△ABC</code> và hình thang vuông <code>BCFG</code> (hoặc hình chữ nhật bao ngoài), tổng diện tích phần phía dưới đường gấp khúc <code>A–C–F–E</code> là:</p>
+            <div class="math-block">S<sub>tổng</sub> = S(ABC) + S(BCFE) = ${frac('8 × 8','2')} + ${frac('(8 + x) · x','2')} = 32 + 4x + ${frac('x²','2')}</div>
+            <p><b>Bước 2 (Trừ đi phần tam giác vuông trắng △AFE ở dưới đáy):</b> Tam giác <code>△AFE</code> vuông tại <code>E</code> có cạnh đáy <span class="m-inline">AE = 8 + x</span> và chiều cao <span class="m-inline">EF = x</span>, diện tích là:</p>
+            <div class="math-block">S(AFE) = ${frac('(8 + x) · x','2')} = 4x + ${frac('x²','2')}</div>
+            <p><b>Bước 3 (Triệt tiêu ẩn x):</b> Lấy <span class="m-inline">S(ACF) = S<sub>tổng</sub> − S(AFE) = (32 + 4x + ${frac('x²','2')}) − (4x + ${frac('x²','2')}) = <b>32 cm²</b></span> (đúng với mọi <code>x &gt; 0</code>!).</p>
           `
         },
         {
-          tab: 'Cách 3: Đặc biệt hóa x = 0',
-          title: 'Mẹo 5 giây trong phòng thi trắc nghiệm AMC 8',
+          tab: 'Cách 3: Đặc biệt hóa x → 0',
+          title: 'Tư duy cực hạn kiểm chứng đáp số trắc nghiệm trong 5 giây',
           bodyHtml: `
-            <p>Vì đáp số không phụ thuộc <code>x</code>, chọn ngay trường hợp suy biến <code>x = 0</code> (hình vuông phải co về điểm <code>B</code>) ⇒ <code>F ≡ B</code> ⇒ <code>S = 64 / 2 = 32</code>!</p>
+            <p><b>Lập luận chiến thuật thi AMC 8 / Kangaroo:</b> Đề bài cho phép hình vuông bên phải có kích thước <code>x</code> bất kỳ mà vẫn hỏi một con số diện tích duy nhất ⇒ Giá trị <code>S(ACF)</code> là hằng số bất biến theo <code>x</code>.</p>
+            <p>• <b>Thử <code>x = 8</code></b> (hai hình vuông bằng nhau): <code>S = 32 + 64 − (16×8)/2 = 96 − 64 = 32 cm²</code>.<br/>
+               • <b>Cho <code>x → 0</code></b> (thu nhỏ hình vuông phải về điểm <code>B</code>): đỉnh <code>F</code> chập trùng vào <code>B</code>, tam giác <code>△ACF</code> biến thành nửa hình vuông trái <code>△ACB</code> có diện tích <code>64 / 2 = <b>32 cm²</b></code> ngay tức khắc!</p>
           `
         }
       ]

@@ -18,7 +18,7 @@
         </ol>
       `,
       mindsetHtml: `
-        <p>• <b>Tổng quát hóa cho <code>N</code> tủ bất kỳ:</b> Số lượng tủ mở từ <code>1</code> đến <code>N</code> luôn bằng phần nguyên căn bậc hai <code>⌊√N⌋</code> (ví dụ với <code>N = 2026</code>, vì <code>44² = 1936 ≤ 2026 &lt; 45² = 2025?</code> À kiểm tra: <code>45² = 2025 ≤ 2026 &lt; 46² = 2116</code> nên có ngay <b>45 tủ mở</b> trong 3 giây!).</p>
+        <p>• <b>Tổng quát hóa cho <code>N</code> tủ bất kỳ:</b> Số lượng tủ mở từ <code>1</code> đến <code>N</code> luôn bằng phần nguyên căn bậc hai <code>⌊√N⌋</code> (ví dụ với <code>N = 2026</code>, vì <code>45² = 2025 ≤ 2026 &lt; 46² = 2116</code> nên ta chốt ngay <b>45 tủ mở</b> chỉ trong 3 giây!).</p>
         <p>• <b>Liên hệ Tin học:</b> Nếu mô phỏng trực tiếp 2 vòng lặp tốn <span class="m-inline">N(1 + 1/2 + ··· + 1/N) ≈ O(N log N)</span> phép tính, trong khi dùng bản chất Toán học <code>⌊√N⌋</code> chỉ tốn <b>O(1)</b>!</p>
       `,
       vizGuideHtml: `Bấm <b>▶ Chạy HS 1 → 100</b> để xem sóng đóng/mở, sau đó nhấp chuột vào ô <b>36</b> (Mở) và ô <b>24</b> (Đóng) để đối chiếu cặp ước tự triệt tiêu.`,
@@ -236,7 +236,7 @@
       thinkingHtml: `
         <ol>
           <li><b>Tại sao mọi đường ngắn nhất đều dài 10 bước?</b> Vì từ <code>(0,0)</code> tới <code>(6,4)</code> không được đi lùi sang Tây hay Nam, bắt buộc phải tiến đúng <code>6</code> đoạn Đông (<code>E</code>) và <code>4</code> đoạn Bắc (<code>N</code>).</li>
-          <li><b>Song ánh Hình học ↔ Đại số:</b> Đếm đường折 trên bản đồ khó hơn nhiều so với đếm xem có bao nhiêu cách viết chuỗi 10 chữ gồm 6 chữ E và 4 chữ N!</li>
+          <li><b>Song ánh Hình học ↔ Đại số:</b> Đếm đường gấp khúc trên bản đồ khó hơn nhiều so với đếm xem có bao nhiêu cách xếp chuỗi 10 bước gồm đúng 6 chữ <code>E</code> và 4 chữ <code>N</code>!</li>
         </ol>
       `,
       solutions: [

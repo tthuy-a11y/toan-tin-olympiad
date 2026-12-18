@@ -44,6 +44,24 @@ window.LEVEL_METADATA = {
   const exam3Map = window.EXAM3_RECENT_2024_2026 || {};
   const exam4Map = window.EXAM4_CHALLENGES || {};
   const twistMap = window.VARIANT_TWIST_NOTES || {};
+  const pedMap = window.PEDAGOGY_UPGRADE_128 || {};
+
+  function applyPedUpgrade(target, ped) {
+    if (!target || !ped) return;
+    if (Array.isArray(ped.hints) && ped.hints.length > 0) {
+      target.hints = ped.hints.slice();
+      if (!target.hintHtml) {
+        target.hintHtml = `<b>Gợi ý Socratic:</b> ${ped.hints[0]}`;
+      }
+    }
+    if (ped.thinkingHtml) target.thinkingHtml = ped.thinkingHtml;
+    if (ped.secondWayHtml) target.secondWayHtml = ped.secondWayHtml;
+    if (ped.altMethodAndTrapHtml) target.altMethodAndTrapHtml = ped.altMethodAndTrapHtml;
+    if (Array.isArray(ped.acceptedAnswers) && ped.acceptedAnswers.length > 0) {
+      const existing = Array.isArray(target.acceptedAnswers) ? target.acceptedAnswers : [];
+      target.acceptedAnswers = Array.from(new Set(existing.concat(ped.acceptedAnswers)));
+    }
+  }
 
   window.PROBLEMS_DATA = raw
     .map(item => {
@@ -67,6 +85,10 @@ window.LEVEL_METADATA = {
       if (merged.exam3 && !merged.exam3.twistSummary && tw.e3) {
         merged.exam3.twistSummary = tw.e3;
       }
+      applyPedUpgrade(merged, pedMap[`${item.id}-1`]);
+      if (merged.exam2) applyPedUpgrade(merged.exam2, pedMap[`${item.id}-2`]);
+      if (merged.exam3) applyPedUpgrade(merged.exam3, pedMap[`${item.id}-3`]);
+      if (merged.exam4) applyPedUpgrade(merged.exam4, pedMap[`${item.id}-4`]);
       return merged;
     })
     .sort((a, b) => a.id - b.id);

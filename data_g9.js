@@ -102,9 +102,11 @@
         },
         {
           tab: 'Cách 3: Định lý Độ cong Descartes',
-          title: 'Đặt độ cong k = 1/R (Mặt phẳng có R = ∞ ⇒ k = 0)',
+          title: 'Đặt độ cong k = 1/R (Đường thẳng mặt đất có R = ∞ ⇒ k₄ = 0)',
           bodyHtml: `
-            <p>Theo Định lý Descartes cho 4 đường tròn đôi một tiếp xúc với <span class="m-inline">k₄ = 0</span>: <span class="m-inline">(k₁ + k₂ + k₃)² = 2(k₁² + k₂² + k₃²)</span>, khai triển ra chính là <span class="m-inline">√k₃ = √k₁ + √k₂</span>!</p>
+            <p>Đặt <b>độ cong</b> của mỗi đường tròn là nghịch đảo bán kính <span class="m-inline">k = ${frac('1','R')}</span> (riêng mặt đất phẳng coi như đường tròn bán kính vô cực nên <span class="m-inline">k₄ = 0</span>). Theo <b>Định lý Đường tròn Descartes (1643)</b> cho 4 đường tròn đôi một tiếp xúc ngoài:</p>
+            <div class="math-block">(k₁ + k₂ + k₃ + k₄)² = 2(k₁² + k₂² + k₃² + k₄²) &nbsp;⇒&nbsp; k₃ = k₁ + k₂ + 2√(k₁k₂) = (√k₁ + √k₂)²</div>
+            <p>Thay <span class="m-inline">k₁ = ${frac('1','9')}, k₂ = ${frac('1','4')}</span>: ta được ngay <span class="m-inline">√k₃ = ${frac('1','3')} + ${frac('1','2')} = ${frac('5','6')} ⇒ k₃ = ${frac('25','36')} ⇒ r = ${frac('1','k₃')} = <b>${frac('36','25')} = 1.44 cm</b></span>!</p>
           `
         }
       ]
@@ -158,7 +160,8 @@
           tab: 'Cách 3: Nhân ma trận O(log N)',
           title: 'Làm sao tính F(10¹⁸) mod 10⁹+7 trong đề thi Chuyên Tin?',
           bodyHtml: `
-            <p>Viết dưới dạng lũy thừa ma trận <span class="m-inline">[[1,1],[1,0]]ⁿ</span>, máy tính tìm được số lượng chuỗi độ dài hàng tỷ tỷ chỉ trong 60 phép nhân ma trận!</p>
+            <p>Biểu diễn chuyển trạng thái dưới dạng nhân ma trận vuông <code>2 × 2</code>: <span class="m-inline">[F(n), F(n−1)]<sup>T</sup> = [[1, 1], [1, 0]]<sup>n−2</sup> · [3, 2]<sup>T</sup></span>.</p>
+            <p>Kết hợp thuật toán <b>Lũy thừa nhị phân ma trận</b>, máy tính tìm được số lượng chuỗi hợp lệ độ dài <span class="m-inline">N = 10<sup>18</sup></span> (chia lấy dư <span class="m-inline">10⁹ + 7</span>) chỉ sau đúng <code>60</code> phép nhân ma trận thay vì <span class="m-inline">10<sup>18</sup></span> vòng lặp!</p>
           `
         }
       ]
@@ -283,18 +286,33 @@
       solutions: [
         {
           tab: 'Cách 1: Quy hoạch động Đối xứng ★',
-          title: 'Truy hồi aₖ = 2ᵏ⁻¹ − aₖ⁻¹',
-          bodyHtml: `<p>Từ <code>a₀ = 1</code>: <code>a₁ = 0 → a₂ = 2 → a₃ = 2 → a₄ = 6 → a₅ = 10 → a₆ = 32 − 10 = 22</code>. Xác suất = <code>22/64 =</code> <b>11/32</b>.</p>`
+          title: 'Thiết lập hệ thức truy hồi trạng thái aₖ = 2ᵏ⁻¹ − aₖ₋₁',
+          bodyHtml: `
+            <p><b>Bước 1 (Đếm tổng không gian mẫu):</b> Ở mỗi giây con bọ có 2 lựa chọn nhảy sang đỉnh kề, nên sau <code>6</code> giây có tất cả <span class="m-inline">2⁶ = 64</span> hành trình đồng khả năng.</p>
+            <p><b>Bước 2 (Lập truy hồi nhờ tính đối xứng của B và C):</b> Gọi <span class="m-inline">aₖ</span> là số hành trình độ dài <code>k</code> bước kết thúc tại đỉnh <code>A</code>. Muốn ở giây thứ <code>k</code> nhảy về <code>A</code>, thì ở giây thứ <code>k − 1</code> con bọ <b>không được đứng ở A</b> (tức đang đứng ở <code>B</code> hoặc <code>C</code>). Có đúng <span class="m-inline">2<sup>k−1</sup> − a<sub>k−1</sub></span> hành trình như vậy, và từ <code>B</code> hay <code>C</code> đều có duy nhất <b>1 hướng nhảy thẳng về A</b>! Vậy:</p>
+            <div class="math-block">aₖ = 2<sup>k−1</sup> − a<sub>k−1</sub> &nbsp;&nbsp;(với a₀ = 1, a₁ = 0)</div>
+            <p><b>Bước 3 (Tính tuần tự 6 bước không thể nhầm):</b> <code>a₁ = 0</code> → <code>a₂ = 2¹ − 0 = 2</code> → <code>a₃ = 2² − 2 = 2</code> → <code>a₄ = 2³ − 2 = 6</code> → <code>a₅ = 2⁴ − 6 = 10</code> → <code>a₆ = 2⁵ − 10 = 22</code>. Xác suất cần tìm là <span class="m-inline">P₆ = ${frac('22','64')} = <b>${frac('11','32')}</b></span>.</p>
+          `
         },
         {
           tab: 'Cách 2: Đồng dư mod 3 + Tổ hợp',
-          title: 'Đếm số bước thuận chiều kim đồng hồ x thỏa 2x − 6 ≡ 0 (mod 3)',
-          bodyHtml: `<p>Chỉ có <code>x ∈ {0, 3, 6}</code> chia hết cho 3 ⇒ Số đường = <span class="m-inline">${binom('6','0')} + ${binom('6','3')} + ${binom('6','6')} = 1 + 20 + 1 = 22</span> ⇒ <b>11/32</b>.</p>`
+          title: 'Mã hóa bước nhảy ±1 trên vòng tròn 3 đỉnh (A=0, B=1, C=2)',
+          bodyHtml: `
+            <p><b>Bước 1 (Số hóa vòng tam giác theo mod 3):</b> Đánh số 3 đỉnh <code>A ≡ 0, B ≡ 1, C ≡ 2 (mod 3)</code>. Mỗi bước nhảy theo chiều kim đồng hồ cộng <code>+1</code>, mỗi bước ngược chiều kim đồng hồ cộng <code>−1</code>.</p>
+            <p><b>Bước 2 (Điều kiện quay về gốc A sau 6 bước):</b> Giả sử trong 6 bước có <code>x</code> bước nhảy thuận chiều (<code>+1</code>) và <code>6 − x</code> bước nhảy ngược chiều (<code>−1</code>), với <code>0 ≤ x ≤ 6</code>. Tổng độ dịch chuyển phải chia hết cho 3:</p>
+            <div class="math-block">x · (+1) + (6 − x) · (−1) = 2x − 6 ≡ 0 (mod 3) &nbsp;⇔&nbsp; 2x ≡ 0 (mod 3) &nbsp;⇔&nbsp; x ⋮ 3</div>
+            <p><b>Bước 3 (Cộng tổ hợp chọn vị trí bước thuận):</b> Trong tập <code>{0..6}</code> chỉ có <code>x ∈ {0, 3, 6}</code> chia hết cho 3. Số hành trình thỏa mãn là <span class="m-inline">${binom('6','0')} + ${binom('6','3')} + ${binom('6','6')} = 1 + 20 + 1 = 22</span> ⇒ Xác suất <span class="m-inline">${frac('22','64')} = <b>${frac('11','32')}</b></span>!</p>
+          `
         },
         {
           tab: 'Cách 3: Nghiệm đóng Markov',
-          title: 'Công thức tổng quát cho n bất kỳ',
-          bodyHtml: `<div class="math-block">Pₙ = ${frac('1','3')} + ${frac('2','3')}(−${frac('1','2')})ⁿ &nbsp;⇒&nbsp; P₆ = ${frac('1','3')} + ${frac('1','96')} = ${frac('11','32')}</div>`
+          title: 'Giải phương trình sai phân tìm công thức tổng quát cho n giây bất kỳ',
+          bodyHtml: `
+            <p><b>Bước 1 (Truy hồi xác suất trực tiếp):</b> Gọi <span class="m-inline">Pₙ</span> là xác suất ở <code>A</code> sau <code>n</code> giây. Nếu giây <code>n − 1</code> không ở <code>A</code> (xác suất <span class="m-inline">1 − P<sub>n−1</sub></span>), con bọ nhảy về <code>A</code> với xác suất <code>1/2</code>:</p>
+            <div class="math-block">Pₙ = ${frac('1', '2')}(1 − P<sub>n−1</sub>) = −${frac('1','2')}P<sub>n−1</sub> + ${frac('1','2')}</div>
+            <p><b>Bước 2 (Đổi biến tâm bất động 1/3):</b> Trừ hai vế cho điểm cân bằng <span class="m-inline">${frac('1','3')}</span>: <span class="m-inline">Pₙ − ${frac('1','3')} = −${frac('1','2')}(P<sub>n−1</sub> − ${frac('1','3')})</span>. Vì <span class="m-inline">P₀ − ${frac('1','3')} = ${frac('2','3')}</span> nên theo cấp số nhân công bội <span class="m-inline">−1/2</span>:</p>
+            <div class="math-block">Pₙ = ${frac('1','3')} + ${frac('2','3')}·(−${frac('1','2')})ⁿ &nbsp;⇒&nbsp; P₆ = ${frac('1','3')} + ${frac('2','3')}·${frac('1','64')} = ${frac('1','3')} + ${frac('1','96')} = <b>${frac('11','32')}</b></div>
+          `
         }
       ]
     }

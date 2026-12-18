@@ -57,7 +57,8 @@
           tab: 'Cách 3: Thuật toán Lũy thừa nhanh',
           title: 'Binary Exponentiation O(log N) trong Tin học',
           bodyHtml: `
-            <p>Máy tính không nhân 2026 lần mà bình phương liên tiếp theo biểu diễn nhị phân của 2026 (chỉ mất ~11 phép nhân modulo 10). Kéo thanh trượt <code>k</code> ở vòng đồng hồ bên phải để quan sát quỹ đạo tuần hoàn!</p>
+            <p>Trong Tin học (Competitive Programming), máy tính không bao giờ nhân lặp <code>2026</code> lần (<code>O(N)</code>) mà dùng <b>Lũy thừa nhị phân (Binary Exponentiation)</b> trong <code>O(log₂ N)</code> phép nhân: phân tích <span class="m-inline">2026 = 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 2 = (11111101010)₂</span>, bình phương liên tiếp cơ số theo từng bit (chỉ mất đúng 11 phép nhân lấy dư <code>mod 10</code>)!</p>
+            <p>Nhờ vậy ngay cả khi số mũ lớn tới <span class="m-inline">10<sup>18</sup></span>, hàm <code>pow_mod(a, n, 10)</code> vẫn trả về chữ số tận cùng <b>2</b> trong chưa đầy 1 phần triệu giây. Kéo thanh trượt <code>k</code> ở vòng đồng hồ bên phải để quan sát quỹ đạo tuần hoàn!</p>
           `
         }
       ]
