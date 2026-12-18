@@ -3,79 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán – Tin Olympiad Lab | 4 Cấp Độ • 32 Dạng • 128 Đề Chi Tiết, Biến Đổi Nâng Cao &amp; Mô Hình Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <title>Toán – Tin Olympiad Studio | 4 Cấp Độ • 32 Dạng • 128 Đề &amp; Mô Hình Đồ Họa Tương Tác</title>
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
-  <!-- Top Navigation Header (Tầng 1: Cấp độ) -->
+  <!-- Backdrop cho chế độ Phóng Cực Đại Mô Hình (Cinema Studio Mode) -->
+  <div id="cinema-backdrop" class="cinema-backdrop hidden" onclick="toggleVizCinema(false)"></div>
+
+  <!-- Top Navigation Studio Header -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo">∑</div>
+      <div class="brand-logo" aria-hidden="true">∑</div>
       <div>
-        <h1 class="brand-title">Toán – Tin Olympiad Lab (Lớp 6 → Lớp 9)</h1>
-        <p class="brand-sub">4 Cấp Độ • 32 Dạng Toán • 128 Đề Chi Tiết • Chuỗi Bài Tương Tự – Biến Đổi Khó Hơn &amp; Mô Hình Tương Tác Riêng Từng Đề</p>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h1 class="brand-title">Toán – Tin Olympiad Studio</h1>
+          <span class="hero-pill">Lớp 6 → Lớp 9 • 128 Đề</span>
+        </div>
+        <p class="brand-sub">32 Chuyên Đề Cốt Lõi • Chuỗi 4 Mức Độ Biến Đổi Lũy Tiến • 128 Mô Hình Đồ Họa Tương Tác Từng Bước</p>
       </div>
     </div>
 
     <div class="topbar-controls">
+      <!-- Chọn Khối Lớp -->
       <div class="filter-group" role="tablist" aria-label="Chọn cấp độ khối lớp">
-        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (8 dạng • 32 đề)</button>
-        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (8 dạng • 32 đề)</button>
-        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (8 dạng • 32 đề)</button>
-        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (8 dạng • 32 đề)</button>
-        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (128 đề)</button>
+        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (32 đề)</button>
+        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (32 đề)</button>
+        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (32 đề)</button>
+        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (32 đề)</button>
+        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (128)</button>
       </div>
 
-      <button class="btn btn-recent" onclick="toggleRecentContests()">🏆 Đề Giải Trẻ 2024–2026 (48 đề mới)</button>
-      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 128 Đề &amp; Đáp án</button>
+      <button class="btn btn-recent" onclick="toggleRecentContests()">🏆 Giải Trẻ 2024–2026</button>
+      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 128 Đề</button>
       <span id="progress-pill" class="progress-pill">Đã giải: 0 / 128 đề</span>
-      <button id="btn-theme" class="theme-btn" onclick="toggleTheme()">☀️ Giao diện Sáng</button>
     </div>
   </header>
+
+  <!-- Thanh Tùy Chỉnh Trải Nghiệm Nhìn: Tìm Nhanh + Kích Cỡ Hình Vẽ + Cỡ Chữ + Bảng Màu -->
+  <div class="studio-subbar">
+    <div class="studio-subbar-inner">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="quick-search" type="search" class="search-input" placeholder="Tìm nhanh chuyên đề, AMC 8/10, Kangaroo, Chuyên Hà Nội, Viète, Nim..." oninput="onQuickSearch(this.value)" />
+      </div>
+
+      <div class="display-toolbar">
+        <div class="tool-cluster" role="group" aria-label="Tỉ lệ khung hình minh họa">
+          <span class="tool-label">Khung hình:</span>
+          <button type="button" class="tool-pill active" data-lmode="balanced" onclick="setLayoutMode('balanced')" title="Chia đôi cân đối Đề bài và Hình tương tác">⚖️ Cân đối</button>
+          <button type="button" class="tool-pill" data-lmode="viz-lg" onclick="setLayoutMode('viz-lg')" title="Ưu tiên phóng lớn cột Mô hình đồ họa bên phải">🖼️ Hình lớn</button>
+          <button type="button" class="tool-pill" data-lmode="stack-xl" onclick="setLayoutMode('stack-xl')" title="Trải rộng tối đa cả bài giải và mô hình">📺 Khung rộng</button>
+        </div>
+
+        <div class="tool-cluster" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <span class="tool-label">Cỡ chữ:</span>
+          <button type="button" class="tool-pill" onclick="changeFontScale(-1)" title="Thu nhỏ cỡ chữ">A−</button>
+          <span id="font-scale-lbl" class="tool-readout">100%</span>
+          <button type="button" class="tool-pill" onclick="changeFontScale(1)" title="Phóng to cỡ chữ">A+</button>
+        </div>
+
+        <button id="btn-theme" class="theme-btn" onclick="toggleTheme()" title="Đổi bảng màu giao diện">☀️ Sáng Sapphire</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main class="container">
 
     <!-- Toggleable Recent Youth Math Competitions Vault (2024 - 2026) -->
-    <section id="recent-panel" class="card hidden" style="margin-bottom:14px;border-color:var(--violet);">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+    <section id="recent-panel" class="card hidden" style="margin-bottom:18px;border-color:var(--violet);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
         <div>
-          <h3 style="margin:0;font-size:16.5px;font-weight:800;color:var(--fg);">🏆 Kho Đề Thi Các Giải Toán Trẻ Gần Đây (2024 – 2026) Theo Cấp Độ</h3>
-          <div style="font-size:12.5px;color:var(--muted);">Tuyển chọn 48 đề thực tế từ 2024–2026 AMC 8, AMC 10A/10B, MATHCOUNTS, IKMC Kangaroo, SASMO, MOEMS &amp; Tuyển sinh Chuyên Toán – Tin Việt Nam</div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--fg);">🏆 Kho Đề Thi Các Giải Toán Trẻ Gần Đây (2024 – 2026) Theo Cấp Độ</h3>
+          <div style="font-size:13.5px;color:var(--muted);">Tuyển chọn 48 đề thực tế từ 2024–2026 AMC 8, AMC 10A/10B, MATHCOUNTS, IKMC Kangaroo, SASMO, MOEMS &amp; Tuyển sinh Chuyên Toán – Tin Việt Nam</div>
         </div>
         <button class="btn" onclick="toggleRecentContests()">✕ Đóng kho đề mới</button>
       </div>
-      <div id="recent-filters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+      <div id="recent-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
       <div id="recent-body" style="overflow-x:auto;"></div>
     </section>
 
     <!-- Toggleable Full Catalog of 128 Problems & Answers -->
-    <section id="catalog-panel" class="card hidden" style="margin-bottom:14px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 style="margin:0;font-size:16px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 32 Dạng Toán &amp; 128 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết &amp; mô hình)</h3>
+    <section id="catalog-panel" class="card hidden" style="margin-bottom:18px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 32 Dạng Toán &amp; 128 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết &amp; mô hình)</h3>
         <button class="btn" onclick="toggleCatalog()">✕ Đóng mục lục</button>
       </div>
       <div id="catalog-body" style="overflow-x:auto;"></div>
     </section>
 
     <!-- Current Level Summary Banner -->
-    <section id="level-banner" class="card" style="padding:10px 15px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"></section>
+    <section id="level-banner" class="level-hero-card"></section>
 
     <!-- Tầng 2: 8 Dạng Toán trong Cấp Độ đang chọn -->
     <section id="problem-strip" class="problem-strip" aria-label="Danh sách các dạng bài toán trong cấp độ"></section>
 
-    <!-- Split-Screen Workspace: Left = Đề Chi Tiết + Đáp Án + Ý Tưởng + Đa Cách Giải + Thang Biến Đổi | Right = Mô Hình Tương Tác -->
+    <!-- Split-Screen Workspace: Left = Đề Chi Tiết + Đáp Án + Đa Cách Giải + Thang Biến Đổi | Right = Studio Mô Hình Tương Tác -->
     <section id="workspace-top" class="workspace-grid">
 
       <!-- LEFT COLUMN -->
-      <article class="card">
+      <article class="card problem-pane">
 
-        <!-- Tầng 3: Chọn Đề trong Dạng (4 mức độ từ Bài Mẫu -> Tương Tự -> Giải Trẻ -> Thử Thách Khó Hơn) -->
+        <!-- Tầng 3: Chọn Đề trong Dạng (4 mức độ lũy tiến) -->
         <div class="exam-switcher">
           <div class="exam-pills">
             <button id="btn-exam-1" class="exam-pill active-e1" onclick="switchSubExam(1)">
-              📘 Đề 1: Bài Mẫu (3 Cách Giải)
+              📘 Đề 1: Bài Mẫu (3 Cách)
             </button>
             <button id="btn-exam-2" class="exam-pill" onclick="switchSubExam(2)">
               🔥 Đề 2: Tương Tự &amp; Biến Đổi
@@ -87,7 +121,7 @@
               🔴 Đề 4: Thử Thách Khó Hơn
             </button>
           </div>
-          <button id="btn-toggle-sol" class="btn" onclick="toggleFullOrResetSolutions()">
+          <button id="btn-toggle-sol" class="btn btn-outline-accent" onclick="toggleFullOrResetSolutions()">
             📖 Mở toàn bộ Lời giải &amp; Đáp án
           </button>
         </div>
@@ -96,14 +130,15 @@
         <h2 id="p-title" class="prob-heading"></h2>
 
         <!-- ĐỀ BÀI CHI TIẾT -->
-        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--blue);margin-bottom:4px;">
-          📄 Nội Dung Đề Bài Chi Tiết
+        <div class="section-eyebrow">
+          <span>📄 ĐỀ BÀI CHI TIẾT</span>
+          <span class="eyebrow-hint">Mẹo: Dùng phím ← / → để lật từng bước hình &amp; lời giải</span>
         </div>
         <div id="p-statement" class="statement-box"></div>
 
         <!-- Interactive Answer Self-Check & Socratic Hint -->
         <div class="practice-bar">
-          <input id="ans-input" type="text" class="ans-input" placeholder="Nhập thử đáp số của em để tự kiểm tra..." />
+          <input id="ans-input" type="text" class="ans-input" placeholder="Nhập thử đáp số của em để hệ thống chấm ngay..." />
           <button class="btn btn-primary" onclick="checkUserAnswer()">✓ Chấm đáp số</button>
           <button class="btn btn-amber" onclick="toggleHint()">💡 Gợi ý Socratic</button>
         </div>
@@ -111,14 +146,14 @@
         <div id="ans-feedback" class="feedback-msg hidden"></div>
         <div id="hint-box" class="hint-box hidden"></div>
 
-        <!-- Thanh trạng thái dẫn dắt từng bước bên cột lời giải (đồng bộ với hình bên phải) -->
+        <!-- Thanh trạng thái dẫn dắt từng bước bên cột lời giải -->
         <div id="left-step-bar" class="left-step-bar"></div>
 
         <!-- PROGRESSIVE / FULL PEDAGOGICAL SOLUTION SUITE -->
         <div id="full-solution-wrap">
 
-          <!-- Đáp án chuẩn (chỉ mở ở Bước 4 hoặc khi bấm Mở toàn bộ để không lộ sớm ở Bước 0) -->
-          <div id="top-final-ans" class="final-ans-banner" style="margin-bottom:14px;"></div>
+          <!-- Đáp án chuẩn -->
+          <div id="top-final-ans" class="final-ans-banner" style="margin-bottom:16px;"></div>
 
           <!-- Bước 1: Ý tưởng giải & Điểm biến đổi tư duy -->
           <div id="thinking-box" class="thinking-box"></div>
@@ -126,7 +161,7 @@
           <!-- Bước 2 & 3: Bài giải chi tiết từng bước & Đa góc tiếp cận -->
           <div id="sol-section">
             <div class="sol-header">
-              <h3 id="sol-section-heading" style="margin:0; font-size:16px; font-weight:800;">✍️ Bài Giải Chi Tiết Từng Bước &amp; Đa Góc Tiếp Cận</h3>
+              <h3 id="sol-section-heading" class="sol-main-heading">✍️ Bài Giải Chi Tiết Từng Bước &amp; Đa Góc Tiếp Cận</h3>
               <div id="sol-tabs" class="sol-tabs"></div>
             </div>
             <div id="sol-body"></div>
@@ -150,23 +185,41 @@
 
         <!-- Bottom Prev/Next Archetype Navigation -->
         <div class="nav-bottom">
-          <button id="btn-prev" class="btn" onclick="navStep(-1)">← Dạng trước</button>
-          <button id="btn-next" class="btn btn-primary" onclick="navStep(1)">Dạng tiếp theo →</button>
+          <button id="btn-prev" class="btn" onclick="navStep(-1)">← Chuyên đề trước</button>
+          <button id="btn-next" class="btn btn-primary" onclick="navStep(1)">Chuyên đề tiếp theo →</button>
         </div>
       </article>
 
-      <!-- RIGHT COLUMN: Sticky Interactive Visual Model + Step-by-Step Walkthrough -->
-      <aside class="card sticky-lab">
+      <!-- RIGHT COLUMN: Sticky Interactive Visual Studio + Step-by-Step Walkthrough + Cinema Zoom -->
+      <aside id="viz-studio-card" class="card sticky-lab viz-pane">
         <div class="viz-header">
-          <div>
-            <span id="viz-code-badge" class="badge badge-topic" style="display:inline-block;margin-bottom:4px;">Mô hình tương tác thực tế</span>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="live-pulse-dot" aria-hidden="true"></span>
+              <span id="viz-code-badge" class="badge badge-topic">Mô hình tương tác thực tế</span>
+            </div>
             <h3 id="viz-heading" class="viz-title"></h3>
+          </div>
+          <div class="viz-zoom-tools">
+            <button type="button" id="btn-viz-wide" class="btn stepper-btn" onclick="toggleQuickWideViz()" title="Mở rộng kích thước cột hình minh họa">↔ Hình lớn</button>
+            <button type="button" id="btn-viz-cinema" class="btn btn-outline-accent stepper-btn" onclick="toggleVizCinema()" title="Phóng mô hình tương tác lên chế độ rạp chiếu lớn">⛶ Phóng cực đại</button>
           </div>
         </div>
 
-        <!-- Bảng Điều Khiển Hình Minh Họa Từng Bước (Bước 0: Hình đề bài -> Bước 4: Đáp án cuối) -->
-        <div id="viz-stepper" class="viz-stepper-box">
+        <!-- Thanh Tiến Trình 5 Bước Nằm Ngay Trên Khung Đồ Họa -->
+        <div id="viz-stepper" class="viz-stepper-top">
           <div id="viz-stage-pills" class="stage-pills" role="tablist" aria-label="Các bước dựng hình minh họa"></div>
+          <div class="stage-progress-track" aria-hidden="true">
+            <div id="viz-progress-fill" class="stage-progress-fill" style="width:8%;"></div>
+          </div>
+        </div>
+
+        <!-- KHUNG MÔ HÌNH ĐỒ HỌA TƯƠNG TÁC LỚN — NẰM NGAY TRUNG TÂM TẦM MẮT -->
+        <div id="viz-mount" class="viz-mount-stage"></div>
+
+        <!-- Chú Thích Bước Hiện Tại & Bộ Nút Điều Khiển Ngay Dưới Hình Vẽ -->
+        <div class="viz-stepper-bottom">
+          <div id="viz-stage-caption" class="stage-caption"></div>
           <div class="stepper-actions">
             <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)" title="Quay về hình minh họa ban đầu của đề bài">⏮ Hình gốc</button>
             <button type="button" id="btn-viz-prev" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Lùi</button>
@@ -174,30 +227,28 @@
             <button type="button" id="btn-viz-auto" class="btn btn-amber stepper-btn" onclick="toggleSlowWalkthrough()">⏯ Tự chiếu chậm</button>
             <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)" title="Mở thẳng tới hình đáp án cuối">⏭ Đáp án</button>
           </div>
-          <div id="viz-stage-caption" class="stage-caption"></div>
         </div>
 
-        <div id="viz-mount"></div>
         <div id="viz-guide" class="viz-guide-box"></div>
       </aside>
 
     </section>
   </main>
 
-  <script src="data_g6.js?v=8"></script>
-  <script src="data_g7.js?v=8"></script>
-  <script src="data_g8.js?v=8"></script>
-  <script src="data_g9.js?v=8"></script>
-  <script src="data_enrichment_g6_g7.js?v=8"></script>
-  <script src="data_enrichment_g8_g9.js?v=8"></script>
-  <script src="data_new_archetypes_2024_2026.js?v=8"></script>
-  <script src="data_exam3_recent_2024_2026.js?v=8"></script>
-  <script src="data_exam4_challenges.js?v=8"></script>
-  <script src="problems_data.js?v=8"></script>
-  <script src="visualizers.js?v=8"></script>
-  <script src="visualizers_extra.js?v=8"></script>
-  <script src="visualizers_recent.js?v=8"></script>
-  <script src="visualizers_variants.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data_g6.js?v=9"></script>
+  <script src="data_g7.js?v=9"></script>
+  <script src="data_g8.js?v=9"></script>
+  <script src="data_g9.js?v=9"></script>
+  <script src="data_enrichment_g6_g7.js?v=9"></script>
+  <script src="data_enrichment_g8_g9.js?v=9"></script>
+  <script src="data_new_archetypes_2024_2026.js?v=9"></script>
+  <script src="data_exam3_recent_2024_2026.js?v=9"></script>
+  <script src="data_exam4_challenges.js?v=9"></script>
+  <script src="problems_data.js?v=9"></script>
+  <script src="visualizers.js?v=9"></script>
+  <script src="visualizers_extra.js?v=9"></script>
+  <script src="visualizers_recent.js?v=9"></script>
+  <script src="visualizers_variants.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

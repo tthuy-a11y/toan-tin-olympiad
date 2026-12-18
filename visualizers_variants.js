@@ -3382,8 +3382,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <circle cx="${Hx.toFixed(1)}" cy="${Hy.toFixed(1)}" r="5" fill="#10b981" />
         <text x="${Ax.toFixed(1)}" y="${(Ay - 9).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#3b82f6">A (60°)</text>
         <text x="${(Hx + 10).toFixed(1)}" y="${(Hy + 4).toFixed(1)}" font-size="12.5" font-weight="900" fill="#10b981">H</text>
-        <text x="220" y="234" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
-          ${stage < 2 ? 'Kéo đỉnh A chạy trên cung tròn và quan sát đoạn xanh lá AH!' : '★ Vector AH luôn song song & dài gấp đôi OM = 5 ⟹ AH = 10 cm BẤT BIẾN!'}
+        <text x="220" y="234" text-anchor="middle" font-size="12.5" font-weight="900" fill="#10b981">
+          ${stage < 2 ? 'Kéo đỉnh A trên cung tròn và quan sát đoạn xanh lá AH!' : '★ Bất biến đường tròn: AH = 2 · OM = 2 × 5 = 10 cm!'}
         </text>
       `;
       el.querySelector('#vah-info').innerHTML = `<div>Bán kính <code>R = 10</code>, <code>∠A = 60°</code> ⟹ <code>OM = R·cos 60° = 5</code> ⟹ <b style="color:var(--primary)">AH = 2·OM = 10 cm</b>!</div>`;

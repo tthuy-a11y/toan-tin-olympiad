@@ -250,11 +250,28 @@
     ]
   };
 
+  const FONT_SCALES = [0.92, 1.0, 1.1, 1.18];
+  let fontScaleIdx = 1;
+  let layoutMode = 'balanced'; // 'balanced' | 'viz-lg' | 'stack-xl'
+  let themeMode = 'dark';      // 'dark' | 'light' | 'ocean'
+  let searchQuery = '';
+  let cinemaOpen = false;
+
   try {
     const saved = JSON.parse(localStorage.getItem('olympiad_solved_v3') || '[]');
     if (Array.isArray(saved)) solvedSet = new Set(saved);
-    const theme = localStorage.getItem('olympiad_theme_v1');
-    if (theme === 'light') document.documentElement.classList.add('light');
+    const savedTheme = localStorage.getItem('olympiad_theme_v1');
+    if (savedTheme === 'light' || savedTheme === 'ocean' || savedTheme === 'dark') {
+      themeMode = savedTheme;
+    }
+    const savedScaleIdx = parseInt(localStorage.getItem('olympiad_fscale_v1') || '1', 10);
+    if (!Number.isNaN(savedScaleIdx) && savedScaleIdx >= 0 && savedScaleIdx < FONT_SCALES.length) {
+      fontScaleIdx = savedScaleIdx;
+    }
+    const savedLayout = localStorage.getItem('olympiad_layout_v1');
+    if (savedLayout === 'balanced' || savedLayout === 'viz-lg' || savedLayout === 'stack-xl') {
+      layoutMode = savedLayout;
+    }
   } catch (_) {}
 
   function saveSolved() {
@@ -301,23 +318,96 @@
     return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(',', '.');
   }
 
-  function updateThemeBtn() {
-    const isLight = document.documentElement.classList.contains('light');
+  function applyThemeClasses() {
+    document.documentElement.classList.toggle('light', themeMode === 'light');
+    document.documentElement.classList.toggle('ocean', themeMode === 'ocean');
     const btn = document.getElementById('btn-theme');
-    if (btn) btn.textContent = isLight ? '🌙 Giao diện Tối' : '☀️ Giao diện Sáng';
+    if (btn) {
+      const lblMap = {
+        dark: '☀️ Sáng Sapphire',
+        light: '🌊 Xanh Ocean',
+        ocean: '🌌 Tối Aurora'
+      };
+      btn.textContent = lblMap[themeMode] || '☀️ Đổi giao diện';
+    }
   }
 
   window.toggleTheme = function () {
-    document.documentElement.classList.toggle('light');
-    const isLight = document.documentElement.classList.contains('light');
-    try { localStorage.setItem('olympiad_theme_v1', isLight ? 'light' : 'dark'); } catch (_) {}
-    updateThemeBtn();
+    const order = ['dark', 'light', 'ocean'];
+    themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+    try { localStorage.setItem('olympiad_theme_v1', themeMode); } catch (_) {}
+    applyThemeClasses();
+  };
+
+  function applyFontScale() {
+    const sc = FONT_SCALES[fontScaleIdx] || 1.0;
+    document.documentElement.style.setProperty('--font-scale', String(sc));
+    const lbl = document.getElementById('font-scale-lbl');
+    if (lbl) lbl.textContent = `${Math.round(sc * 100)}%`;
+  }
+
+  window.changeFontScale = function (delta) {
+    fontScaleIdx = Math.max(0, Math.min(FONT_SCALES.length - 1, fontScaleIdx + delta));
+    try { localStorage.setItem('olympiad_fscale_v1', String(fontScaleIdx)); } catch (_) {}
+    applyFontScale();
+  };
+
+  function applyLayoutMode() {
+    const ws = document.getElementById('workspace-top');
+    if (ws) {
+      ws.classList.toggle('layout-viz-lg', layoutMode === 'viz-lg');
+      ws.classList.toggle('layout-stack-xl', layoutMode === 'stack-xl');
+    }
+    document.querySelectorAll('[data-lmode]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lmode') === layoutMode);
+    });
+    const wideBtn = document.getElementById('btn-viz-wide');
+    if (wideBtn) {
+      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Về cân đối' : '↔ Hình lớn';
+    }
+  }
+
+  window.setLayoutMode = function (mode) {
+    layoutMode = mode;
+    try { localStorage.setItem('olympiad_layout_v1', layoutMode); } catch (_) {}
+    applyLayoutMode();
+  };
+
+  window.toggleQuickWideViz = function () {
+    window.setLayoutMode(layoutMode === 'viz-lg' ? 'balanced' : 'viz-lg');
+  };
+
+  window.toggleVizCinema = function (force) {
+    cinemaOpen = typeof force === 'boolean' ? force : !cinemaOpen;
+    const card = document.getElementById('viz-studio-card');
+    const bd = document.getElementById('cinema-backdrop');
+    const btn = document.getElementById('btn-viz-cinema');
+    if (card) card.classList.toggle('cinema-open', cinemaOpen);
+    if (bd) bd.classList.toggle('hidden', !cinemaOpen);
+    if (btn) btn.textContent = cinemaOpen ? '✕ Thu nhỏ (Esc)' : '⛶ Phóng cực đại';
+  };
+
+  window.onQuickSearch = function (val) {
+    searchQuery = String(val || '').trim().toLowerCase();
+    renderStrip();
   };
 
   function filteredProblems() {
-    if (gradeFilter === 'all') return problems;
-    const gNum = parseInt(gradeFilter, 10);
-    return problems.filter(p => p.grade === gNum);
+    let base = problems;
+    if (!searchQuery && gradeFilter !== 'all') {
+      const gNum = parseInt(gradeFilter, 10);
+      base = problems.filter(p => p.grade === gNum);
+    }
+    if (!searchQuery) return base;
+    return base.filter(p => {
+      const hay = [
+        p.code, p.topic, p.shortTitle, p.title, p.exam,
+        p.exam2 && p.exam2.title, p.exam2 && p.exam2.exam,
+        p.exam3 && p.exam3.title, p.exam3 && p.exam3.exam,
+        p.exam4 && p.exam4.title, p.exam4 && p.exam4.exam
+      ].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(searchQuery);
+    });
   }
 
   function countSolvedExamsInGrade(g) {
@@ -386,25 +476,34 @@
   function renderStrip() {
     const strip = document.getElementById('problem-strip');
     const list = filteredProblems();
-    strip.innerHTML = list.map(p => {
-      const active = p.id === currentId;
-      const sCnt = solvedCountOfType(p.id);
-      const checkMark = sCnt > 0 ? '✓'.repeat(sCnt) : '';
-      const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
-      const newBadge = p.isRecent2026 ? `<span class="new-tag-2026">2024–26</span>` : '';
-      return `
-        <button class="prob-chip ${active ? 'active' : ''}" onclick="selectProblem(${p.id})">
-          <div class="prob-chip-top">
-            <span>${p.code}${newBadge} ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
-            <span class="prob-chip-stars">${starsStr(p.stars)}</span>
-          </div>
-          <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
-          <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;" title="${shortTopic}">
-            ${shortTopic}
-          </div>
-        </button>
+    if (list.length === 0) {
+      strip.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 14px 18px; border-radius: 12px; background: var(--card-alt); border: 1px dashed var(--border-bright); font-size: 14px; color: var(--muted);">
+          🔎 Không tìm thấy chuyên đề khớp từ khóa <b>"${searchQuery}"</b>.
+          <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="document.getElementById('quick-search').value=''; onQuickSearch('');">✕ Xóa bộ lọc tìm kiếm</button>
+        </div>
       `;
-    }).join('');
+    } else {
+      strip.innerHTML = list.map(p => {
+        const active = p.id === currentId;
+        const sCnt = solvedCountOfType(p.id);
+        const checkMark = sCnt > 0 ? '✓'.repeat(sCnt) : '';
+        const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
+        const newBadge = p.isRecent2026 ? `<span class="new-tag-2026">2024–26</span>` : '';
+        return `
+          <button class="prob-chip ${active ? 'active' : ''}" onclick="selectProblem(${p.id})">
+            <div class="prob-chip-top">
+              <span>${p.code}${newBadge} ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
+              <span class="prob-chip-stars">${starsStr(p.stars)}</span>
+            </div>
+            <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
+            <div style="font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
+              ${shortTopic}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
 
     const totalExams = countAllExams(problems);
     document.getElementById('progress-pill').textContent = `Đã giải: ${solvedSet.size} / ${totalExams} đề`;
@@ -557,6 +656,13 @@
         const cls = idx === currentStage ? 'stage-pill active' : (idx < currentStage ? 'stage-pill done' : 'stage-pill');
         return `<button type="button" class="${cls}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
       }).join('');
+    }
+
+    // 1b. Animated progress track fill
+    const progFill = document.getElementById('viz-progress-fill');
+    if (progFill) {
+      const pcts = [8, 28, 52, 76, 100];
+      progFill.style.width = `${pcts[currentStage] || 8}%`;
     }
 
     // 2. Right-pane Prev / Next button states & dynamic label
@@ -1220,7 +1326,7 @@
       renderProblemContent(prob);
       syncStepperUI(prob);
       const fbNew = document.getElementById('ans-feedback');
-      fbNew.className = 'feedback-msg';
+      fbNew.className = 'feedback-msg celebrate-pop';
       fbNew.style.background = 'var(--primary-soft)';
       fbNew.style.color = 'var(--primary)';
       fbNew.textContent = '🎉 Chính xác tuyệt đối! Toàn bộ 4/4 bước lời giải, đa góc tiếp cận và hình đáp án cuối đã được mở khóa để em đối chiếu!';
@@ -1246,13 +1352,32 @@
   };
 
   function bootApp() {
-    updateThemeBtn();
+    applyThemeClasses();
+    applyFontScale();
+    applyLayoutMode();
+
     const ansInp = document.getElementById('ans-input');
     if (ansInp) {
       ansInp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') window.checkUserAnswer();
       });
     }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cinemaOpen) {
+        window.toggleVizCinema(false);
+        return;
+      }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight' && currentStage < 4) {
+        e.preventDefault();
+        window.stepWalkthrough(1);
+      } else if (e.key === 'ArrowLeft' && currentStage > 0) {
+        e.preventDefault();
+        window.stepWalkthrough(-1);
+      }
+    });
 
     const m = (location.hash || '').match(/#bai-(\d+)/);
     const hashId = m ? parseInt(m[1], 10) : null;
