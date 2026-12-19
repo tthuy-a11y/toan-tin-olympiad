@@ -276,6 +276,62 @@
       '🔎 <b>Bước 2/4 (Tâm xoay bất biến M):</b> Mặt nước xoay quanh đúng trung điểm cố định <code>M(6, 7)</code>: bên phải dâng bao nhiêu thì bên trái hạ bấy nhiêu!',
       '📐 <b>Bước 3/4 (Chạm mép nắp 10 dm):</b> Vách phải đạt <code>10 dm</code> (tăng <code>+3 dm</code>) ⇒ Vách trái hạ <code>−3 dm</code> xuống <code>7 − 3 = 4 dm</code>!',
       '🎯 <b>Đáp án cuối (Bước 4/4):</b> Đường trung bình hình thang <code>(x + 10)/2 = 7</code> ⇒ Cột nước vách trái cao <b>x = 4 dm</b>!'
+    ],
+    g6_ternarycoin: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Kho báu 27 đồng xu (1 xu giả nhẹ hơn) trước chiếc cân hai đĩa không có quả cân.',
+      '👣 <b>Bước 1/4:</b> Lần cân 1 — Chia đều 3 nhóm <code>9 – 9 – 9</code> (mặt bàn ngoài là đĩa ảo thứ 3) ⇒ Thu hẹp về đúng <b>9 xu</b>!',
+      '🔎 <b>Bước 2/4:</b> Lần cân 2 — Chia 9 xu nghi vấn thành <code>3 – 3 – 3</code> ⇒ Thu hẹp về đúng <b>3 xu</b>!',
+      '📐 <b>Bước 3/4:</b> Lần cân 3 — Chia 3 xu cuối thành <code>1 – 1 – 1</code> ⇒ Chỉ định chính xác <b>1 đồng xu giả</b>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Cận dưới lượng thông tin <code>⌈log₃ 27⌉ = 3</code> ⇒ Ít nhất <b>3 lần cân</b>!'
+    ],
+    g7_picklattice: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tứ giác lồi <code>ABCD</code> nối 4 nút lưới <code>A(1,1), B(7,2), C(5,6), D(1,5)</code>.',
+      '👣 <b>Bước 1/4:</b> Cách 1 (Đóng khung chữ nhật <code>6 × 5 = 30</code>): trừ 3 tam giác vuông góc <code>3 + 4 + 2 = 9</code> còn <b>21</b>!',
+      '🔎 <b>Bước 2/4:</b> Cách 2 (Định lý Pick): đếm được <code>I = 18</code> điểm xanh trong lòng và <code>B = 8</code> điểm vàng trên biên (có <code>(6,4)</code> giữa BC)!',
+      '📐 <b>Bước 3/4:</b> Thay vào công thức Georg Pick: <code>S = I + B/2 − 1 = 18 + 8/2 − 1 = 21</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Cả 3 phương pháp (Khung bù trừ, Pick, Dây giày Shoelace) đều cho <b>S = 21</b>!'
+    ],
+    g8_logiccircle: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Thử gán cả 5 người là Kẻ nói dối <code>[F,F,F,F,F]</code> — mâu thuẫn đỏ rực vì tất cả đều hóa ra nói thật!',
+      '👣 <b>Bước 1/4:</b> Luật 1 (Cấm <code>T–T</code>): hai Hiệp sĩ không thể đứng cạnh nhau ⇒ Số Hiệp sĩ tối đa là <code>⌊5/2⌋ = 2</code>!',
+      '🔎 <b>Bước 2/4:</b> Luật 2 (Cấm <code>F–F–F</code>): thử gán chỉ 1 Hiệp sĩ <code>[T,F,F,F,F]</code> — người <code>F</code> ở giữa hai chữ F vẫn bị mâu thuẫn!',
+      '📐 <b>Bước 3/4:</b> Gán cấu hình <code>[T, F, T, F, F]</code> — cả 5 vòng tròn bật sáng xanh lá tự nhất quán 100%!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Trên bàn tròn có chính xác <b>2 Hiệp sĩ</b>!'
+    ],
+    g8_origami: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tờ giấy hình chữ nhật <code>ABCD</code> kích thước <code>16 cm × 12 cm</code> trước khi gấp.',
+      '👣 <b>Bước 1/4:</b> Gấp 45% đưa <code>A</code> tiến về <code>C</code> — xuất hiện đường chéo <code>AC = 20 cm</code> và nếp gấp trung trực <code>EF ⊥ AC</code> tại trung điểm <code>M</code>!',
+      '🔎 <b>Bước 2/4:</b> Gấp 80% — xét cặp tam giác đồng dạng <code>△AME ~ △CBA</code> (<code>3–4–5</code>): từ <code>AM = 10</code> suy ra <code>ME = 7.5 cm</code>!',
+      '📐 <b>Bước 3/4:</b> Gấp khít 100% đỉnh <code>A</code> trùng <code>C</code> — tứ giác <code>AECF</code> là hình thoi cạnh <code>12.5 cm</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Độ dài nếp gấp <b>EF = 2 × 7.5 = 15 cm</b>!'
+    ],
+    g8_tournament: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Thử <code>m = 11</code> người khỏe (55 ván) + 2 người ốm (6 ván) = 61 ván (nhỏ hơn 83 ván).',
+      '👣 <b>Bước 1/4:</b> Tăng lên <code>m = 12</code> người khỏe (<code>C(12,2) = 66</code> ván) + 6 ván = 72 ván (vẫn nhỏ hơn 83).',
+      '🔎 <b>Bước 2/4:</b> Xét <code>m = 13</code> người khỏe (<code>C(13,2) = 78</code> ván): nếu 2 người ốm KHÔNG đấu nhau sẽ thành <code>78 + 6 = 84 ≠ 83</code>!',
+      '📐 <b>Bước 3/4:</b> Bật ván đấu trực tiếp <code>A–B</code> giữa 2 người ốm (giảm từ +6 xuống +5 ván) ⇒ Khớp chuẩn <code>78 + 5 = 83</code> ván!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giải có <code>13 + 2 =</code> <b>15 kỳ thủ</b> tham dự ban đầu!'
+    ],
+    g9_digitsum: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Chặn <code>S(n) ≤ 28, S(S(n)) ≤ 10</code> thu hẹp miền về <code>[1987 .. 2024]</code>; sàng <code>mod 9</code> ép <code>n ⋮ 3</code>!',
+      '👣 <b>Bước 1/4:</b> Mở nghiệm đầu tiên <code>n = 1989</code>: <code>1989 + 27 + 9 = 2025</code> ★!',
+      '🔎 <b>Bước 2/4:</b> Bật sáng toàn bộ 4 nghiệm trên lưới 13 ứng viên, soi nghiệm thứ hai <code>1995 + 24 + 6 = 2025</code> ★!',
+      '📐 <b>Bước 3/4:</b> Kiểm tra khúc <code>200x</code>: <code>2007 + 9 + 9 = 2025</code> ★!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Nghiệm thứ tư <code>2013 + 6 + 6 = 2025</code> ★ ⇒ Có chính xác <b>4 nghiệm</b>!'
+    ],
+    g9_polyaux: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Bốn điểm đã biết <code>(1,1), (2,2), (3,3), (4,4)</code> nằm thẳng hàng trên đường đứt đỏ <code>y = x</code>.',
+      '👣 <b>Bước 1/4:</b> Đặt đa thức phụ <code>Q(x) = P(x) − x</code> có đủ 4 nghiệm <code>1, 2, 3, 4</code> ⇒ <code>Q(x) = (x−1)(x−2)(x−3)(x−4)</code>!',
+      '🔎 <b>Bước 2/4:</b> Vẽ đường cong bậc 4 màu xanh lá <code>P(x)</code> uốn lượn cắt đường thẳng <code>y = x</code> đúng 4 lần trong <code>[1..4]</code>!',
+      '📐 <b>Bước 3/4:</b> Vừa qua <code>x = 4</code>, số hạng bậc bốn phóng vọt đường cong lên cao thêm đúng <code>4! = 24</code> đơn vị so với bẫy <code>y = 5</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giá trị chính xác là <b>P(5) = 24 + 5 = 29</b>!'
+    ],
+    g9_scheduling: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Biểu đồ thời gian 8 nhóm đăng ký phòng Lab AI từ <code>8h</code> đến <code>18h</code>.',
+      '🚫 <b>Bước 1/4:</b> Bẫy Tham lam sai "Chọn nhóm đến sớm nhất" — chọn <code>A[8,14)</code> chiếm 6 tiếng làm cả ngày chỉ xếp được <b>2 nhóm</b>!',
+      '✅ <b>Bước 2/4:</b> Tham lam chuẩn "Chọn nhóm KẾT THÚC sớm nhất" — chọn được chuỗi rời nhau <b>B → D → F → G = 4 nhóm</b>!',
+      '📐 <b>Bước 3/4:</b> Chứng minh không thể có 5 nhóm: dựng 4 đường đinh ghim vàng <code>10.5h, 12.5h, 14.5h, 16.5h</code> đâm xuyên sạch cả 8 ca!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Xếp được tối đa <b>4 nhóm nghiên cứu</b>!'
     ]
   };
 
@@ -1385,10 +1441,10 @@
     const fEl = document.getElementById('recent-filters');
     if (fEl) {
       const regOpts = [
-        { k: 'all', lbl: `Tất cả giải trẻ (${allRecent.length} đề)` },
-        { k: 'us', lbl: '🇺🇸 Mỹ: AMC 8 • AMC 10 • MATHCOUNTS' },
-        { k: 'intl', lbl: '🌏 Quốc tế: Kangaroo • SASMO • MOEMS' },
-        { k: 'vn', lbl: '🇻🇳 Việt Nam: Vào 10 Chuyên & HSG 2024–2026' }
+        { k: 'all', lbl: `Tất cả đa nguồn (${allRecent.length} đề)` },
+        { k: 'us', lbl: '🇺🇸 Bắc Mỹ: AMC 8/10 • MATHCOUNTS • Waterloo • BmMT' },
+        { k: 'intl', lbl: '🌏 Quốc tế & Anh–Úc–Á: UKMT • Kangaroo • APMOPS • Bebras' },
+        { k: 'vn', lbl: '🇻🇳 Việt Nam: Chuyên KHTN • Sư Phạm • PTNK • Hà Nội' }
       ];
       const grdOpts = [
         { k: 'all', lbl: 'Mọi cấp độ' },

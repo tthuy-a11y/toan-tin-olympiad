@@ -8,26 +8,26 @@
 window.LEVEL_METADATA = {
   6: {
     grade: 6,
-    title: 'Cấp Độ Lớp 6 — Số Học, Đẳng Tích, Tổ Hợp & Hạ Chiều Hình Không Gian 3D ⇄ 2D (10 Dạng • 40 Đề)',
-    sub: 'Đầy đủ Bài Mẫu 3 cách giải, Hình chiếu 3 hướng, Gấp hình khai triển & Xúc xắc lăn 3D ⇄ 2D, đề giải trẻ 2024–2026 & thử thách sâu',
+    title: 'Cấp Độ Lớp 6 — Số Học, Đẳng Tích, Không Gian 3D ⇄ 2D & Thuật Toán Cân Tam Phân (11 Dạng • 44 Đề)',
+    sub: 'Đa nguồn AMC 8, IKMC Kangaroo, SASMO, APMOPS Singapore, Bebras Quốc tế, Australian AMC & Toán Tuổi Thơ',
     color: '#10b981'
   },
   7: {
     grade: 7,
-    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bù Trừ, Bất Biến & Biến Đổi Không Gian 3D ⇄ Hình Phẳng 2D (10 Dạng • 40 Đề)',
-    sub: 'Trải phẳng 3D, Bóc lớp khối sơn (0D/1D/2D/3D), Nghiêng bể nước & Thiết diện chóp góc vuông, cập nhật AMC 8, MATHCOUNTS, Kangaroo 2024–2026',
+    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bất Biến, Biến Đổi Không Gian 3D ⇄ 2D & Đa Giác Lưới Pick (11 Dạng • 44 Đề)',
+    sub: 'Đa nguồn AMC 8, MATHCOUNTS, CEMC Waterloo Gauss (Canada), UKMT JMC (Anh), BIMC, Kangaroo & Chuyên 6–7',
     color: '#3b82f6'
   },
   8: {
     grade: 8,
-    title: 'Cấp Độ Lớp 8 — Đồng Dư, Nghiệm Nguyên, Mass Points, Cực Trị & Trò Chơi (8 Dạng • 32 Đề)',
-    sub: 'Cập nhật đề 2024–2026 AMC 8/10A/10B, MATHCOUNTS State, Kangaroo Junior & Biến đổi sâu Olympic',
+    title: 'Cấp Độ Lớp 8 — Đồng Dư, SFFT, Cực Trị, Logic SAT, Origami & Lý Thuyết Đồ Thị (11 Dạng • 44 Đề)',
+    sub: 'Đa nguồn AMC 10, MATHCOUNTS, UKMT IMC (Anh), BmMT UC Berkeley, Purple Comet!, Waterloo Cayley & USACO',
     color: '#8b5cf6'
   },
   9: {
     grade: 9,
-    title: 'Cấp Độ Lớp 9 — Đa Thức Viète, Đường Tròn Bất Biến, Đệ Quy & Tổ Hợp Chuyên (8 Dạng • 32 Đề)',
-    sub: 'Tuyển sinh vào 10 Chuyên Toán – Tin Hà Nội & Tỉnh thành 2024–2026, AMC 10/AIME & Cấp độ thử thách cuối dạng',
+    title: 'Cấp Độ Lớp 9 — Viète, Đường Tròn, Số Học S(n), Đa Thức Phụ & Quy Hoạch Động Chuyên (11 Dạng • 44 Đề)',
+    sub: 'Tuyển sinh Chuyên KHTN, Chuyên Sư Phạm, PTNK ĐHQG TP.HCM, Chuyên Hà Nội 2024–2026, AMC 10/12, AIME & Waterloo CCC',
     color: '#f59e0b'
   }
 };

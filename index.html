@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán – Tin Olympiad Studio | 4 Cấp Độ • 36 Dạng • 144 Đề &amp; Mô Hình Đồ Họa 3D ⇄ 2D Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <title>Toán – Tin Olympiad Studio | 4 Cấp Độ • 44 Dạng • 176 Đề Đa Nguồn Quốc Tế &amp; Mô Hình Tương Tác</title>
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
 
@@ -18,25 +18,25 @@
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <h1 class="brand-title">Toán – Tin Olympiad Studio</h1>
-          <span class="hero-pill">Lớp 6 → Lớp 9 • 144 Đề</span>
+          <span class="hero-pill">Lớp 6 → Lớp 9 • 176 Đề</span>
         </div>
-        <p class="brand-sub">36 Chuyên Đề Cốt Lõi • Không Gian 3D ⇄ Hình Phẳng 2D • 144 Mô Hình Đồ Họa Tương Tác Từng Bước</p>
+        <p class="brand-sub">44 Chuyên Đề Đa Nguồn (AMC • MATHCOUNTS • UKMT • Waterloo • APMOPS • Bebras • Chuyên VN) • 176 Mô Hình Tương Tác</p>
       </div>
     </div>
 
     <div class="topbar-controls">
       <!-- Chọn Khối Lớp -->
       <div class="filter-group" role="tablist" aria-label="Chọn cấp độ khối lớp">
-        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (40 đề)</button>
-        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (40 đề)</button>
-        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (32 đề)</button>
-        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (32 đề)</button>
-        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (144)</button>
+        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (44 đề)</button>
+        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (44 đề)</button>
+        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (44 đề)</button>
+        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (44 đề)</button>
+        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (176)</button>
       </div>
 
       <button class="btn btn-recent" onclick="toggleRecentContests()">🏆 Giải Trẻ 2024–2026</button>
-      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 144 Đề</button>
-      <span id="progress-pill" class="progress-pill">Đã giải: 0 / 144 đề</span>
+      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 176 Đề</button>
+      <span id="progress-pill" class="progress-pill">Đã giải: 0 / 176 đề</span>
     </div>
   </header>
 
@@ -75,8 +75,8 @@
     <section id="recent-panel" class="card hidden" style="margin-bottom:18px;border-color:var(--violet);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
         <div>
-          <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--fg);">🏆 Kho Đề Thi Các Giải Toán Trẻ Gần Đây (2024 – 2026) Theo Cấp Độ</h3>
-          <div style="font-size:13.5px;color:var(--muted);">Tuyển chọn 54 đề thực tế từ 2024–2026 AMC 8, AMC 10A/10B, MATHCOUNTS, IKMC Kangaroo, SASMO, Bebras, MOEMS &amp; Tuyển sinh Chuyên Toán – Tin Việt Nam</div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--fg);">🏆 Kho Đề Thi Đa Nguồn Quốc Tế &amp; Chuyên Toán – Tin Gần Đây (2024 – 2026)</h3>
+          <div style="font-size:13.5px;color:var(--muted);">Tuyển chọn 78 đề từ AMC 8/10, MATHCOUNTS, Waterloo CEMC (Canada), UKMT (Anh), BmMT Berkeley, Purple Comet!, APMOPS (Singapore), AMC (Úc), Kangaroo, SASMO, Bebras, USACO &amp; Chuyên KHTN / Sư Phạm / PTNK / Hà Nội</div>
         </div>
         <button class="btn" onclick="toggleRecentContests()">✕ Đóng kho đề mới</button>
       </div>
@@ -84,10 +84,10 @@
       <div id="recent-body" style="overflow-x:auto;"></div>
     </section>
 
-    <!-- Toggleable Full Catalog of 144 Problems & Answers -->
+    <!-- Toggleable Full Catalog of 176 Problems & Answers -->
     <section id="catalog-panel" class="card hidden" style="margin-bottom:18px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
-        <h3 style="margin:0;font-size:18px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 36 Dạng Toán &amp; 144 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết &amp; mô hình)</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 44 Dạng Toán &amp; 176 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết &amp; mô hình)</h3>
         <button class="btn" onclick="toggleCatalog()">✕ Đóng mục lục</button>
       </div>
       <div id="catalog-body" style="overflow-x:auto;"></div>
@@ -235,23 +235,25 @@
     </section>
   </main>
 
-  <script src="data_g6.js?v=11"></script>
-  <script src="data_g7.js?v=11"></script>
-  <script src="data_g8.js?v=11"></script>
-  <script src="data_g9.js?v=11"></script>
-  <script src="data_enrichment_g6_g7.js?v=11"></script>
-  <script src="data_enrichment_g8_g9.js?v=11"></script>
-  <script src="data_new_archetypes_2024_2026.js?v=11"></script>
-  <script src="data_exam3_recent_2024_2026.js?v=11"></script>
-  <script src="data_exam4_challenges.js?v=11"></script>
-  <script src="data_pedagogy_upgrade.js?v=11"></script>
-  <script src="data_spatial_3d_2d_g6_g7.js?v=11"></script>
-  <script src="problems_data.js?v=11"></script>
-  <script src="visualizers.js?v=11"></script>
-  <script src="visualizers_extra.js?v=11"></script>
-  <script src="visualizers_recent.js?v=11"></script>
-  <script src="visualizers_variants.js?v=11"></script>
-  <script src="visualizers_spatial_3d_2d.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="data_g6.js?v=12"></script>
+  <script src="data_g7.js?v=12"></script>
+  <script src="data_g8.js?v=12"></script>
+  <script src="data_g9.js?v=12"></script>
+  <script src="data_enrichment_g6_g7.js?v=12"></script>
+  <script src="data_enrichment_g8_g9.js?v=12"></script>
+  <script src="data_new_archetypes_2024_2026.js?v=12"></script>
+  <script src="data_exam3_recent_2024_2026.js?v=12"></script>
+  <script src="data_exam4_challenges.js?v=12"></script>
+  <script src="data_pedagogy_upgrade.js?v=12"></script>
+  <script src="data_spatial_3d_2d_g6_g7.js?v=12"></script>
+  <script src="data_diverse_competitions_2024_2026.js?v=12"></script>
+  <script src="problems_data.js?v=12"></script>
+  <script src="visualizers.js?v=12"></script>
+  <script src="visualizers_extra.js?v=12"></script>
+  <script src="visualizers_recent.js?v=12"></script>
+  <script src="visualizers_variants.js?v=12"></script>
+  <script src="visualizers_spatial_3d_2d.js?v=12"></script>
+  <script src="visualizers_diverse_competitions.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
