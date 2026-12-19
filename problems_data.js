@@ -8,14 +8,14 @@
 window.LEVEL_METADATA = {
   6: {
     grade: 6,
-    title: 'Cấp Độ Lớp 6 — Tư Duy Số Học, Quy Luật, Đẳng Tích & Tổ Hợp Xếp Chồng (8 Dạng • 32 Đề)',
-    sub: 'Mỗi dạng có Bài Mẫu 3 cách giải + 3 cấp bài tương tự, đề giải trẻ 2024–2026 & thử thách biến đổi sâu',
+    title: 'Cấp Độ Lớp 6 — Số Học, Đẳng Tích, Tổ Hợp & Hạ Chiều Hình Không Gian 3D ⇄ 2D (10 Dạng • 40 Đề)',
+    sub: 'Đầy đủ Bài Mẫu 3 cách giải, Hình chiếu 3 hướng, Gấp hình khai triển & Xúc xắc lăn 3D ⇄ 2D, đề giải trẻ 2024–2026 & thử thách sâu',
     color: '#10b981'
   },
   7: {
     grade: 7,
-    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bù Trừ Tự Đồng Dạng, Không Gian 3D & Bất Biến (8 Dạng • 32 Đề)',
-    sub: 'Cập nhật đề 2024–2026 AMC 8 Câu 15–25, MATHCOUNTS, Kangaroo, SASMO & Thử thách nâng cao cuối dạng',
+    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bù Trừ, Bất Biến & Biến Đổi Không Gian 3D ⇄ Hình Phẳng 2D (10 Dạng • 40 Đề)',
+    sub: 'Trải phẳng 3D, Bóc lớp khối sơn (0D/1D/2D/3D), Nghiêng bể nước & Thiết diện chóp góc vuông, cập nhật AMC 8, MATHCOUNTS, Kangaroo 2024–2026',
     color: '#3b82f6'
   },
   8: {

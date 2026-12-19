@@ -248,6 +248,34 @@
       '🔎 <b>Bước 2/4:</b> Đặt <code>k = 6</code> ô trên đường chéo chính — tổng chu vi ban đầu (viền xanh lá) đạt đúng <b>P₀ = 4 × 6 = 24</b>!',
       '📐 <b>Bước 3/4:</b> Lan truyền qua 2 nhịp sóng — số ô đỏ tăng vọt nhưng đồng hồ <b>Chu vi P = 24</b> giữ nguyên bất biến!',
       '🎯 <b>Đáp án cuối (Bước 4/4):</b> Phủ đỏ kín cả <code>36/36</code> ô với <code>P = 24</code> ⇒ Giá trị nhỏ nhất cần tìm là <b>k<sub>min</sub> = 6</b>!'
+    ],
+    g6_proj3d: [
+      '🖼️ <b>Hình 3D ban đầu (Bước 0/4):</b> Tháp bậc thang 14 khối lập phương (<code>9 + 4 + 1</code>). Kéo thanh xoay 3D để quan sát từ mọi hướng.',
+      '👣 <b>Bước 1/4 (Chiếu Bằng — Xanh lá):</b> Chiếu thẳng từ trên xuống được hình vuông 2D <code>3 × 3 = 9 cm²</code> (bằng luôn mặt đáy!).',
+      '🔎 <b>Bước 2/4 (Chiếu Đứng — Xanh dương):</b> Chiếu thẳng từ phía trước được bậc thang 2D <code>3 + 2 + 1 = 6 cm²</code> (bằng mặt sau!).',
+      '📐 <b>Bước 3/4 (Chiếu Cạnh — Vàng cam):</b> Chiếu từ bên phải cũng được bậc thang 2D <code>3 + 2 + 1 = 6 cm²</code> (bằng mặt trái!).',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Khối không có hốc lõm nên <b>S_toàn_phần = 2 × (9 + 6 + 6) = 42 cm²</b>!'
+    ],
+    g6_cubenet: [
+      '🖼️ <b>Hình 2D ban đầu (Bước 0/4):</b> Lưới phẳng 6 ô bậc thang chữ Z đánh số <code>1..6</code>. Kéo thanh trượt để gấp mượt lên không gian 3D!',
+      '👣 <b>Bước 1/4 (Cách 1 ô thẳng hàng):</b> Hàng giữa có <code>[3] — [4] — [5]</code> ⇒ Gập lên thấy ngay <b>3 đối diện 5</b> (<code>c = 5</code>)!',
+      '🔎 <b>Bước 2/4 (Xoay góc chữ L 90°):</b> Xoay ô <code>[1]</code> quanh góc chung xuống cạnh <code>[3]</code> thành <code>[1\']–[3]–[4]</code> ⇒ <b>1 đối diện 4</b> (<code>a = 4</code>)!',
+      '📐 <b>Bước 3/4 (Khép kín 100% lập phương 3D):</b> Cặp duy nhất còn lại đóng kín mặt Trước &amp; Sau là <b>2 đối diện 6</b> (<code>b = 6</code>)!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Ba mặt đối diện của <code>(1, 2, 3)</code> là <code>(4, 6, 5)</code> ⇒ Số cần tìm là <b>465</b>!'
+    ],
+    g7_paintcube: [
+      '🖼️ <b>Hình 3D ban đầu (Bước 0/4):</b> Khối hộp <code>6 × 5 × 4 = 120</code> khối sơn đỏ kín 6 mặt (Vàng: 3 mặt, Xanh dương: 2 mặt, Xanh lá: 1 mặt).',
+      '👣 <b>Bước 1/4 (Tách lớp 3D):</b> Bung khối hộp 3D để thấy nhóm 1 mặt sơn chính là <b>6 tấm hình chữ nhật phẳng 2D</b> nằm giữa 6 mặt!',
+      '🔎 <b>Bước 2/4 (Hạ chiều bóc viền 2D):</b> Mỗi mặt <code>A × B</code> bóc viền 1 ô còn lõi phẳng <code>(A−2)(B−2)</code>: <code>4×3 = 12</code>, <code>4×2 = 8</code>, <code>3×2 = 6</code>!',
+      '📐 <b>Bước 3/4 (Kiểm chứng lõi trong 0 mặt):</b> Khối lõi không dính sơn bên trong cùng có kích thước <code>4 × 3 × 2 = 24</code> khối.',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Số khối sơn đúng 1 mặt = <b>2 × (12 + 8 + 6) = 52 khối</b> (<code>8 + 36 + 52 + 24 = 120</code>)!'
+    ],
+    g7_water3d: [
+      '🖼️ <b>Hình 3D ban đầu (Bước 0/4):</b> Bể kính <code>12 × 5 × 10 dm</code> đặt nằm ngang chứa nước cao đều <code>7 dm</code> (diện tích mặt bên <code>12 × 7 = 84 dm²</code>).',
+      '👣 <b>Bước 1/4 (Hạ chiều 3D → 2D):</b> Nghiêng bể quanh cạnh đáy <code>5 dm</code> — chiều rộng 5 dm không đổi nên mặt cắt nước biến thành <b>Hình thang vuông 2D</b>!',
+      '🔎 <b>Bước 2/4 (Tâm xoay bất biến M):</b> Mặt nước xoay quanh đúng trung điểm cố định <code>M(6, 7)</code>: bên phải dâng bao nhiêu thì bên trái hạ bấy nhiêu!',
+      '📐 <b>Bước 3/4 (Chạm mép nắp 10 dm):</b> Vách phải đạt <code>10 dm</code> (tăng <code>+3 dm</code>) ⇒ Vách trái hạ <code>−3 dm</code> xuống <code>7 − 3 = 4 dm</code>!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Đường trung bình hình thang <code>(x + 10)/2 = 7</code> ⇒ Cột nước vách trái cao <b>x = 4 dm</b>!'
     ]
   };
 
@@ -490,7 +518,7 @@
           <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — ${problems.length} Dạng Toán • ${grandTotal} Đề Chi Tiết</div>
           <div style="font-size:12.5px;color:var(--muted);">Mỗi dạng bài gồm 4 mức lũy tiến (Đề 1 Mẫu 3 cách giải • Đề 2 Biến đổi tương tự • Đề 3 Giải Trẻ 2024–2026 • Đề 4 Thử thách khó hơn) kèm mô hình tương tác riêng từng đề.</div>
         </div>
-        <span class="badge badge-topic">${grandTotal} Đề Toán • 128 Mô Hình Tương Tác</span>
+        <span class="badge badge-topic">${grandTotal} Đề Toán • ${grandTotal} Mô Hình Tương Tác</span>
       `;
     } else {
       const g = parseInt(gradeFilter, 10);
