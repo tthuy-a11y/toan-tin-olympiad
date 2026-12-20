@@ -1096,7 +1096,7 @@
         <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#38bdf8" stroke-width="2.6"/>
         <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#38bdf8" stroke-width="2.6"/>
         ${st >= 1 ? `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="${st>=3?'none':'6 3'}"/>` : ''}
-        <circle cx="${A[0]}" cy="${A[1]}" r="5" fill="#fde047"/><text x="${A[0]-18}" y="${A[1]+4}" font-size="12" font-weight="900" fill="#fde047">A(0,1)</text>
+        <circle cx="${A[0]}" cy="${A[1]}" r="5" fill="#fde047"/><text x="${A[0]-9}" y="${A[1]+4}" text-anchor="end" font-size="12" font-weight="900" fill="#fde047">A(0,1)</text>
         <circle cx="${B[0]}" cy="${B[1]}" r="5" fill="#38bdf8"/><text x="${B[0]}" y="${B[1]+20}" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">B(2,0)</text>
         <circle cx="${C[0]}" cy="${C[1]}" r="5" fill="#10b981"/><text x="${C[0]+6}" y="${C[1]-6}" font-size="12" font-weight="900" fill="#34d399">C(3,2)</text>
         <rect x="310" y="58" width="192" height="164" rx="11" fill="var(--card)" stroke="var(--border)"/>

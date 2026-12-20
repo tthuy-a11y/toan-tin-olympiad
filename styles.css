@@ -1569,8 +1569,8 @@ body {
 
 @keyframes stepRevealFade {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    opacity: 0.96;
+    transform: translateY(2px);
   }
   to {
     opacity: 1;
@@ -1884,7 +1884,6 @@ body {
   padding: 5px 10px;
   border-radius: 7px;
   cursor: pointer;
-  transition: all 0.14s ease;
 }
 
 .mini-gpill:hover {
@@ -2124,6 +2123,246 @@ body {
   font-weight: 750;
   font-family: inherit;
   cursor: pointer;
+}
+
+/* ==========================================================================
+   V17 — MONOCHROME GEOMETRIC ICONS, BOXLESS HIERARCHY, CALM CHIPS & LIGHT SVG
+   ========================================================================== */
+.ui-ico {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.window-strip-tabs {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.header-exam-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.hexam-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.3px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.hexam-tab:hover {
+  color: var(--fg);
+  background: rgba(148, 163, 184, 0.10);
+}
+
+.hexam-tab.active {
+  background: var(--card);
+  color: var(--blue);
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.btn-strip-action {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 11.8px;
+  font-weight: 750;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-strip-action:hover {
+  color: var(--fg);
+  border-color: var(--primary);
+}
+
+.prob-collapsed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 0;
+  font-size: 13.3px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.prob-collapsed-cta {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.meta-breadcrumb-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.meta-code-tag {
+  color: var(--blue);
+  font-weight: 850;
+}
+
+.meta-sep {
+  opacity: 0.45;
+}
+
+.meta-stars {
+  color: var(--amber);
+  letter-spacing: 0.5px;
+}
+
+.practice-bar-clean {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.practice-bar-clean .ans-input {
+  flex: 1 1 215px;
+  min-width: 195px;
+  padding: 9px 13px;
+}
+
+.sol-section-tab {
+  white-space: nowrap;
+  min-width: 96px;
+  padding: 8px 9px;
+  font-size: 12.6px;
+}
+
+/* Eliminate duplicate static readout-box below SVGs that have no interactive controls */
+#view-studio .viz-controls:not(:has(button, input, select)) {
+  display: none !important;
+}
+
+/* Calm, editorial action links for Library & Contest Atlas cards (replacing neon-green walls) */
+.btn-calm-link {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 12.3px;
+  font-weight: 750;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.btn-calm-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.btn-calm-arrow {
+  color: var(--primary);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* Calm, high-readability 256-Problem Master Catalog Typography */
+.cat-exam-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--fg);
+  font-weight: 750;
+  font-size: 12.5px;
+  line-height: 1.42;
+  font-family: inherit;
+  transition: color 0.12s ease;
+}
+
+.cat-exam-btn:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.cat-tier-tag {
+  display: inline-block;
+  font-size: 10.6px;
+  font-weight: 850;
+  padding: 1px 6px;
+  border-radius: 5px;
+  margin-right: 4px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.cat-ans-line {
+  font-size: 11.8px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.38;
+}
+
+.cat-ans-line b {
+  color: var(--primary);
+}
+
+/* High-Contrast SVG Text Overrides for Light Theme (WCAG AA/AAA) */
+html.light .viz-svg text[fill="#fde047"],
+html.light .viz-svg text[fill="#fbbf24"],
+html.light .viz-svg text[fill="#f59e0b"] {
+  fill: #b45309 !important;
+}
+
+html.light .viz-svg text[fill="#38bdf8"],
+html.light .viz-svg text[fill="#60a5fa"] {
+  fill: #0369a1 !important;
+}
+
+html.light .viz-svg text[fill="#34d399"],
+html.light .viz-svg text[fill="#10b981"],
+html.light .viz-svg text[fill="#2dd4bf"] {
+  fill: #047857 !important;
+}
+
+html.light .viz-svg text[fill="#fb7185"],
+html.light .viz-svg text[fill="#fda4af"],
+html.light .viz-svg text[fill="#ffe4e6"] {
+  fill: #be123c !important;
+}
+
+html.light .viz-svg text[fill="#c084fc"],
+html.light .viz-svg text[fill="#a78bfa"] {
+  fill: #6d28d9 !important;
 }
 
 .hidden { display: none !important; }

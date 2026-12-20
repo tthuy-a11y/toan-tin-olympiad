@@ -14,6 +14,9 @@
   let activeAppView = 'studio'; // 'studio' | 'curriculum' | 'vault' | 'library'
   let vaultSubTab = 'recent';   // 'recent' | 'catalog'
   let activeSolPane = 'idea';   // 'idea' | 'proof' | 'trap' | 'variants'
+  let problemCollapsed = false;
+  let catalogGradeFilter = 'all';
+  let catalogSearchQuery = '';
   let walkthroughTimer = null;
   let hintOpen = false;
   let hintUnlocked = 1;       // 1..3 progressive Socratic hint tiers
@@ -603,6 +606,39 @@
     }
   };
 
+  function syncProblemCollapseUI() {
+    const bodyEl = document.getElementById('problem-body-collapsible');
+    const barEl = document.getElementById('prob-collapsed-bar');
+    const btnCol = document.getElementById('btn-collapse-prob');
+    const btnFoc = document.getElementById('btn-focus-sol');
+    const prob = problems.find(p => p.id === currentId);
+    if (bodyEl) bodyEl.classList.toggle('hidden', problemCollapsed);
+    if (barEl) {
+      barEl.classList.toggle('hidden', !problemCollapsed);
+      const sumEl = document.getElementById('prob-collapsed-summary');
+      if (sumEl && prob) {
+        sumEl.textContent = `${prob.code} · Đề ${subExam}/4: ${prob.shortTitle} (đang thu gọn đề bài)`;
+      }
+    }
+    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề bài' : '▴ Thu gọn đề';
+    if (btnFoc) btnFoc.textContent = problemCollapsed ? '⤡ Hiện lại đề bài' : '⤢ Tập trung lời giải';
+  }
+
+  window.toggleProblemCollapse = function (force) {
+    problemCollapsed = typeof force === 'boolean' ? force : !problemCollapsed;
+    syncProblemCollapseUI();
+  };
+
+  window.toggleFocusSolution = function () {
+    if (currentStage === 0) {
+      applyStage(4, 'proof');
+      problemCollapsed = true;
+    } else {
+      problemCollapsed = !problemCollapsed;
+    }
+    syncProblemCollapseUI();
+  };
+
   window.openProblemInStudio = function (id, examNum) {
     selectProblem(id, examNum || 1);
     window.switchAppView('studio');
@@ -918,6 +954,7 @@
     hintUnlocked = 1;
     activeSolIdx = 0;
     activeSolPane = 'idea';
+    problemCollapsed = false;
     currentStage = 0; // Always start cleanly at Stage 0: Initial Problem Setup Figure without spoilers!
 
     if (gradeFilter !== 'all' && String(prob.grade) !== gradeFilter) {
@@ -952,6 +989,7 @@
     hintUnlocked = 1;
     activeSolIdx = 0;
     activeSolPane = 'idea';
+    problemCollapsed = false;
     currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
     if (prob) {
@@ -1232,13 +1270,13 @@
     const d3Done = solvedSet.has(`${prob.id}-3`) ? ' ✓' : '';
     const d4Done = solvedSet.has(`${prob.id}-4`) ? ' ✓' : '';
 
-    e1Btn.textContent = `📘 Đề 1: Bài mẫu${d1Done}`;
-    e1Btn.className = `exam-pill ${subExam === 1 ? 'active-e1' : ''}`;
+    e1Btn.textContent = `Đề 1: Bài mẫu${d1Done}`;
+    e1Btn.className = `hexam-tab ${subExam === 1 ? 'active' : ''}`;
 
     if (prob.exam2) {
       e2Btn.classList.remove('hidden');
-      e2Btn.textContent = `🔥 Đề 2: Tương tự${d2Done}`;
-      e2Btn.className = `exam-pill ${subExam === 2 ? 'active-e2' : ''}`;
+      e2Btn.textContent = `Đề 2: Tương tự${d2Done}`;
+      e2Btn.className = `hexam-tab ${subExam === 2 ? 'active' : ''}`;
     } else {
       e2Btn.classList.add('hidden');
     }
@@ -1246,8 +1284,8 @@
     if (e3Btn) {
       if (prob.exam3) {
         e3Btn.classList.remove('hidden');
-        e3Btn.textContent = `🏆 Đề 3: Đề thi mới${d3Done}`;
-        e3Btn.className = `exam-pill ${subExam === 3 ? 'active-e3' : ''}`;
+        e3Btn.textContent = `Đề 3: Đề mới${d3Done}`;
+        e3Btn.className = `hexam-tab ${subExam === 3 ? 'active' : ''}`;
       } else {
         e3Btn.classList.add('hidden');
       }
@@ -1256,12 +1294,14 @@
     if (e4Btn) {
       if (prob.exam4) {
         e4Btn.classList.remove('hidden');
-        e4Btn.textContent = `🔴 Đề 4: Thử thách${d4Done}`;
-        e4Btn.className = `exam-pill ${subExam === 4 ? 'active-e4' : ''}`;
+        e4Btn.textContent = `Đề 4: Thử thách${d4Done}`;
+        e4Btn.className = `hexam-tab ${subExam === 4 ? 'active' : ''}`;
       } else {
         e4Btn.classList.add('hidden');
       }
     }
+
+    syncProblemCollapseUI();
 
     const subObj = getSubExamObj(prob);
     const activeExamLabel = subObj ? subObj.exam : prob.exam;
@@ -1269,9 +1309,13 @@
     const diffStars = Math.min(5, prob.stars + starBoost);
 
     document.getElementById('p-badges').innerHTML = `
-      <span class="badge badge-grade">${prob.code} • Đề ${subExam}/4</span>
-      <span class="badge badge-topic">${prob.domainIcon || '📘'} ${prob.domainShort || prob.topic} (${tradFlagsOf(prob)})</span>
-      <span class="badge badge-exam">🏆 ${activeExamLabel} • ${starsStr(diffStars)}</span>
+      <span class="meta-code-tag">${prob.code} · Đề ${subExam}/4</span>
+      <span class="meta-sep">•</span>
+      <span>${prob.domainShort || prob.topic} (${tradFlagsOf(prob)})</span>
+      <span class="meta-sep">•</span>
+      <span>${activeExamLabel}</span>
+      <span class="meta-sep">•</span>
+      <span class="meta-stars">${starsStr(diffStars)}</span>
     `;
 
     let cleanTitle = '';
@@ -1285,7 +1329,8 @@
 
     const inp = document.getElementById('ans-input');
     inp.value = '';
-    inp.placeholder = (subObj ? subObj.answerPlaceholder : prob.answerPlaceholder) || 'Nhập thử đáp số...';
+    const rawPh = (subObj ? subObj.answerPlaceholder : prob.answerPlaceholder) || 'Nhập đáp số của bạn...';
+    inp.placeholder = rawPh.length > 34 ? 'Nhập đáp số rồi bấm Chấm bài...' : rawPh;
 
     const fb = document.getElementById('ans-feedback');
     fb.className = 'feedback-msg hidden';
@@ -1301,7 +1346,7 @@
       if (vMeta && vMeta.title) vizHeadingText = vMeta.title;
     }
     document.getElementById('viz-heading').textContent = vizHeadingText;
-    document.getElementById('viz-code-badge').textContent = `${prob.code} • Đề ${subExam}/4 • Mô hình tương tác từng bước`;
+    document.getElementById('viz-code-badge').textContent = `· ${prob.code} · Đề ${subExam}/4`;
 
     const thinkEl = document.getElementById('thinking-box');
     const trapEl = document.getElementById('trap-box');
@@ -1387,15 +1432,15 @@
     const subObj = getSubExamObj(prob);
     const togBtn = document.getElementById('btn-toggle-sol');
     if (togBtn) {
-      togBtn.textContent = currentStage < 4 ? '📖 Xem lời giải' : '↺ Ẩn lời giải';
+      togBtn.textContent = currentStage < 4 ? 'Lời giải' : 'Ẩn lời giải';
     }
 
     const stageLabels = [
-      'Đang ẩn để tự suy nghĩ',
-      'Đang mở Bước 1/4 • Ý tưởng',
-      'Đang mở Bước 2/4 • Lời giải cốt lõi',
-      'Đang mở Bước 3/4 • Đa cách giải & Bẫy',
-      'Đã mở đủ 4/4 bước & Đáp số'
+      '· Đang ẩn',
+      '· Bước 1/4: Ý tưởng',
+      '· Bước 2/4: Lời giải',
+      '· Bước 3/4: Đa cách & Bẫy',
+      '· Bước 4/4: Hoàn chỉnh'
     ];
     const indEl = document.getElementById('sol-stage-indicator');
     if (indEl) indEl.textContent = stageLabels[currentStage] || '';
@@ -1442,14 +1487,13 @@
     const tabsEl = document.getElementById('sol-tabs');
 
     if (firstWayOnly) {
-      if (heading) heading.textContent = '✍️ Lời giải cốt lõi (Cách 1)';
-      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / ${prob.solutions.length} cách</span>`;
+      if (heading) heading.textContent = 'Lời giải cốt lõi';
+      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / ${prob.solutions.length}</span>`;
       const s0 = prob.solutions[0];
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card step-reveal-anim">
           <h4 class="sol-card-title">
-            <span>✍️ ${s0.tab}:</span>
-            <span>${s0.title}</span>
+            <span>${s0.tab} — ${s0.title}</span>
           </h4>
           <div>${s0.bodyHtml}</div>
         </div>
@@ -1457,19 +1501,22 @@
       return;
     }
 
-    if (heading) heading.textContent = '✍️ Chọn phương pháp giải để đọc tập trung';
+    if (heading) heading.textContent = 'Phương pháp giải:';
     const safeIdx = (typeof activeSolIdx === 'number' && prob.solutions[activeSolIdx])
       ? activeSolIdx
       : (activeSolIdx === 'all' ? 'all' : 0);
 
-    let tHtml = prob.solutions.map((s, idx) => `
-      <button class="sol-tab ${safeIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})">
-        ${s.tab}
-      </button>
-    `).join('');
+    let tHtml = prob.solutions.map((s, idx) => {
+      const hasStar = /★/.test(s.tab) ? ' ★' : '';
+      return `
+        <button class="sol-tab ${safeIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})" title="${String(s.tab || '').replace(/"/g, '&quot;')}">
+          Cách ${idx + 1}${hasStar}
+        </button>
+      `;
+    }).join('');
     tHtml += `
       <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">
-        📖 Xem gộp (${prob.solutions.length})
+        Xem gộp (${prob.solutions.length})
       </button>
     `;
     tabsEl.innerHTML = tHtml;
@@ -1481,8 +1528,7 @@
     document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
       <div class="sol-card">
         <h4 class="sol-card-title">
-          <span>✍️ ${s.tab}:</span>
-          <span>${s.title}</span>
+          <span>${s.tab} — ${s.title}</span>
         </h4>
         <div>${s.bodyHtml}</div>
       </div>
@@ -1497,11 +1543,11 @@
       : (subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`);
 
     if (!subObj.secondWayHtml) {
-      if (heading) heading.textContent = `✍️ Lời giải chi tiết — ${dLabel}`;
+      if (heading) heading.textContent = `Lời giải chi tiết — ${dLabel}`;
       tabsEl.innerHTML = '';
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card step-reveal-anim">
-          <h4 class="sol-card-title">✦ Trình bày từng bước — ${subObj.exam}</h4>
+          <h4 class="sol-card-title">Trình bày từng bước — ${subObj.exam}</h4>
           <div>${subObj.solutionHtml}</div>
         </div>
       `;
@@ -1510,11 +1556,13 @@
 
     const vWays = [
       {
+        shortTab: 'Cách 1 ★',
         tab: 'Cách 1: Lời giải chuẩn ★',
         title: `Trình bày chuẩn từng bước — ${subObj.exam}`,
         bodyHtml: subObj.solutionHtml
       },
       {
+        shortTab: 'Cách 2',
         tab: 'Cách 2: Góc nhìn thứ 2',
         title: 'Phương pháp giải độc lập & kiểm chứng chéo',
         bodyHtml: subObj.secondWayHtml
@@ -1522,28 +1570,28 @@
     ];
 
     if (firstWayOnly) {
-      if (heading) heading.textContent = `✍️ Lời giải cốt lõi — ${dLabel}`;
-      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / 2 cách</span>`;
+      if (heading) heading.textContent = 'Lời giải cốt lõi:';
+      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / 2</span>`;
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card step-reveal-anim">
-          <h4 class="sol-card-title"><span>✍️ ${vWays[0].tab}:</span> <span>${vWays[0].title}</span></h4>
+          <h4 class="sol-card-title"><span>${vWays[0].tab} — ${vWays[0].title}</span></h4>
           <div>${vWays[0].bodyHtml}</div>
         </div>
       `;
       return;
     }
 
-    if (heading) heading.textContent = `✍️ Chọn góc tiếp cận — ${dLabel}`;
+    if (heading) heading.textContent = 'Phương pháp giải:';
     const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : (activeSolIdx === 'all' ? 'all' : 0);
     tabsEl.innerHTML = `
-      <button class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].tab}</button>
-      <button class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].tab}</button>
-      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">📖 Xem gộp (2)</button>
+      <button class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].shortTab}</button>
+      <button class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].shortTab}</button>
+      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">Xem gộp (2)</button>
     `;
     const list = safeIdx === 'all' ? vWays : [vWays[safeIdx]];
     document.getElementById('sol-body').innerHTML = list.map(s => `
       <div class="sol-card">
-        <h4 class="sol-card-title"><span>✍️ ${s.tab}:</span> <span>${s.title}</span></h4>
+        <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
         <div>${s.bodyHtml}</div>
       </div>
     `).join('');
@@ -1572,8 +1620,8 @@
     if (hBtn) {
       const total = hints ? hints.length : 1;
       hBtn.textContent = hintOpen
-        ? `✕ Ẩn gợi ý (${Math.min(hintUnlocked, total)}/${total})`
-        : `💡 Gợi ý (${total})`;
+        ? `Ẩn gợi ý (${Math.min(hintUnlocked, total)}/${total})`
+        : `Gợi ý (${total})`;
     }
 
     if (!hints) {
@@ -1674,19 +1722,19 @@
     const fEl = document.getElementById('library-filters');
     if (fEl) {
       const tOpts = [
-        { k: 'all', lbl: `📚 Tất cả (${libs.length} bộ kinh điển)` },
-        { k: 'ru_eu', lbl: '🇷🇺 Vòng Tròn Nga & Đông Âu' },
-        { k: 'us', lbl: '🇺🇸🇨🇦 Giáo Trình & Tự Luận Bắc Mỹ' },
-        { k: 'asia', lbl: '🇯🇵🇸🇬 Châu Á – Thái Bình Dương' },
-        { k: 'cs_intl', lbl: '💻 Khoa Học Máy Tính Trẻ' },
-        { k: 'vn', lbl: '🇻🇳 Tủ Sách Chuyên Việt Nam' }
+        { k: 'all', lbl: `Tất cả (${libs.length} bộ sách)` },
+        { k: 'ru_eu', lbl: 'Vòng Tròn Nga & Đông Âu' },
+        { k: 'us', lbl: 'Giáo Trình & Tự Luận Bắc Mỹ' },
+        { k: 'asia', lbl: 'Châu Á – Thái Bình Dương' },
+        { k: 'cs_intl', lbl: 'Khoa Học Máy Tính Trẻ' },
+        { k: 'vn', lbl: 'Tủ Sách Chuyên Việt Nam' }
       ];
       const gOpts = [
         { k: 'all', lbl: 'Mọi khối 6–9' },
-        { k: '6', lbl: 'Lớp 6 (11–12t)' },
-        { k: '7', lbl: 'Lớp 7 (12–13t)' },
-        { k: '8', lbl: 'Lớp 8 (13–14t)' },
-        { k: '9', lbl: 'Lớp 9 (14–15t)' }
+        { k: '6', lbl: 'Lớp 6' },
+        { k: '7', lbl: 'Lớp 7' },
+        { k: '8', lbl: 'Lớp 8' },
+        { k: '9', lbl: 'Lớp 9' }
       ];
       fEl.innerHTML =
         tOpts.map(o => `<button type="button" class="btn stepper-btn ${libTradFilter === o.k ? 'btn-primary' : ''}" onclick="setLibraryFilter('${o.k}', '${libGradeFilter}')">${o.lbl}</button>`).join('') +
@@ -1702,20 +1750,20 @@
           const sampleBtns = (b.sampleIds || []).map(sid => {
             const pr = problems.find(x => x.id === sid);
             if (!pr) return '';
-            return `<button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromLibrary(${pr.id})">🚀 ${pr.code}: ${pr.shortTitle}</button>`;
+            return `<button type="button" class="btn-calm-link" onclick="jumpFromLibrary(${pr.id})"><span><b>${pr.code}:</b> ${pr.shortTitle}</span><span class="btn-calm-arrow">→</span></button>`;
           }).join('');
           return `
             <div class="library-card">
               <div>
-                <div style="font-size:11.5px;font-weight:850;color:var(--primary);margin-bottom:3px;">${b.badge}</div>
-                <div style="font-size:15px;font-weight:900;color:var(--fg);line-height:1.35;">${b.title}</div>
-                <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:2px;">✍️ ${b.authors}</div>
-                <div style="font-size:12.4px;color:var(--fg);margin-top:7px;line-height:1.5;"><b>Trọng tâm:</b> ${b.focus}</div>
-                <div style="font-size:12.2px;color:var(--muted);margin-top:5px;line-height:1.5;"><b>Giá trị sư phạm:</b> ${b.whyGreat}</div>
+                <div style="font-size:11.5px;font-weight:850;color:var(--primary);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.03em;">${b.badge}</div>
+                <div style="font-size:15.5px;font-weight:850;color:var(--fg);line-height:1.35;">${b.title}</div>
+                <div style="font-size:12.2px;font-weight:700;color:var(--blue);margin-top:3px;">Tác giả / Nguồn: ${b.authors}</div>
+                <div style="font-size:12.5px;color:var(--fg);margin-top:8px;line-height:1.52;"><b>Trọng tâm:</b> ${b.focus}</div>
+                <div style="font-size:12.3px;color:var(--muted);margin-top:5px;line-height:1.52;"><b>Giá trị sư phạm:</b> ${b.whyGreat}</div>
               </div>
-              <div>
-                <div style="font-size:11.2px;font-weight:800;color:var(--muted);margin-bottom:5px;">Thực hành ngay các chuyên đề tiêu biểu trong hệ thống:</div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">${sampleBtns}</div>
+              <div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--border);">
+                <div style="font-size:11.3px;font-weight:800;color:var(--muted);margin-bottom:6px;">Chuyên đề thực hành tương ứng:</div>
+                <div style="display:flex;flex-direction:column;gap:5px;">${sampleBtns}</div>
               </div>
             </div>
           `;
@@ -1798,15 +1846,15 @@
     const fEl = document.getElementById('recent-filters');
     if (fEl) {
       const regOpts = [
-        { k: 'all', lbl: `🌐 Tất cả 5 trường phái (${allRecent.length} đề)` },
-        { k: 'us', lbl: '🇺🇸 Bắc Mỹ (AMC/AIME/MATHCOUNTS/Fryer)' },
-        { k: 'ru_eu', lbl: '🇷🇺 Nga & Châu Âu (Math Circles/ToT/JBMO/UKMT)' },
-        { k: 'asia', lbl: '🇯🇵 Châu Á – TBD (JJMO/APMOPS/SMO/AIMO)' },
-        { k: 'cs_intl', lbl: '💻 Tin Học (ACSL/Bebras/ZIO/CCC)' },
-        { k: 'vn', lbl: '🇻🇳 Chuyên Việt Nam (Ams/KHTN/SP/Lam Sơn/PBC)' }
+        { k: 'all', lbl: `Tất cả 5 trường phái (${allRecent.length} đề)` },
+        { k: 'us', lbl: 'Bắc Mỹ (AMC / MATHCOUNTS / Fryer)' },
+        { k: 'ru_eu', lbl: 'Nga & Châu Âu (Math Circles / ToT / UKMT)' },
+        { k: 'asia', lbl: 'Châu Á – TBD (JJMO / APMOPS / SMO)' },
+        { k: 'cs_intl', lbl: 'Tin Học (ACSL / Bebras / ZIO / CCC)' },
+        { k: 'vn', lbl: 'Chuyên Việt Nam (Ams / KHTN / Lam Sơn / PBC)' }
       ];
       const grdOpts = [
-        { k: 'all', lbl: 'Mọi cấp độ' },
+        { k: 'all', lbl: 'Mọi khối' },
         { k: '6', lbl: 'Lớp 6' },
         { k: '7', lbl: 'Lớp 7' },
         { k: '8', lbl: 'Lớp 8' },
@@ -1819,49 +1867,54 @@
     }
 
     const regionTagMap = {
-      us: '🇺🇸 Bắc Mỹ',
-      ru_eu: '🇷🇺 Nga & Âu',
-      asia: '🇯🇵 Châu Á',
-      cs_intl: '💻 Tin học',
-      vn: '🇻🇳 Chuyên VN'
+      us: 'Bắc Mỹ',
+      ru_eu: 'Nga & Âu',
+      asia: 'Châu Á',
+      cs_intl: 'Tin học',
+      vn: 'Chuyên VN'
     };
-    const regionTag = (r) => regionTagMap[r] || '🌏 Quốc tế';
+    const regionTag = (r) => regionTagMap[r] || 'Quốc tế';
     const rows = filtered.map(it => `
       <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:7px 9px;font-weight:700;white-space:nowrap;">Lớp ${it.grade} <span style="color:var(--muted);font-weight:600;">(${it.code.split('•')[1] ? it.code.split('•')[1].trim() : it.code})</span></td>
-        <td style="padding:7px 9px;white-space:nowrap;"><span class="badge badge-exam">${regionTag(it.region)} • ${it.contest}</span></td>
-        <td style="padding:7px 9px;font-weight:700;color:var(--fg);">${it.title}</td>
-        <td style="padding:7px 9px;white-space:nowrap;">
-          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 0)">👣 Giải từng bước</button>
-          <button type="button" class="btn stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 4)">📖 Xem đáp án</button>
+        <td style="padding:8px 9px;font-weight:750;white-space:nowrap;">Lớp ${it.grade} <span style="color:var(--muted);font-weight:600;">(${it.code.split('•')[1] ? it.code.split('•')[1].trim() : it.code})</span></td>
+        <td style="padding:8px 9px;white-space:nowrap;"><span class="cat-tier-tag">${regionTag(it.region)}</span> <span style="font-size:12.2px;color:var(--muted);font-weight:650;">${it.contest}</span></td>
+        <td style="padding:8px 9px;font-weight:700;color:var(--fg);">${String(it.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '')}</td>
+        <td style="padding:8px 9px;white-space:nowrap;">
+          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 0)">Mở bài</button>
+          <button type="button" class="btn stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 4)">Đáp án</button>
         </td>
       </tr>
     `).join('');
 
-    const atlas = (window.US_INTL_CONTEST_GUIDE || []).map(g => `
-      <div style="padding:11px 13px;border-radius:11px;background:var(--card-alt);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+    const atlas = (window.US_INTL_CONTEST_GUIDE || []).map(g => {
+      const sp = problems.find(x => x.id === g.sampleId);
+      const spCode = sp ? `${sp.code}: ${sp.shortTitle}` : `Chuyên đề #${g.sampleId}`;
+      return `
+      <div style="padding:13px 15px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
         <div>
-          <div style="font-size:11.8px;font-weight:800;color:var(--primary);">${g.region} • ${g.ages}</div>
-          <div style="font-size:14px;font-weight:900;color:var(--fg);margin:3px 0;">${g.name}</div>
-          <div style="font-size:12.2px;color:var(--muted);line-height:1.45;"><b>Thể thức:</b> ${g.format}</div>
-          <div style="font-size:12.2px;color:var(--fg);line-height:1.45;margin-top:3px;"><b>Dạng đặc trưng:</b> ${g.signature}</div>
+          <div style="font-size:11.3px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:0.03em;">${g.region} • ${g.ages}</div>
+          <div style="font-size:14.2px;font-weight:850;color:var(--fg);margin:4px 0 6px;line-height:1.35;">${g.name}</div>
+          <div style="font-size:12.2px;color:var(--muted);line-height:1.48;"><b>Thể thức:</b> ${g.format}</div>
+          <div style="font-size:12.2px;color:var(--fg);line-height:1.48;margin-top:4px;"><b>Đặc trưng:</b> ${g.signature}</div>
         </div>
-        <div>
-          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${g.sampleId}, ${g.sampleExam}, 0)">🚀 Mở chuyên đề đặc trưng (#${g.sampleId}) →</button>
-        </div>
+        <button type="button" class="btn-calm-link" onclick="jumpFromRecent(${g.sampleId}, ${g.sampleExam}, 0)">
+          <span><b>Tiêu biểu:</b> ${spCode}</span>
+          <span class="btn-calm-arrow">→</span>
+        </button>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     document.getElementById('recent-body').innerHTML = `
-      ${atlas ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px;">${atlas}</div>` : ''}
-      <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-bottom:6px;">Đang hiển thị: ${filtered.length} đề thi tuyển chọn (Nhấn "👣 Giải từng bước" để mở đề &amp; hình minh họa Bước 0)</div>
+      ${atlas ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:18px;">${atlas}</div>` : ''}
+      <div style="font-size:13px;color:var(--fg);font-weight:800;margin-bottom:8px;padding-top:10px;border-top:1px solid var(--border);">Danh sách ${filtered.length} đề thi thực hành khớp bộ lọc</div>
       <table style="width:100%;border-collapse:collapse;font-size:12.8px;text-align:left;">
         <thead>
           <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
             <th style="padding:7px 9px;">Khối lớp</th>
-            <th style="padding:7px 9px;">Trường phái &amp; Kỳ thi</th>
-            <th style="padding:7px 9px;">Đề bài tuyển chọn</th>
-            <th style="padding:7px 9px;">Thao tác mở</th>
+            <th style="padding:7px 9px;">Khu vực &amp; Kỳ thi</th>
+            <th style="padding:7px 9px;">Tên bài toán</th>
+            <th style="padding:7px 9px;">Thao tác</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -1891,50 +1944,95 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  window.setCatalogGradeFilter = function (g) {
+    catalogGradeFilter = String(g || 'all');
+    renderCatalogTable();
+  };
+
+  window.onCatalogSearch = function (val) {
+    catalogSearchQuery = String(val || '').trim().toLowerCase();
+    renderCatalogTable();
+  };
+
+  function shortCatTitle(t) {
+    return String(t || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+  }
+
   function renderCatalogTable() {
+    const cfEl = document.getElementById('catalog-filters');
+    if (cfEl) {
+      const gOpts = [
+        { k: 'all', lbl: 'Tất cả (256 đề)' },
+        { k: '6', lbl: 'Lớp 6 (64)' },
+        { k: '7', lbl: 'Lớp 7 (64)' },
+        { k: '8', lbl: 'Lớp 8 (64)' },
+        { k: '9', lbl: 'Lớp 9 (64)' }
+      ];
+      cfEl.innerHTML =
+        `<div class="mini-grade-pills">` +
+        gOpts.map(o => `<button type="button" class="mini-gpill ${catalogGradeFilter === o.k ? 'active' : ''}" onclick="setCatalogGradeFilter('${o.k}')">${o.lbl}</button>`).join('') +
+        `</div>` +
+        `<input type="search" class="search-input" style="max-width:240px;padding:6px 12px;" placeholder="Tìm nhanh trong mục lục..." value="${catalogSearchQuery.replace(/"/g, '&quot;')}" oninput="onCatalogSearch(this.value)" />`;
+    }
+
+    const catList = problems.filter(p => {
+      if (catalogGradeFilter !== 'all' && String(p.grade) !== catalogGradeFilter) return false;
+      if (!catalogSearchQuery) return true;
+      const hay = [
+        p.code, p.shortTitle, p.exam, p.finalAnswerHtml,
+        p.exam2 && p.exam2.title, p.exam2 && p.exam2.finalAnswerHtml,
+        p.exam3 && p.exam3.title, p.exam3 && p.exam3.finalAnswerHtml,
+        p.exam4 && p.exam4.title, p.exam4 && p.exam4.finalAnswerHtml
+      ].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(catalogSearchQuery);
+    });
+
     let lastSection = '';
-    const rows = problems.map(p => {
-      const secKey = `Lớp ${p.grade} — ${p.domainIcon || '📘'} ${p.domainLabel || 'Chuyên đề'}`;
+    const rows = catList.map(p => {
+      const secKey = `Lớp ${p.grade} — ${p.domainIcon || '①'} ${p.domainLabel || 'Chuyên đề'}`;
       let headerRow = '';
       if (secKey !== lastSection) {
         lastSection = secKey;
         headerRow = `
-          <tr style="background:var(--card-alt);border-top:2px solid var(--border-bright);border-bottom:1px solid var(--border);">
-            <td colspan="5" style="padding:8px 10px;font-weight:900;font-size:13px;color:var(--primary);">${secKey}</td>
+          <tr style="background:var(--card-alt);border-top:1.5px solid var(--border-bright);border-bottom:1px solid var(--border);">
+            <td colspan="5" style="padding:8px 10px;font-weight:850;font-size:12.8px;color:var(--primary);">${secKey}</td>
           </tr>
         `;
       }
       return headerRow + `
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:7px 8px;font-weight:700;white-space:nowrap;">${p.code}<div style="font-size:11px;margin-top:2px;">${tradFlagsOf(p)}</div></td>
-          <td style="padding:7px 8px;">
-            <button type="button" onclick="jumpFromCatalog(${p.id}, 1)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:12.5px;">
-              📘 Đề 1: ${p.shortTitle} (${p.exam})
+        <tr style="border-bottom:1px solid var(--border);vertical-align:top;">
+          <td style="padding:9px 8px;font-weight:800;white-space:nowrap;color:var(--blue);">
+            ${p.code}
+            <div style="font-size:10.8px;font-weight:650;color:var(--muted);margin-top:2px;">${tradFlagsOf(p)}</div>
+          </td>
+          <td style="padding:9px 8px;">
+            <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 1)">
+              <span class="cat-tier-tag">Đề 1</span>${p.shortTitle}
             </button>
-            <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.finalAnswerHtml}</div>
+            <div class="cat-ans-line">${p.finalAnswerHtml}</div>
           </td>
-          <td style="padding:7px 8px;">
+          <td style="padding:9px 8px;">
             ${p.exam2 ? `
-              <button type="button" onclick="jumpFromCatalog(${p.id}, 2)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--amber);font-weight:700;font-size:12.5px;">
-                🔥 ${p.exam2.title}
+              <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 2)">
+                <span class="cat-tier-tag">Đề 2</span>${shortCatTitle(p.exam2.title)}
               </button>
-              <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam2.finalAnswerHtml}</div>
+              <div class="cat-ans-line">${p.exam2.finalAnswerHtml}</div>
             ` : '—'}
           </td>
-          <td style="padding:7px 8px;">
+          <td style="padding:9px 8px;">
             ${p.exam3 ? `
-              <button type="button" onclick="jumpFromCatalog(${p.id}, 3)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--violet);font-weight:700;font-size:12.5px;">
-                🏆 ${p.exam3.title}
+              <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 3)">
+                <span class="cat-tier-tag">Đề 3</span>${shortCatTitle(p.exam3.title)}
               </button>
-              <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam3.finalAnswerHtml}</div>
+              <div class="cat-ans-line">${p.exam3.finalAnswerHtml}</div>
             ` : '—'}
           </td>
-          <td style="padding:7px 8px;">
+          <td style="padding:9px 8px;">
             ${p.exam4 ? `
-              <button type="button" onclick="jumpFromCatalog(${p.id}, 4)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--rose);font-weight:700;font-size:12.5px;">
-                🔴 ${p.exam4.title}
+              <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 4)">
+                <span class="cat-tier-tag">Đề 4</span>${shortCatTitle(p.exam4.title)}
               </button>
-              <div style="font-size:12px;color:var(--primary);margin-top:2px;">${p.exam4.finalAnswerHtml}</div>
+              <div class="cat-ans-line">${p.exam4.finalAnswerHtml}</div>
             ` : '—'}
           </td>
         </tr>
@@ -1946,11 +2044,11 @@
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
-              <th style="padding:7px 8px;">Mã CĐ</th>
-              <th style="padding:7px 8px;">Đề 1 (Bài Mẫu 3 Cách)</th>
-              <th style="padding:7px 8px;">Đề 2 (Tương Tự &amp; Biến Đổi)</th>
-              <th style="padding:7px 8px;">Đề 3 (Đề Thi Mới)</th>
-              <th style="padding:7px 8px;">Đề 4 (Thử Thách Khó Hơn)</th>
+              <th style="padding:8px;">Mã CĐ</th>
+              <th style="padding:8px;">Đề 1 • Bài Mẫu (3 Cách)</th>
+              <th style="padding:8px;">Đề 2 • Biến Đổi Tương Tự</th>
+              <th style="padding:8px;">Đề 3 • Đề Thi Mới</th>
+              <th style="padding:8px;">Đề 4 • Thử Thách</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>

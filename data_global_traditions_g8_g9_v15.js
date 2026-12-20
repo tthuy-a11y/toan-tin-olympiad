@@ -1639,20 +1639,20 @@
   // 6 Trục Chuyên Môn × 5 Trường Phái Toàn Cầu × Thứ Tự Lộ Trình Sư Phạm 1..16 Mỗi Khối
   // ==========================================================================
   window.DOMAIN_CATALOG_V15 = [
-    { key: 'num',  order: 1, icon: '🔢', short: 'Số học',          label: 'Trục 1: Số Học, Đồng Dư & Hệ Đếm' },
-    { key: 'alg',  order: 2, icon: '📐', short: 'Đại số & Cực trị', label: 'Trục 2: Đại Số, Dãy Số, Tỉ Lệ & Cực Trị' },
-    { key: 'geo',  order: 3, icon: '🔺', short: 'Hình học 2D/3D',  label: 'Trục 3: Hình Học Phẳng, Đường Tròn & Không Gian 3D' },
-    { key: 'comb', order: 4, icon: '🧩', short: 'Tổ hợp & Bất biến', label: 'Trục 4: Tổ Hợp, Bất Biến Nga & Trò Chơi' },
-    { key: 'prob', order: 5, icon: '🎲', short: 'Xác suất & TK',   label: 'Trục 5: Xác Suất, Thống Kê & Kỳ Vọng' },
-    { key: 'cs',   order: 6, icon: '💻', short: 'KHMT & Thuật toán', label: 'Trục 6: Khoa Học Máy Tính & Tư Duy Thuật Toán' }
+    { key: 'num',  order: 1, icon: '①', short: 'Số học',            label: 'Trục 1: Số Học, Đồng Dư & Hệ Đếm' },
+    { key: 'alg',  order: 2, icon: '②', short: 'Đại số & Cực trị',  label: 'Trục 2: Đại Số, Dãy Số, Tỉ Lệ & Cực Trị' },
+    { key: 'geo',  order: 3, icon: '③', short: 'Hình học 2D/3D',    label: 'Trục 3: Hình Học Phẳng, Đường Tròn & Không Gian 3D' },
+    { key: 'comb', order: 4, icon: '④', short: 'Tổ hợp & Bất biến', label: 'Trục 4: Tổ Hợp, Bất Biến Nga & Trò Chơi' },
+    { key: 'prob', order: 5, icon: '⑤', short: 'Xác suất & TK',     label: 'Trục 5: Xác Suất, Thống Kê & Kỳ Vọng' },
+    { key: 'cs',   order: 6, icon: '⑥', short: 'KHMT & Thuật toán', label: 'Trục 6: Khoa Học Máy Tính & Tư Duy Thuật Toán' }
   ];
 
   window.TRADITION_CATALOG_V15 = [
-    { key: 'us',      flag: '🇺🇸', short: 'Bắc Mỹ (AMC/MATHCOUNTS/Fryer)', label: 'Bắc Mỹ: AMC 8/10 • AIME • MATHCOUNTS • HMMT • ARML • BAMO-8 • USAMTS • Waterloo Fryer' },
-    { key: 'ru_eu',   flag: '🇷🇺', short: 'Nga & Châu Âu (Math Circles)', label: 'Vòng Tròn Nga & Châu Âu: Moscow Festival • Fomin • Kvantik • Tournament of Towns • KöMaL • OMJ • JBMO • UKMT • Kangaroo' },
-    { key: 'asia',    flag: '🇯🇵', short: 'Châu Á – TBD (JJMO/APMOPS)',   label: 'Châu Á – TBD: JJMO Nhật Bản • APMOPS & SMO Singapore • SASMO • PMWC • IWYMIC • AIMO Úc' },
-    { key: 'cs_intl', flag: '💻', short: 'Tin Học (ACSL/Bebras/ZIO)',     label: 'Khoa Học Máy Tính Trẻ: ACSL Mỹ • Bebras • ZIO Ấn Độ • OUCC Oxford • Waterloo CCC • USACO • Power Round' },
-    { key: 'vn',      flag: '🇻🇳', short: 'Chuyên & HSG Việt Nam',        label: 'Tinh Hoa Việt Nam: Lớp 6 Hà Nội – Amsterdam • Trần Đại Nghĩa • Toán Học Tuổi Trẻ • Vào 10 Chuyên KHTN / SP / Hà Nội / PTNK / Lam Sơn / Phan Bội Châu' }
+    { key: 'us',      flag: 'Mỹ',     short: 'Bắc Mỹ (AMC/MATHCOUNTS/Fryer)', label: 'Bắc Mỹ: AMC 8/10 • AIME • MATHCOUNTS • HMMT • ARML • BAMO-8 • USAMTS • Waterloo Fryer' },
+    { key: 'ru_eu',   flag: 'Nga/Âu', short: 'Nga & Châu Âu (Math Circles)', label: 'Vòng Tròn Nga & Châu Âu: Moscow Festival • Fomin • Kvantik • Tournament of Towns • KöMaL • OMJ • JBMO • UKMT • Kangaroo' },
+    { key: 'asia',    flag: 'Châu Á', short: 'Châu Á – TBD (JJMO/APMOPS)',   label: 'Châu Á – TBD: JJMO Nhật Bản • APMOPS & SMO Singapore • SASMO • PMWC • IWYMIC • AIMO Úc' },
+    { key: 'cs_intl', flag: 'KHMT',   short: 'Tin Học (ACSL/Bebras/ZIO)',     label: 'Khoa Học Máy Tính Trẻ: ACSL Mỹ • Bebras • ZIO Ấn Độ • OUCC Oxford • Waterloo CCC • USACO • Power Round' },
+    { key: 'vn',      flag: 'VN',     short: 'Chuyên & HSG Việt Nam',        label: 'Tinh Hoa Việt Nam: Lớp 6 Hà Nội – Amsterdam • Trần Đại Nghĩa • Toán Học Tuổi Trẻ • Vào 10 Chuyên KHTN / SP / Hà Nội / PTNK / Lam Sơn / Phan Bội Châu' }
   ];
 
   // Map every single archetype (101..116, 201..216, 301..316, 401..416) -> { domain, rank, traditions }
@@ -1730,10 +1730,10 @@
     416: { domain: 'cs',   rank: 16, traditions: ['cs_intl', 'us'] }
   };
 
-  // Mở rộng Bản đồ Kỳ thi Toàn cầu (9 họ giải thi đấu lớn nhất lứa tuổi 11–15)
+  // Mở rộng Bản đồ Kỳ thi Toàn cầu (8 họ giải thi đấu lớn nhất lứa tuổi 11–15)
   window.US_INTL_CONTEST_GUIDE = [
     {
-      region: '🇺🇸 Mỹ (Cá nhân Chuẩn hóa)',
+      region: 'Mỹ • Hệ Cá nhân Chuẩn hóa',
       ages: 'Lớp 6–10 (≤ 15.5 tuổi)',
       name: 'MAA AMC 8 → AMC 10A/B → AIME → USAJMO',
       format: 'AMC 8: 25 câu / 40 phút • AMC 10: 25 câu / 75 phút • AIME: 15 câu điền số 000..999 / 3 giờ • USAJMO: 6 bài chứng minh / 9 giờ',
@@ -1742,7 +1742,7 @@
       sampleExam: 1
     },
     {
-      region: '🇺🇸 Mỹ (THCS Toàn quốc)',
+      region: 'Mỹ • THCS Toàn quốc',
       ages: 'Lớp 6–8 (11–14 tuổi)',
       name: 'MATHCOUNTS (Sprint • Target • Team • Countdown)',
       format: '4 vòng từ Trường → Chapter → State → National (vòng Countdown bấm chuông đối kháng trực tiếp)',
@@ -1751,7 +1751,7 @@
       sampleExam: 1
     },
     {
-      region: '🇺🇸🇨🇦 Bắc Mỹ (Tự luận Dẫn dắt & Power Round)',
+      region: 'Bắc Mỹ • Tự luận Dẫn dắt & Power Round',
       ages: 'Lớp 7–10 (12–16 tuổi)',
       name: 'CEMC Waterloo Fryer • BAMO-8 • USAMTS • HMMT/ARML Power & Relay',
       format: 'Fryer: 4 bài tự luận dẫn dắt (a)→(b)→(c) • BAMO-8: 5 bài chứng minh 4 giờ cho ≤ Lớp 8 • Power Round: khám phá 1 lý thuyết mới',
@@ -1760,7 +1760,7 @@
       sampleExam: 1
     },
     {
-      region: '🇷🇺 Nga & Đông Âu (Vòng tròn Toán học)',
+      region: 'Nga & Đông Âu • Vòng tròn Toán học',
       ages: 'Lớp 6–9 (11–15 tuổi)',
       name: 'Moscow Math Festival • Tournament of Towns • KöMaL • OMJ • JBMO',
       format: 'Tự luận 100% (5–7 bài / 4–5 giờ) hoặc giải vấn đáp từng bước tại Vòng tròn Toán học Moscow / St. Petersburg',
@@ -1769,7 +1769,7 @@
       sampleExam: 1
     },
     {
-      region: '🇯🇵🇸🇬🇦🇺 Châu Á – Thái Bình Dương',
+      region: 'Châu Á – Thái Bình Dương',
       ages: 'Lớp 6–9 (11–15 tuổi)',
       name: 'JJMO Nhật Bản • APMOPS & SMO Singapore • PMWC/IWYMIC • AIMO Úc',
       format: 'JJMO: Sơ tuyển 12 câu / 3h + Chung kết 5 bài tự luận / 4h • APMOPS: 30 câu / 2h • AIMO: 8 câu + 2 bài Investigation',
@@ -1778,7 +1778,7 @@
       sampleExam: 1
     },
     {
-      region: '🇬🇧🇫🇷 Anh & Châu Âu Mở Rộng',
+      region: 'Anh & Châu Âu Mở Rộng',
       ages: 'Lớp 6–10 (11–16 tuổi)',
       name: 'IKMC Kangaroo • UKMT JMC/IMC & JMO (Vương Quốc Anh)',
       format: 'Kangaroo: 24–30 câu phân tầng 3–4–5 điểm • UKMT IMC: 25 câu tư duy sâu → chọn top thi tự luận JMO/IMOK',
@@ -1787,7 +1787,7 @@
       sampleExam: 1
     },
     {
-      region: '💻 Khoa Học Máy Tính & Thuật Toán Trẻ',
+      region: 'Khoa Học Máy Tính & Thuật Toán Trẻ',
       ages: 'Lớp 6–9 (11–15 tuổi)',
       name: 'ACSL (Mỹ) • Bebras • ZIO (Ấn Độ) • OUCC (Oxford) • Waterloo CCC • USACO',
       format: 'ACSL: 4 vòng thi lý thuyết KHMT trên giấy + lập trình • ZIO: giải tay 3 bộ test thuật toán • CCC/USACO: code tối ưu',
@@ -1796,7 +1796,7 @@
       sampleExam: 1
     },
     {
-      region: '🇻🇳 Việt Nam (Tuyển sinh Chuyên & HSG)',
+      region: 'Việt Nam • Tuyển sinh Chuyên & HSG',
       ages: 'Lớp 6 (11 tuổi) & Lớp 9 (15 tuổi)',
       name: 'Lớp 6 Hà Nội – Amsterdam / Trần Đại Nghĩa • Vào 10 Chuyên KHTN / SP / Hà Nội / PTNK / Lam Sơn / Phan Bội Châu',
       format: 'Lớp 6 Ams: 45–60 phút điền đáp số + tự luận tỉ số • Vào 10 Chuyên: 150 phút tự luận chứng minh chặt chẽ 100%',
@@ -1814,7 +1814,7 @@
       id: 'lib_fomin',
       tradition: 'ru_eu',
       grades: [6, 7, 8, 9],
-      badge: '🇷🇺 Kinh điển Số 1 Thế giới • Lớp 6–9',
+      badge: 'Nga • Kinh điển Số 1 Thế giới • Lớp 6–9',
       title: 'Mathematical Circles (Russian Experience)',
       authors: 'Dmitri Fomin, Sergey Genkin & Ilia Itenberg (AMS)',
       focus: 'Chẵn lẻ, Tổ hợp, Chia hết & Dư, Nguyên lý Dirichlet, Đồ thị, Bất đẳng thức hình học, Bất biến, Trò chơi & Quy nạp.',
@@ -1825,7 +1825,7 @@
       id: 'lib_dorichenko',
       tradition: 'ru_eu',
       grades: [6, 7],
-      badge: '🇷🇺 Vòng tròn Moscow & Tạp chí Kvantik • Lớp 6–7',
+      badge: 'Nga • Vòng tròn Moscow & Kvantik • Lớp 6–7',
       title: 'A Moscow Math Circle & Tuyển Tập Moscow Mathematical Festival (Математический праздник)',
       authors: 'Sergey Dorichenko (MSRI / AMS) & ĐH Lomonosov Moscow + Tạp chí Kvantik',
       focus: '30 tuần bài tập chọn lọc cho trẻ 11–13 tuổi: Cân đồng xu, Lật cốc, Cắt ghép lưới vuông, Suy luận hiệp sĩ – kẻ nói dối, Hình khối 3D.',
@@ -1836,18 +1836,18 @@
       id: 'lib_tot_komal',
       tradition: 'ru_eu',
       grades: [8, 9],
-      badge: '🇷🇺🇭🇺🇵🇱 Tự luận Đông Âu • Lớp 8–9',
+      badge: 'Nga – Hungary – Ba Lan • Tự luận Đông Âu • Lớp 8–9',
       title: 'Tournament of Towns (Junior O/A-Level), KöMaL (Hungary) & OMJ (Ba Lan)',
       authors: 'Nikolai Konstantinov, Viện Toán học Nga, Hội Toán học János Bolyai & Olympic THCS Ba Lan',
       focus: 'Đơn biến thuật toán (Monovariants), Nguyên lý cực hạn, Đồ thị phẳng Euler V−E+F=2, Trục đẳng phương & Bất biến tổ hợp.',
-      whyGreat: 'Cầu nối hoàn hảo từ Toán THCS lên Olympic THPT (IMO/Và Chuyên KHTN): mỗi bài là một khám phá tư duy thực sự.',
+      whyGreat: 'Cầu nối hoàn hảo từ Toán THCS lên Olympic THPT (IMO / Chuyên KHTN): mỗi bài là một khám phá tư duy thực sự.',
       sampleIds: [313, 314, 315, 415]
     },
     {
       id: 'lib_aops',
       tradition: 'us',
       grades: [6, 7, 8, 9],
-      badge: '🇺🇸 Hệ thống Giáo trình Chuẩn Mỹ • Lớp 6–9',
+      badge: 'Mỹ • Hệ thống Giáo trình Chuẩn • Lớp 6–9',
       title: 'Art of Problem Solving (AoPS): Prealgebra → Introduction Series (4 Tập)',
       authors: 'Richard Rusczyk, David Patrick & Mathew Crawford (AoPS)',
       focus: 'Prealgebra (Lớp 6) → Intro to Counting & Probability • Intro to Number Theory • Intro to Algebra • Intro to Geometry (Lớp 7–9).',
@@ -1858,7 +1858,7 @@
       id: 'lib_fryer_bamo',
       tradition: 'us',
       grades: [7, 8, 9],
-      badge: '🇨🇦🇺🇸 Tự luận Dẫn dắt Bắc Mỹ • Lớp 7–9',
+      badge: 'Canada & Mỹ • Tự luận Dẫn dắt • Lớp 7–9',
       title: 'CEMC Waterloo Fryer (Kho đề chính thức ĐH Waterloo), BAMO-8 & USAMTS',
       authors: 'Centre for Education in Mathematics & Computing (UWaterloo) & Berkeley Math Circle',
       focus: 'Bài toán 3–4 ý dẫn dắt (a)→(b)→(c)→(d), Chứng minh tự luận cho học sinh ≤ Lớp 8 (BAMO-8) và Power Round khám phá chủ đề mới.',
@@ -1869,7 +1869,7 @@
       id: 'lib_jjmo_apmops',
       tradition: 'asia',
       grades: [6, 7, 8, 9],
-      badge: '🇯🇵🇸🇬🇦🇺 Tinh hoa Châu Á – TBD • Lớp 6–9',
+      badge: 'Nhật Bản – Singapore – Úc • Lớp 6–9',
       title: 'Tuyển Tập JJMO (Nhật Bản), APMOPS / SMO Junior (Singapore) & AIMO (Úc)',
       authors: 'Mathematical Olympiad Foundation of Japan, Hwa Chong Institution & AMT Australia',
       focus: 'Hình học phẳng lưới vuông & gấp giấy Origami, Cắt ghép đẳng tích, Sơ đồ thanh Singapore, Tứ giác nội tiếp & Điều tra quy luật.',
@@ -1880,7 +1880,7 @@
       id: 'lib_acsl_zio',
       tradition: 'cs_intl',
       grades: [6, 7, 8, 9],
-      badge: '💻 Khoa Học Máy Tính Thiếu Niên • Lớp 6–9',
+      badge: 'Quốc tế • Khoa Học Máy Tính Thiếu Niên • Lớp 6–9',
       title: 'ACSL Study Wiki (Junior & Intermediate), Bebras Tasks, ZIO (Ấn Độ) & USACO Guide',
       authors: 'American Computer Science League, International Bebras Committee & IARCS India',
       focus: 'Hệ đếm, Đại số Boole & Cổng logic, Ngăn xếp Stack & Biểu thức RPN, Cây nhị phân BST, Otomat DFA, Mã sửa lỗi Hamming, Tham lam & Quy hoạch động.',
@@ -1891,7 +1891,7 @@
       id: 'lib_vn_chuyen',
       tradition: 'vn',
       grades: [6, 7, 8, 9],
-      badge: '🇻🇳 Tủ Sách Vàng THCS Việt Nam • Lớp 6–9',
+      badge: 'Việt Nam • Tủ Sách Vàng THCS • Lớp 6–9',
       title: 'Nâng Cao & Phát Triển Toán 6–9 • Tài Liệu Chuyên Toán THCS • Toán Học & Tuổi Trẻ',
       authors: 'Vũ Hữu Bình, Tôn Thân, Nguyễn Vũ Lương & Hội đồng Đề Chuyên Ams / KHTN / SP / PTNK / Lam Sơn / Phan Bội Châu',
       focus: 'Tỉ số diện tích Tiểu học–Lớp 6, Bất đẳng thức & Điểm rơi Cauchy/Bunyakovsky, Phương trình nghiệm nguyên, Hình học đường tròn & Tổ hợp bảng.',
