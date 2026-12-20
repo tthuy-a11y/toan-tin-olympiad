@@ -402,7 +402,18 @@
 
   let recentRegionFilter = 'all';
   let recentGradeFilter = 'all';
+  let domainFilter = 'all';
+  let traditionFilter = 'all';
+  let groupedStripMode = true;
+  let libTradFilter = 'all';
+  let libGradeFilter = 'all';
   let activeVizKey = null;
+
+  const TRAD_FLAG_MAP = { us: '🇺🇸', ru_eu: '🇷🇺', asia: '🇯🇵', cs_intl: '💻', vn: '🇻🇳' };
+  function tradFlagsOf(p) {
+    const arr = (p && Array.isArray(p.traditions)) ? p.traditions : ['us'];
+    return arr.map(k => TRAD_FLAG_MAP[k] || '🌐').join('');
+  }
 
   function examsCountOf(p) {
     return 1 + (p.exam2 ? 1 : 0) + (p.exam3 ? 1 : 0) + (p.exam4 ? 1 : 0);
@@ -549,22 +560,114 @@
     renderStrip();
   };
 
-  function filteredProblems() {
-    let base = problems;
+  function gradeBaseProblems() {
     if (!searchQuery && gradeFilter !== 'all') {
       const gNum = parseInt(gradeFilter, 10);
-      base = problems.filter(p => p.grade === gNum);
+      return problems.filter(p => p.grade === gNum);
     }
-    if (!searchQuery) return base;
-    return base.filter(p => {
-      const hay = [
-        p.code, p.topic, p.shortTitle, p.title, p.exam,
-        p.exam2 && p.exam2.title, p.exam2 && p.exam2.exam,
-        p.exam3 && p.exam3.title, p.exam3 && p.exam3.exam,
-        p.exam4 && p.exam4.title, p.exam4 && p.exam4.exam
-      ].filter(Boolean).join(' ').toLowerCase();
-      return hay.includes(searchQuery);
+    if (searchQuery && gradeFilter !== 'all') {
+      // Keep global instant search across all grades when typing, unless domain/tradition narrowed
+      return problems;
+    }
+    return problems;
+  }
+
+  function matchesSearch(p) {
+    if (!searchQuery) return true;
+    const hay = [
+      p.code, p.legacyCode, p.domainLabel, p.topic, p.shortTitle, p.title, p.exam,
+      p.exam2 && p.exam2.title, p.exam2 && p.exam2.exam,
+      p.exam3 && p.exam3.title, p.exam3 && p.exam3.exam,
+      p.exam4 && p.exam4.title, p.exam4 && p.exam4.exam
+    ].filter(Boolean).join(' ').toLowerCase();
+    return hay.includes(searchQuery);
+  }
+
+  function filteredProblems() {
+    return gradeBaseProblems().filter(p => {
+      if (domainFilter !== 'all' && p.domain !== domainFilter) return false;
+      if (traditionFilter !== 'all' && !(Array.isArray(p.traditions) && p.traditions.includes(traditionFilter))) return false;
+      return matchesSearch(p);
     });
+  }
+
+  window.setDomainFilter = function (d) {
+    domainFilter = String(d || 'all');
+    const list = filteredProblems();
+    if (list.length && !list.some(p => p.id === currentId)) {
+      selectProblem(list[0].id);
+    } else {
+      renderStrip();
+    }
+  };
+
+  window.setTraditionFilter = function (t) {
+    traditionFilter = String(t || 'all');
+    const list = filteredProblems();
+    if (list.length && !list.some(p => p.id === currentId)) {
+      selectProblem(list[0].id);
+    } else {
+      renderStrip();
+    }
+  };
+
+  window.resetTaxonomyFilters = function () {
+    domainFilter = 'all';
+    traditionFilter = 'all';
+    renderStrip();
+  };
+
+  window.toggleGroupedStripMode = function () {
+    groupedStripMode = !groupedStripMode;
+    renderStrip();
+  };
+
+  function renderTaxonomyBar() {
+    const bar = document.getElementById('taxonomy-bar');
+    if (!bar) return;
+    const base = gradeBaseProblems().filter(matchesSearch);
+    const domains = window.DOMAIN_CATALOG_V15 || [];
+    const trads = window.TRADITION_CATALOG_V15 || [];
+
+    const baseAfterTrad = base.filter(p =>
+      traditionFilter === 'all' || (Array.isArray(p.traditions) && p.traditions.includes(traditionFilter))
+    );
+    const baseAfterDom = base.filter(p =>
+      domainFilter === 'all' || p.domain === domainFilter
+    );
+
+    const domPills = [
+      `<button type="button" class="tax-pill ${domainFilter === 'all' ? 'active' : ''}" onclick="setDomainFilter('all')">📚 Đủ 6 trục <span class="tax-count">${baseAfterTrad.length}</span></button>`
+    ].concat(domains.map(d => {
+      const cnt = baseAfterTrad.filter(p => p.domain === d.key).length;
+      if (cnt === 0 && domainFilter !== d.key) return '';
+      return `<button type="button" class="tax-pill ${domainFilter === d.key ? 'active' : ''}" onclick="setDomainFilter('${d.key}')" title="${d.label}">${d.icon} ${d.short} <span class="tax-count">${cnt}</span></button>`;
+    })).filter(Boolean).join('');
+
+    const tradPills = [
+      `<button type="button" class="tax-pill ${traditionFilter === 'all' ? 'active-trad' : ''}" onclick="setTraditionFilter('all')">🌐 Đủ 5 trường phái <span class="tax-count">${baseAfterDom.length}</span></button>`
+    ].concat(trads.map(t => {
+      const cnt = baseAfterDom.filter(p => Array.isArray(p.traditions) && p.traditions.includes(t.key)).length;
+      return `<button type="button" class="tax-pill ${traditionFilter === t.key ? 'active-trad' : ''}" onclick="setTraditionFilter('${t.key}')" title="${t.label}">${t.flag} ${t.short} <span class="tax-count">${cnt}</span></button>`;
+    })).join('');
+
+    const hasSubFilter = domainFilter !== 'all' || traditionFilter !== 'all';
+    bar.innerHTML = `
+      <div class="tax-row" style="justify-content:space-between;">
+        <div class="tax-row">
+          <span class="tax-row-label">Trục chuyên môn:</span>
+          ${domPills}
+        </div>
+        <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày danh sách chuyên đề">
+          ${groupedStripMode ? '🗂️ Đang nhóm theo Trục' : '⚡ Đang xếp lưới gọn'}
+        </button>
+      </div>
+      <div class="tax-row">
+        <span class="tax-row-label">Trường phái nguồn:</span>
+        ${tradPills}
+        ${hasSubFilter ? `<button type="button" class="tax-pill" style="border-color:var(--rose);color:var(--rose);" onclick="resetTaxonomyFilters()">✕ Xóa lọc nhánh</button>` : ''}
+      </div>
+    `;
   }
 
   function countSolvedExamsInGrade(g) {
@@ -630,36 +733,59 @@
     if (allBtn) allBtn.textContent = `Tất cả (${grandTotal} đề)`;
   }
 
+  function renderChipHtml(p) {
+    const active = p.id === currentId;
+    const sCnt = solvedCountOfType(p.id);
+    const checkMark = sCnt > 0 ? '✓'.repeat(sCnt) : '';
+    const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
+    return `
+      <button class="prob-chip ${active ? 'active' : ''}" onclick="selectProblem(${p.id})">
+        <div class="prob-chip-top">
+          <span>${p.code} <span class="trad-flags" title="Trường phái xuất xứ">${tradFlagsOf(p)}</span> ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
+          <span class="prob-chip-stars">${starsStr(p.stars)}</span>
+        </div>
+        <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
+        <div style="font-size:12.3px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
+          ${shortTopic}
+        </div>
+      </button>
+    `;
+  }
+
   function renderStrip() {
+    renderTaxonomyBar();
     const strip = document.getElementById('problem-strip');
     const list = filteredProblems();
     if (list.length === 0) {
       strip.innerHTML = `
         <div style="grid-column: 1 / -1; padding: 14px 18px; border-radius: 12px; background: var(--card-alt); border: 1px dashed var(--border-bright); font-size: 14px; color: var(--muted);">
-          🔎 Không tìm thấy chuyên đề khớp từ khóa <b>"${searchQuery}"</b>.
-          <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="document.getElementById('quick-search').value=''; onQuickSearch('');">✕ Xóa bộ lọc tìm kiếm</button>
+          🔎 Không có chuyên đề nào khớp tổ hợp bộ lọc hiện tại${searchQuery ? ` (từ khóa <b>"${searchQuery}"</b>)` : ''}.
+          <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="document.getElementById('quick-search').value=''; resetTaxonomyFilters(); onQuickSearch('');">↺ Hiển thị lại toàn bộ</button>
         </div>
       `;
+    } else if (!groupedStripMode) {
+      strip.innerHTML = list.map(renderChipHtml).join('');
     } else {
-      strip.innerHTML = list.map(p => {
-        const active = p.id === currentId;
-        const sCnt = solvedCountOfType(p.id);
-        const checkMark = sCnt > 0 ? '✓'.repeat(sCnt) : '';
-        const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
-        const newBadge = p.isRecent2026 ? `<span class="new-tag-2026">2024–26</span>` : '';
-        return `
-          <button class="prob-chip ${active ? 'active' : ''}" onclick="selectProblem(${p.id})">
-            <div class="prob-chip-top">
-              <span>${p.code}${newBadge} ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
-              <span class="prob-chip-stars">${starsStr(p.stars)}</span>
-            </div>
-            <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
-            <div style="font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
-              ${shortTopic}
-            </div>
-          </button>
-        `;
-      }).join('');
+      const groups = [];
+      const byKey = {};
+      list.forEach(p => {
+        const gKey = `${gradeFilter === 'all' ? p.grade : ''}_${p.domain || 'other'}`;
+        if (!byKey[gKey]) {
+          byKey[gKey] = {
+            title: `${gradeFilter === 'all' ? `Lớp ${p.grade} — ` : ''}${p.domainIcon || '📘'} ${p.domainLabel || 'Chuyên đề'}`,
+            items: []
+          };
+          groups.push(byKey[gKey]);
+        }
+        byKey[gKey].items.push(p);
+      });
+      strip.innerHTML = groups.map(grp => `
+        <div class="domain-group-header">
+          <span>${grp.title}</span>
+          <span class="domain-group-sub">${grp.items.length} chuyên đề • ${countAllExams(grp.items)} đề</span>
+        </div>
+        ${grp.items.map(renderChipHtml).join('')}
+      `).join('');
     }
 
     const totalExams = countAllExams(problems);
@@ -707,6 +833,12 @@
       document.querySelectorAll('[data-gfilter]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-gfilter') === gradeFilter);
       });
+    }
+    if (domainFilter !== 'all' && prob.domain !== domainFilter) {
+      domainFilter = 'all';
+    }
+    if (traditionFilter !== 'all' && !(Array.isArray(prob.traditions) && prob.traditions.includes(traditionFilter))) {
+      traditionFilter = 'all';
     }
     try {
       if (window.history && window.history.replaceState && location.protocol !== 'about:') {
@@ -842,10 +974,10 @@
       }
     }
 
-    // 3. Right-pane stage caption (per-variant when subExam >= 2)
+    // 3. Right-pane stage caption (per-variant when subExam >= 2, plus v15 ECAP extension fallback)
     const capEl = document.getElementById('viz-stage-caption');
     if (capEl && prob) {
-      let arr = VIZ_STAGE_CAPTIONS[prob.vizId];
+      let arr = VIZ_STAGE_CAPTIONS[prob.vizId] || (window.VIZ_STAGE_CAPTIONS_EXT && window.VIZ_STAGE_CAPTIONS_EXT[prob.vizId]);
       if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
         const vMeta = window.VARIANT_STAGE_CAPTIONS[`${prob.id}-${subExam}`];
         if (vMeta && vMeta.caps) arr = vMeta.caps;
@@ -1003,8 +1135,8 @@
     const diffStars = Math.min(5, prob.stars + starBoost);
 
     document.getElementById('p-badges').innerHTML = `
-      <span class="badge badge-grade">${prob.gradeLabel} • Mức ${subExam}/4</span>
-      <span class="badge badge-topic">${prob.topic}</span>
+      <span class="badge badge-grade">${prob.gradeLabel} • ${prob.code.split('•')[1] ? prob.code.split('•')[1].trim() : prob.code} • Mức ${subExam}/4</span>
+      <span class="badge badge-topic">${prob.domainIcon || '📘'} ${prob.domainShort || prob.topic} (${tradFlagsOf(prob)})</span>
       <span class="badge badge-exam">🏆 ${activeExamLabel}</span>
       <span class="badge badge-diff">Độ khó: ${starsStr(diffStars)}</span>
     `;
@@ -1430,19 +1562,126 @@
     if (prob) renderHintBox(prob);
   };
 
+  function classifyContestTradition(rawReg, contestName, fallbackProb) {
+    if (rawReg === 'ru_eu' || rawReg === 'asia' || rawReg === 'cs_intl' || rawReg === 'vn' || rawReg === 'us') {
+      return rawReg;
+    }
+    const s = String(contestName || '').toLowerCase();
+    if (/acsl|bebras|zio|oucc|ccc|usaco|tin học|hamming|stack|bst|dfa/.test(s)) return 'cs_intl';
+    if (/jjmo|apmops|sasmo|smo|bimc|iwymic|pmwc|aimo|australian|nhật|singapore/.test(s)) return 'asia';
+    if (/chuyên|hà nội|khtn|sư phạm|ptnk|lam sơn|phan bội châu|trần đại nghĩa|ams|hsg/.test(s)) return 'vn';
+    if (/moscow|fomin|kvantik|tournament of towns|kömal|komal|omj|jbmo|ukmt|kangaroo|ikmc|nga/.test(s)) return 'ru_eu';
+    if (fallbackProb && Array.isArray(fallbackProb.traditions) && fallbackProb.traditions.length) {
+      return fallbackProb.traditions[0];
+    }
+    return 'us';
+  }
+
+  function renderLibraryPanel() {
+    const libs = window.WORLD_OLYMPIAD_LIBRARY_V15 || [];
+    const filtered = libs.filter(b => {
+      const okT = libTradFilter === 'all' || b.tradition === libTradFilter;
+      const okG = libGradeFilter === 'all' || (Array.isArray(b.grades) && b.grades.includes(parseInt(libGradeFilter, 10)));
+      return okT && okG;
+    });
+    const fEl = document.getElementById('library-filters');
+    if (fEl) {
+      const tOpts = [
+        { k: 'all', lbl: `📚 Tất cả (${libs.length} bộ kinh điển)` },
+        { k: 'ru_eu', lbl: '🇷🇺 Vòng Tròn Nga & Đông Âu' },
+        { k: 'us', lbl: '🇺🇸🇨🇦 Giáo Trình & Tự Luận Bắc Mỹ' },
+        { k: 'asia', lbl: '🇯🇵🇸🇬 Châu Á – Thái Bình Dương' },
+        { k: 'cs_intl', lbl: '💻 Khoa Học Máy Tính Trẻ' },
+        { k: 'vn', lbl: '🇻🇳 Tủ Sách Chuyên Việt Nam' }
+      ];
+      const gOpts = [
+        { k: 'all', lbl: 'Mọi khối 6–9' },
+        { k: '6', lbl: 'Lớp 6 (11–12t)' },
+        { k: '7', lbl: 'Lớp 7 (12–13t)' },
+        { k: '8', lbl: 'Lớp 8 (13–14t)' },
+        { k: '9', lbl: 'Lớp 9 (14–15t)' }
+      ];
+      fEl.innerHTML =
+        tOpts.map(o => `<button type="button" class="btn stepper-btn ${libTradFilter === o.k ? 'btn-primary' : ''}" onclick="setLibraryFilter('${o.k}', '${libGradeFilter}')">${o.lbl}</button>`).join('') +
+        `<span style="margin:0 4px;color:var(--border);">|</span>` +
+        gOpts.map(o => `<button type="button" class="btn stepper-btn ${libGradeFilter === o.k ? 'btn-amber' : ''}" onclick="setLibraryFilter('${libTradFilter}', '${o.k}')">${o.lbl}</button>`).join('');
+    }
+
+    const bodyEl = document.getElementById('library-body');
+    if (!bodyEl) return;
+    bodyEl.innerHTML = `
+      <div class="library-grid">
+        ${filtered.map(b => {
+          const sampleBtns = (b.sampleIds || []).map(sid => {
+            const pr = problems.find(x => x.id === sid);
+            if (!pr) return '';
+            return `<button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromLibrary(${pr.id})">🚀 ${pr.code}: ${pr.shortTitle}</button>`;
+          }).join('');
+          return `
+            <div class="library-card">
+              <div>
+                <div style="font-size:11.5px;font-weight:850;color:var(--primary);margin-bottom:3px;">${b.badge}</div>
+                <div style="font-size:15px;font-weight:900;color:var(--fg);line-height:1.35;">${b.title}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:2px;">✍️ ${b.authors}</div>
+                <div style="font-size:12.4px;color:var(--fg);margin-top:7px;line-height:1.5;"><b>Trọng tâm:</b> ${b.focus}</div>
+                <div style="font-size:12.2px;color:var(--muted);margin-top:5px;line-height:1.5;"><b>Giá trị sư phạm:</b> ${b.whyGreat}</div>
+              </div>
+              <div>
+                <div style="font-size:11.2px;font-weight:800;color:var(--muted);margin-bottom:5px;">Thực hành ngay các chuyên đề tiêu biểu trong hệ thống:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">${sampleBtns}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  window.toggleLibrary = function () {
+    const panel = document.getElementById('library-panel');
+    if (!panel) return;
+    const isHidden = panel.classList.contains('hidden');
+    if (isHidden) {
+      const rec = document.getElementById('recent-panel');
+      const cat = document.getElementById('catalog-panel');
+      if (rec) rec.classList.add('hidden');
+      if (cat) cat.classList.add('hidden');
+      renderLibraryPanel();
+      panel.classList.remove('hidden');
+    } else {
+      panel.classList.add('hidden');
+    }
+  };
+
+  window.setLibraryFilter = function (tr, gr) {
+    libTradFilter = tr;
+    libGradeFilter = gr;
+    renderLibraryPanel();
+  };
+
+  window.jumpFromLibrary = function (id) {
+    const panel = document.getElementById('library-panel');
+    if (panel) panel.classList.add('hidden');
+    selectProblem(id, 1);
+  };
+
   function collectRecentContestItems() {
     const items = [];
     problems.forEach(p => {
       if (p.isRecent2026) {
         items.push({
           id: p.id, examNum: 1, grade: p.grade, code: p.code,
-          contest: p.exam, region: p.contestRegion || 'us', year: p.contestYear || 2025,
+          contest: p.exam,
+          region: classifyContestTradition(p.contestRegion, p.exam, p),
+          year: p.contestYear || 2025,
           title: p.title, ansHtml: p.finalAnswerHtml
         });
         if (p.exam2) {
           items.push({
             id: p.id, examNum: 2, grade: p.grade, code: p.code,
-            contest: p.exam2.exam, region: p.exam2.contestRegion || 'us', year: p.exam2.contestYear || 2025,
+            contest: p.exam2.exam,
+            region: classifyContestTradition(p.exam2.contestRegion, p.exam2.exam, p),
+            year: p.exam2.contestYear || 2025,
             title: p.exam2.title, ansHtml: p.exam2.finalAnswerHtml
           });
         }
@@ -1450,8 +1689,19 @@
       if (p.exam3) {
         items.push({
           id: p.id, examNum: 3, grade: p.grade, code: p.code,
-          contest: p.exam3.exam, region: p.exam3.contestRegion || 'us', year: p.exam3.contestYear || 2025,
+          contest: p.exam3.exam,
+          region: classifyContestTradition(p.exam3.contestRegion, p.exam3.exam, p),
+          year: p.exam3.contestYear || 2025,
           title: p.exam3.title, ansHtml: p.exam3.finalAnswerHtml
+        });
+      }
+      if (p.exam4 && p.exam4.isRecent2026) {
+        items.push({
+          id: p.id, examNum: 4, grade: p.grade, code: p.code,
+          contest: p.exam4.exam,
+          region: classifyContestTradition(p.exam4.contestRegion, p.exam4.exam, p),
+          year: p.exam4.contestYear || 2025,
+          title: p.exam4.title, ansHtml: p.exam4.finalAnswerHtml
         });
       }
     });
@@ -1469,10 +1719,12 @@
     const fEl = document.getElementById('recent-filters');
     if (fEl) {
       const regOpts = [
-        { k: 'all', lbl: `Tất cả đa nguồn (${allRecent.length} đề)` },
-        { k: 'us', lbl: '🇺🇸 Bắc Mỹ: AMC 8/10 • AIME • MATHCOUNTS • HMMT • ARML • CMIMC • Waterloo' },
-        { k: 'intl', lbl: '🌏 Quốc tế: JBMO • SMO • UKMT • Kangaroo • APMOPS • Bebras' },
-        { k: 'vn', lbl: '🇻🇳 Việt Nam: Chuyên KHTN • Sư Phạm • PTNK • Hà Nội' }
+        { k: 'all', lbl: `🌐 Tất cả 5 trường phái (${allRecent.length} đề)` },
+        { k: 'us', lbl: '🇺🇸 Bắc Mỹ (AMC/AIME/MATHCOUNTS/Fryer)' },
+        { k: 'ru_eu', lbl: '🇷🇺 Nga & Châu Âu (Math Circles/ToT/JBMO/UKMT)' },
+        { k: 'asia', lbl: '🇯🇵 Châu Á – TBD (JJMO/APMOPS/SMO/AIMO)' },
+        { k: 'cs_intl', lbl: '💻 Tin Học (ACSL/Bebras/ZIO/CCC)' },
+        { k: 'vn', lbl: '🇻🇳 Chuyên Việt Nam (Ams/KHTN/SP/Lam Sơn/PBC)' }
       ];
       const grdOpts = [
         { k: 'all', lbl: 'Mọi cấp độ' },
@@ -1487,10 +1739,17 @@
         grdOpts.map(o => `<button type="button" class="btn stepper-btn ${recentGradeFilter === o.k ? 'btn-amber' : ''}" onclick="setRecentFilter('${recentRegionFilter}', '${o.k}')">${o.lbl}</button>`).join('');
     }
 
-    const regionTag = (r) => r === 'us' ? '🇺🇸 Mỹ' : (r === 'vn' ? '🇻🇳 VN' : '🌏 Quốc tế');
+    const regionTagMap = {
+      us: '🇺🇸 Bắc Mỹ',
+      ru_eu: '🇷🇺 Nga & Âu',
+      asia: '🇯🇵 Châu Á',
+      cs_intl: '💻 Tin học',
+      vn: '🇻🇳 Chuyên VN'
+    };
+    const regionTag = (r) => regionTagMap[r] || '🌏 Quốc tế';
     const rows = filtered.map(it => `
       <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:7px 9px;font-weight:700;white-space:nowrap;">Lớp ${it.grade} <span style="color:var(--muted);font-weight:600;">(${it.code.split('•')[1].trim()})</span></td>
+        <td style="padding:7px 9px;font-weight:700;white-space:nowrap;">Lớp ${it.grade} <span style="color:var(--muted);font-weight:600;">(${it.code.split('•')[1] ? it.code.split('•')[1].trim() : it.code})</span></td>
         <td style="padding:7px 9px;white-space:nowrap;"><span class="badge badge-exam">${regionTag(it.region)} • ${it.contest}</span></td>
         <td style="padding:7px 9px;font-weight:700;color:var(--fg);">${it.title}</td>
         <td style="padding:7px 9px;white-space:nowrap;">
@@ -1516,12 +1775,12 @@
 
     document.getElementById('recent-body').innerHTML = `
       ${atlas ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px;">${atlas}</div>` : ''}
-      <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-bottom:6px;">Đang hiển thị: ${filtered.length} đề thi gần đây (Nhấn "👣 Giải từng bước" để mở đề &amp; hình minh họa Bước 0)</div>
+      <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-bottom:6px;">Đang hiển thị: ${filtered.length} đề thi tuyển chọn (Nhấn "👣 Giải từng bước" để mở đề &amp; hình minh họa Bước 0)</div>
       <table style="width:100%;border-collapse:collapse;font-size:12.8px;text-align:left;">
         <thead>
           <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
             <th style="padding:7px 9px;">Khối lớp</th>
-            <th style="padding:7px 9px;">Kỳ thi &amp; Năm</th>
+            <th style="padding:7px 9px;">Trường phái &amp; Kỳ thi</th>
             <th style="padding:7px 9px;">Đề bài tuyển chọn</th>
             <th style="padding:7px 9px;">Thao tác mở</th>
           </tr>
@@ -1537,6 +1796,8 @@
     const isHidden = panel.classList.contains('hidden');
     if (isHidden) {
       document.getElementById('catalog-panel').classList.add('hidden');
+      const libPanel = document.getElementById('library-panel');
+      if (libPanel) libPanel.classList.add('hidden');
       renderRecentVault();
       panel.classList.remove('hidden');
     } else {
@@ -1561,10 +1822,24 @@
     const isHidden = panel.classList.contains('hidden');
     if (isHidden) {
       const recPanel = document.getElementById('recent-panel');
+      const libPanel = document.getElementById('library-panel');
       if (recPanel) recPanel.classList.add('hidden');
-      let rows = problems.map(p => `
+      if (libPanel) libPanel.classList.add('hidden');
+      let lastSection = '';
+      let rows = problems.map(p => {
+        const secKey = `Lớp ${p.grade} — ${p.domainIcon || '📘'} ${p.domainLabel || 'Chuyên đề'}`;
+        let headerRow = '';
+        if (secKey !== lastSection) {
+          lastSection = secKey;
+          headerRow = `
+            <tr style="background:var(--card-alt);border-top:2px solid var(--border-bright);border-bottom:1px solid var(--border);">
+              <td colspan="5" style="padding:8px 10px;font-weight:900;font-size:13px;color:var(--primary);">${secKey}</td>
+            </tr>
+          `;
+        }
+        return headerRow + `
         <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:7px 8px;font-weight:700;white-space:nowrap;">${p.code}</td>
+          <td style="padding:7px 8px;font-weight:700;white-space:nowrap;">${p.code}<div style="font-size:11px;margin-top:2px;">${tradFlagsOf(p)}</div></td>
           <td style="padding:7px 8px;">
             <button type="button" onclick="jumpFromCatalog(${p.id}, 1)" style="background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--blue);font-weight:700;font-size:12.5px;">
               📘 Đề 1: ${p.shortTitle} (${p.exam})
@@ -1596,12 +1871,13 @@
             ` : '—'}
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
       document.getElementById('catalog-body').innerHTML = `
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
-              <th style="padding:7px 8px;">Cấp độ</th>
+              <th style="padding:7px 8px;">Mã CĐ</th>
               <th style="padding:7px 8px;">Đề 1 (Bài Mẫu 3 Cách)</th>
               <th style="padding:7px 8px;">Đề 2 (Tương Tự &amp; Biến Đổi)</th>
               <th style="padding:7px 8px;">Đề 3 (Giải Trẻ 2024–2026)</th>

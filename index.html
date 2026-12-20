@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán – Tin Olympiad Studio | 4 Cấp Độ • 48 Dạng • 192 Đề Thi Thanh Thiếu Niên Mỹ, Quốc Tế &amp; Chuyên</title>
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <title>Toán – Tin Olympiad Studio | 4 Khối Lớp • 64 Chuyên Đề • 256 Đề Thi 5 Trường Phái Thế Giới &amp; Chuyên VN</title>
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
 
@@ -18,25 +18,26 @@
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <h1 class="brand-title">Toán – Tin Olympiad Studio</h1>
-          <span class="hero-pill">Lớp 6 → Lớp 9 • 192 Đề</span>
+          <span class="hero-pill">Lớp 6 → Lớp 9 • 64 Chuyên Đề • 256 Đề</span>
         </div>
-        <p class="brand-sub">48 Chuyên Đề (AMC • AIME • MATHCOUNTS • HMMT • ARML • CMIMC • JBMO • UKMT • Waterloo • Chuyên VN) • 192 Mô Hình Tương Tác</p>
+        <p class="brand-sub">5 Trường Phái Toàn Cầu (🇺🇸 Bắc Mỹ AMC/MATHCOUNTS/Fryer • 🇷🇺 Vòng Tròn Nga &amp; Âu • 🇯🇵 Châu Á JJMO/APMOPS • 💻 KHMT ACSL/Bebras/ZIO • 🇻🇳 Chuyên VN) • 256 Mô Hình Tương Tác</p>
       </div>
     </div>
 
     <div class="topbar-controls">
       <!-- Chọn Khối Lớp -->
       <div class="filter-group" role="tablist" aria-label="Chọn cấp độ khối lớp">
-        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (48 đề)</button>
-        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (48 đề)</button>
-        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (48 đề)</button>
-        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (48 đề)</button>
-        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (192)</button>
+        <button class="filter-btn active" data-gfilter="6" onclick="setGradeFilter('6')">Lớp 6 (64 đề)</button>
+        <button class="filter-btn" data-gfilter="7" onclick="setGradeFilter('7')">Lớp 7 (64 đề)</button>
+        <button class="filter-btn" data-gfilter="8" onclick="setGradeFilter('8')">Lớp 8 (64 đề)</button>
+        <button class="filter-btn" data-gfilter="9" onclick="setGradeFilter('9')">Lớp 9 (64 đề)</button>
+        <button class="filter-btn" data-gfilter="all" onclick="setGradeFilter('all')">Tất cả (256)</button>
       </div>
 
-      <button class="btn btn-recent" onclick="toggleRecentContests()">🏆 Bản Đồ Thi Mỹ &amp; Quốc Tế</button>
-      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 192 Đề</button>
-      <span id="progress-pill" class="progress-pill">Đã giải: 0 / 192 đề</span>
+      <button class="btn btn-outline-accent" onclick="toggleLibrary()">📚 Tủ Sách 11–15 Tuổi</button>
+      <button class="btn btn-recent" onclick="toggleRecentContests()">🏆 Bản Đồ 5 Trường Phái</button>
+      <button class="btn btn-amber" onclick="toggleCatalog()">📋 Mục lục 256 Đề</button>
+      <span id="progress-pill" class="progress-pill">Đã giải: 0 / 256 đề</span>
     </div>
   </header>
 
@@ -45,7 +46,7 @@
     <div class="studio-subbar-inner">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="quick-search" type="search" class="search-input" placeholder="Tìm nhanh chuyên đề, AMC 8/10, Kangaroo, Chuyên Hà Nội, Viète, Nim..." oninput="onQuickSearch(this.value)" />
+        <input id="quick-search" type="search" class="search-input" placeholder="Tìm nhanh chuyên đề, AMC/Fryer, Vòng tròn Nga, JJMO, ACSL, Chuyên Ams/Lam Sơn..." oninput="onQuickSearch(this.value)" />
       </div>
 
       <div class="display-toolbar">
@@ -71,12 +72,25 @@
   <!-- Main Content -->
   <main class="container">
 
+    <!-- Toggleable World Olympiad Textbooks & Curriculum Library (Ages 11-15) -->
+    <section id="library-panel" class="card hidden" style="margin-bottom:18px;border-color:var(--primary);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--fg);">📚 Tủ Sách Kinh Điển &amp; Lộ Trình Học Liệu Toán – Tin Thiếu Niên Toàn Cầu (11–15 Tuổi / Lớp 6–9)</h3>
+          <div style="font-size:13.5px;color:var(--muted);">8 bộ giáo trình &amp; kho đề chuẩn mực nhất thế giới được kết nối trực tiếp 1-chạm tới 64 chuyên đề thực hành trong hệ thống</div>
+        </div>
+        <button class="btn" onclick="toggleLibrary()">✕ Đóng tủ sách</button>
+      </div>
+      <div id="library-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
+      <div id="library-body"></div>
+    </section>
+
     <!-- Toggleable Recent Youth Math Competitions Vault (2024 - 2026) -->
     <section id="recent-panel" class="card hidden" style="margin-bottom:18px;border-color:var(--violet);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
         <div>
-          <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--fg);">🏆 Bản Đồ Kỳ Thi Toán – Tin Thanh Thiếu Niên Mỹ &amp; Quốc Tế + Kho 90 Đề Mới (2024 – 2026)</h3>
-          <div style="font-size:13.5px;color:var(--muted);">Tổng hợp đặc trưng AMC 8/10, AIME, MATHCOUNTS, HMMT (Harvard–MIT), ARML Relay, CMIMC (Carnegie Mellon), BMT/BmMT, JBMO, SMO Junior, Waterloo CEMC, UKMT, APMOPS, Kangaroo, Bebras, USACO &amp; Chuyên KHTN / Sư Phạm / PTNK / Hà Nội</div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--fg);">🏆 Bản Đồ 5 Trường Phái Kỳ Thi Toán – Tin Thiếu Niên Thế Giới &amp; Kho Đề Tuyển Chọn</h3>
+          <div style="font-size:13.5px;color:var(--muted);">Bắc Mỹ (AMC 8/10, AIME, MATHCOUNTS, Fryer, BAMO-8, HMMT/ARML Power) • Nga &amp; Đông Âu (Moscow Festival, ToT, KöMaL, JBMO) • Châu Á (JJMO, APMOPS, SMO, AIMO) • KHMT (ACSL, Bebras, ZIO, CCC, USACO) • Tuyển sinh Chuyên Việt Nam</div>
         </div>
         <button class="btn" onclick="toggleRecentContests()">✕ Đóng bản đồ &amp; kho đề</button>
       </div>
@@ -84,10 +98,10 @@
       <div id="recent-body" style="overflow-x:auto;"></div>
     </section>
 
-    <!-- Toggleable Full Catalog of 192 Problems & Answers -->
+    <!-- Toggleable Full Catalog of 256 Problems & Answers -->
     <section id="catalog-panel" class="card hidden" style="margin-bottom:18px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
-        <h3 style="margin:0;font-size:18px;font-weight:800;">📋 Bảng Tổng Hợp Toàn Bộ 48 Dạng Toán &amp; 192 Đề + Đáp Án (Nhấn vào đề bất kỳ để mở chi tiết &amp; mô hình)</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:800;">📋 Bảng Tổng Hợp Hệ Thống 64 Chuyên Đề &amp; 256 Đề Theo 6 Trục Chuyên Môn (Nhấn vào đề bất kỳ để mở chi tiết &amp; mô hình)</h3>
         <button class="btn" onclick="toggleCatalog()">✕ Đóng mục lục</button>
       </div>
       <div id="catalog-body" style="overflow-x:auto;"></div>
@@ -96,8 +110,11 @@
     <!-- Current Level Summary Banner -->
     <section id="level-banner" class="level-hero-card"></section>
 
-    <!-- Tầng 2: 8 Dạng Toán trong Cấp Độ đang chọn -->
-    <section id="problem-strip" class="problem-strip" aria-label="Danh sách các dạng bài toán trong cấp độ"></section>
+    <!-- Tầng Phân Bố Hệ Thống V15: Bộ Lọc 6 Trục Chuyên Môn × 5 Trường Phái Toàn Cầu × Chế Độ Nhóm Chương Trình -->
+    <section id="taxonomy-bar" class="taxonomy-bar" aria-label="Phân bố theo 6 Trục chuyên môn và 5 Trường phái toàn cầu"></section>
+
+    <!-- Tầng 2: 16 Chuyên Đề trong Cấp Độ đang chọn (Phân nhóm mạch lạc theo Trục chuyên môn) -->
+    <section id="problem-strip" class="problem-strip" aria-label="Danh sách các chuyên đề bài toán trong cấp độ"></section>
 
     <!-- Split-Screen Workspace: Left = Đề Chi Tiết + Đáp Án + Đa Cách Giải + Thang Biến Đổi | Right = Studio Mô Hình Tương Tác -->
     <section id="workspace-top" class="workspace-grid">
@@ -235,28 +252,32 @@
     </section>
   </main>
 
-  <script src="data_g6.js?v=14"></script>
-  <script src="data_g7.js?v=14"></script>
-  <script src="data_g8.js?v=14"></script>
-  <script src="data_g9.js?v=14"></script>
-  <script src="data_enrichment_g6_g7.js?v=14"></script>
-  <script src="data_enrichment_g8_g9.js?v=14"></script>
-  <script src="data_new_archetypes_2024_2026.js?v=14"></script>
-  <script src="data_exam3_recent_2024_2026.js?v=14"></script>
-  <script src="data_exam4_challenges.js?v=14"></script>
-  <script src="data_pedagogy_upgrade.js?v=14"></script>
-  <script src="data_spatial_3d_2d_g6_g7.js?v=14"></script>
-  <script src="data_diverse_competitions_2024_2026.js?v=14"></script>
-  <script src="data_us_intl_teen_2026.js?v=14"></script>
-  <script src="data_deep_proof_upgrade_v14.js?v=14"></script>
-  <script src="problems_data.js?v=14"></script>
-  <script src="visualizers.js?v=14"></script>
-  <script src="visualizers_extra.js?v=14"></script>
-  <script src="visualizers_recent.js?v=14"></script>
-  <script src="visualizers_variants.js?v=14"></script>
-  <script src="visualizers_spatial_3d_2d.js?v=14"></script>
-  <script src="visualizers_diverse_competitions.js?v=14"></script>
-  <script src="visualizers_us_intl_teen.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="data_g6.js?v=15"></script>
+  <script src="data_g7.js?v=15"></script>
+  <script src="data_g8.js?v=15"></script>
+  <script src="data_g9.js?v=15"></script>
+  <script src="data_enrichment_g6_g7.js?v=15"></script>
+  <script src="data_enrichment_g8_g9.js?v=15"></script>
+  <script src="data_new_archetypes_2024_2026.js?v=15"></script>
+  <script src="data_exam3_recent_2024_2026.js?v=15"></script>
+  <script src="data_exam4_challenges.js?v=15"></script>
+  <script src="data_pedagogy_upgrade.js?v=15"></script>
+  <script src="data_spatial_3d_2d_g6_g7.js?v=15"></script>
+  <script src="data_diverse_competitions_2024_2026.js?v=15"></script>
+  <script src="data_us_intl_teen_2026.js?v=15"></script>
+  <script src="data_deep_proof_upgrade_v14.js?v=15"></script>
+  <script src="data_global_traditions_g6_g7_v15.js?v=15"></script>
+  <script src="data_global_traditions_g8_g9_v15.js?v=15"></script>
+  <script src="problems_data.js?v=15"></script>
+  <script src="visualizers.js?v=15"></script>
+  <script src="visualizers_extra.js?v=15"></script>
+  <script src="visualizers_recent.js?v=15"></script>
+  <script src="visualizers_variants.js?v=15"></script>
+  <script src="visualizers_spatial_3d_2d.js?v=15"></script>
+  <script src="visualizers_diverse_competitions.js?v=15"></script>
+  <script src="visualizers_us_intl_teen.js?v=15"></script>
+  <script src="visualizers_global_v15_g6_g7.js?v=15"></script>
+  <script src="visualizers_global_v15_g8_g9.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

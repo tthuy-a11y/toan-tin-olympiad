@@ -1591,4 +1591,134 @@ body {
   border-top: 1px solid var(--border);
 }
 
+/* ==========================================================================
+   V15 — 6-DOMAIN × 5-TRADITION CURRICULUM TAXONOMY BAR, GROUP HEADERS & LIBRARY
+   ========================================================================== */
+.taxonomy-bar {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tax-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tax-row-label {
+  font-size: 11.8px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.tax-pill {
+  border: 1px solid var(--border);
+  background: var(--card-alt);
+  color: var(--muted);
+  font-size: 12.2px;
+  font-weight: 750;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tax-pill:hover {
+  color: var(--fg);
+  border-color: var(--blue);
+}
+
+.tax-pill.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 850;
+}
+
+.tax-pill.active-trad {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: var(--blue);
+  font-weight: 850;
+}
+
+.tax-count {
+  font-size: 10.8px;
+  font-weight: 800;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: inherit;
+}
+
+.domain-group-header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  margin-top: 4px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--card-alt) 0%, transparent 100%);
+  border-left: 4px solid var(--blue);
+  font-size: 13px;
+  font-weight: 850;
+  color: var(--fg);
+}
+
+.domain-group-header:first-child {
+  margin-top: 0;
+}
+
+.domain-group-sub {
+  font-size: 11.8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.trad-flags {
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  opacity: 0.92;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 12px;
+}
+
+.library-card {
+  background: var(--card-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.library-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
 .hidden { display: none !important; }
