@@ -8,9 +8,12 @@
   const levels = window.LEVEL_METADATA || {};
   let currentId = null;       // Must start null so initial selectProblem always renders both problem & visualizer!
   let gradeFilter = '6';
-  let subExam = 1;            // 1 = Đề 1 (Bài mẫu 3 cách giải), 2 = Đề 2 (Thực chiến nâng cao)
-  let activeSolIdx = 'all';   // 'all' or 0, 1, 2
-  let currentStage = 0;       // 0 = Hình gốc & Đề bài, 1 = Ý tưởng & Bước 1, 2 = Cách 1 & Bước 2, 3 = Đa cách giải/Bẫy & Bước 3, 4 = Đáp án cuối
+  let subExam = 1;            // 1..4
+  let activeSolIdx = 0;       // Default 0 = show Cách 1 cleanly (instead of dumping all 3 solutions at once)
+  let currentStage = 0;       // 0 = Hình gốc & Đề bài, 1 = Ý tưởng, 2 = Lời giải, 3 = Đa cách/Bẫy, 4 = Đáp án cuối
+  let activeAppView = 'studio'; // 'studio' | 'curriculum' | 'vault' | 'library'
+  let vaultSubTab = 'recent';   // 'recent' | 'catalog'
+  let activeSolPane = 'idea';   // 'idea' | 'proof' | 'trap' | 'variants'
   let walkthroughTimer = null;
   let hintOpen = false;
   let hintUnlocked = 1;       // 1..3 progressive Socratic hint tiers
@@ -409,10 +412,10 @@
   let libGradeFilter = 'all';
   let activeVizKey = null;
 
-  const TRAD_FLAG_MAP = { us: '🇺🇸', ru_eu: '🇷🇺', asia: '🇯🇵', cs_intl: '💻', vn: '🇻🇳' };
+  const TRAD_FLAG_MAP = { us: 'Mỹ', ru_eu: 'Nga/Âu', asia: 'Châu Á', cs_intl: 'KHMT', vn: 'VN' };
   function tradFlagsOf(p) {
     const arr = (p && Array.isArray(p.traditions)) ? p.traditions : ['us'];
-    return arr.map(k => TRAD_FLAG_MAP[k] || '🌐').join('');
+    return arr.map(k => TRAD_FLAG_MAP[k] || 'QT').join(' · ');
   }
 
   function examsCountOf(p) {
@@ -555,6 +558,57 @@
     if (btn) btn.textContent = cinemaOpen ? '✕ Thu nhỏ (Esc)' : '⛶ Phóng cực đại';
   };
 
+  window.toggleDisplayPopover = function (e) {
+    if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    const pop = document.getElementById('display-popover');
+    if (pop) pop.classList.toggle('hidden');
+  };
+
+  window.switchAppView = function (viewName) {
+    const valid = ['studio', 'curriculum', 'vault', 'library'];
+    activeAppView = valid.includes(viewName) ? viewName : 'studio';
+    valid.forEach(v => {
+      const el = document.getElementById(`view-${v}`);
+      if (el) el.classList.toggle('hidden', v !== activeAppView);
+    });
+    document.querySelectorAll('[data-appview]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-appview') === activeAppView);
+    });
+    const pop = document.getElementById('display-popover');
+    if (pop) pop.classList.add('hidden');
+
+    if (activeAppView === 'curriculum') {
+      renderStrip();
+    } else if (activeAppView === 'vault') {
+      window.switchVaultSubTab(vaultSubTab);
+    } else if (activeAppView === 'library') {
+      renderLibraryPanel();
+    }
+  };
+
+  window.switchVaultSubTab = function (tab) {
+    vaultSubTab = tab === 'catalog' ? 'catalog' : 'recent';
+    const recPanel = document.getElementById('recent-panel');
+    const catPanel = document.getElementById('catalog-panel');
+    const btnRec = document.getElementById('btn-vault-recent');
+    const btnCat = document.getElementById('btn-vault-catalog');
+    if (recPanel) recPanel.classList.toggle('hidden', vaultSubTab !== 'recent');
+    if (catPanel) catPanel.classList.toggle('hidden', vaultSubTab !== 'catalog');
+    if (btnRec) btnRec.classList.toggle('btn-primary', vaultSubTab === 'recent');
+    if (btnCat) btnCat.classList.toggle('btn-primary', vaultSubTab === 'catalog');
+    if (vaultSubTab === 'recent') {
+      renderRecentVault();
+    } else {
+      renderCatalogTable();
+    }
+  };
+
+  window.openProblemInStudio = function (id, examNum) {
+    selectProblem(id, examNum || 1);
+    window.switchAppView('studio');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   window.onQuickSearch = function (val) {
     searchQuery = String(val || '').trim().toLowerCase();
     renderStrip();
@@ -637,35 +691,36 @@
     );
 
     const domPills = [
-      `<button type="button" class="tax-pill ${domainFilter === 'all' ? 'active' : ''}" onclick="setDomainFilter('all')">📚 Đủ 6 trục <span class="tax-count">${baseAfterTrad.length}</span></button>`
+      `<button type="button" class="tax-pill ${domainFilter === 'all' ? 'active' : ''}" onclick="setDomainFilter('all')">Tất cả <span class="tax-count">${baseAfterTrad.length}</span></button>`
     ].concat(domains.map(d => {
       const cnt = baseAfterTrad.filter(p => p.domain === d.key).length;
       if (cnt === 0 && domainFilter !== d.key) return '';
       return `<button type="button" class="tax-pill ${domainFilter === d.key ? 'active' : ''}" onclick="setDomainFilter('${d.key}')" title="${d.label}">${d.icon} ${d.short} <span class="tax-count">${cnt}</span></button>`;
     })).filter(Boolean).join('');
 
-    const tradPills = [
-      `<button type="button" class="tax-pill ${traditionFilter === 'all' ? 'active-trad' : ''}" onclick="setTraditionFilter('all')">🌐 Đủ 5 trường phái <span class="tax-count">${baseAfterDom.length}</span></button>`
+    const tradOptions = [
+      `<option value="all" ${traditionFilter === 'all' ? 'selected' : ''}>Trường phái: Tất cả (${baseAfterDom.length})</option>`
     ].concat(trads.map(t => {
       const cnt = baseAfterDom.filter(p => Array.isArray(p.traditions) && p.traditions.includes(t.key)).length;
-      return `<button type="button" class="tax-pill ${traditionFilter === t.key ? 'active-trad' : ''}" onclick="setTraditionFilter('${t.key}')" title="${t.label}">${t.flag} ${t.short} <span class="tax-count">${cnt}</span></button>`;
+      return `<option value="${t.key}" ${traditionFilter === t.key ? 'selected' : ''}>${t.short} (${cnt})</option>`;
     })).join('');
 
     const hasSubFilter = domainFilter !== 'all' || traditionFilter !== 'all';
     bar.innerHTML = `
       <div class="tax-row" style="justify-content:space-between;">
         <div class="tax-row">
-          <span class="tax-row-label">Trục chuyên môn:</span>
+          <span class="tax-row-label">Trục:</span>
           ${domPills}
         </div>
-        <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày danh sách chuyên đề">
-          ${groupedStripMode ? '🗂️ Đang nhóm theo Trục' : '⚡ Đang xếp lưới gọn'}
-        </button>
-      </div>
-      <div class="tax-row">
-        <span class="tax-row-label">Trường phái nguồn:</span>
-        ${tradPills}
-        ${hasSubFilter ? `<button type="button" class="tax-pill" style="border-color:var(--rose);color:var(--rose);" onclick="resetTaxonomyFilters()">✕ Xóa lọc nhánh</button>` : ''}
+        <div class="tax-row">
+          <select class="tax-trad-select" aria-label="Lọc theo trường phái nguồn" onchange="setTraditionFilter(this.value)">
+            ${tradOptions}
+          </select>
+          <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày">
+            ${groupedStripMode ? '🗂️ Nhóm theo Trục' : '⚡ Lưới gọn'}
+          </button>
+          ${hasSubFilter ? `<button type="button" class="tax-pill" style="border-color:var(--rose);color:var(--rose);" onclick="resetTaxonomyFilters()">✕ Đặt lại</button>` : ''}
+        </div>
       </div>
     `;
   }
@@ -701,23 +756,16 @@
     const grandTotal = countAllExams(problems);
     if (gradeFilter === 'all') {
       banner.innerHTML = `
-        <div>
-          <div style="font-size:16px;font-weight:800;">Toàn Bộ 4 Cấp Độ (Lớp 6 → Lớp 9) — ${problems.length} Dạng Toán • ${grandTotal} Đề Chi Tiết</div>
-          <div style="font-size:12.5px;color:var(--muted);">Mỗi dạng bài gồm 4 mức lũy tiến (Đề 1 Mẫu 3 cách giải • Đề 2 Biến đổi tương tự • Đề 3 Giải Trẻ 2024–2026 • Đề 4 Thử thách khó hơn) kèm mô hình tương tác riêng từng đề.</div>
-        </div>
-        <span class="badge badge-topic">${grandTotal} Đề Toán • ${grandTotal} Mô Hình Tương Tác</span>
+        <div style="font-size:15px;font-weight:800;">Toàn Bộ 4 Khối Lớp (Lớp 6 → Lớp 9) — ${problems.length} Chuyên Đề • ${grandTotal} Đề</div>
+        <span class="badge badge-topic">Đã giải: ${solvedSet.size} / ${grandTotal} đề</span>
       `;
     } else {
       const g = parseInt(gradeFilter, 10);
-      const meta = levels[g];
       const gProbs = problems.filter(p => p.grade === g);
       const totalExamsG = countAllExams(gProbs);
       const doneExamsG = countSolvedExamsInGrade(g);
       banner.innerHTML = `
-        <div>
-          <div style="font-size:16px;font-weight:800;">${meta ? meta.title : `Cấp Độ Lớp ${g}`}</div>
-          <div style="font-size:12.5px;color:var(--muted);">${meta ? meta.sub : ''}</div>
-        </div>
+        <div style="font-size:15px;font-weight:800;">Lộ Trình Lớp ${g} — ${gProbs.length} Chuyên Đề (${totalExamsG} Đề) phân theo 6 Trục Chuyên Môn</div>
         <span class="badge badge-topic">Đã giải Lớp ${g}: ${doneExamsG} / ${totalExamsG} đề</span>
       `;
     }
@@ -726,29 +774,71 @@
       const btn = document.querySelector(`[data-gfilter="${g}"]`);
       if (btn) {
         const gProbs = problems.filter(p => p.grade === g);
-        btn.textContent = `Lớp ${g} (${gProbs.length} dạng • ${countAllExams(gProbs)} đề)`;
+        btn.textContent = `Lớp ${g} (${gProbs.length} CĐ)`;
       }
     });
     const allBtn = document.querySelector('[data-gfilter="all"]');
-    if (allBtn) allBtn.textContent = `Tất cả (${grandTotal} đề)`;
+    if (allBtn) allBtn.textContent = `Tất cả (${problems.length} CĐ)`;
+  }
+
+  function renderStudioContextBar(prob) {
+    if (!prob) return;
+    document.querySelectorAll('[data-sgrade]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-sgrade') === String(prob.grade));
+    });
+    const sel = document.getElementById('studio-prob-select');
+    if (sel) {
+      const gProbs = problems.filter(p => p.grade === prob.grade);
+      const groups = [];
+      const byDom = {};
+      gProbs.forEach(p => {
+        const dk = p.domain || 'other';
+        if (!byDom[dk]) {
+          byDom[dk] = { label: `${p.domainIcon || '📘'} ${p.domainShort || 'Chuyên đề'}`, list: [] };
+          groups.push(byDom[dk]);
+        }
+        byDom[dk].list.push(p);
+      });
+      sel.innerHTML = groups.map(grp => `
+        <optgroup label="${grp.label}">
+          ${grp.list.map(p => {
+            const doneCnt = solvedCountOfType(p.id);
+            const suffix = doneCnt > 0 ? ` (✓${doneCnt}/4)` : '';
+            const cShort = p.code.split('•')[1] ? p.code.split('•')[1].trim() : p.code;
+            return `<option value="${p.id}" ${p.id === prob.id ? 'selected' : ''}>${cShort}: ${p.shortTitle}${suffix}</option>`;
+          }).join('')}
+        </optgroup>
+      `).join('');
+      sel.value = String(prob.id);
+    }
+    const solvedTag = document.getElementById('studio-solved-tag');
+    if (solvedTag) {
+      const sc = solvedCountOfType(prob.id);
+      solvedTag.textContent = sc > 0 ? `✓ Đã hoàn thành ${sc}/4 đề` : '4 mức đề lũy tiến';
+    }
   }
 
   function renderChipHtml(p) {
     const active = p.id === currentId;
-    const sCnt = solvedCountOfType(p.id);
-    const checkMark = sCnt > 0 ? '✓'.repeat(sCnt) : '';
     const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
+    const examPills = [1, 2, 3, 4].map(k => {
+      const done = solvedSet.has(`${p.id}-${k}`);
+      return `<button type="button" class="chip-exam-pill ${done ? 'done' : ''}" onclick="event.stopPropagation(); openProblemInStudio(${p.id}, ${k})">${done ? '✓ ' : ''}Đề ${k}</button>`;
+    }).join('');
     return `
-      <button class="prob-chip ${active ? 'active' : ''}" onclick="selectProblem(${p.id})">
-        <div class="prob-chip-top">
-          <span>${p.code} <span class="trad-flags" title="Trường phái xuất xứ">${tradFlagsOf(p)}</span> ${checkMark ? `<span class="solved-dot">${checkMark}</span>` : ''}</span>
-          <span class="prob-chip-stars">${starsStr(p.stars)}</span>
+      <div class="prob-chip ${active ? 'active' : ''}" onclick="openProblemInStudio(${p.id}, 1)">
+        <div>
+          <div class="prob-chip-top">
+            <span>${p.code} <span class="trad-flags" title="Trường phái xuất xứ">${tradFlagsOf(p)}</span></span>
+            <span class="prob-chip-stars">${starsStr(p.stars)}</span>
+          </div>
+          <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
+          <div style="font-size:12.3px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
+            ${shortTopic}
+          </div>
         </div>
-        <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
-        <div style="font-size:12.3px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
-          ${shortTopic}
-        </div>
-      </button>
+        <div class="chip-exam-row">${examPills}</div>
+      </div>
     `;
   }
 
@@ -789,7 +879,8 @@
     }
 
     const totalExams = countAllExams(problems);
-    document.getElementById('progress-pill').textContent = `Đã giải: ${solvedSet.size} / ${totalExams} đề`;
+    const progEl = document.getElementById('progress-pill');
+    if (progEl) progEl.textContent = `✓ ${solvedSet.size} / ${totalExams}`;
     renderLevelBanner();
   }
 
@@ -825,7 +916,8 @@
     subExam = examNum || 1;
     hintOpen = false;
     hintUnlocked = 1;
-    activeSolIdx = 'all';
+    activeSolIdx = 0;
+    activeSolPane = 'idea';
     currentStage = 0; // Always start cleanly at Stage 0: Initial Problem Setup Figure without spoilers!
 
     if (gradeFilter !== 'all' && String(prob.grade) !== gradeFilter) {
@@ -847,6 +939,7 @@
     } catch (_) {}
 
     renderStrip();
+    renderStudioContextBar(prob);
     mountCurrentExamVisualizer(prob);
     renderProblemContent(prob);
     syncStepperUI(prob);
@@ -857,10 +950,12 @@
     subExam = num;
     hintOpen = false;
     hintUnlocked = 1;
-    activeSolIdx = 'all';
+    activeSolIdx = 0;
+    activeSolPane = 'idea';
     currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
     if (prob) {
+      renderStudioContextBar(prob);
       mountCurrentExamVisualizer(prob);
       renderProblemContent(prob);
       syncStepperUI(prob);
@@ -890,9 +985,48 @@
   // Keep alias for backward compatibility if called anywhere
   window.toggleShowSolutions = window.toggleFullOrResetSolutions;
 
-  function applyStage(st) {
+  function syncSolutionSubPanes() {
+    ['idea', 'proof', 'trap', 'variants'].forEach(k => {
+      const pane = document.getElementById(`spane-${k}`);
+      if (pane) pane.classList.toggle('hidden', k !== activeSolPane);
+    });
+    document.querySelectorAll('[data-spane]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-spane') === activeSolPane);
+    });
+  }
+
+  window.setSolutionPane = function (paneName) {
+    const valid = ['idea', 'proof', 'trap', 'variants'];
+    const nextPane = valid.includes(paneName) ? paneName : 'proof';
+    if (nextPane === 'proof' && currentStage < 2) {
+      applyStage(2, 'proof');
+      return;
+    }
+    if (nextPane === 'trap' && currentStage < 3) {
+      applyStage(3, 'trap');
+      return;
+    }
+    if (currentStage === 0) {
+      applyStage(1, nextPane);
+      return;
+    }
+    activeSolPane = nextPane;
+    syncSolutionSubPanes();
+  };
+
+  function applyStage(st, forcedPane) {
     const clamped = Math.max(0, Math.min(4, st));
     currentStage = clamped;
+    if (forcedPane) {
+      activeSolPane = forcedPane;
+    } else if (clamped === 1) {
+      activeSolPane = 'idea';
+    } else if (clamped === 2) {
+      activeSolPane = 'proof';
+      activeSolIdx = 0;
+    } else if (clamped >= 3) {
+      if (activeSolPane === 'idea') activeSolPane = 'proof';
+    }
     const prob = problems.find(p => p.id === currentId);
     if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
       window.VIZ_ACTIVE_SET_STAGE(currentStage);
@@ -1098,12 +1232,12 @@
     const d3Done = solvedSet.has(`${prob.id}-3`) ? ' ✓' : '';
     const d4Done = solvedSet.has(`${prob.id}-4`) ? ' ✓' : '';
 
-    e1Btn.textContent = `📘 Đề 1: Bài Mẫu (3 Cách)${d1Done}`;
+    e1Btn.textContent = `📘 Đề 1: Bài mẫu${d1Done}`;
     e1Btn.className = `exam-pill ${subExam === 1 ? 'active-e1' : ''}`;
 
     if (prob.exam2) {
       e2Btn.classList.remove('hidden');
-      e2Btn.textContent = `🔥 Đề 2: Tương Tự & Biến Đổi${d2Done}`;
+      e2Btn.textContent = `🔥 Đề 2: Tương tự${d2Done}`;
       e2Btn.className = `exam-pill ${subExam === 2 ? 'active-e2' : ''}`;
     } else {
       e2Btn.classList.add('hidden');
@@ -1112,7 +1246,7 @@
     if (e3Btn) {
       if (prob.exam3) {
         e3Btn.classList.remove('hidden');
-        e3Btn.textContent = `🏆 Đề 3: Giải Trẻ 2024–2026${d3Done}`;
+        e3Btn.textContent = `🏆 Đề 3: Đề thi mới${d3Done}`;
         e3Btn.className = `exam-pill ${subExam === 3 ? 'active-e3' : ''}`;
       } else {
         e3Btn.classList.add('hidden');
@@ -1122,7 +1256,7 @@
     if (e4Btn) {
       if (prob.exam4) {
         e4Btn.classList.remove('hidden');
-        e4Btn.textContent = `🔴 Đề 4: Thử Thách Khó Hơn${d4Done}`;
+        e4Btn.textContent = `🔴 Đề 4: Thử thách${d4Done}`;
         e4Btn.className = `exam-pill ${subExam === 4 ? 'active-e4' : ''}`;
       } else {
         e4Btn.classList.add('hidden');
@@ -1135,13 +1269,18 @@
     const diffStars = Math.min(5, prob.stars + starBoost);
 
     document.getElementById('p-badges').innerHTML = `
-      <span class="badge badge-grade">${prob.gradeLabel} • ${prob.code.split('•')[1] ? prob.code.split('•')[1].trim() : prob.code} • Mức ${subExam}/4</span>
+      <span class="badge badge-grade">${prob.code} • Đề ${subExam}/4</span>
       <span class="badge badge-topic">${prob.domainIcon || '📘'} ${prob.domainShort || prob.topic} (${tradFlagsOf(prob)})</span>
-      <span class="badge badge-exam">🏆 ${activeExamLabel}</span>
-      <span class="badge badge-diff">Độ khó: ${starsStr(diffStars)}</span>
+      <span class="badge badge-exam">🏆 ${activeExamLabel} • ${starsStr(diffStars)}</span>
     `;
 
-    document.getElementById('p-title').textContent = subObj ? subObj.title : prob.title;
+    let cleanTitle = '';
+    if (!subObj) {
+      cleanTitle = prob.shortTitle || prob.title;
+    } else {
+      cleanTitle = String(subObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+    }
+    document.getElementById('p-title').textContent = cleanTitle;
     document.getElementById('p-statement').innerHTML = subObj ? subObj.statementHtml : prob.statementHtml;
 
     const inp = document.getElementById('ans-input');
@@ -1170,31 +1309,27 @@
 
     if (!subObj) {
       thinkEl.innerHTML = prob.thinkingHtml
-        ? `<div class="thinking-title">🧭 Bước 1/4 — Phân tích Ý tưởng &amp; Con đường tìm ra lời giải</div>${prob.thinkingHtml}`
-        : `<div class="thinking-title">🧭 Bước 1/4 — Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`;
+        ? `<div class="thinking-title">🧭 Phân tích Ý tưởng &amp; Con đường tìm ra lời giải</div>${prob.thinkingHtml}`
+        : `<div class="thinking-title">🧭 Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`;
 
       trapEl.innerHTML = prob.trapHtml;
 
       const ansHtml = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
-      document.getElementById('top-final-ans').innerHTML = ansHtml;
+      const topAnsEl = document.getElementById('top-final-ans');
+      if (topAnsEl) topAnsEl.innerHTML = ansHtml;
       document.getElementById('final-ans').innerHTML = ansHtml;
 
       mindsetEl.innerHTML = `
-        <div class="mindset-title">🚀 Bước 4/4 — Phát triển Tư duy, Tổng quát hóa &amp; Thử Thách Tiếp Theo</div>
-        ${prob.mindsetHtml || ''}
-        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
-          ${prob.exam2 ? `<button class="btn btn-amber" onclick="openVariantAndScroll(2, 0)">🔥 Làm tiếp Đề 2 (Tương tự &amp; Biến đổi) →</button>` : ''}
-          ${prob.exam3 ? `<button class="btn btn-recent" onclick="openVariantAndScroll(3, 0)">🏆 Làm tiếp Đề 3 (Giải Trẻ 2024–2026) →</button>` : ''}
-          ${prob.exam4 ? `<button class="btn btn-rose" onclick="openVariantAndScroll(4, 0)">🔴 Chinh phục Đề 4 (Thử Thách Khó Hơn) →</button>` : ''}
-        </div>
+        <div class="mindset-title">🚀 Mở rộng Tư duy &amp; Bản chất Toán – Tin</div>
+        ${prob.mindsetHtml || '<p style="margin:0;">Hãy chuyển sang tab <b>4. Bốn đề cùng dạng</b> hoặc thanh chọn Đề ở Khung 1 để luyện thêm các bài biến đổi tương ứng.</p>'}
       `;
     } else {
       const labelIdx = subExam === 4
-        ? 'Đề 4 (Thử Thách Khó Hơn & Biến Đổi Sâu)'
-        : (subExam === 3 ? 'Đề 3 (Giải Toán Trẻ 2024–2026)' : 'Đề 2 (Bài Tương Tự & Biến Đổi)');
+        ? 'Đề 4 (Thử thách nâng cao)'
+        : (subExam === 3 ? 'Đề 3 (Đề thi mới)' : 'Đề 2 (Bài tương tự & biến đổi)');
       const twistNote = subObj.twistSummary
-        ? `<p style="margin:0 0 8px;"><b>🔄 Điểm biến đổi so với Bài Mẫu:</b> ${subObj.twistSummary}</p>`
-        : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển trực tiếp từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
+        ? `<p style="margin:0 0 8px;"><b>🔄 Điểm biến đổi cốt lõi:</b> ${subObj.twistSummary}</p>`
+        : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
       let strategyBody = '';
       if (subObj.thinkingHtml) {
         strategyBody = subObj.thinkingHtml;
@@ -1210,30 +1345,26 @@
       }
 
       thinkEl.innerHTML = `
-        <div class="thinking-title">🧭 Bước 1/4 — Phân Tích Tư Duy &amp; Chiến Lược Phá Băng ${labelIdx}</div>
+        <div class="thinking-title">🧭 Phân Tích Tư Duy &amp; Chiến Lược — ${labelIdx}</div>
         ${twistNote}
         ${strategyBody}
       `;
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
       const ansSubHtml = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
-      document.getElementById('top-final-ans').innerHTML = ansSubHtml;
+      const topAnsEl = document.getElementById('top-final-ans');
+      if (topAnsEl) topAnsEl.innerHTML = ansSubHtml;
       document.getElementById('final-ans').innerHTML = ansSubHtml;
       mindsetEl.innerHTML = `
-        <div class="mindset-title">🔄 Bước 4/4 — Chuyển Tiếp Trong Thang 4 Mức Độ Cùng Dạng</div>
-        <p style="margin:0 0 8px;">Em đã hoàn thành <b>${labelIdx}</b>! Hãy thử sức tiếp mức độ cao hơn hoặc đối chiếu với 3 cách giải nền tảng của Bài Mẫu:</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn" onclick="openVariantAndScroll(1, 0)">📘 Về Đề 1 (Bài Mẫu 3 Cách Giải)</button>
-          ${subExam !== 2 && prob.exam2 ? `<button class="btn btn-amber" onclick="openVariantAndScroll(2, 0)">🔥 Sang Đề 2 Biến Đổi</button>` : ''}
-          ${subExam !== 3 && prob.exam3 ? `<button class="btn btn-recent" onclick="openVariantAndScroll(3, 0)">🏆 Sang Đề 3 Giải Trẻ 2024–2026</button>` : ''}
-          ${subExam !== 4 && prob.exam4 ? `<button class="btn btn-rose" onclick="openVariantAndScroll(4, 0)">🔴 Chinh phục Đề 4 Thử Thách Khó Hơn →</button>` : ''}
-        </div>
+        <div class="mindset-title">🔄 Liên Hệ Phương Pháp Trong Chuyên Đề</div>
+        ${twistNote}
+        <p style="margin:0;">Bạn có thể bấm sang ngăn <b>4. Bốn đề cùng dạng</b> để đối chiếu sự thay đổi cấu trúc giữa 4 mức độ.</p>
       `;
     }
 
     renderVariantLadder(prob);
     updateStageVisibility(prob);
 
-    // Bottom Prev/Next Archetype Navigation
+    // Top Context Bar Prev/Next Archetype Navigation
     const idx = problems.findIndex(p => p.id === prob.id);
     const prevBtn = document.getElementById('btn-prev');
     const nextBtn = document.getElementById('btn-next');
@@ -1245,10 +1376,10 @@
     if (idx < problems.length - 1) {
       const nxt = problems[idx + 1];
       nextBtn.textContent = (nxt.grade !== prob.grade)
-        ? `Sang Cấp Độ Lớp ${nxt.grade} (${nxt.code}) →`
-        : `Dạng tiếp theo (${nxt.code}) →`;
+        ? `Sang Lớp ${nxt.grade} →`
+        : `CĐ tiếp →`;
     } else {
-      nextBtn.textContent = 'Đã hoàn thành dạng cuối';
+      nextBtn.textContent = 'CĐ cuối';
     }
   }
 
@@ -1256,52 +1387,30 @@
     const subObj = getSubExamObj(prob);
     const togBtn = document.getElementById('btn-toggle-sol');
     if (togBtn) {
-      togBtn.textContent = currentStage < 4
-        ? '📖 Mở toàn bộ Lời giải & Đáp án'
-        : '↺ Về Bước 0 (Hình gốc & Tự làm)';
+      togBtn.textContent = currentStage < 4 ? '📖 Xem lời giải' : '↺ Ẩn lời giải';
     }
 
-    const leftBar = document.getElementById('left-step-bar');
-    if (leftBar) {
-      const stepTitles = [
-        'Bước 0/4: Đang xem Đề bài & Hình minh họa ban đầu (chưa lộ đáp án)',
-        'Bước 1/4: Đã mở Phân tích Ý tưởng & Hình vẽ bước 1',
-        'Bước 2/4: Đã mở Lời giải cốt lõi & Hình vẽ bước 2',
-        'Bước 3/4: Đã mở Đa góc tiếp cận, Bẫy sai lầm & Hình vẽ bước 3',
-        'Bước 4/4: Đã mở trọn vẹn Lời giải chi tiết & Đáp án cuối cùng'
-      ];
-      leftBar.innerHTML = `
-        <span style="font-weight:700;color:${currentStage === 4 ? 'var(--primary)' : 'var(--fg)'};">
-          👣 ${stepTitles[currentStage]}
-        </span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Bước trước</button>` : ''}
-          ${currentStage < 4 ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Bước tiếp (${currentStage + 1}/4)</button>` : ''}
-          ${currentStage < 4
-            ? `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)">📖 Mở hết ngay</button>`
-            : `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)">↺ Thu về Bước 0</button>`}
-        </div>
-      `;
-    }
+    const stageLabels = [
+      'Đang ẩn để tự suy nghĩ',
+      'Đang mở Bước 1/4 • Ý tưởng',
+      'Đang mở Bước 2/4 • Lời giải cốt lõi',
+      'Đang mở Bước 3/4 • Đa cách giải & Bẫy',
+      'Đã mở đủ 4/4 bước & Đáp số'
+    ];
+    const indEl = document.getElementById('sol-stage-indicator');
+    if (indEl) indEl.textContent = stageLabels[currentStage] || '';
 
+    const lockedBox = document.getElementById('sol-locked-placeholder');
     const fullWrap = document.getElementById('full-solution-wrap');
-    const topAns = document.getElementById('top-final-ans');
-    const thinkEl = document.getElementById('thinking-box');
-    const solSec = document.getElementById('sol-section');
-    const trapEl = document.getElementById('trap-box');
     const botAns = document.getElementById('final-ans');
-    const mindsetEl = document.getElementById('mindset-box');
 
     if (currentStage === 0) {
+      if (lockedBox) lockedBox.classList.remove('hidden');
       fullWrap.classList.add('hidden');
     } else {
+      if (lockedBox) lockedBox.classList.add('hidden');
       fullWrap.classList.remove('hidden');
-      thinkEl.classList.toggle('hidden', currentStage < 1);
-      solSec.classList.toggle('hidden', currentStage < 2);
-      trapEl.classList.toggle('hidden', currentStage < 3);
-      topAns.classList.toggle('hidden', currentStage < 4);
       botAns.classList.toggle('hidden', currentStage < 4);
-      mindsetEl.classList.toggle('hidden', currentStage < 4);
 
       if (currentStage >= 2) {
         if (!subObj) {
@@ -1310,47 +1419,21 @@
           renderVariantSolutions(prob, subObj, currentStage === 2);
         }
       }
+      syncSolutionSubPanes();
     }
 
-    const ctaEl = document.getElementById('next-step-cta');
-    if (ctaEl) {
-      if (currentStage === 0) {
-        ctaEl.innerHTML = `
-          <div>
-            <div style="font-weight:800;font-size:14px;color:var(--fg);">🔎 Sẵn sàng khám phá từng bước?</div>
-            <div style="font-size:12.5px;color:var(--muted);">Quan sát hình minh họa đề bài ban đầu ở bên phải, tự thử sức hoặc bấm mở dần từng bước suy luận!</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">▶ Hiện Bước 1/4: Ý tưởng giải &amp; Hình bước 1 →</button>
-            <button type="button" class="btn" onclick="setWalkthroughStage(4)">📖 Mở luôn toàn bộ Lời giải &amp; Đáp án</button>
-          </div>
-        `;
-      } else if (currentStage === 1) {
-        ctaEl.innerHTML = `
-          <div style="font-size:13px;font-weight:700;">✍️ Đã nắm được hướng phá băng! Tiếp theo hãy xem trình bày lời giải chi tiết &amp; bước dựng hình thứ 2:</div>
-          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">▶ Hiện Bước 2/4: Lời giải chi tiết &amp; Hình bước 2 →</button>
-        `;
-      } else if (currentStage === 2) {
-        const lbl2 = subObj
-          ? (subObj.secondWayHtml
-            ? '▶ Hiện Bước 3/4: Mở tiếp Cách giải thứ 2, Bẫy phòng thi &amp; Hình bước 3 →'
-            : '▶ Hiện Bước 3/4: Mở Góc nhìn thứ 2, Bẫy phòng thi &amp; Hình bước 3 →')
-          : `▶ Hiện Bước 3/4: Mở tiếp ${Math.max(1, prob.solutions.length - 1)} Cách giải khác, Bẫy sai lầm &amp; Hình bước 3 →`;
-        ctaEl.innerHTML = `
-          <div style="font-size:13px;font-weight:700;">💡 Tuyệt vời! Bấm bước tiếp để mở góc giải nâng cao, bẫy dễ mất điểm và bước hình thứ 3:</div>
-          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">${lbl2}</button>
-        `;
-      } else if (currentStage === 3) {
-        ctaEl.innerHTML = `
-          <div style="font-size:13px;font-weight:700;">🎯 Bước cuối cùng: Đối chiếu Đáp án chuẩn chốt hạ, mở rộng Toán – Tin &amp; hoàn tất mô hình!</div>
-          <button type="button" class="btn btn-primary" onclick="stepWalkthrough(1)">🎯 Hiện Bước 4/4: Chốt Đáp án cuối cùng &amp; Mở rộng tư duy →</button>
-        `;
-      } else {
-        ctaEl.innerHTML = `
-          <div style="font-size:13px;font-weight:700;color:var(--primary);">✅ Đã mở hoàn chỉnh cả 4/4 bước bài giải, đáp án cuối và mô hình tương tác!</div>
-          <button type="button" class="btn" onclick="setWalkthroughStage(0)">↺ Quay về Bước 0 (Hình đề bài ban đầu)</button>
-        `;
-      }
+    const footerEl = document.getElementById('sol-step-footer');
+    if (footerEl) {
+      footerEl.innerHTML = `
+        <span>Tiến trình mở bài giải: <b>Bước ${currentStage}/4</b></span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Bước trước</button>` : ''}
+          ${currentStage < 4
+            ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Mở bước tiếp (${currentStage + 1}/4)</button>
+               <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)">📖 Mở hết</button>`
+            : `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)">↺ Thu gọn lời giải</button>`}
+        </div>
+      `;
     }
   }
 
@@ -1359,8 +1442,8 @@
     const tabsEl = document.getElementById('sol-tabs');
 
     if (firstWayOnly) {
-      if (heading) heading.textContent = '✍️ Bước 2/4 — Lời Giải Cốt Lõi Từng Bước (Cách giải 1)';
-      tabsEl.innerHTML = `<span class="badge badge-topic">Đang mở Cách 1 / ${prob.solutions.length} cách</span>`;
+      if (heading) heading.textContent = '✍️ Lời giải cốt lõi (Cách 1)';
+      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / ${prob.solutions.length} cách</span>`;
       const s0 = prob.solutions[0];
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card step-reveal-anim">
@@ -1374,22 +1457,26 @@
       return;
     }
 
-    if (heading) heading.textContent = '✍️ Bước 2 & 3 — Bài Giải Chi Tiết Từng Bước & Đa Góc Tiếp Cận';
-    let tHtml = `
-      <button class="sol-tab ${activeSolIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">
-        📖 Đầy đủ cả ${prob.solutions.length} cách giải
-      </button>
-    `;
-    tHtml += prob.solutions.map((s, idx) => `
-      <button class="sol-tab ${activeSolIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})">
+    if (heading) heading.textContent = '✍️ Chọn phương pháp giải để đọc tập trung';
+    const safeIdx = (typeof activeSolIdx === 'number' && prob.solutions[activeSolIdx])
+      ? activeSolIdx
+      : (activeSolIdx === 'all' ? 'all' : 0);
+
+    let tHtml = prob.solutions.map((s, idx) => `
+      <button class="sol-tab ${safeIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})">
         ${s.tab}
       </button>
     `).join('');
+    tHtml += `
+      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">
+        📖 Xem gộp (${prob.solutions.length})
+      </button>
+    `;
     tabsEl.innerHTML = tHtml;
 
-    const list = activeSolIdx === 'all'
+    const list = safeIdx === 'all'
       ? prob.solutions.map((s, idx) => ({ s, idx }))
-      : [{ s: prob.solutions[activeSolIdx], idx: activeSolIdx }];
+      : [{ s: prob.solutions[safeIdx], idx: safeIdx }];
 
     document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
       <div class="sol-card">
@@ -1406,15 +1493,15 @@
     const heading = document.getElementById('sol-section-heading');
     const tabsEl = document.getElementById('sol-tabs');
     const dLabel = subExam === 4
-      ? `Đề 4 — Thử Thách Khó Hơn (${subObj.exam})`
+      ? `Đề 4 (${subObj.exam})`
       : (subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`);
 
     if (!subObj.secondWayHtml) {
-      if (heading) heading.textContent = `✍️ Bước 2/4 — Bài Giải Chi Tiết Từng Bước ${dLabel}`;
+      if (heading) heading.textContent = `✍️ Lời giải chi tiết — ${dLabel}`;
       tabsEl.innerHTML = '';
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card step-reveal-anim">
-          <h4 class="sol-card-title">✦ Trình Bày Lời Giải Từng Bước — ${subObj.exam}</h4>
+          <h4 class="sol-card-title">✦ Trình bày từng bước — ${subObj.exam}</h4>
           <div>${subObj.solutionHtml}</div>
         </div>
       `;
@@ -1428,15 +1515,15 @@
         bodyHtml: subObj.solutionHtml
       },
       {
-        tab: 'Cách 2: Góc nhìn thứ 2 & Kiểm chứng',
-        title: 'Phương pháp giải nhanh / Kiểm chứng chéo độc lập',
+        tab: 'Cách 2: Góc nhìn thứ 2',
+        title: 'Phương pháp giải độc lập & kiểm chứng chéo',
         bodyHtml: subObj.secondWayHtml
       }
     ];
 
     if (firstWayOnly) {
-      if (heading) heading.textContent = `✍️ Bước 2/4 — Lời Giải Cốt Lõi ${dLabel}`;
-      tabsEl.innerHTML = `<span class="badge badge-topic">Đang mở Cách 1 / 2 cách</span>`;
+      if (heading) heading.textContent = `✍️ Lời giải cốt lõi — ${dLabel}`;
+      tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / 2 cách</span>`;
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card step-reveal-anim">
           <h4 class="sol-card-title"><span>✍️ ${vWays[0].tab}:</span> <span>${vWays[0].title}</span></h4>
@@ -1446,12 +1533,12 @@
       return;
     }
 
-    if (heading) heading.textContent = `✍️ Bước 2 & 3 — Bài Giải Chi Tiết & Đa Góc Tiếp Cận ${dLabel}`;
-    const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : 'all';
+    if (heading) heading.textContent = `✍️ Chọn góc tiếp cận — ${dLabel}`;
+    const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : (activeSolIdx === 'all' ? 'all' : 0);
     tabsEl.innerHTML = `
-      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">📖 Đầy đủ cả 2 cách giải</button>
       <button class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].tab}</button>
       <button class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].tab}</button>
+      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">📖 Xem gộp (2)</button>
     `;
     const list = safeIdx === 'all' ? vWays : [vWays[safeIdx]];
     document.getElementById('sol-body').innerHTML = list.map(s => `
@@ -1486,7 +1573,7 @@
       const total = hints ? hints.length : 1;
       hBtn.textContent = hintOpen
         ? `✕ Ẩn gợi ý (${Math.min(hintUnlocked, total)}/${total})`
-        : `💡 Gợi ý Socratic (${total} tầng)`;
+        : `💡 Gợi ý (${total})`;
     }
 
     if (!hints) {
@@ -1638,18 +1725,10 @@
   }
 
   window.toggleLibrary = function () {
-    const panel = document.getElementById('library-panel');
-    if (!panel) return;
-    const isHidden = panel.classList.contains('hidden');
-    if (isHidden) {
-      const rec = document.getElementById('recent-panel');
-      const cat = document.getElementById('catalog-panel');
-      if (rec) rec.classList.add('hidden');
-      if (cat) cat.classList.add('hidden');
-      renderLibraryPanel();
-      panel.classList.remove('hidden');
+    if (activeAppView !== 'library') {
+      window.switchAppView('library');
     } else {
-      panel.classList.add('hidden');
+      window.switchAppView('studio');
     }
   };
 
@@ -1660,9 +1739,9 @@
   };
 
   window.jumpFromLibrary = function (id) {
-    const panel = document.getElementById('library-panel');
-    if (panel) panel.classList.add('hidden');
     selectProblem(id, 1);
+    window.switchAppView('studio');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   function collectRecentContestItems() {
@@ -1791,17 +1870,11 @@
   }
 
   window.toggleRecentContests = function () {
-    const panel = document.getElementById('recent-panel');
-    if (!panel) return;
-    const isHidden = panel.classList.contains('hidden');
-    if (isHidden) {
-      document.getElementById('catalog-panel').classList.add('hidden');
-      const libPanel = document.getElementById('library-panel');
-      if (libPanel) libPanel.classList.add('hidden');
-      renderRecentVault();
-      panel.classList.remove('hidden');
+    if (activeAppView === 'vault' && vaultSubTab === 'recent') {
+      window.switchAppView('studio');
     } else {
-      panel.classList.add('hidden');
+      vaultSubTab = 'recent';
+      window.switchAppView('vault');
     }
   };
 
@@ -1812,32 +1885,26 @@
   };
 
   window.jumpFromRecent = function (id, examNum, targetStage) {
-    document.getElementById('recent-panel').classList.add('hidden');
     selectProblem(id, examNum);
+    window.switchAppView('studio');
     if (targetStage > 0) applyStage(targetStage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  window.toggleCatalog = function () {
-    const panel = document.getElementById('catalog-panel');
-    const isHidden = panel.classList.contains('hidden');
-    if (isHidden) {
-      const recPanel = document.getElementById('recent-panel');
-      const libPanel = document.getElementById('library-panel');
-      if (recPanel) recPanel.classList.add('hidden');
-      if (libPanel) libPanel.classList.add('hidden');
-      let lastSection = '';
-      let rows = problems.map(p => {
-        const secKey = `Lớp ${p.grade} — ${p.domainIcon || '📘'} ${p.domainLabel || 'Chuyên đề'}`;
-        let headerRow = '';
-        if (secKey !== lastSection) {
-          lastSection = secKey;
-          headerRow = `
-            <tr style="background:var(--card-alt);border-top:2px solid var(--border-bright);border-bottom:1px solid var(--border);">
-              <td colspan="5" style="padding:8px 10px;font-weight:900;font-size:13px;color:var(--primary);">${secKey}</td>
-            </tr>
-          `;
-        }
-        return headerRow + `
+  function renderCatalogTable() {
+    let lastSection = '';
+    const rows = problems.map(p => {
+      const secKey = `Lớp ${p.grade} — ${p.domainIcon || '📘'} ${p.domainLabel || 'Chuyên đề'}`;
+      let headerRow = '';
+      if (secKey !== lastSection) {
+        lastSection = secKey;
+        headerRow = `
+          <tr style="background:var(--card-alt);border-top:2px solid var(--border-bright);border-bottom:1px solid var(--border);">
+            <td colspan="5" style="padding:8px 10px;font-weight:900;font-size:13px;color:var(--primary);">${secKey}</td>
+          </tr>
+        `;
+      }
+      return headerRow + `
         <tr style="border-bottom:1px solid var(--border);">
           <td style="padding:7px 8px;font-weight:700;white-space:nowrap;">${p.code}<div style="font-size:11px;margin-top:2px;">${tradFlagsOf(p)}</div></td>
           <td style="padding:7px 8px;">
@@ -1872,31 +1939,40 @@
           </td>
         </tr>
       `;
-      }).join('');
-      document.getElementById('catalog-body').innerHTML = `
+    }).join('');
+    const bodyEl = document.getElementById('catalog-body');
+    if (bodyEl) {
+      bodyEl.innerHTML = `
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
               <th style="padding:7px 8px;">Mã CĐ</th>
               <th style="padding:7px 8px;">Đề 1 (Bài Mẫu 3 Cách)</th>
               <th style="padding:7px 8px;">Đề 2 (Tương Tự &amp; Biến Đổi)</th>
-              <th style="padding:7px 8px;">Đề 3 (Giải Trẻ 2024–2026)</th>
+              <th style="padding:7px 8px;">Đề 3 (Đề Thi Mới)</th>
               <th style="padding:7px 8px;">Đề 4 (Thử Thách Khó Hơn)</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
         </table>
       `;
-      panel.classList.remove('hidden');
+    }
+  }
+
+  window.toggleCatalog = function () {
+    if (activeAppView === 'vault' && vaultSubTab === 'catalog') {
+      window.switchAppView('studio');
     } else {
-      panel.classList.add('hidden');
+      vaultSubTab = 'catalog';
+      window.switchAppView('vault');
     }
   };
 
   window.jumpFromCatalog = function (id, examNum) {
-    document.getElementById('catalog-panel').classList.add('hidden');
     selectProblem(id, examNum);
+    window.switchAppView('studio');
     applyStage(4);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   window.checkUserAnswer = function () {
@@ -1927,10 +2003,12 @@
       solvedSet.add(`${prob.id}-${subExam}`);
       saveSolved();
       currentStage = 4;
+      activeSolPane = 'proof';
       if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
         window.VIZ_ACTIVE_SET_STAGE(4);
       }
       renderStrip();
+      renderStudioContextBar(prob);
       renderProblemContent(prob);
       syncStepperUI(prob);
       const fbNew = document.getElementById('ans-feedback');
@@ -1992,6 +2070,13 @@
         if (e.key === 'Enter') window.checkUserAnswer();
       });
     }
+
+    document.addEventListener('click', () => {
+      const pop = document.getElementById('display-popover');
+      if (pop && !pop.classList.contains('hidden')) {
+        pop.classList.add('hidden');
+      }
+    });
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && cinemaOpen) {
