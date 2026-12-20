@@ -418,9 +418,12 @@
         acceptedAnswers: ['65/8', '8.125', '8,125'],
         finalAnswerHtml: `Đáp số Đề 2: <b>R = 65/8 = 8.125</b>.`,
         solutionHtml: `
-          <p><b>Cách 1 (Dùng đường kính BK &amp; Tam giác đồng dạng chuẩn lớp 9):</b> Kẻ đường kính <code>BK = 2R</code> và nối <code>AK</code>. Xét hai tam giác vuông <code>ΔABD</code> và <code>ΔAKC</code> có <code>∠ADB = ∠ACK = 90°</code> và <code>∠ABD = ∠AKC</code> (hai góc nội tiếp cùng chắn cung <code>AC</code>) ⇒ <code>ΔABD ~ ΔAKC (g.g)</code>:</p>
+          <p><b>Bước 1 (Hạ đường cao AD ⊥ BC để tính độc lập AD = 12):</b> Vì <span class="m-inline">13² + 14² &gt; 15²</span> nên <code>ΔABC</code> có 3 góc nhọn, chân đường cao <code>D</code> nằm trên đoạn <code>BC</code>. Đặt <code>BD = x ⇒ DC = 14 − x</code>, theo định lý Pythagore: <span class="m-inline">13² − x² = AD² = 15² − (14 − x)² ⇒ 28x = 140 ⇒ x = 5</span>, suy ra <span class="m-inline">AD = √(13² − 5²) = 12</span>.</p>
+          <p><b>Bước 2 (Kẻ đường kính AK = 2R &amp; Tam giác đồng dạng chuẩn tự luận Lớp 9):</b> Kẻ đường kính <b><code>AK = 2R</code></b> của đường tròn <code>(O)</code> và nối <code>KC</code>. Xét hai tam giác vuông <code>ΔABD</code> và <code>ΔAKC</code> có:<br/>
+          • <span class="m-inline">∠ADB = ∠ACK = 90°</span> (góc nội tiếp <code>∠ACK</code> chắn nửa đường tròn đường kính <code>AK</code>);<br/>
+          • <span class="m-inline">∠ABD = ∠AKC</span> (hai góc nội tiếp cùng chắn cung <code>AC</code>).<br/>
+          Suy ra <code>ΔABD ~ ΔAKC (g.g)</code>:</p>
           <div class="math-block">${frac('AB', 'AK')} = ${frac('AD', 'AC')} &nbsp;⇒&nbsp; 2R = AK = ${frac('AB · AC', 'AD')} = ${frac('13 × 15', '12')} = ${frac('65', '4')} &nbsp;⇒&nbsp; R = <b>${frac('65', '8')} = 8.125</b></div>
-          <p><b>Cách 2 (Kế thừa trực tiếp bất biến AH = 2·OM từ Đề 1):</b> Đã biết <code>AH = 33/4 ⇒ OM = AH / 2 = 33/8</code>, và nửa dây cung <code>BM = 14 / 2 = 7</code>. Áp dụng Pythagore cho <code>ΔOMB</code> vuông tại <code>M</code>: <span class="m-inline">R = OB = √(7² + (33/8)²) = √(3136/64 + 1089/64) = √(4225/64) = <b>65/8</b></span>!</p>
         `
       }
     },

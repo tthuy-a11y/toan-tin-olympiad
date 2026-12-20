@@ -525,9 +525,9 @@
           tab: 'Cách 3: Khai triển Đại số (a−2 + 2)',
           title: 'Góc nhìn Hàm sinh Đa thức cực mạnh cho mọi chiều không gian',
           bodyHtml: `
-            <p>Tách mỗi cạnh kích thước <code>L</code> thành <code>(L − 2)</code> phần tử "giữa" và <code>2</code> phần tử "đầu mút":</p>
-            <div class="math-block">120 = (4 + 2)(3 + 2)(2 + 2) = (4·3·2) + 2·(4·3 + 4·2 + 3·2) + 2²·(4 + 3 + 2) + 2³</div>
-            <p>Số mũ của cơ số <code>2</code> trong mỗi hạng tử chính là số tọa độ chạm biên (tức số mặt sơn!): hệ số ứng với <span class="m-inline">2¹</span> cho ngay <span class="m-inline">2 × (12 + 8 + 6) = <b>52 khối</b></span>!</p>
+            <p><b>Vì sao phép tách <code>L = (L − 2) + 2</code> đếm được số mặt sơn?</b> Trên mỗi trục kích thước <code>L</code> (dài, rộng, cao), có đúng <code>(L − 2)</code> vị trí ở khoảng giữa (đóng góp <code>0</code> mặt sơn theo trục đó) và <code>2</code> vị trí đầu mút chạm vỏ ngoài (đóng góp <code>1</code> mặt sơn theo trục đó). Khi nhân 3 ngoặc theo quy tắc nhân tổ hợp:</p>
+            <div class="math-block">120 = (4 + 2)(3 + 2)(2 + 2) = (4·3·2) + 2¹·(4·3 + 4·2 + 3·2) + 2²·(4 + 3 + 2) + 2³</div>
+            <p>Hạng tử chứa lũy thừa <span class="m-inline">2<sup>k</sup></span> chính là tổng các cách chọn đúng <code>k</code> trục lấy ở đầu mút (2 lựa chọn/trục) và <code>3 − k</code> trục lấy ở khoảng giữa — tức đếm chính xác số khối được sơn đúng <code>k</code> mặt! Với <code>k = 1</code>, hạng tử <span class="m-inline">2¹</span> cho ngay <span class="m-inline">2 × (12 + 8 + 6) = <b>52 khối</b></span>!</p>
           `
         }
       ],
@@ -636,12 +636,12 @@
           'Trong <code>27 − 7 = 20</code> khối còn lại của lõi <code>3 × 3 × 3</code> (gồm <code>12</code> khối ở giữa các cạnh và <code>8</code> khối ở 8 đỉnh góc của lõi <code>3 × 3 × 3</code>): các khối giữa cạnh có kề mặt với 6 ô tâm mặt vừa chứa sơn không? Còn <b>8 khối ở 8 đỉnh góc của lõi <code>3 × 3 × 3</code></b> thì sao?!'
         ],
         solutionHtml: `
-          <p><b>Bước 1 (Thu gọn bài toán về khối lõi <code>3 × 3 × 3</code>):</b> Gắn tọa độ các khối đơn vị là <span class="m-inline">(x, y, z) ∈ {−2, −1, 0, 1, 2}³</span> (ô tâm khối là <code>(0, 0, 0)</code>). Bất kỳ khối nào có ít nhất một tọa độ bằng <code>±2</code> đều nằm ở vỏ ngoài nên dính sơn ngoài. Vậy khối 0 mặt sơn bắt buộc phải thuộc lõi <span class="m-inline">{−1, 0, 1}³</span> (khối <code>3 × 3 × 3</code> gồm 27 vị trí).</p>
-          <p><b>Bước 2 (Xác định vị trí 3 đường hầm trong lõi <code>3 × 3 × 3</code>):</b> Ba đường hầm chữ thập gồm các ô có ít nhất hai tọa độ bằng <code>0</code> — trong lõi <code>3 × 3 × 3</code> đó chính là <code>1</code> ô tâm <code>(0,0,0)</code> và <code>6</code> ô tâm mặt (như <code>(±1, 0, 0)</code>...).</p>
-          <p><b>Bước 3 (Kiểm tra 20 khối còn lại của lõi):</b></p>
+          <p><b>Bước 1 (Mô hình trực quan "Khối Rubik <code>3 × 3 × 3</code>" ẩn trong lòng khối <code>5 × 5 × 5</code>):</b> Bóc bỏ toàn bộ lớp vỏ ngoài cùng của khối <code>5 × 5 × 5</code> (vì mọi khối ở lớp vỏ ngoài đều đã trực tiếp dính sơn mặt ngoài). Phần còn lại ở chính giữa là một <b>khối lõi Rubik <code>3 × 3 × 3</code></b> gồm <code>27</code> khối đơn vị.</p>
+          <p><b>Bước 2 (Xem 3 đường hầm khoét mất những viên nào của khối Rubik <code>3 × 3 × 3</code>):</b> Ba mũi khoan chữ thập <code>1 × 1</code> đi xuyên chính giữa 3 cặp mặt đối diện đã rút bỏ đúng <b><code>1</code> viên tâm chính giữa + <code>6</code> viên tâm mặt</b> của khối Rubik <code>3 × 3 × 3</code> (tổng cộng <code>7</code> vị trí trở thành lòng hầm chứa đầy sơn).</p>
+          <p><b>Bước 3 (Kiểm tra <code>27 − 7 = 20</code> viên còn lại của khối Rubik <code>3 × 3 × 3</code>):</b></p>
           <ul>
-            <li><b>12 khối giữa cạnh của lõi</b> (có đúng một tọa độ bằng <code>0</code>, ví dụ <code>(1, 1, 0)</code>): mỗi khối này đều chung mặt trực tiếp với 2 ô đường hầm là <code>(1, 0, 0)</code> và <code>(0, 1, 0)</code> nên bị dính tới <b>2 mặt sơn hầm</b>!</li>
-            <li><b>8 khối đỉnh góc của lõi</b> (cả ba tọa độ khác 0: <span class="m-inline">(±1, ±1, ±1)</span>): mọi láng giềng chung mặt của chúng chỉ đổi 1 tọa độ (như <code>(±2, ±1, ±1)</code> hoặc <code>(0, ±1, ±1)</code>) đều là <b>khối gỗ đặc chưa bị đục</b>, che kín cả 6 phía!</li>
+            <li><b>12 viên giữa cạnh của khối Rubik <code>3 × 3 × 3</code>:</b> Mỗi viên cạnh của khối Rubik luôn nằm kẹp giữa và <b>áp mặt trực tiếp vào 2 viên tâm mặt</b>. Vì cả 6 viên tâm mặt đều đã bị đục thành đường hầm chứa sơn, nên cả 12 viên giữa cạnh đều bị thấm <b>2 mặt sơn hầm</b>!</li>
+            <li><b>8 viên góc của khối Rubik <code>3 × 3 × 3</code>:</b> Mỗi viên góc chỉ chạm mặt với 3 viên giữa cạnh của khối Rubik (ở 3 phía trong) và 3 viên thuộc lớp vỏ <code>5 × 5 × 5</code> (ở 3 phía ngoài) — cả 6 láng giềng chung mặt này đều là <b>khối gỗ đặc chưa bị đục</b>, che chắn kín mít cả 6 mặt! <i>(Kiểm tra bằng tọa độ <span class="m-inline">(x, y, z) ∈ {−2, −1, 0, 1, 2}³</span>: đó chính là 8 vị trí <span class="m-inline">(±1, ±1, ±1)</span> không có tọa độ nào bằng <code>±2</code> hay kề với trục hầm có hai tọa độ bằng <code>0</code>).</i></li>
           </ul>
           <p>Vậy có chính xác <b>8 khối</b> hoàn toàn không dính mặt sơn nào!</p>
         `,
@@ -717,10 +717,10 @@
         },
         {
           tab: 'Cách 2: Bất biến Tâm xoay mặt nước',
-          title: 'Nhẩm 2 giây bằng đối xứng tam giác bù: Bên phải dâng +3 thì bên trái hạ −3!',
+          title: 'Chứng minh bằng hai tam giác vuông bằng nhau (g.c.g) qua trung điểm M!',
           bodyHtml: `
-            <p>Khi mặt nước nghiêng mà chưa chạm nắp trên (trừ mép phải) và chưa lộ đáy dưới, phần nước "hụt đi" ở nửa bên trái là một tam giác vuông và phần nước "dâng thêm" ở nửa bên phải là một tam giác vuông bằng hệt nó (đối xứng tâm qua trung điểm <code>M</code> của mặt nước ban đầu)!</p>
-            <p>Do đó mực nước ở vách phải dâng thêm <span class="m-inline">10 − 7 = +3 dm</span> thì mực nước ở vách trái phải hạ xuống đúng <span class="m-inline">3 dm</span>: <span class="m-inline">7 − 3 = <b>4 dm</b></span>!</p>
+            <p>Gọi <code>M</code> là trung điểm của đoạn mặt nước nằm ngang ban đầu (cách đều hai vách trái, phải mỗi bên <code>6 dm</code> và ở độ cao <code>7 dm</code>). Kẻ đường thẳng qua <code>M</code> chạm đỉnh vách phải tại độ cao <code>10 dm</code> (dâng lên <code>+3 dm</code>) và cắt vách trái tại độ cao <code>7 − 3 = 4 dm</code> (hạ xuống <code>−3 dm</code>):</p>
+            <p>Khi đó tam giác vuông "nước dâng thêm" ở nửa phải và tam giác vuông "nước hụt đi" ở nửa trái có chung cạnh góc vuông ngang <code>6 dm</code> và cặp góc nhọn đối đỉnh tại <code>M</code> bằng nhau ⇒ <b>Hai tam giác vuông bằng nhau (cạnh góc vuông – góc nhọn kề)</b>, nên tổng diện tích nước bên dưới đường thẳng đó bằng đúng diện tích chữ nhật gốc <code>84 dm²</code>! Suy ra đây chính là mặt nước thật và mực nước vách trái bằng <span class="m-inline">7 − 3 = <b>4 dm</b></span>!</p>
           `
         },
         {
@@ -756,11 +756,12 @@
           'Đó là một <b>tam giác vuông</b> có hai cạnh góc vuông là <code>10 dm</code> và <code>b dm</code>! Hãy giải phương trình diện tích tam giác vuông <span class="m-inline">½ × 10 × b = 30</span> để tìm <code>b</code>!'
         ],
         solutionHtml: `
-          <p><b>Bước 1 (Tính diện tích mặt cắt nước 2D bất biến):</b> Vì chiều rộng bể <code>5 dm</code> không đổi theo phương trục xoay, diện tích miền nước trên mặt phẳng bên <code>12 × 10</code> luôn không đổi và bằng:</p>
+          <p><b>Bước 1 (Tính diện tích mặt cắt nước 2D bất biến &amp; Chứng minh thiết diện là tam giác):</b> Vì chiều rộng bể <code>5 dm</code> không đổi theo phương trục xoay, diện tích miền nước trên mặt phẳng bên <code>12 × 10</code> luôn không đổi và bằng:</p>
           <div class="math-block">S<sub>nước 2D</sub> = 12 × 2.5 = 30 dm²</div>
-          <p><b>Bước 2 (Thiết lập tam giác vuông tại góc dưới-phải):</b> Khi mực nước ở vách phải đạt <code>10 dm</code> và phủ đoạn dài <code>b (dm)</code> trên cạnh đáy <code>12 dm</code>, thiết diện nước là một <b>tam giác vuông</b> có hai cạnh góc vuông là <code>10</code> và <code>b</code>:</p>
+          <p><i>(Chứng minh chặt chẽ vì sao nước đã rút khỏi vách trái: nếu nước vẫn phủ kín toàn bộ đáy <code>12 dm</code> khi chạm đỉnh vách phải <code>10 dm</code>, thì diện tích mặt cắt nước tối thiểu phải bằng tam giác nối góc đáy trái lên đỉnh phải là <span class="m-inline">½ × 12 × 10 = 60 dm² &gt; 30 dm²</span> — vô lý! Do đó nước chắc chắn đã rút khỏi vách trái và tụ về góc vuông dưới-phải).</i></p>
+          <p><b>Bước 2 (Thiết lập tam giác vuông tại góc dưới-phải):</b> Gọi <code>b (dm)</code> là độ dài đoạn đáy bể được nước phủ. Thiết diện nước là một <b>tam giác vuông</b> có hai cạnh góc vuông là <code>10</code> và <code>b</code>:</p>
           <div class="math-block">${frac('1', '2')} × 10 × b = 30 &nbsp;⇔&nbsp; 5b = 30 &nbsp;⇔&nbsp; <b>b = 6 dm</b></div>
-          <p>(Kiểm tra thấy <code>b = 6 ≤ 12</code> hoàn toàn nằm gọn trên đáy bể, tức đúng một nửa mặt đáy được phủ nước!).</p>
+          <p>(Kiểm tra thấy <code>0 &lt; b = 6 ≤ 12</code> hoàn toàn nằm gọn trên đáy bể, tức đúng một nửa mặt đáy được phủ nước!).</p>
         `,
         secondWayHtml: `
           <p><b>Cách 2 (Tính nguyên vẹn bằng Thể tích 3D Lăng trụ đứng đáy tam giác):</b> Thể tích nước trong bể là <span class="m-inline">V = 12 × 5 × 2.5 = 150 dm³</span>. Khi nghiêng, khối nước tạo thành một <b>hình lăng trụ đứng có đáy là tam giác vuông</b> (hai cạnh góc vuông <code>10 dm</code>, <code>b dm</code>) và chiều cao lăng trụ là chiều rộng bể <code>5 dm</code>: <span class="m-inline">V = (½ · 10 · b) × 5 = 25b = 150 ⇒ <b>b = 6 dm</b></span>!</p>
@@ -802,49 +803,49 @@
           <p>(Đối chiếu: <code>9 cm &lt; 15 cm</code> nên thanh kim loại đúng là vẫn nhô cao hơn mặt nước <code>6 cm</code> và nước không tràn bể — hoàn toàn hợp lệ!).</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Lập phương trình tổng Thể tích Nước + Phần cọc ngập dưới nước):</b> Gọi <code>h'</code> là độ cao mực nước mới. Phần thanh kim loại thực sự nằm chìm dưới mặt nước chỉ có chiều cao <code>h'</code> (thể tích <span class="m-inline">20 · h'</span>). Tổng thể tích của nước và phần cọc chìm lấp đầy hình hộp đáy <code>60 cm²</code> cao <code>h'</code>:<br/>
-          <span class="m-inline">360 + 20 · h' = 60 · h' ⇔ 40 · h' = 360 ⇔ <b>h' = 9 cm</b></span>! *(Và nếu bạn cộng chuỗi vô hạn <code>6 + 2 + 2/3 + 2/9 + ... = 6 + 2/(1 − 1/3) = 6 + 3 = 9 cm</code> cũng hội tụ về đúng 9 cm!)*</p>
+          <p><b>Cách 2 (Lập phương trình tổng Thể tích Nước + Phần cọc ngập dưới nước):</b> Gọi <code>h'</code> là độ cao mực nước mới. Với điều kiện <span class="m-inline">h' ≤ 15 cm</span> (chưa ngập đỉnh thanh kim loại), phần thanh kim loại thực sự nằm chìm dưới mặt nước chỉ có chiều cao <code>h'</code> (thể tích <span class="m-inline">20 · h'</span>). Tổng thể tích của nước và phần cọc chìm lấp đầy hình hộp đáy <code>60 cm²</code> cao <code>h'</code>:<br/>
+          <span class="m-inline">360 + 20 · h' = 60 · h' ⇔ 40 · h' = 360 ⇔ <b>h' = 9 cm</b></span> (thỏa mãn <span class="m-inline">9 ≤ 15</span>)! <i>(Và nếu cộng chuỗi vô hạn <code>6 + 2 + 2/3 + 2/9 + ...</code> bằng phép nhân lùi lớp 7 cũng hội tụ về đúng 9 cm!)</i></p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Hai bẫy sai kinh điển trong đề Tuyển sinh Lớp 6–7 Chuyên</div><b>Bẫy 1 (Đáp số 8 cm):</b> Lấy phần cọc ngập ban đầu <code>20 × 6 = 120 cm³</code> chia cho <code>60 cm²</code> ra <code>+2 cm → 8 cm</code> (quên rằng ở phần dâng thêm cũng có mặt cọc chiếm chỗ!).<br/><b>Bẫy 2 (Đáp số 11 cm):</b> Cộng cả thể tích phần cọc khô ráo trên không khí <code>(360 + 20×15) / 60 = 11 cm</code>! *(Chỉ cộng toàn bộ thể tích vật khi vật đó thấp hơn mực nước mới và bị <b>nhấn chìm hoàn toàn</b>!)*`,
         finalAnswerHtml: `Đáp số Đề 3: <b>9 cm</b> (Diện tích đáy tự do giảm còn <code>2/3</code> nên mực nước tăng gấp <code>3/2</code> lần: <code>6 × 3/2 = 9 cm</code>).`
       },
       exam4: {
-        title: 'Đề 4 (Thử Thách Khó Hơn): Nghiêng Hộp Lập Phương Mở Nắp Qua Đỉnh — Thiết Diện Tam Giác Đều & Chóp Góc Vuông',
+        title: 'Đề 4 (Thử Thách Khó Hơn): Nghiêng Hộp Kính Lập Phương Kín Qua Đỉnh Cao B\' — Thiết Diện Tam Giác Đều & Chóp Không Khí 1/6',
         exam: 'AMC 10 & MATHCOUNTS National',
-        twistSummary: 'Nâng cấp từ nghiêng quanh CẠNH (lăng trụ 2D) lên nghiêng chéo quanh ĐỈNH 3D: Mặt nước cắt theo thiết diện Tam giác đều 2D nối 3 đỉnh, tách phần không khí thành Khối chóp tam giác vuông V = ⅙ abc!',
+        twistSummary: 'Nâng cấp từ nghiêng quanh CẠNH (lăng trụ 2D) lên nghiêng chéo quanh ĐỈNH 3D trong hộp kính kín: Không khí nổi lên góc cao nhất B\' tạo thành Khối chóp tam giác vuông V = ⅙ abc!',
         statementHtml: `
-          <p>Một chiếc hộp hình lập phương <code>ABCD.A'B'C'D'</code> cạnh <b><code>6 cm</code></b> (đáy dưới là <code>ABCD</code>, miệng mở hoàn toàn ở mặt nắp trên <code>A'B'C'D'</code>) ban đầu chứa đầy 100% nước (<code>216 cm³</code>).</p>
-          <p>Người ta từ từ nghiêng chéo chiếc hộp để nước chảy ra qua góc miệng <code>B'</code> cho tới khi mặt phẳng thoáng của nước vừa đi qua đúng <b>3 đỉnh <code>A', C'</code> (của miệng hộp) và đỉnh <code>B</code> (của đáy hộp)</b> thì giữ yên.</p>
-          <p><b>Câu hỏi:</b> Thể tích nước <b>còn lại</b> trong hộp lúc đó là bao nhiêu <code>cm³</code>?</p>
+          <p>Một chiếc <b>hộp kính hình lập phương kín</b> trong suốt <code>ABCD.A'B'C'D'</code> cạnh <b><code>6 cm</code></b> (đáy là <code>ABCD</code>, mặt đối diện là <code>A'B'C'D'</code>, các cạnh bên <code>AA', BB', CC', DD'</code>) chứa một lượng nước bên trong.</p>
+          <p>Người ta giữ nghiêng chiếc hộp kính trong không gian sao cho <b>đỉnh <code>B'</code> hướng lên vị trí cao nhất</b>, và khi nước đứng yên thì mặt phẳng thoáng nằm ngang của nước đi qua đúng <b>3 đỉnh kề với <code>B'</code> là <code>A', C'</code> và <code>B</code></b>.</p>
+          <p><b>Câu hỏi:</b> Thể tích lượng nước chứa bên trong chiếc hộp kính lập phương đó là bao nhiêu <code>cm³</code>?</p>
         `,
-        answerPlaceholder: 'Nhập thể tích nước còn lại (cm³)...',
-        acceptedAnswers: ['180', '180 cm3', '180cm3'],
+        answerPlaceholder: 'Nhập thể tích nước trong hộp (cm³)...',
+        acceptedAnswers: ['180', '180 cm3', '180cm3', '180 cm³'],
         thinkingHtml: `
           <ol>
-            <li><b>Nhận diện hình học 2D của mặt thoáng nước:</b> Ba đoạn biên của mặt nước trên 3 mặt hộp là <code>A'C'</code>, <code>A'B</code> và <code>BC'</code> — cả ba đều là đường chéo của hình vuông cạnh <code>6 cm</code> nên thiết diện mặt nước là một <b>tam giác đều phẳng 2D</b> cạnh <span class="m-inline">6√2 cm</span>!</li>
-            <li><b>Đếm phần bù (Tính phần KHÔNG KHÍ vừa chảy ra thay vì tính khối nước 7 mặt còn lại!):</b> Phần nước vừa đổ ra ngoài qua đỉnh góc <code>B'</code> để lại khoảng không khí chính là <b>khối chóp tam giác vuông <code>B'.A'BC'</code></b> có 3 cạnh bên đôi một vuông góc tại đỉnh <code>B'</code>!</li>
+            <li><b>Nhận diện hình học 2D của mặt thoáng nước &amp; vị trí không khí theo trọng lực:</b> Vì đỉnh <code>B'</code> ở vị trí cao nhất còn mặt thoáng nằm ngang đi qua <code>A', C', B</code>, nên toàn bộ phần <b>không khí</b> trong hộp kín nổi dồn lên phía trên mặt phẳng <code>(A'BC')</code> bao quanh đỉnh <code>B'</code>, còn toàn bộ <b>nước</b> nằm ở phần dưới! Hơn nữa, 3 đoạn biên của mặt nước (<code>A'C', A'B, BC'</code>) đều là đường chéo của hình vuông cạnh <code>6 cm</code> nên mặt thoáng là một <b>tam giác đều phẳng 2D</b> cạnh <span class="m-inline">6√2 cm</span>!</li>
+            <li><b>Đếm phần bù (Tính chóp KHÔNG KHÍ ở đỉnh cao <code>B'</code> thay vì tính khối nước 7 mặt bên dưới!):</b> Phần không khí ở góc cao <code>B'</code> chính là <b>khối chóp góc vuông <code>B'.A'BC'</code></b> có 3 cạnh <code>B'A', B'C', B'B</code> đôi một vuông góc tại <code>B'</code> và đều bằng <code>6 cm</code>!</li>
           </ol>
         `,
         hints: [
-          `Khối nước còn lại có hình thù đa diện 7 mặt rất khó tính trực tiếp! Hãy dùng tư duy <b>Phần bù</b>: lấy thể tích cả hộp lập phương (<span class="m-inline">6³ = 216 cm³</span>) trừ đi thể tích <b>phần không khí</b> (lượng nước vừa chảy ra ngoài)!`,
-          `Phần không khí nằm giữa mặt thoáng <code>(A'BC')</code> và góc miệng hộp <code>B'</code> là hình chóp tam giác <b><code>B'.A'BC'</code></b>. Hãy xoay góc nhìn đặt tam giác vuông phẳng 2D <code>△B'A'C'</code> (trên miệng hộp) làm đáy chóp, thì đường cao hạ từ đỉnh <code>B</code> xuống mặt phẳng <code>(A'B'C')</code> chính là đoạn nào?`,
-          `Đường cao từ <code>B</code> vuông góc với mặt <code>(A'B'C')</code> chính là cạnh đứng <code>BB' = 6 cm</code>, còn diện tích tam giác vuông đáy <code>△B'A'C'</code> là <span class="m-inline">½ × 6 × 6 = 18 cm²</span>! Áp dụng công thức thể tích hình chóp <span class="m-inline">V<sub>chóp</sub> = ⅓ × S<sub>đáy</sub> × h</span> rồi lấy <code>216</code> trừ đi!`
+          `Khối nước nằm phía dưới mặt thoáng có hình đa diện 7 mặt rất khó tính trực tiếp! Hãy dùng tư duy <b>Phần bù</b>: lấy thể tích cả hộp lập phương (<span class="m-inline">6³ = 216 cm³</span>) trừ đi thể tích <b>phần không khí nổi lên ở góc cao nhất <code>B'</code></b>!`,
+          `Phần không khí nằm phía trên mặt thoáng <code>(A'BC')</code> quanh đỉnh cao nhất <code>B'</code> là hình chóp tam giác <b><code>B'.A'BC'</code></b> (hay viết lại theo đỉnh <code>B</code> là <code>B.A'B'C'</code>). Nếu chọn tam giác vuông phẳng 2D <code>△A'B'C'</code> làm đáy chóp thì đường cao hạ từ <code>B</code> vuông góc với mặt <code>(A'B'C')</code> chính là cạnh nào?`,
+          `Vì cạnh <code>BB' = 6 cm</code> vuông góc với mặt <code>(A'B'C')</code> và diện tích tam giác vuông <code>△A'B'C'</code> là <span class="m-inline">½ × 6 × 6 = 18 cm²</span>, hãy tính <span class="m-inline">V<sub>không khí</sub> = ⅓ × S<sub>đáy</sub> × BB'</span> rồi lấy <code>216</code> trừ đi!`
         ],
         solutionHtml: `
-          <p><b>Bước 1 (Thể tích hộp ban đầu &amp; nhận diện thiết diện):</b> Hộp lập phương cạnh <code>6 cm</code> có thể tích <span class="m-inline">V<sub>hộp</sub> = 6³ = 216 cm³</span>. Mặt phẳng mặt nước đi qua <code>A', B, C'</code> cắt hộp theo thiết diện là tam giác đều <code>△A'BC'</code> (3 cạnh đều là đường chéo mặt vuông dài <span class="m-inline">6√2 cm</span>).</p>
-          <p><b>Bước 2 (Tính phần nước chảy ra ngoài bằng Chóp góc vuông):</b> Phần không khí ở góc thấp <code>B'</code> là hình chóp tam giác <code>B.A'B'C'</code>:</p>
+          <p><b>Bước 1 (Thể tích toàn hộp &amp; phân tách Nước – Không khí theo trọng lực):</b> Hộp kính lập phương cạnh <code>6 cm</code> có tổng dung tích <span class="m-inline">V<sub>hộp</sub> = 6³ = 216 cm³</span>. Khi giữ nghiêng để đỉnh <code>B'</code> ở cao nhất và mặt thoáng nằm ngang đi qua <code>A', B, C'</code>, mặt thoáng cắt hộp theo thiết diện tam giác đều <code>△A'BC'</code> (3 cạnh đều là đường chéo mặt vuông dài <span class="m-inline">6√2 cm</span>), chia hộp thành <b>phần không khí nổi ở góc cao nhất <code>B'</code></b> và <b>phần nước ở bên dưới</b>.</p>
+          <p><b>Bước 2 (Tính thể tích chóp không khí ở góc cao <code>B'</code>):</b> Phần không khí là khối chóp tứ diện vuông <code>B'.A'BC'</code>. Đổi đỉnh nhìn theo hình chóp <code>B.A'B'C'</code>:</p>
           <ul>
-            <li>Đáy chóp là <b>tam giác vuông phẳng 2D</b> <code>△A'B'C'</code> (nửa hình vuông miệng hộp) có diện tích <span class="m-inline">S<sub>đáy</sub> = ½ × 6 × 6 = 18 cm²</span>.</li>
-            <li>Đường cao chóp là cạnh bên <span class="m-inline">BB' = 6 cm</span> vuông góc với mặt phẳng <code>(A'B'C')</code>.</li>
+            <li>Đáy chóp là <b>tam giác vuông phẳng 2D</b> <code>△A'B'C'</code> (vuông tại <code>B'</code>, nửa mặt vuông <code>A'B'C'D'</code>) có diện tích <span class="m-inline">S<sub>đáy</sub> = ½ × 6 × 6 = 18 cm²</span>.</li>
+            <li>Đường cao chóp hạ từ <code>B</code> xuống mặt phẳng <code>(A'B'C')</code> chính là cạnh <span class="m-inline">BB' = 6 cm</span> (vì <code>BB' ⊥ (A'B'C'D')</code>).</li>
           </ul>
-          <div class="math-block">V<sub>chảy ra</sub> = ${frac('1', '3')} × S<sub>đáy</sub> × BB' = ${frac('1', '3')} × 18 × 6 = 36 cm³</div>
-          <p><b>Bước 3 (Thể tích nước còn lại):</b> <span class="m-inline">V<sub>còn lại</sub> = 216 − 36 = <b>180 cm³</b></span> (còn lại đúng <code>5/6</code> hộp nước!).</p>
+          <div class="math-block">V<sub>không khí</sub> = ${frac('1', '3')} × S<sub>đáy</sub> × BB' = ${frac('1', '3')} × 18 × 6 = 36 cm³</div>
+          <p><b>Bước 3 (Thể tích nước trong hộp):</b> <span class="m-inline">V<sub>nước</sub> = 216 − 36 = <b>180 cm³</b></span> (chiếm đúng <code>5/6</code> dung tích hộp!).</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Phân rã Khối lập phương thành 6 hình chóp để nhẩm tỉ lệ 1/6 không cần nhân!):</b> Một khối lập phương đơn vị cạnh <code>a</code> có thể cắt thành 3 hình chóp tứ giác đáy vuông chung đỉnh (mỗi chóp <code>⅓ a³</code>), và mỗi đáy vuông lại chia đôi theo đường chéo thành 2 tam giác vuông ⇒ Khối chóp góc vuông cắt bởi 3 đỉnh kề một góc (<code>A', B, C'</code> quanh góc <code>B'</code>) <b>LUÔN LUÔN chiếm đúng <code>1/6</code> thể tích khối hộp chữ nhật</b> (<span class="m-inline">V = ⅙ abc</span>)! Vậy nước chảy đi <code>1/6</code> hộp, còn lại <span class="m-inline">⅚ × 216 = <b>180 cm³</b></span>!</p>
+          <p><b>Cách 2 (Phân rã Hình học Khối lập phương thành 6 hình chóp để chứng minh tỉ lệ 1/6 không cần nhớ công thức!):</b> Chọn một đỉnh của hình lập phương cạnh <code>a</code> (ví dụ đỉnh <code>D</code>) rồi nối với tất cả các đỉnh của 3 mặt vuông không chứa <code>D</code>: khối lập phương được chia khít thành <b>3 hình chóp tứ giác đáy vuông bằng hệt nhau</b> (do đối xứng hoán vị 3 trục), suy ra mỗi chóp đáy vuông có thể tích đúng bằng <span class="m-inline">⅓ a³</span>! Tiếp tục kẻ đường chéo chia đôi mặt đáy vuông thành 2 tam giác vuông bằng nhau ⇒ Mỗi khối chóp góc vuông cắt bởi 3 đỉnh kề một góc (như <code>B'.A'BC'</code>) <b>luôn chiếm chính xác <span class="m-inline">½ × ⅓ = ⅙</span> thể tích khối lập phương</b>! Vậy phần không khí chiếm <code>1/6</code> hộp (<code>36 cm³</code>), suy ra lượng nước chiếm <span class="m-inline">⅚ × 216 = <b>180 cm³</b></span>!</p>
         `,
-        altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy nhầm hệ số 1/2 (Lăng trụ) với 1/6 (Hình chóp góc vuông)!</div>Khi nghiêng hộp quanh <b>một cạnh</b> cho mặt nước đi qua mặt chéo thì nước chảy mất <code>1/2</code> hộp (lăng trụ tam giác); còn khi nghiêng chéo quanh <b>một góc</b> cho mặt nước đi qua 3 đỉnh <code>A', B, C'</code> thì chóp tam giác thu nhọn về một điểm nên chỉ mất đúng <code>1/3 × 1/2 = 1/6</code> hộp mà thôi!`,
-        finalAnswerHtml: `Đáp số Đề 4: <b>180 cm³</b> (Nước chảy ra đúng <code>1/6</code> thể tích hộp = <code>36 cm³</code>, còn lại <code>5/6</code> hộp = <code>180 cm³</code>).`
+        altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy nhầm hệ số 1/2 (Lăng trụ) với 1/6 (Hình chóp góc vuông) &amp; Bản chất hộp kín!</div>• <b>Về tỉ lệ thể tích:</b> Khi nghiêng hộp quanh <b>một cạnh</b> cho mặt nước đi qua mặt chéo thì phần không khí chiếm <code>1/2</code> hộp (lăng trụ tam giác); còn khi nghiêng chéo quanh <b>một đỉnh</b> cho mặt nước đi qua 3 đỉnh <code>A', B, C'</code> thì chóp không khí thu nhọn về đỉnh <code>B'</code> nên chỉ chiếm đúng <code>1/3 × 1/2 = 1/6</code> hộp!<br/>• <b>Lưu ý vật lý:</b> Đề chuẩn phải là <b>hộp kính kín</b> (vì nếu mở nắp trên hoàn toàn, khi nâng góc <code>B'</code> cao hơn mặt phẳng ngang <code>(A'C')</code> thì góc đối diện <code>D'</code> sẽ chúc thấp hơn <code>(A'C')</code> làm nước tràn ra qua <code>D'</code>!).`,
+        finalAnswerHtml: `Đáp số Đề 4: <b>180 cm³</b> (Chóp không khí ở đỉnh cao <code>B'</code> chiếm đúng <code>1/6</code> hộp = <code>36 cm³</code>, nên thể tích nước là <code>5/6</code> hộp = <code>180 cm³</code>).`
       }
     }
   ];

@@ -48,15 +48,32 @@ window.LEVEL_METADATA = {
 
   function applyPedUpgrade(target, ped) {
     if (!target || !ped) return;
+    if (ped.title) target.title = ped.title;
+    if (ped.statementHtml) target.statementHtml = ped.statementHtml;
     if (Array.isArray(ped.hints) && ped.hints.length > 0) {
       target.hints = ped.hints.slice();
-      if (!target.hintHtml) {
+      if (ped.hintHtml) {
+        target.hintHtml = ped.hintHtml;
+      } else if (!target.hintHtml) {
         target.hintHtml = `<b>Gợi ý Socratic:</b> ${ped.hints[0]}`;
       }
+    } else if (ped.hintHtml) {
+      target.hintHtml = ped.hintHtml;
     }
     if (ped.thinkingHtml) target.thinkingHtml = ped.thinkingHtml;
+    if (ped.solutionHtml) target.solutionHtml = ped.solutionHtml;
     if (ped.secondWayHtml) target.secondWayHtml = ped.secondWayHtml;
+    if (Array.isArray(ped.solutions)) {
+      target.solutions = ped.solutions;
+    } else if (ped.solPatches && Array.isArray(target.solutions)) {
+      target.solutions = target.solutions.map((s, idx) =>
+        ped.solPatches[idx] ? Object.assign({}, s, ped.solPatches[idx]) : s
+      );
+    }
+    if (ped.trapHtml) target.trapHtml = ped.trapHtml;
     if (ped.altMethodAndTrapHtml) target.altMethodAndTrapHtml = ped.altMethodAndTrapHtml;
+    if (ped.mindsetHtml) target.mindsetHtml = ped.mindsetHtml;
+    if (ped.finalAnswerHtml) target.finalAnswerHtml = ped.finalAnswerHtml;
     if (Array.isArray(ped.acceptedAnswers) && ped.acceptedAnswers.length > 0) {
       const existing = Array.isArray(target.acceptedAnswers) ? target.acceptedAnswers : [];
       target.acceptedAnswers = Array.from(new Set(existing.concat(ped.acceptedAnswers)));

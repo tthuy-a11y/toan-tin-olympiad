@@ -1710,12 +1710,12 @@
   // ==========================================================================
   // 210-4: NGHIÊNG HỘP LẬP PHƯƠNG 6×6×6 QUA GÓC B' -> THIẾT DIỆN △A'BC' & CHÓP 1/6
   // ==========================================================================
-  regVar('210-4', 'Thiết Diện Tam Giác Đều △A\'BC\' & Chóp Góc Vuông B\'.A\'BC\' (V_còn = 216 − 36 = 180 cm³)', [
-    '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hộp lập phương cạnh <code>6 cm</code> đầy <code>216 cm³</code> nước; chuẩn bị nghiêng đổ qua góc miệng <code>B\'</code>.',
-    '👣 <b>Bước 1/4:</b> Mặt phẳng mặt nước đi qua 3 đỉnh <code>A\', C\', B</code> tạo thành thiết diện <b>tam giác đều phẳng 2D</b> cạnh <code>6√2 cm</code>!',
-    '🔎 <b>Bước 2/4:</b> Tách riêng phần không khí vừa chảy ra ở góc <code>B\'</code> — đó là <b>chóp tam giác vuông <code>B.A\'B\'C\'</code></b> có 3 cạnh vuông góc dài <code>6 cm</code>!',
-    '📐 <b>Bước 3/4:</b> Hạ chiều đáy chóp về tam giác vuông 2D <code>△A\'B\'C\'</code> (<code>S = ½·6·6 = 18 cm²</code>), đường cao <code>BB\' = 6</code> ⇒ <code>V_chảy = ⅓·18·6 = 36 cm³</code>!',
-    '🎯 <b>Đáp án cuối (Bước 4/4):</b> Nước chảy ra đúng <code>1/6</code> hộp, còn lại <b>216 − 36 = 180 cm³</b>!'
+  regVar('210-4', 'Thiết Diện Tam Giác Đều △A\'BC\' & Chóp Không Khí Đỉnh Cao B\' (V_nước = 216 − 36 = 180 cm³)', [
+    '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hộp kính lập phương kín cạnh <code>6 cm</code> (<code>216 cm³</code>) nghiêng sao cho đỉnh <code>B\'</code> hướng lên cao nhất.',
+    '👣 <b>Bước 1/4:</b> Mặt phẳng mặt nước nằm ngang qua 3 đỉnh <code>A\', C\', B</code> tạo thành thiết diện <b>tam giác đều phẳng 2D</b> cạnh <code>6√2 cm</code>!',
+    '🔎 <b>Bước 2/4:</b> Tách riêng phần <b>không khí nổi lên ở góc cao nhất <code>B\'</code></b> — đó là <b>chóp tam giác vuông <code>B\'.A\'BC\'</code></b> có 3 cạnh vuông góc dài <code>6 cm</code>!',
+    '📐 <b>Bước 3/4:</b> Chọn đáy chóp là tam giác vuông 2D <code>△A\'B\'C\'</code> (<code>S = ½·6·6 = 18 cm²</code>), đường cao <code>BB\' = 6</code> ⇒ <code>V_khí = ⅓·18·6 = 36 cm³</code>!',
+    '🎯 <b>Đáp án cuối (Bước 4/4):</b> Chóp không khí chiếm đúng <code>1/6</code> hộp, suy ra lượng nước bên dưới là <b>216 − 36 = 180 cm³</b>!'
   ], function (el) {
     el.innerHTML = `
       <div class="viz-svg-wrap"><svg id="sp210d-svg" viewBox="0 0 520 292" class="viz-svg"></svg></div>
@@ -1723,7 +1723,7 @@
         <div class="ctrl-row">
           <span>🔄 Xoay khối 3D:</span>
           <input id="sp210d-yaw" type="range" min="-25" max="80" value="32" class="ctrl-slider" style="max-width:155px" />
-          <button type="button" id="sp210d-sep" class="btn btn-amber stepper-btn">💥 Tách chóp nước chảy ra (36 cm³)</button>
+          <button type="button" id="sp210d-sep" class="btn btn-amber stepper-btn">💥 Tách chóp không khí góc B' (36 cm³)</button>
         </div>
         <div class="readout-box readout-mono" id="sp210d-info"></div>
       </div>
@@ -1797,14 +1797,14 @@
 
         <rect x="266" y="176" width="216" height="96" rx="10" fill="var(--card)" stroke="var(--border)" />
         <text x="278" y="197" font-size="12" font-weight="800" fill="#34d399">• Mặt thoáng △A'BC': Tam giác đều 6√2</text>
-        <text x="278" y="218" font-size="12" font-weight="800" fill="#f59e0b">• Nước chảy ra: ⅓ × 18 × 6 = 36 cm³ (1/6)</text>
+        <text x="278" y="218" font-size="12" font-weight="800" fill="#f59e0b">• Chóp không khí: ⅓ × 18 × 6 = 36 cm³ (1/6)</text>
         <text x="374" y="251" text-anchor="middle" font-size="14.5" font-weight="900" fill="#10b981">
-          ${stage >= 3 ? '★ V_còn = 216 − 36 = 180 cm³!' : 'V_còn = V_hộp − V_chóp góc vuông'}
+          ${stage >= 3 ? '★ V_nước = 216 − 36 = 180 cm³!' : 'V_nước = V_hộp − V_chóp không khí'}
         </text>
       `;
 
       el.querySelector('#sp210d-info').innerHTML =
-        `Thiết diện xanh lá <code>△A'BC'</code> là tam giác đều 2D; chóp vàng <code>B.A'B'C'</code> tách ra chiếm đúng <code>1/6</code> hộp = <b>36 cm³</b> ⇒ Còn lại <b>180 cm³</b>!`;
+        `Thiết diện xanh lá <code>△A'BC'</code> là tam giác đều 2D; chóp không khí vàng <code>B'.A'BC'</code> ở góc cao nhất chiếm đúng <code>1/6</code> hộp = <b>36 cm³</b> ⇒ Lượng nước là <b>180 cm³</b>!`;
     }
 
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
