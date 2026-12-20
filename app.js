@@ -332,6 +332,34 @@
       '✅ <b>Bước 2/4:</b> Tham lam chuẩn "Chọn nhóm KẾT THÚC sớm nhất" — chọn được chuỗi rời nhau <b>B → D → F → G = 4 nhóm</b>!',
       '📐 <b>Bước 3/4:</b> Chứng minh không thể có 5 nhóm: dựng 4 đường đinh ghim vàng <code>10.5h, 12.5h, 14.5h, 16.5h</code> đâm xuyên sạch cả 8 ca!',
       '🎯 <b>Đáp án cuối (Bước 4/4):</b> Xếp được tối đa <b>4 nhóm nghiên cứu</b>!'
+    ],
+    g6_numbase: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Mẫu khoáng vật <code>89 g</code> ở đĩa Trái; bộ 7 quả cân nhị phân <code>[64, 32, 16, 8, 4, 2, 1 g]</code> đang ở trạng thái <code>0</code>.',
+      '👣 <b>Bước 1/4:</b> Vì <code>1+2+...+32 = 63 &lt; 89</code>, bắt buộc bật quả <b>64 g</b> (còn thiếu <code>89 − 64 = 25 g</code>).',
+      '🔎 <b>Bước 2/4:</b> Bỏ qua <code>32 g</code> (&gt; 25), bật tiếp quả <b>16 g</b> (tổng <code>80 g</code>, còn thiếu <code>9 g</code>).',
+      '📐 <b>Bước 3/4:</b> Bật quả <b>8 g</b> (tổng <code>88 g</code>, còn thiếu đúng <code>1 g</code>).',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Bật quả <b>1 g</b> ⇒ Mã nhị phân <code>(1011001)₂ = 89 g</code> thăng bằng với đúng <b>4 quả cân</b>!'
+    ],
+    g7_starsbars: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Hàng <code>10</code> ngôi sao (10 vé thưởng giống nhau) cần chia cho 4 câu lạc bộ (mỗi CLB <code>≥ 1</code> vé).',
+      '👣 <b>Bước 1/4:</b> Giữa 10 ngôi sao xuất hiện chính xác <b>9 khe trống</b> đánh số <code>#1 .. #9</code> (không tính 2 đầu ngoài cùng).',
+      '🔎 <b>Bước 2/4:</b> Đặt <b>3 thanh vách ngăn</b> vào 3 khe khác nhau (ví dụ <code>#2, #5, #6</code> chia thành <code>2 + 3 + 1 + 4 = 10</code>)!',
+      '📐 <b>Bước 3/4:</b> Thiết lập song ánh 1–1: mỗi cách chọn 3 khe trong 9 khe ứng với duy nhất 1 bộ nghiệm nguyên dương!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Tổng số cách phân chia là <b>C(9, 3) = 84 cách</b>!'
+    ],
+    g8_expectation: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> <code>10</code> học sinh nhặt ngẫu nhiên 10 chiếc mũ; đếm số học sinh nhặt đúng mũ của mình.',
+      '👣 <b>Bước 1/4:</b> Khảo sát mẫu nhỏ <code>N = 3</code> (6 hoán vị): trung bình số mũ đúng là <code>(3+1+1+1+0+0)/6 = 1.000</code>!',
+      '🔎 <b>Bước 2/4:</b> Quay lại <code>N = 10</code>: mỗi biến chỉ thị <code>Iₖ</code> có kỳ vọng <code>E[Iₖ] = 1/10</code> (không cần các biến độc lập!).',
+      '📐 <b>Bước 3/4:</b> Cộng tuyến tính 10 học sinh: <code>E[X] = 10 × (1/10) = 1</code>, khớp với trung bình 1000 ván Monte Carlo!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Kỳ vọng số học sinh nhận đúng mũ luôn bằng <b>1</b> (bất biến với mọi <code>N ≥ 1</code>)!'
+    ],
+    g9_germainrelay: [
+      '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Biểu thức AIME gồm 5 thừa số <code>x⁴ + 324</code> ở Tử số chia cho 5 thừa số <code>x⁴ + 324</code> ở Mẫu số.',
+      '👣 <b>Bước 1/4:</b> Phát hiện <code>324 = 4 × 3⁴</code> — kích hoạt đồng nhất thức Sophie Germain <code>a⁴ + 4b⁴</code>!',
+      '🔎 <b>Bước 2/4:</b> Tách mỗi ngoặc thành <code>f(x − 3)·f(x + 3)</code> với <code>f(t) = t² + 9</code> (bước nhảy đúng 6 đơn vị!).',
+      '📐 <b>Bước 3/4:</b> Gạch chéo triệt tiêu sạch 9 cặp mắt xích chung từ <code>f(7)</code> đến <code>f(55)</code> giữa tử và mẫu!',
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Chỉ còn sót <code>f(61) / f(1) = (61² + 9) / (1² + 9) = 3730 / 10 =</code> <b>373</b>!'
     ]
   };
 
@@ -1442,8 +1470,8 @@
     if (fEl) {
       const regOpts = [
         { k: 'all', lbl: `Tất cả đa nguồn (${allRecent.length} đề)` },
-        { k: 'us', lbl: '🇺🇸 Bắc Mỹ: AMC 8/10 • MATHCOUNTS • Waterloo • BmMT' },
-        { k: 'intl', lbl: '🌏 Quốc tế & Anh–Úc–Á: UKMT • Kangaroo • APMOPS • Bebras' },
+        { k: 'us', lbl: '🇺🇸 Bắc Mỹ: AMC 8/10 • AIME • MATHCOUNTS • HMMT • ARML • CMIMC • Waterloo' },
+        { k: 'intl', lbl: '🌏 Quốc tế: JBMO • SMO • UKMT • Kangaroo • APMOPS • Bebras' },
         { k: 'vn', lbl: '🇻🇳 Việt Nam: Chuyên KHTN • Sư Phạm • PTNK • Hà Nội' }
       ];
       const grdOpts = [
@@ -1472,7 +1500,22 @@
       </tr>
     `).join('');
 
+    const atlas = (window.US_INTL_CONTEST_GUIDE || []).map(g => `
+      <div style="padding:11px 13px;border-radius:11px;background:var(--card-alt);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+        <div>
+          <div style="font-size:11.8px;font-weight:800;color:var(--primary);">${g.region} • ${g.ages}</div>
+          <div style="font-size:14px;font-weight:900;color:var(--fg);margin:3px 0;">${g.name}</div>
+          <div style="font-size:12.2px;color:var(--muted);line-height:1.45;"><b>Thể thức:</b> ${g.format}</div>
+          <div style="font-size:12.2px;color:var(--fg);line-height:1.45;margin-top:3px;"><b>Dạng đặc trưng:</b> ${g.signature}</div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${g.sampleId}, ${g.sampleExam}, 0)">🚀 Mở chuyên đề đặc trưng (#${g.sampleId}) →</button>
+        </div>
+      </div>
+    `).join('');
+
     document.getElementById('recent-body').innerHTML = `
+      ${atlas ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px;">${atlas}</div>` : ''}
       <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-bottom:6px;">Đang hiển thị: ${filtered.length} đề thi gần đây (Nhấn "👣 Giải từng bước" để mở đề &amp; hình minh họa Bước 0)</div>
       <table style="width:100%;border-collapse:collapse;font-size:12.8px;text-align:left;">
         <thead>

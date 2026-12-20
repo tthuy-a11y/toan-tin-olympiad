@@ -204,7 +204,7 @@ window.PEDAGOGY_UPGRADE_128 = {};
       'Hai ca-nô gặp nhau sau <code>50 ÷ 25 = 2 giờ</code>. Suốt 2 giờ đó chú hải âu bay với tốc độ <code>28 km/h</code>!'
     ],
     secondWayHtml: `
-      <p><b>Cách 2 (Chọn hệ quy chiếu gắn với Dòng nước trôi):</b> Hãy tưởng tượng bạn ngồi trên một chiếc bè gỗ thả trôi tự do theo dòng nước <code>2.5 km/h</code>! Đối với chiếc bè, mặt nước đứng yên hoàn toàn, ca-nô 1 chạy thẳng với vận tốc riêng <code>14 km/h</code>, ca-nô 2 chạy ngược lại với vận tốc riêng <code>11 km/h</code> ⇒ Thời gian gặp nhau hiển nhiên là <span class="m-inline">50 / (14 + 11) = 2 giờ</span> ngay lập tức mà không cần dùng tới con số <code>2.5 km/h</code>!</p>
+      <p><b>Cách 2 (Chọn hệ quy chiếu gắn với Dòng nước trôi):</b> Hãy tưởng tượng bạn ngồi trên một chiếc bè gỗ thả trôi tự do theo dòng nước <code>2.5 km/h</code>! Đối với chiếc bè, mặt nước đứng yên hoàn toàn, ca-nô 1 chạy thẳng với vận tốc riêng <code>14 km/h</code>, ca-nô 2 chạy ngược lại với vận tốc riêng <code>11 km/h</code> ⇒ Thời gian gặp nhau là <span class="m-inline">50 / (14 + 11) = 2 giờ</span>, nên chú hải âu bay được <span class="m-inline">28 × 2 = <b>56 km</b></span> mà không cần dùng tới con số <code>2.5 km/h</code>!</p>
     `,
     altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy cộng cả dòng nước vào vận tốc Hải âu hoặc trừ nhầm hai vận tốc</div>Đề đã cho tốc độ bay của hải âu là <code>28 km/h</code> (so với mặt đất), tuyệt đối không cộng/trừ thêm <code>2.5 km/h</code> của nước sông vào tốc độ bay của chim trên không!`
   });
@@ -734,7 +734,7 @@ window.PEDAGOGY_UPGRADE_128 = {};
     ]
   });
   regPed('206-2', {
-    acceptedAnswers: ['khong', 'không', 'no', '0', 'khong the', 'không thể'],
+    acceptedAnswers: ['khong', 'không', 'no', 'khong the', 'không thể', 'khong lat duoc', 'không lát được'],
     thinkingHtml: `
       <ol>
         <li><b>Tại sao tô 2 màu Đen – Trắng thông thường không giải được bài gạch 3×1?</b> Vì thanh <code>3 × 1</code> phủ 2 Đen + 1 Trắng hoặc 1 Đen + 2 Trắng không cố định!</li>
@@ -771,7 +771,7 @@ window.PEDAGOGY_UPGRADE_128 = {};
     altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy gom vào hình vuông 6 × 6 rồi trả lời 6 + 6 = 12!</div>Một số bạn chỉ thử hình vuông cùng cạnh: thấy <code>5 × 5 = 25 &lt; 27</code> không đủ liền nhảy lên <code>6 × 6 = 36</code> và khoanh nhầm đáp án <code>12</code>, quên mất hình chữ nhật lệch 1 đơn vị <b><code>5 × 6 = 30 ≥ 27</code></b> chỉ tốn <code>5 + 6 = <b>11</b></code> hàng và cột!`
   });
   regPed('206-4', {
-    acceptedAnswers: ['khong', 'không', 'khong the', 'không thể', 'no', '0'],
+    acceptedAnswers: ['khong', 'không', 'khong the', 'không thể', 'no', 'khong co', 'không có'],
     hints: [
       'Tô bàn cờ <code>5 × 5</code> xen kẽ Đen – Trắng như bàn cờ vua (ô xuất phát <code>(1,1)</code> màu Đen). Hãy thử đặt quân Mã nhảy 1 nước chữ L bất kỳ xem nó đáp xuống ô màu gì?',
       'Mọi nước nhảy chữ L của quân Mã luôn đổi màu ô đứng: <b>Đen → Trắng → Đen → Trắng...</b>! Vậy sau số bước CHẴN quân Mã ở ô màu gì, và sau số bước LẺ quân Mã ở ô màu gì?',
@@ -1770,7 +1770,7 @@ window.PEDAGOGY_UPGRADE_128 = {};
     altMethodAndTrapHtml: `<div class="trap-title">⚠ Cái bẫy lịch sử "77 học sinh" của đề Chuyên Toán Hà Nội 2025–2026!</div>Trong kỳ thi thật tháng 6/2025 tại Hà Nội, hàng loạt thí sinh chỉ giải <code>4a = 3b ⇒ a + b = 7t ≤ 80</code> rồi kết luận ngay <code>max = 77</code> (ứng với <code>t = 11, a = 33, b = 44</code>), quên mất dữ kiện "mỗi học sinh A quen 5 học sinh A" ép <code>a</code> phải chẵn! Thậm chí với <code>t = 1</code> (lẻ) thì <code>a = 3 &lt; 6</code> còn không đủ 5 người để quen!`
   });
   regPed('408-3', {
-    acceptedAnswers: ['khong', 'không', 'no', '0', 'khong the', 'không thể'],
+    acceptedAnswers: ['khong', 'không', 'no', 'khong the', 'không thể', 'khong thu duoc', 'không thu được'],
     thinkingHtml: `
       <ol>
         <li><b>Dấu hiệu bài toán Bất biến Đại số:</b> Khi cho một quy trình lặp 2 phép biến đổi tùy ý và hỏi "có thể biến đa thức P thành đa thức Q được không", 99% đáp án là <b>KHÔNG</b> và chìa khóa là tìm một biểu thức của các hệ số <code>(a, b, c)</code> <b>giữ nguyên giá trị dưới cả 2 phép biến đổi</b>!</li>

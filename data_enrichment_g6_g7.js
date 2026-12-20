@@ -266,10 +266,11 @@
           `
         },
         {
-          tab: 'Cách 3: Chiến lược Toán – Tin',
-          title: 'Lựa chọn phương pháp tối ưu theo cấu trúc ràng buộc',
+          tab: 'Cách 3: Cắt mặt phẳng chéo x+y=5',
+          title: 'Phân hoạch Vandermonde qua lát cắt chéo chứa X(3,2)',
           bodyHtml: `
-            <p>Khi đi thi viết tay có 1 điểm chặn, <b>Cách 1</b> nhanh gấp 3 lần. Nhưng nếu đề chặn một dãy chéo 4 ngã tư hoặc lưới bị khoét lỗ hình chữ L, <b>Cách 2</b> miễn nhiễm hoàn toàn với sai sót cộng-trừ trùng lặp!</p>
+            <p>Mọi lộ trình ngắn nhất 10 bước đều phải đi qua <b>đúng 1 ngã tư</b> trên đường chéo giữa <code>x + y = 5</code>, tức <code>(k, 5 − k)</code> với <code>k ∈ {1, 2, 3, 4, 5}</code>. Loại bỏ ngã tư bị chặn <code>X(3, 2)</code> (<code>k = 3</code>) và cộng 4 nhánh rời nhau:</p>
+            <div class="math-block">${binom('5','1')}${binom('5','0')} + ${binom('5','2')}${binom('5','1')} + 0 + ${binom('5','4')}${binom('5','3')} + ${binom('5','5')}${binom('5','4')} = 5·1 + 10·5 + 5·10 + 1·5 = <b>110 lộ trình</b></div>
           `
         }
       ],
@@ -362,7 +363,7 @@
               <li><span class="m-inline">d₂² = b² + (a + c)² = (a² + b² + c²) + 2ac</span></li>
               <li><span class="m-inline">d₃² = a² + (b + c)² = (a² + b² + c²) + 2bc</span></li>
             </ul>
-            <p><b>Bước 2:</b> Vì <code>0 &lt; a ≤ b ≤ c</code> nên hiển nhiên <code>2ab ≤ 2ac ≤ 2bc</code>. Vậy đường đi ngắn nhất <b>luôn luôn nhận cạnh dài nhất <code>c</code> làm một cạnh góc vuông và tổng hai cạnh ngắn nhất <code>(a + b)</code> làm cạnh góc vuông kia</b>!</p>
+            <p><b>Bước 2:</b> Vì <code>0 &lt; a ≤ b ≤ c</code> nên hiển nhiên <code>2ab ≤ 2ac ≤ 2bc</code>. Vậy đường đi ngắn nhất luôn nhận cạnh dài nhất <code>c = 12</code> làm một cạnh góc vuông và tổng hai cạnh ngắn nhất <code>a + b = 4 + 5 = 9</code> làm cạnh góc vuông kia ⇒ <span class="m-inline">d<sub>min</sub> = √(12² + 9²) = <b>15 cm</b></span>!</p>
           `
         },
         {
@@ -512,7 +513,7 @@
           <p>Trên bàn cờ <code>8 × 8</code> (<code>64</code> ô), người ta cắt bỏ <b>1 ô duy nhất ở góc dưới-trái <code>(0, 0)</code></b> (còn lại <code>63</code> ô — chia hết cho 3!). Hỏi có thể dùng <code>21</code> viên gạch thẳng kích thước <b>3 × 1</b> để lát kín <code>63</code> ô còn lại hay không? (Nhập <code>Có</code> hoặc <code>Không</code>).</p>
         `,
         answerPlaceholder: 'Nhập Có hoặc Không...',
-        acceptedAnswers: ['khong', 'không', 'no', '0'],
+        acceptedAnswers: ['khong', 'không', 'no', 'khong the', 'không thể'],
         finalAnswerHtml: `Đáp số Đề 2: <b>KHÔNG</b> (Tô 3 màu đồng dư <code>(r + c) mod 3</code> sẽ phát hiện lệch màu!).`,
         solutionHtml: `
           <p><b>Bước 1 (Thiết kế bảng tô 3 màu cho gạch 3 × 1):</b> Với mỗi ô <code>(r, c)</code> (<code>0 ≤ r, c ≤ 7</code>), ta tô màu theo số dư <code>(r + c) mod 3</code> (nhận các màu <code>0, 1, 2</code>). Bất kỳ viên gạch thẳng <code>3 × 1</code> nào (đặt ngang hay dọc) cũng phủ 3 ô có tổng tọa độ liên tiếp nên <b>luôn phủ đúng 1 ô Màu 0, 1 ô Màu 1 và 1 ô Màu 2</b>!</p>

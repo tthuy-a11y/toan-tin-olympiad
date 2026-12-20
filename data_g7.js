@@ -267,7 +267,7 @@
         <p>Bàn cờ vua <code>8 × 8</code> bị cắt bỏ <b>2 ô ở hai góc đối diện theo đường chéo</b> (còn <code>62</code> ô). Hỏi có thể dùng <code>31</code> viên gạch Domino <code>2 × 1</code> lát kín phần còn lại không? (Nhập <code>Có</code> hoặc <code>Không</code>).</p>
       `,
       answerPlaceholder: 'Nhập Có hoặc Không...',
-      acceptedAnswers: ['khong', 'không', 'khong the', 'không thể', 'no', '0'],
+      acceptedAnswers: ['khong', 'không', 'khong the', 'không thể', 'no', 'khong lat duoc', 'không lát được'],
       hintHtml: `<b>Gợi ý Socratic:</b> Mỗi viên Domino luôn che 1 ô Sáng và 1 ô Tối. Hai góc đối diện có cùng màu hay khác màu?`,
       trapHtml: `<div class="trap-title">⚠ Bẫy điều kiện chia hết</div><code>62 : 2 = 31</code> chỉ là điều kiện cần về diện tích, không đảm bảo sự cân bằng về cấu trúc màu!`,
       finalAnswerHtml: `Đáp số: <b>KHÔNG THỂ</b> (còn 30 Sáng ≠ 32 Tối); nhưng nếu bỏ 1 Sáng + 1 Tối bất kỳ thì <b>LUÔN LÁT ĐƯỢC</b> nhờ Định lý Gomory!`,

@@ -110,7 +110,7 @@
           <p>Tổng các giá trị hợp lệ của <code>k</code> là: <span class="m-inline">8 + 9 = <b>17</b></span>.</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Kiểm tra trực tiếp vì sao k = 7 thất bại!):</b> Nếu bạn quen tay chia ba <code>25 ÷ 3 ≈ 8</code> mà thử lấy <code>k = 7</code> (<code>7 vs 7</code>, để ngoài <code>11</code> viên): trong trường hợp xấu nhất hai đĩa 7 viên thăng bằng nhau, viên giả rơi vào đống <b>11 viên</b> ở ngoài! Mà <code>11 &gt; 9 = 3²</code> nên 2 lần cân còn lại tuyệt đối không thể tìm chắc chắn trong 11 viên! Ngược lại với <code>k = 10</code> (<code>10 vs 10</code>, ngoài <code>5</code>), nếu cân lệch thì còn <code>10 &gt; 9</code> cũng thất bại!</p>
+          <p><b>Cách 2 (Kiểm tra trực tiếp bảng nhánh xấu nhất max(k, 25 − 2k) ≤ 9):</b> Nếu thử lấy <code>k = 7</code> (<code>7 vs 7</code>, để ngoài <code>11</code> viên) thì khi hai đĩa thăng bằng, viên giả nằm trong đống <b>11 &gt; 9 = 3²</b> viên ở ngoài (thất bại!); ngược lại nếu lấy <code>k = 10</code> (<code>10 vs 10</code>, ngoài <code>5</code>) thì khi cân lệch còn <b>10 &gt; 9</b> viên (cũng thất bại!). Chỉ có đúng <code>k = 8</code> (nhánh lớn nhất <code>9</code>) và <code>k = 9</code> (nhánh lớn nhất <code>9</code>) đạt trần <code>≤ 9</code> ⇒ Tổng <span class="m-inline">8 + 9 = <b>17</b></span>!</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy tưởng chỉ có duy nhất 1 cách chia gần đều nhất <code>8 – 8 – 9</code>!</div>Nhiều bạn tìm ra <code>k = 8</code> (<code>8–8–9</code>) liền dừng lại và điền đáp số <code>8</code> mà quên mất cách chia <code>9 – 9 – 7</code> (<code>k = 9</code>) cũng có nhóm lớn nhất bằng <code>9 ≤ 3²</code> nên hoàn toàn thành công trong 3 lần cân!`,
         finalAnswerHtml: `Đáp số Đề 2: <b>17</b> (Gồm hai giá trị hợp lệ <code>k = 8</code> và <code>k = 9</code>).`
@@ -383,11 +383,11 @@
           <div class="math-block">I = S − ${frac('B', '2')} + 1 = 330 − ${frac('10', '2')} + 1 = 330 − 5 + 1 = <b>326 điểm</b></div>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Kiểm chứng diện tích <code>S = 330</code> không dùng định thức — Đóng khung chữ nhật 30×26):</b> Hình chữ nhật <code>[0..30] × [0..26]</code> có diện tích <code>30 × 26 = 780</code>. Phần bên ngoài <code>△OPQ</code> gồm:<br/>
-          • Tam giác vuông dưới <code>OP</code>: <span class="m-inline">½ × 30 × 12 = 180</span>;<br/>
-          • Tam giác vuông trái <code>OQ</code>: <span class="m-inline">½ × 10 × 26 = 130</span>;<br/>
-          • Tam giác vuông góc trên-phải cạnh <code>PQ</code> (rộng 20, cao 14) cộng hình chữ nhật góc trên-phải? Cẩn thận: góc trên-phải tại <code>(30, 26)</code> chỉ tạo với <code>P(30,12)</code> và <code>Q(10,26)</code> đúng 1 tam giác vuông rộng <code>20</code>, cao <code>14</code> có diện tích <span class="m-inline">½ × 20 × 14 = 140</span>!<br/>
-          Trừ đi: <span class="m-inline">780 − (180 + 130 + 140) = 780 − 450 = <b>330</b></span> (khớp tuyệt đối)!</p>
+          <p><b>Cách 2 (Đóng khung chữ nhật 30×26 không cần nhớ định thức):</b> Bao tam giác <code>△OPQ</code> trong hình chữ nhật <code>[0..30] × [0..26]</code> có diện tích <code>30 × 26 = 780</code>. Phần nằm ngoài <code>△OPQ</code> gồm đúng 3 tam giác vuông ở 3 góc:<br/>
+          • Dưới cạnh <code>OP</code>: <span class="m-inline">½ × 30 × 12 = 180</span>;<br/>
+          • Bên trái cạnh <code>OQ</code>: <span class="m-inline">½ × 10 × 26 = 130</span>;<br/>
+          • Góc trên-phải nối <code>(30,26)</code> với <code>P(30,12)</code> và <code>Q(10,26)</code>: <span class="m-inline">½ × 20 × 14 = 140</span>.<br/>
+          Suy ra <span class="m-inline">S = 780 − (180 + 130 + 140) = 330</span>, kết hợp <span class="m-inline">B = 6 + 2 + 2 = 10</span> cho ngay <span class="m-inline">I = 330 − 10/2 + 1 = <b>326 điểm</b></span>!</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy trừ nhầm hình chữ nhật góc khi đóng khung!</div>Khi hai đỉnh <code>P(30, 12)</code> và <code>Q(10, 26)</code> đã nằm ngay trên cạnh phải (<code>x = 30</code>) và cạnh trên (<code>y = 26</code>) của khung chữ nhật <code>30 × 26</code> thì phần phía ngoài cạnh <code>PQ</code> chỉ là 1 tam giác vuông duy nhất (chỉ khi một đỉnh lùi hẳn vào trong lòng khung mới phát sinh thêm hình chữ nhật nhỏ ở góc!). Dùng định thức <span class="m-inline">½|x₁y₂ − x₂y₁|</span> giúp tránh bẫy hình vẽ này 100%!`,
         finalAnswerHtml: `Đáp số Đề 4: <b>326 điểm nguyên</b> (<code>S = 330, B = 10 ⇒ I = 330 − 5 + 1 = 326</code>).`
@@ -498,7 +498,7 @@
           <p><b>Bước 3 (Kết luận):</b> Vậy bắt buộc có đúng <code>1</code> thẻ đúng ⇒ Số thẻ sai là <span class="m-inline">F = 100 − 1 = 99</span>. Kiểm tra thấy khi <code>F = 99</code>, đúng là chỉ có duy nhất <b>tấm thẻ số 99</b> nói đúng, còn 99 tấm thẻ kia đều nói sai (tự nhất quán 100%)!</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Biến đổi đề phòng thi: Nếu thẻ k ghi "Có ÍT NHẤT k thẻ sai" thì sao?!):</b> Rất hay ra ở vòng chung kết! Nếu đổi chữ <i>"ĐÚNG k"</i> thành <i>"ÍT NHẤT k"</i>: gọi <code>T</code> là số thẻ đúng thì <code>F = 100 − T</code> thẻ sai. Khi đó mọi thẻ từ <code>1</code> đến <code>F</code> đều nói đúng ⇒ Số thẻ đúng <code>T</code> phải bằng đúng <code>F</code> ⇒ <span class="m-inline">T = 100 − T ⇔ T = 50</span> (50 thẻ đầu đúng, 50 thẻ sau sai!). Đặt hai biến thể này cạnh nhau giúp học sinh không bao giờ bị lừa trong phòng thi!</p>
+          <p><b>Cách 2 (Phương trình Điểm bất động Logic &amp; Đối chiếu biến thể "ÍT NHẤT k"):</b> Gọi <code>F ∈ {0..100}</code> là số thẻ sai thực tế và <code>I(1 ≤ F ≤ 100)</code> là số thẻ nói đúng (vì chỉ thẻ mang số <code>k = F</code> mới khớp!). Phương trình tự nhất quán là <span class="m-inline">F + I(1 ≤ F ≤ 100) = 100</span>: nếu <code>F = 0</code> thì <code>0 + 0 ≠ 100</code> (loại); với <code>1 ≤ F ≤ 100</code> thì <code>F + 1 = 100 ⇒ F = <b>99</b></code> (duy nhất <b>thẻ số 99</b> đúng!). *(Mở rộng: nếu đề đổi thành "Có ÍT NHẤT k thẻ sai" thì <code>T = 100 − T ⇒ T = 50</code> thẻ đầu đúng!)*</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy đọc nhầm câu hỏi: Hỏi "Có bao nhiêu thẻ đúng" (1) khác với "Thẻ đúng mang số mấy" (99)!</div>Luôn gạch chân từ để hỏi cuối cùng: trên bàn chỉ có <b>1</b> tấm thẻ đúng, nhưng số in trên tấm thẻ đó là số <b>99</b>!`,
         finalAnswerHtml: `Đáp số Đề 2: <b>Thẻ số 99</b> (Có đúng 1 thẻ đúng là thẻ #99 và 99 thẻ còn lại sai).`
@@ -544,7 +544,7 @@
           <p>Cả hai trường hợp đều cho đáp số bất biến duy nhất là <b>1012 Hiệp sĩ</b>!</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Chứng minh Bất biến hiệu <code>Δ = F − T ∈ {−1, 0, +1}</code> sau mỗi cặp 2 người!):</b> Bất kể sau người thứ 2 trạng thái là <code>(T, F)</code> hay <code>(F, T)</code>, tổng tích lũy sau 2 người đầu tiên <b>luôn luôn là <code>1 Hiệp sĩ + 1 Kẻ nói dối</code></b>! Vì trạng thái tại mốc <code>i = 2</code> đã hội tụ làm một (<code>1T, 1F</code>), toàn bộ đuôi <code>2023</code> người phía sau từ <code>#3</code> đến <code>#2025</code> bắt buộc giống hệt nhau 100% ở cả hai nhánh!</p>
+          <p><b>Cách 2 (Chứng minh Bất biến theo từng cặp 2 người liên tiếp):</b> Ghép 2024 người đầu thành <code>1012</code> cặp <code>(1,2), (3,4), ..., (2023,2024)</code>. Bằng quy nạp: ngay sau mỗi cặp <code>2m</code> người, tổng tích lũy luôn cân bằng tuyệt đối <b><code>m Hiệp sĩ + m Kẻ nói dối</code></b>! Do đó sau người <code>#2024</code> chắc chắn có đúng <code>1012</code> Hiệp sĩ và <code>1012</code> Kẻ nói dối; người cuối <code>#2025</code> thấy <code>1012 F = 1012 T</code> nên là Kẻ nói dối ⇒ Tổng số Hiệp sĩ là <b>1012</b>!</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy chia đôi làm tròn lên <code>1013</code> thay vì <code>1012</code>!</div>Vì <code>2025 = 2 × 1012 + 1</code> là số lẻ và sau mỗi khối chẵn <code>2k</code> người luôn có đúng <code>k</code> Hiệp sĩ và <code>k</code> Kẻ nói dối (<code>F = T</code>), nên người lẻ cuối cùng <code>#2025</code> nhìn thấy <code>1012 F = 1012 T</code> (không lớn hơn!) ⇒ Người <code>#2025</code> chắc chắn là Kẻ nói dối, nên số Hiệp sĩ là <b>1012</b> chứ không phải 1013!`,
         finalAnswerHtml: `Đáp số Đề 3: <b>1012 Hiệp sĩ</b> (Bất biến ở cả hai trường hợp người đầu hàng).`
@@ -883,7 +883,7 @@
           <p><b>Bước 3 (Trừ phần bù):</b> Số bộ ba tạo vòng thắng khép kín là <span class="m-inline">35 − 27 = <b>8 bộ ba</b></span>! (Đáng kinh ngạc: kết quả <b>8</b> chỉ phụ thuộc vào dãy điểm số chứ không hề phụ thuộc chi tiết ai thắng ai!).</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Cực trị Mở rộng hay ra ở AIME — Khi nào giải đấu 7 người có NHIỀU vòng thắng luẩn quẩn nhất?):</b> Để <span class="m-inline">35 − ∑ C(wᵢ, 2)</span> đạt cực đại, tổng bình phương các điểm thắng phải nhỏ nhất (theo bất đẳng thức Cauchy–Schwarz đạt được khi mọi người thắng bằng nhau: <code>w₁ = ... = w₇ = 3</code> trận!). Khi đó số vòng thắng 3 người đạt cực đại là <span class="m-inline">35 − 7 × C(3,2) = 35 − 21 = 14</span> bộ ba!</p>
+          <p><b>Cách 2 (Đếm hai cách qua Cặp Thắng – Thua &amp; Cực trị AIME):</b> Trong mỗi bộ ba Bắc cầu có đúng 1 đỉnh nhận 1 thắng + 1 thua, còn trong mỗi bộ ba Vòng tròn cả 3 đỉnh đều nhận 1 thắng + 1 thua. Do đó <span class="m-inline">∑ wᵢ(6 − wᵢ) = 5·1 + 4·2 + 4·2 + 3·3 + 2·4 + 2·4 + 1·5 = 51 = 1·(#Bắc cầu) + 3·(#Vòng)</span>. Kết hợp <code>(#Bắc cầu) + (#Vòng) = 35</code> suy ra <span class="m-inline">2·(#Vòng) = 51 − 35 = 16 ⇒ #Vòng = <b>8 bộ ba</b></span>! *(Cực đại đạt 14 bộ ba khi cả 7 người đều thắng 3 trận)*.</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy sợ một bộ ba Bắc cầu bị đếm lặp 2 lần!</div>Trong một bộ ba Bắc cầu (<code>A</code> thắng cả <code>B, C</code> và <code>B</code> thắng <code>C</code>), chỉ có <b>duy nhất một mình <code>A</code></b> có 2 trận thắng nội bộ (<code>B</code> chỉ có 1, <code>C</code> có 0), nên khi tính tổng <span class="m-inline">∑ C(wᵢ, 2)</span> mỗi bộ ba Bắc cầu được đếm chính xác 1 lần, không bao giờ trùng!`,
         finalAnswerHtml: `Đáp số Đề 2: <b>8 bộ ba</b> thắng vòng tròn (<code>35 − 27 = 8</code>).`

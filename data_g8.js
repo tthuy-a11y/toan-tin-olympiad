@@ -300,7 +300,7 @@
           tab: 'Cách 3: Mở rộng sang Nim XOR',
           title: 'Cầu nối sang Thuật toán Sprague-Grundy trong Tin học thi đấu',
           bodyHtml: `
-            <p>Trong Chuyên Tin / USACO Gold, bài toán này chính là <i>Hàm Grundy</i> <code>G(n) = n mod 5</code>. Khi có nhiều đống sỏi độc lập, trạng thái thua là khi tổng <b>XOR nhị phân</b> các giá trị Grundy bằng <code>0</code>!</p>
+            <p>Trong Chuyên Tin / USACO Gold, bài toán này chính là <i>Hàm Grundy</i> <code>G(n) = n mod 5</code>. Tại trạng thái đầu <code>G(2026) = 2026 mod 5 = 1 ≠ 0</code> (thắng), nước đi duy nhất đưa hàm Grundy về <code>0</code> là bốc <b>1 viên sỏi</b> (<code>G(2025) = 0</code>). Khi mở rộng lên nhiều đống độc lập, trạng thái thua là khi tổng <b>XOR nhị phân</b> các giá trị Grundy bằng <code>0</code>!</p>
           `
         }
       ]

@@ -280,7 +280,7 @@ window.MATH_HELPERS = {
           tab: 'Cách 3: Phần dư Trung Hoa (CRT)',
           title: 'Nền tảng Định lý Phần dư Trung Hoa cho mật mã học sau này',
           bodyHtml: `
-            <p>Vì <code>3, 4, 5</code> đôi một nguyên tố cùng nhau, theo Định lý Phần dư Trung Hoa, họ nghiệm luôn lặp lại tuần hoàn theo chu kỳ đúng bằng tích <code>3 × 4 × 5 = 60</code>: <span class="m-inline">N = 60k − 1</span>. Mỗi khối độ dài 60 chỉ có <b>duy nhất 1 đáp số</b>!</p>
+            <p>Vì <code>3, 4, 5</code> đôi một nguyên tố cùng nhau, theo Định lý Phần dư Trung Hoa, họ nghiệm luôn lặp lại tuần hoàn theo chu kỳ đúng bằng tích <code>3 × 4 × 5 = 60</code>: <span class="m-inline">N = 60k − 1</span>. Trong đoạn <code>[100, 150]</code> chỉ có duy nhất <code>k = 2</code> cho đáp số <span class="m-inline">N = 60 × 2 − 1 = <b>119 học sinh</b></span>!</p>
           `
         }
       ]

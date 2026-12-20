@@ -2390,10 +2390,10 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
   regVar('303-4', 'Tam Giác Lõi Trung Tâm 1/7 Của Routh — Feynman (S = 140 cm² → 20 cm²)', [
     '🖼️ <b>Hình gốc Đề 4:</b> Ba đường <code>AD, BE, CF</code> chia ba cạnh theo cùng tỉ lệ vòng <code>1 : 2</code> trên tam giác <code>140 cm²</code>.',
-    '👣 <b>Bước 1/4:</b> Dùng Mass Points tìm giao điểm <code>Z = AD ∩ CF</code>: đặt <code>m_C = 1 ⇒ m_B = 2, m_A = 4</code> ⇒ <code>AZ : ZD = 3 : 4</code>!',
-    '🔎 <b>Bước 2/4:</b> Suy ra mảnh biên <code>S(ABZ) = (3/7)·S(ABD) = (3/7)·(1/3)·140 = (1/7)·140 = 20</code>? Khoan: tính trọn mảnh không chồng lấn <code>S(ABY) = (2/7)·140 = 40 cm²</code>!',
-    '📐 <b>Bước 3/4:</b> Do đối xứng xoay vòng, 3 tam giác phủ ngoài <code>△ABX, △BCY, △CAZ</code> rời nhau và mỗi mảnh rộng đúng <code>(2/7)·140 = 40 cm²</code>!',
-    '🎯 <b>Đáp án Đề 4:</b> Tam giác lõi ở giữa <code>S(XYZ) = 140 − 3 × 40 = <b>20 cm²</b></code> (đúng bằng <code>1/7 S_ABC</code>)!'
+    '👣 <b>Bước 1/4:</b> Dùng Mass Points cho <code>P = AD ∩ BE</code>: đặt <code>m_C = 2 ⇒ m_A = 1, m_B = 4</code> ⇒ <code>AP : PD = 6 : 1</code>!',
+    '🔎 <b>Bước 2/4:</b> Suy ra mảnh viền <code>S(ABP) = (6/7)·S(ABD) = (6/7)·(1/3)·140 = (2/7)·140 = 40 cm²</code>!',
+    '📐 <b>Bước 3/4:</b> Do đối xứng xoay vòng, 3 tam giác phủ ngoài <code>△ABP, △BCQ, △CAR</code> rời nhau và mỗi mảnh rộng đúng <code>(2/7)·140 = 40 cm²</code>!',
+    '🎯 <b>Đáp án Đề 4:</b> Tam giác lõi ở giữa <code>S(PQR) = 140 − 3 × 40 = <b>20 cm²</b></code> (đúng bằng <code>1/7 S_ABC</code>)!'
   ], makeMassTriangleVar({
     routh: true,
     infos: [

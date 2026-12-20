@@ -8,26 +8,26 @@
 window.LEVEL_METADATA = {
   6: {
     grade: 6,
-    title: 'Cấp Độ Lớp 6 — Số Học, Đẳng Tích, Không Gian 3D ⇄ 2D & Thuật Toán Cân Tam Phân (11 Dạng • 44 Đề)',
-    sub: 'Đa nguồn AMC 8, IKMC Kangaroo, SASMO, APMOPS Singapore, Bebras Quốc tế, Australian AMC & Toán Tuổi Thơ',
+    title: 'Cấp Độ Lớp 6 — Số Học, Đẳng Tích, Không Gian 3D ⇄ 2D, Cân Tam Phân & Hệ Cơ Số b (12 Dạng • 48 Đề)',
+    sub: 'Đa nguồn AMC 8, MATHCOUNTS Sprint, IKMC Kangaroo, SASMO, APMOPS Singapore, Bebras Quốc tế & Australian AMC',
     color: '#10b981'
   },
   7: {
     grade: 7,
-    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bất Biến, Biến Đổi Không Gian 3D ⇄ 2D & Đa Giác Lưới Pick (11 Dạng • 44 Đề)',
-    sub: 'Đa nguồn AMC 8, MATHCOUNTS, CEMC Waterloo Gauss (Canada), UKMT JMC (Anh), BIMC, Kangaroo & Chuyên 6–7',
+    title: 'Cấp Độ Lớp 7 — Tổ Hợp, Bất Biến, Không Gian 3D ⇄ 2D, Đa Giác Pick & Chia Kẹo Euler (12 Dạng • 48 Đề)',
+    sub: 'Đa nguồn AMC 8/10, MATHCOUNTS Target, CEMC Waterloo Gauss (Canada), UKMT JMC (Anh), BmMT Berkeley & BIMC',
     color: '#3b82f6'
   },
   8: {
     grade: 8,
-    title: 'Cấp Độ Lớp 8 — Đồng Dư, SFFT, Cực Trị, Logic SAT, Origami & Lý Thuyết Đồ Thị (11 Dạng • 44 Đề)',
-    sub: 'Đa nguồn AMC 10, MATHCOUNTS, UKMT IMC (Anh), BmMT UC Berkeley, Purple Comet!, Waterloo Cayley & USACO',
+    title: 'Cấp Độ Lớp 8 — Đồng Dư, SFFT, Logic SAT, Origami, Đồ Thị & Kỳ Vọng Tuyến Tính (12 Dạng • 48 Đề)',
+    sub: 'Đa nguồn AMC 10, MATHCOUNTS National, HMMT Harvard–MIT, CMIMC Carnegie Mellon, BMT Berkeley, UKMT IMC & USACO',
     color: '#8b5cf6'
   },
   9: {
     grade: 9,
-    title: 'Cấp Độ Lớp 9 — Viète, Đường Tròn, Số Học S(n), Đa Thức Phụ & Quy Hoạch Động Chuyên (11 Dạng • 44 Đề)',
-    sub: 'Tuyển sinh Chuyên KHTN, Chuyên Sư Phạm, PTNK ĐHQG TP.HCM, Chuyên Hà Nội 2024–2026, AMC 10/12, AIME & Waterloo CCC',
+    title: 'Cấp Độ Lớp 9 — Viète, Đường Tròn, Đa Thức Phụ, Quy Hoạch Động, Sophie Germain & ARML Relay (12 Dạng • 48 Đề)',
+    sub: 'AIME, ARML Team Relay, JBMO, SMO Junior, Waterloo CCC & Tuyển sinh Chuyên KHTN, Sư Phạm, PTNK, Hà Nội 2024–2026',
     color: '#f59e0b'
   }
 };

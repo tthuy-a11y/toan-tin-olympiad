@@ -79,7 +79,7 @@
           tab: 'Cách 3: Trực giác Diện tích',
           title: 'Giải thích hình học cho hằng số 6² = 36',
           bodyHtml: `
-            <p>Diện tích hình chữ nhật <code>x × y</code> bằng tổng hai dải biên chữ nhật <code>6 × x</code> và <code>6 × y</code>. Phần giao ở góc <code>6 × 6 = 36</code> bị tính hai lần, bù đúng vào phần lõi <code>(x − 6) × (y − 6)</code> chưa được phủ → Diện tích phần lõi luôn cố định bằng <code>36</code>!</p>
+            <p>Diện tích hình chữ nhật <code>x × y</code> bằng tổng hai dải biên chữ nhật <code>6 × x</code> và <code>6 × y</code>. Phần giao ở góc <code>6 × 6 = 36</code> bị tính hai lần, bù đúng vào phần lõi <code>(x − 6) × (y − 6)</code> chưa được phủ → Diện tích phần lõi nguyên dương luôn bằng <span class="m-inline">36 = 2² · 3²</span>, sinh ra đúng <span class="m-inline">(2+1)(2+1) = <b>9 cặp nghiệm</b></span>!</p>
           `
         }
       ],
@@ -386,7 +386,7 @@
             <p>Mặt khác, trong các tam giác vuông có <code>∠DAC = 90° − ∠ACB = ∠HBC</code> (vì <code>BE ⊥ AC</code>). Suy ra <code>∠H'BC = ∠HBC</code>.</p>
             <p>Tam giác <code>HBH'</code> có đường thẳng <code>BC</code> vừa là phân giác góc <code>B</code> vừa vuông góc với <code>HH'</code> tại <code>D</code> nên cân tại <code>B</code> ⇒ <b><code>D</code> là trung điểm <code>HH'</code></b> (<code>DH = DH'</code>)!</p>
             <p><b>Bước 2 (Áp dụng Phương tích tại D):</b> Hai dây cung <code>BC</code> và <code>AH'</code> cắt nhau tại <code>D</code> nên <span class="m-inline">ΔADB ~ ΔCDH' ⇒ AD · DH' = BD · DC = 5 × 9 = 45</span>.</p>
-            <p><b>Bước 3:</b> Thay <code>AD = 12</code> được <span class="m-inline">DH = DH' = ${frac('45','12')} = ${frac('15','4')} ⇒ AH = 12 − ${frac('15','4')} = <b>${frac('33','4')}</b></span>.</p>
+            <p><b>Bước 3:</b> Thay <code>AD = 12</code> được <span class="m-inline">DH = DH' = ${frac('45','12')} = ${frac('15','4')} ⇒ AH = 12 − ${frac('15','4')} = <b>${frac('33','4')} = 8.25</b></span>.</p>
           `
         },
         {
@@ -400,7 +400,7 @@
               <li>Tương tự <code>∠BAK = 90° ⇒ AK ⊥ AB</code>. Mà <code>CH ⊥ AB</code> (<code>H</code> là trực tâm) ⇒ <b><code>AK ∥ CH</code></b> (2).</li>
             </ul>
             <p>Từ (1) và (2) suy ra <code>AHCK</code> là hình bình hành ⇒ <code>AH = CK</code>.</p>
-            <p><b>Bước 3 (Liên hệ với khoảng cách cố định OM):</b> Gọi <code>M</code> là trung điểm dây <code>BC</code>. Trong <code>ΔBCK</code>, <code>O</code> là trung điểm <code>BK</code> và <code>M</code> là trung điểm <code>BC</code> nên <code>OM</code> là đường trung bình ⇒ <b><code>AH = CK = 2 · OM</code></b>. Vì <code>(O)</code> và dây <code>BC</code> cố định nên <code>OM</code> cố định, suy ra <code>AH</code> không đổi khi <code>A</code> chạy trên cung lớn <code>BC</code>!</p>
+            <p><b>Bước 3 (Liên hệ với khoảng cách cố định OM &amp; tính số trị):</b> Gọi <code>M</code> là trung điểm dây <code>BC</code>. Trong <code>ΔBCK</code>, <code>OM</code> là đường trung bình ⇒ <b><code>AH = CK = 2 · OM</code></b>. Với <code>ΔABC (13, 14, 15)</code> có diện tích <span class="m-inline">S = ½ · 14 · 12 = 84</span> ⇒ <span class="m-inline">R = ${frac('abc','4S')} = ${frac('13·14·15','336')} = ${frac('65','8')}</span> ⇒ <span class="m-inline">OM = √((65/8)² − 7²) = ${frac('33','8')} ⇒ AH = 2·OM = <b>${frac('33','4')} = 8.25</b></span> bất biến!</p>
           `
         }
       ],
@@ -418,7 +418,7 @@
         acceptedAnswers: ['65/8', '8.125', '8,125'],
         finalAnswerHtml: `Đáp số Đề 2: <b>R = 65/8 = 8.125</b>.`,
         solutionHtml: `
-          <p><b>Cách 1 (Dùng đường kính BK & Tam giác đồng dạng chuẩn lớp 9):</b> Kẻ đường kính <code>BK = 2R</code>. Xét hai tam giác vuông <code>ΔABD</code> (<code>∠ADB = 90°</code>) và <code>ΔKBC?</code> Chính xác hơn: nối <code>AK</code>, xét <code>ΔABD</code> và <code>ΔAKC</code> có <code>∠ADB = ∠ACK = 90°</code> và <code>∠ABD = ∠AKC</code> (hai góc nội tiếp cùng chắn cung <code>AC</code>) ⇒ <code>ΔABD ~ ΔAKC (g.g)</code>:</p>
+          <p><b>Cách 1 (Dùng đường kính BK &amp; Tam giác đồng dạng chuẩn lớp 9):</b> Kẻ đường kính <code>BK = 2R</code> và nối <code>AK</code>. Xét hai tam giác vuông <code>ΔABD</code> và <code>ΔAKC</code> có <code>∠ADB = ∠ACK = 90°</code> và <code>∠ABD = ∠AKC</code> (hai góc nội tiếp cùng chắn cung <code>AC</code>) ⇒ <code>ΔABD ~ ΔAKC (g.g)</code>:</p>
           <div class="math-block">${frac('AB', 'AK')} = ${frac('AD', 'AC')} &nbsp;⇒&nbsp; 2R = AK = ${frac('AB · AC', 'AD')} = ${frac('13 × 15', '12')} = ${frac('65', '4')} &nbsp;⇒&nbsp; R = <b>${frac('65', '8')} = 8.125</b></div>
           <p><b>Cách 2 (Kế thừa trực tiếp bất biến AH = 2·OM từ Đề 1):</b> Đã biết <code>AH = 33/4 ⇒ OM = AH / 2 = 33/8</code>, và nửa dây cung <code>BM = 14 / 2 = 7</code>. Áp dụng Pythagore cho <code>ΔOMB</code> vuông tại <code>M</code>: <span class="m-inline">R = OB = √(7² + (33/8)²) = √(3136/64 + 1089/64) = √(4225/64) = <b>65/8</b></span>!</p>
         `
@@ -428,7 +428,7 @@
     405: {
       thinkingHtml: `
         <ol>
-          <li><b>Tại sao phương trình mũ – đa thức <span class="m-inline">aˣ + C = y²</span> là "món tủ" của đề Chuyên?</b> Vì nó bắt học sinh phải phối hợp **2 vũ khí Số học mạnh nhất**: dùng <i>Số dư chính phương</i> để ép số mũ <code>x</code> thành số chẵn <code>2k</code>, sau đó dùng <i>Hiệu hai bình phương</i> <span class="m-inline">(y − aᵏ)(y + aᵏ) = C</span> để giải hữu hạn ước!</li>
+          <li><b>Tại sao phương trình mũ – đa thức <span class="m-inline">aˣ + C = y²</span> là "món tủ" của đề Chuyên?</b> Vì nó bắt học sinh phải phối hợp <b>2 vũ khí Số học mạnh nhất</b>: dùng <i>Số dư chính phương</i> để ép số mũ <code>x</code> thành số chẵn <code>2k</code>, sau đó dùng <i>Hiệu hai bình phương</i> <span class="m-inline">(y − aᵏ)(y + aᵏ) = C</span> để giải hữu hạn ước!</li>
           <li><b>Bảng số dư bình phương vàng cần thuộc lòng:</b>
             <br/>• <code>y² mod 3 ∈ {0, 1}</code> (không bao giờ dư 2);
             <br/>• <code>y² mod 4 ∈ {0, 1}</code> (không bao giờ dư 2, 3);

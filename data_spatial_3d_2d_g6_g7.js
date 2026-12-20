@@ -276,10 +276,11 @@
           tab: 'Cách 2: Quy tắc "Mã đi chữ nhật 2×3"',
           title: 'Mẹo nhận diện nhanh trên lưới Olympiad Châu Á (SASMO / Kangaroo)',
           bodyHtml: `
-            <p>Trên bất kỳ hình khai triển hợp lệ nào của khối lập phương, hai ô nằm ở <b>hai góc đối diện của một khung chữ nhật <code>2 × 3</code></b> (giống nước đi chữ L của quân Mã cờ vua: đi 2 bước theo một phương rồi rẽ vuông góc 1 bước, miễn ở giữa có đường nối liên thông không đè) luôn là <b>hai mặt đối diện</b>!</p>
+            <p>Trên bất kỳ hình khai triển hợp lệ nào của khối lập phương, hai ô nằm ở <b>hai góc đối diện của khung chữ nhật <code>2 × 3</code></b> (nhảy chữ L như quân Mã: 2 ô một phương + 1 ô vuông góc) hoặc cách nhau một bậc thang chữ Z kép luôn là <b>hai mặt đối diện</b>:</p>
             <ul>
-              <li>Từ <code>[1](1,1)</code> đi phải 2 ô, xuống 1 ô gặp <code>[4](2,3)</code> ⇒ <code>1 ↔ 4</code>.</li>
-              <li>Từ <code>[2](1,2)</code> đi phải 2 ô, xuống 2 ô? Không, xét khung <code>3 × 2</code> dọc: từ <code>[2](1,2)</code> xuống 2 ô tới hàng 3, sang phải 2 ô? Hoặc lăn <code>[6](3,4)</code> xoay 90° sang phải của <code>[4]</code>? Không, <code>[2](1,2) → [4](2,3) → [6](3,4)</code> là đường chéo bậc thang Z chuẩn: hai bậc cách nhau một góc rẽ kép luôn cho <code>2 ↔ 6</code>!</li>
+              <li>Trên dải ngang Hàng 2 <code>[3] — [4] — [5]</code>: cách 1 ô cho ngay <code>3 ↔ 5</code> (<code>c = 5</code>).</li>
+              <li>Từ <code>[1](1,1)</code> nhảy chữ L (sang phải 2 cột, xuống 1 hàng) tới đúng <code>[4](2,3)</code> ⇒ <code>1 ↔ 4</code> (<code>a = 4</code>).</li>
+              <li>Đường chéo bậc thang chữ Z <code>[2](1,2) → [3](2,2) → [4](2,3) → [5](2,4) → [6](3,4)</code> ghép nốt cặp còn lại <code>2 ↔ 6</code> (<code>b = 6</code>) ⇒ Số 3 chữ số cần tìm là <b>465</b>!</li>
             </ul>
           `
         },

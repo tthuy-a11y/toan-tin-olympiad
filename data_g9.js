@@ -51,10 +51,10 @@
           `
         },
         {
-          tab: 'Cách 3: Xấp xỉ liên hợp vô tỉ',
-          title: 'Tại sao (2 + √3)⁴ ≈ 193.9948 gần số nguyên đến kỳ lạ?',
+          tab: 'Cách 3: Khử căn liên hợp vô tỉ',
+          title: 'Tại sao (2 + √3)⁴ ≈ 193.9948 sát số nguyên 194 đến kỳ lạ?',
           bodyHtml: `
-            <p>Hai nghiệm là <span class="m-inline">x₁ = 2 + √3 ≈ 3.732</span> và <span class="m-inline">x₂ = 2 − √3 ≈ 0.268 ∈ (0, 1)</span>. Khi nâng lên lũy thừa cao, <span class="m-inline">x₂ⁿ → 0</span> cực nhanh, trong khi tổng <span class="m-inline">x₁ⁿ + x₂ⁿ</span> luôn là số nguyên tuyệt đối!</p>
+            <p>Hai nghiệm là <span class="m-inline">x₁ = 2 + √3</span> và <span class="m-inline">x₂ = 2 − √3 ∈ (0, 1)</span>. Bình phương trực tiếp: <span class="m-inline">x₁² = 7 + 4√3 ⇒ x₁⁴ = (7 + 4√3)² = 97 + 56√3</span>, và nghiệm liên hợp <span class="m-inline">x₂⁴ = 97 − 56√3</span>. Cộng lại phần căn tự triệt tiêu hoàn toàn: <span class="m-inline">S₄ = 97 + 97 = <b>194</b></span> (đồng thời vì <span class="m-inline">0 &lt; x₂⁴ &lt; 1</span> nên <span class="m-inline">⌊x₁⁴⌋ = 193</span>)!</p>
           `
         }
       ]
@@ -97,7 +97,7 @@
           title: 'Định lý tổng quát đáng nhớ cho kỳ thi AIME',
           bodyHtml: `
             <p>Chia hai vế đẳng thức <span class="m-inline">2√(R₁r) + 2√(R₂r) = 2√(R₁R₂)</span> cho <span class="m-inline">2√(R₁R₂r)</span>, ta có công thức đối xứng tuyệt đẹp:</p>
-            <div class="math-block">${frac('1','√r')} = ${frac('1','√R₁')} + ${frac('1','√R₂')} = ${frac('1','3')} + ${frac('1','2')} = ${frac('5','6')} &nbsp;⇒&nbsp; r = ${frac('36','25')}</div>
+            <div class="math-block">${frac('1','√r')} = ${frac('1','√R₁')} + ${frac('1','√R₂')} = ${frac('1','3')} + ${frac('1','2')} = ${frac('5','6')} &nbsp;⇒&nbsp; r = <b>${frac('36','25')} = 1.44 cm</b></div>
           `
         },
         {
@@ -160,8 +160,8 @@
           tab: 'Cách 3: Nhân ma trận O(log N)',
           title: 'Làm sao tính F(10¹⁸) mod 10⁹+7 trong đề thi Chuyên Tin?',
           bodyHtml: `
-            <p>Biểu diễn chuyển trạng thái dưới dạng nhân ma trận vuông <code>2 × 2</code>: <span class="m-inline">[F(n), F(n−1)]<sup>T</sup> = [[1, 1], [1, 0]]<sup>n−2</sup> · [3, 2]<sup>T</sup></span>.</p>
-            <p>Kết hợp thuật toán <b>Lũy thừa nhị phân ma trận</b>, máy tính tìm được số lượng chuỗi hợp lệ độ dài <span class="m-inline">N = 10<sup>18</sup></span> (chia lấy dư <span class="m-inline">10⁹ + 7</span>) chỉ sau đúng <code>60</code> phép nhân ma trận thay vì <span class="m-inline">10<sup>18</sup></span> vòng lặp!</p>
+            <p>Biểu diễn chuyển trạng thái dưới dạng nhân ma trận vuông <code>2 × 2</code>: <span class="m-inline">[F(n), F(n−1)]<sup>T</sup> = M<sup>n−2</sup> · [3, 2]<sup>T</sup></span> với <span class="m-inline">M = [[1, 1], [1, 0]]</span>.</p>
+            <p>Bình phương nhị phân 3 bước cho <code>n = 10</code>: <span class="m-inline">M² = [[2,1],[1,1]] → M⁴ = [[5,3],[3,2]] → M⁸ = [[34,21],[21,13]]</span>, suy ra <span class="m-inline">F(10) = 34 × 3 + 21 × 2 = 102 + 42 = <b>144</b></span> (và tính được cả <span class="m-inline">N = 10<sup>18</sup></span> chỉ sau 60 phép nhân)!</p>
           `
         }
       ]
@@ -239,7 +239,7 @@
             <div class="math-block">y² − (2ᵏ)² = 57 &nbsp;⇔&nbsp; (y − 2ᵏ)(y + 2ᵏ) = 57 = 1 × 57 = 3 × 19</div>
             <ul>
               <li>TH1: <code>y − 2ᵏ = 1, y + 2ᵏ = 57 ⇒ 2·2ᵏ = 56 ⇒ 2ᵏ = 28</code> (loại).</li>
-              <li>TH2: <code>y − 2ᵏ = 3, y + 2ᵏ = 19 ⇒ 2·2ᵏ = 16 ⇒ 2ᵏ = 8 ⇒ k = 3 ⇒ x = 6, y = 11</code>!</li>
+              <li>TH2: <code>y − 2ᵏ = 3, y + 2ᵏ = 19 ⇒ 2·2ᵏ = 16 ⇒ 2ᵏ = 8 ⇒ k = 3 ⇒ x = 6, y = 11</code> ⇒ Tổng <span class="m-inline">x + y = 6 + 11 = <b>17</b></span>!</li>
             </ul>
           `
         },
@@ -249,14 +249,14 @@
           bodyHtml: `
             <p>Với <code>x = 2k</code> và <code>k ≥ 5</code> (tức <span class="m-inline">2<sup>k</sup> ≥ 32</span>), ta có <span class="m-inline">2 · 2<sup>k</sup> + 1 ≥ 65 &gt; 57</span>, suy ra <span class="m-inline">y²</span> bị kẹp chặt giữa hai số chính phương liên tiếp:</p>
             <div class="math-block">(2ᵏ)² &lt; (2ᵏ)² + 57 &lt; (2ᵏ)² + 2·2ᵏ + 1 = (2ᵏ + 1)²</div>
-            <p>Không thể có số chính phương nào nằm giữa hai bình phương liên tiếp ⇒ Chỉ cần kiểm tra <code>k ∈ {0, 1, 2, 3, 4}</code>, thu được nghiệm duy nhất <code>k = 3 (x = 6, y = 11)</code>!</p>
+            <p>Không thể có số chính phương nào nằm giữa hai bình phương liên tiếp ⇒ Chỉ cần kiểm tra <code>k ∈ {0, 1, 2, 3, 4}</code>, thu được nghiệm duy nhất <code>k = 3 (x = 6, y = 11)</code> ⇒ Tổng <span class="m-inline">x + y = <b>17</b></span>!</p>
           `
         },
         {
-          tab: 'Cách 3: Xét thêm mod 8',
-          title: 'Kết hợp nhiều mô-đun trong các bài không chia hết cho 3',
+          tab: 'Cách 3: Đồng dư kép mod 3 & mod 8',
+          title: 'Kiểm chứng tính chẵn lẻ bằng mod 8 và mở rộng sang 2ˣ + C = y²',
           bodyHtml: `
-            <p>Nếu hằng số không chia hết cho 3 (ví dụ <span class="m-inline">2<sup>x</sup> + 17 = y²</span>), ta vẫn dùng <code>mod 3</code>: <span class="m-inline">y² ≡ (−1)<sup>x</sup> + 2 (mod 3)</span>. Nếu <code>x</code> chẵn thì <span class="m-inline">y² ≡ 0 (mod 3)</span>; nếu <code>x</code> lẻ thì <span class="m-inline">y² ≡ 1 (mod 3)</span> rồi kết hợp thêm <code>mod 8</code> (<span class="m-inline">y² ≡ 1 mod 8</span> với <code>y</code> lẻ)!</p>
+            <p>Thử trực tiếp <code>x ∈ {0, 1, 2}</code> cho <code>y² ∈ {58, 59, 61}</code> đều không chính phương. Với <code>x ≥ 3</code> thì <span class="m-inline">2<sup>x</sup> ≡ 0 (mod 8) ⇒ y² ≡ 57 ≡ 1 (mod 8)</span> (khẳng định <code>y</code> lẻ, khớp 100%). Kết hợp <code>mod 3</code> ép <code>x = 2k</code> và giải ước lẻ của <code>57</code> cũng chốt duy nhất <code>(x, y) = (6, 11) ⇒ x + y =</code> <b>17</b>! *(Kỹ thuật phối hợp <code>mod 3 + mod 8</code> giải gọn cả khi hằng số không chia hết cho 3 như <span class="m-inline">2<sup>x</sup> + 17 = y²</span>)*.</p>
           `
         }
       ]
@@ -279,7 +279,7 @@
         <p>Một con bọ bắt đầu ở đỉnh <code>A</code> của tam giác <code>ABC</code>. Mỗi giây nó nhảy sang một trong hai đỉnh kề nó với xác suất <code>1/2</code> cho mỗi hướng. Tính xác suất sau đúng <b>6 giây</b> con bọ đang đứng tại đỉnh <code>A</code> (dạng phân số tối giản <code>a/b</code>).</p>
       `,
       answerPlaceholder: 'Nhập xác suất tối giản (ví dụ: 11/32)...',
-      acceptedAnswers: ['11/32', '22/64', '0.34375'],
+      acceptedAnswers: ['11/32', '0.34375', '0,34375'],
       hintHtml: `<b>Gợi ý Socratic:</b> Số đường đi về <code>A</code> ở bước <code>k</code> chính bằng số đường đi đang ở <code>B</code> hoặc <code>C</code> ở bước <code>k − 1</code>: <span class="m-inline">a<sub>k</sub> = 2<sup>k−1</sup> − a<sub>k−1</sub></span>!`,
       trapHtml: `<div class="trap-title">⚠ Bẫy đoán 1/3</div>Mẫu số <span class="m-inline">2⁶ = 64</span> không chia hết cho 3 nên xác suất ở bước hữu hạn không bao giờ bằng đúng <code>1/3</code>!`,
       finalAnswerHtml: `Đáp số: <b>11/32</b> (Hội tụ dần về trạng thái dừng <code>1/3</code> khi <code>n → ∞</code>).`,
