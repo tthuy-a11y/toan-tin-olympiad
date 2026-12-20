@@ -1027,14 +1027,27 @@
   REG.g9_germainrelay = function (el) {
     el.innerHTML = `
       <div class="viz-svg-wrap"><svg id="us412-svg" viewBox="0 0 520 268" class="viz-svg"></svg></div>
-      <div class="viz-controls"><div class="readout-box readout-mono" id="us412-info"></div></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>🔗 Số cặp ngoặc dây chuyền <b>k = <span id="us412-klbl" class="readout-mono">5</span> / 5</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="us412-k" type="range" min="1" max="5" step="1" value="5" class="ctrl-slider" style="width:130px;" />
+            <button type="button" id="us412-full" class="btn btn-primary stepper-btn">★ Đủ 5 cặp (= 373)</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="us412-info"></div>
+      </div>
     `;
-    let stage = 0;
-    const svg = el.querySelector('#us412-svg');
+    let stage = 0, kCnt = 5;
+    const svg = el.querySelector('#us412-svg'), kIn = el.querySelector('#us412-k');
 
     function render() {
-      const numX = [10, 22, 34, 46, 58];
-      const denX = [4, 16, 28, 40, 52];
+      const numX = [10, 22, 34, 46, 58].slice(0, kCnt);
+      const denX = [4, 16, 28, 40, 52].slice(0, kCnt);
+      el.querySelector('#us412-klbl').textContent = String(kCnt);
+
+      const lastR = numX[kCnt - 1] + 3;
+      const valTop = lastR * lastR + 9, valBot = 10, ratioVal = valTop / valBot;
 
       const numCards = numX.map((x, i) => {
         const px = 16 + i * 99;
@@ -1044,7 +1057,7 @@
           <text x="${px + 46}" y="71" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">${x}⁴ + 324</text>
           ${stage >= 2 ? `
             <text x="${px + 24}" y="96" text-anchor="middle" font-size="11.2" font-weight="850" fill="${stage >= 3 ? 'var(--muted)' : 'var(--fg)'}" text-decoration="${stage >= 3 ? 'line-through' : 'none'}">f(${l})</text>
-            <text x="${px + 68}" y="96" text-anchor="middle" font-size="11.5" font-weight="900" fill="${i === 4 && stage >= 3 ? '#10b981' : (stage >= 3 ? 'var(--muted)' : 'var(--fg)')}" text-decoration="${stage >= 3 && i < 4 ? 'line-through' : 'none'}">f(${r})</text>
+            <text x="${px + 68}" y="96" text-anchor="middle" font-size="11.5" font-weight="900" fill="${i === kCnt - 1 && stage >= 3 ? '#10b981' : (stage >= 3 ? 'var(--muted)' : 'var(--fg)')}" text-decoration="${stage >= 3 && i < kCnt - 1 ? 'line-through' : 'none'}">f(${r})</text>
           ` : `<text x="${px + 46}" y="96" text-anchor="middle" font-size="11" fill="var(--muted)">Tử #${i + 1}</text>`}
         `;
       }).join('');
@@ -1056,35 +1069,35 @@
           <rect x="${px}" y="132" width="92" height="58" rx="8" fill="var(--card)" stroke="#f59e0b" stroke-width="1.6" />
           <text x="${px + 46}" y="151" text-anchor="middle" font-size="11.5" font-weight="900" fill="#f59e0b">${x}⁴ + 324</text>
           ${stage >= 2 ? `
-            <text x="${px + 24}" y="176" text-anchor="middle" font-size="11.5" font-weight="900" fill="${i === 0 && stage >= 3 ? '#fde047' : (stage >= 3 ? 'var(--muted)' : 'var(--fg)')}" text-decoration="${stage >= 3 && i > 0 ? 'line-through' : 'none'}">f(${l})</text>
+            <text x="${px + 24}" y="176" text-anchor="middle" font-size="11.5" font-weight="900" fill="${i === 0 && stage >= 3 ? '#fbbf24' : (stage >= 3 ? 'var(--muted)' : 'var(--fg)')}" text-decoration="${stage >= 3 && i > 0 ? 'line-through' : 'none'}">f(${l})</text>
             <text x="${px + 68}" y="176" text-anchor="middle" font-size="11.2" font-weight="850" fill="${stage >= 3 ? 'var(--muted)' : 'var(--fg)'}" text-decoration="${stage >= 3 ? 'line-through' : 'none'}">f(${r})</text>
           ` : `<text x="${px + 46}" y="176" text-anchor="middle" font-size="11" fill="var(--muted)">Mẫu #${i + 1}</text>`}
         `;
       }).join('');
 
       svg.innerHTML = `
-        <text x="260" y="22" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">AIME Sophie Germain: x⁴ + 4·3⁴ = f(x − 3)·f(x + 3) với f(t) = t² + 9</text>
-        <text x="260" y="40" text-anchor="middle" font-size="11.8" font-weight="800" fill="#10b981">
-          ${stage >= 1 ? '324 = 4 × 3⁴ ⇒ Mỗi ngoặc bậc 4 tách thành 2 mắt xích cách nhau 6 đơn vị!' : 'Bước 0: 5 thừa số bậc bốn ở Tử số chia cho 5 thừa số bậc bốn ở Mẫu số'}
+        <text x="260" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">AIME Sophie Germain: x⁴ + 4·3⁴ = f(x − 3)·f(x + 3) với f(t) = t² + 9</text>
+        <text x="260" y="40" text-anchor="middle" font-size="11.6" font-weight="800" fill="#10b981">
+          ${stage >= 1 ? '324 = 4 × 3⁴ ⇒ Mỗi ngoặc bậc 4 tách thành 2 mắt xích cách nhau 6 đơn vị!' : `Đang xét tích ${kCnt} cặp thừa số bậc bốn`}
         </text>
         ${numCards}
-        <line x1="14" y1="121" x2="506" y2="121" stroke="var(--fg)" stroke-width="2" />
+        <line x1="14" y1="121" x2="${18 + kCnt * 99}" y2="121" stroke="var(--fg)" stroke-width="2" />
         ${denCards}
-        <rect x="16" y="202" width="488" height="56" rx="10" fill="var(--card-alt)" stroke="${stage >= 4 ? '#10b981' : 'var(--border)'}" stroke-width="1.8" />
-        ${stage >= 3 ? `
-          <text x="260" y="224" text-anchor="middle" font-size="12.2" font-weight="850" fill="var(--fg)">Khử sạch 9 cặp mắt xích chung f(7), f(13), ..., f(55) ở tử và mẫu:</text>
-          <text x="260" y="246" text-anchor="middle" font-size="13.5" font-weight="900" fill="${stage >= 4 ? '#10b981' : '#38bdf8'}">★ A = f(61) / f(1) = (61² + 9) / (1² + 9) = 3730 / 10 = 373!</text>
-        ` : `
-          <text x="260" y="225" text-anchor="middle" font-size="12.4" font-weight="850" fill="var(--fg)">Bấm ▶ Bước tiếp theo để tách nhân tử Sophie Germain</text>
-          <text x="260" y="245" text-anchor="middle" font-size="12.4" font-weight="850" fill="#38bdf8">và gạch chéo khử dây chuyền 9 cặp mắt xích chung!</text>
-        `}
+        <text x="260" y="224" text-anchor="middle" font-size="12.2" font-weight="850" fill="var(--muted)">
+          ${stage >= 3 ? `Khử sạch ${2 * kCnt - 1} cặp mắt xích chung, chỉ sót đầu phải f(${lastR}) chia đầu trái f(1):` : 'Kéo thanh k (1..5) hoặc bấm ▶ Bước tiếp để xem khử dây chuyền!'}
+        </text>
+        <text x="260" y="248" text-anchor="middle" font-size="14" font-weight="900" fill="${stage >= 3 ? '#10b981' : '#38bdf8'}">
+          A(${kCnt}) = f(${lastR}) / f(1) = (${lastR}² + 9) / 10 = ${valTop} / 10 = ${ratioVal}${kCnt === 5 ? ' ★' : ''}
+        </text>
       `;
 
       el.querySelector('#us412-info').innerHTML =
-        `Đặt <code>f(t) = t² + 9</code>: Tử còn sót đầu phải <code>f(61) = 3730</code>, Mẫu còn sót đầu trái <code>f(1) = 10</code> ⇒ Thương chính xác bằng <b>373</b>!`;
+        `Với <b>k = ${kCnt}</b> cặp ngoặc: Tử sót <code>f(${lastR}) = ${valTop}</code>, Mẫu sót <code>f(1) = 10</code> ⇒ Thương thu gọn bằng <b>${ratioVal}</b>!`;
     }
 
-    window.VIZ_ACTIVE_SET_STAGE = function (st) { stage = st; render(); };
+    kIn.addEventListener('input', () => { kCnt = +kIn.value; stage = Math.max(stage, 3); render(); });
+    el.querySelector('#us412-full').addEventListener('click', () => { kCnt = 5; kIn.value = '5'; stage = 4; render(); });
+    window.VIZ_ACTIVE_SET_STAGE = function (st) { stage = st; if (st === 0 || st === 4) { kCnt = 5; kIn.value = '5'; } render(); };
     window.VIZ_ACTIVE_SET_STAGE(0);
   };
 

@@ -1,29 +1,49 @@
 /* ==========================================================================
-   MAIN CONTROLLER V4 — STEP-BY-STEP VISUAL & SOLUTION STORYBOARD (STAGE 0..4)
-   Initial clean problem diagram -> progressive step buttons -> final answer
+   TOÁN – TIN OLYMPIAD STUDIO V18 — UNIFIED CONTROLLER
+   Subtractive Visual Calm • Synchronized Text↔Diagram Walkthrough • Mastery Map
+   Spoiler-Free 256 Practice Vault • Sketch Overlay • Context Math Keypad
    ========================================================================== */
 
 (function () {
   const problems = window.PROBLEMS_DATA || [];
-  const levels = window.LEVEL_METADATA || {};
-  let currentId = null;       // Must start null so initial selectProblem always renders both problem & visualizer!
+  let currentId = null;
   let gradeFilter = '6';
-  let subExam = 1;            // 1..4
-  let activeSolIdx = 0;       // Default 0 = show Cách 1 cleanly (instead of dumping all 3 solutions at once)
-  let currentStage = 0;       // 0 = Hình gốc & Đề bài, 1 = Ý tưởng, 2 = Lời giải, 3 = Đa cách/Bẫy, 4 = Đáp án cuối
-  let activeAppView = 'studio'; // 'studio' | 'curriculum' | 'vault' | 'library'
-  let vaultSubTab = 'recent';   // 'recent' | 'catalog'
-  let activeSolPane = 'idea';   // 'idea' | 'proof' | 'trap' | 'variants'
+  let subExam = 1;               // 1..4
+  let activeSolIdx = 0;          // 0 = Cách 1 focused by default
+  let currentStage = 0;          // 0 = Tự giải, 1 = Ý tưởng, 2 = Nhịp chứng minh đầu, 3 = Trọn chứng minh & Đa cách, 4 = Đáp án cuối
+  let activeAppView = 'studio';  // 'studio' | 'curriculum' | 'vault' | 'library'
+  let libSubTab = 'books';       // 'books' | 'atlas'
+  let activeSolPane = 'idea';    // 'idea' | 'proof' | 'trap' | 'variants'
   let problemCollapsed = false;
+
+  // Vault (256-Problem Practice Catalog) filters & spoiler-free state
   let catalogGradeFilter = 'all';
+  let catalogTradFilter = 'all';
+  let catalogStatusFilter = 'all'; // 'all' | 'todo' | 'review' | 'done'
   let catalogSearchQuery = '';
+  let catalogShowAnswers = false;  // Default FALSE = Spoiler-Free student practice!
+
+  // Walkthrough, Progressive Proof & Socratic Hints
   let walkthroughTimer = null;
   let hintOpen = false;
-  let hintUnlocked = 1;       // 1..3 progressive Socratic hint tiers
-  let solvedSet = new Set();  // Stores keys like "101-1", "101-2"
+  let hintUnlocked = 1;          // 1..3 unlocked count
+  let activeHintViewTier = 1;    // Single active visible hint card for visual compactness
+  let proofChunksShown = 2;      // Progressive proof step reveal count at Stage 2
+
+  // Mastery & Attempt Coaching State
+  let solvedSet = new Set();     // Backward-compatible keys "101-1"
+  let masteryMap = {};           // "101-1" -> 'star' | 'solved' | 'review'
+  let attemptCountByExam = {};   // "101-1" -> wrong attempt counter
+  let usedHintByExam = {};       // "101-1" -> boolean
+  let viewedSolByExam = {};      // "101-1" -> boolean
+  let notesMap = {};             // "101-1" -> personal scratchpad text
+
+  // 4-Question Smart Practice Sprint
+  let sprintItems = [];          // [{ id, examNum, code, shortTitle }]
+  let sprintIdx = 0;
 
   const STAGE_PILL_LABELS = [
-    '0. Hình gốc',
+    '0. Gốc',
     '1. Bước 1',
     '2. Bước 2',
     '3. Bước 3',
@@ -369,42 +389,16 @@
     ]
   };
 
-  const FONT_SCALES = [0.92, 1.0, 1.1, 1.18];
+  const FONT_SCALES = [0.92, 1.0, 1.08, 1.16];
   let fontScaleIdx = 1;
-  let layoutMode = 'balanced'; // 'balanced' | 'viz-lg' | 'stack-xl'
-  let themeMode = 'dark';      // 'dark' | 'light' | 'ocean'
+  let layoutMode = 'balanced';   // 'balanced' | 'viz-lg' | 'stack-xl' | 'custom'
+  let customLeftRatio = null;    // 0.34 .. 0.66 when dragged via #split-resizer
+  let themeMode = 'dark';        // 'dark' | 'light' | 'ocean'
+  let soundEnabled = false;      // Opt-in quiet classroom default
   let searchQuery = '';
   let cinemaOpen = false;
-
-  try {
-    const saved = JSON.parse(localStorage.getItem('olympiad_solved_v3') || '[]');
-    if (Array.isArray(saved)) solvedSet = new Set(saved);
-    const savedTheme = localStorage.getItem('olympiad_theme_v1');
-    if (savedTheme === 'light' || savedTheme === 'ocean' || savedTheme === 'dark') {
-      themeMode = savedTheme;
-    }
-    const savedScaleIdx = parseInt(localStorage.getItem('olympiad_fscale_v1') || '1', 10);
-    if (!Number.isNaN(savedScaleIdx) && savedScaleIdx >= 0 && savedScaleIdx < FONT_SCALES.length) {
-      fontScaleIdx = savedScaleIdx;
-    }
-    const savedLayout = localStorage.getItem('olympiad_layout_v1');
-    if (savedLayout === 'balanced' || savedLayout === 'viz-lg' || savedLayout === 'stack-xl') {
-      layoutMode = savedLayout;
-    }
-  } catch (_) {}
-
-  function saveSolved() {
-    try { localStorage.setItem('olympiad_solved_v3', JSON.stringify(Array.from(solvedSet))); } catch (_) {}
-  }
-
-  function stopWalkthroughTimer() {
-    if (walkthroughTimer) {
-      clearInterval(walkthroughTimer);
-      walkthroughTimer = null;
-    }
-    const autoBtn = document.getElementById('btn-viz-auto');
-    if (autoBtn) autoBtn.textContent = '⏯ Tự chiếu chậm';
-  }
+  let lastSavedProbId = null;
+  let lastSavedExam = 1;
 
   let recentRegionFilter = 'all';
   let recentGradeFilter = 'all';
@@ -414,6 +408,73 @@
   let libTradFilter = 'all';
   let libGradeFilter = 'all';
   let activeVizKey = null;
+
+  // Sketch overlay state
+  let sketchOpen = false;
+  let sketchColor = '#f43f5e';
+  let sketchPassthrough = false;
+  let sketchDrawing = false;
+  let sketchCtx = null;
+
+  // Load persisted preferences & progress
+  try {
+    const saved = JSON.parse(localStorage.getItem('olympiad_solved_v3') || '[]');
+    if (Array.isArray(saved)) solvedSet = new Set(saved);
+
+    const savedMastery = JSON.parse(localStorage.getItem('olympiad_mastery_v18') || '{}');
+    if (savedMastery && typeof savedMastery === 'object') masteryMap = savedMastery;
+    solvedSet.forEach(k => { if (!masteryMap[k]) masteryMap[k] = 'solved'; });
+
+    const savedNotes = JSON.parse(localStorage.getItem('olympiad_notes_v18') || '{}');
+    if (savedNotes && typeof savedNotes === 'object') notesMap = savedNotes;
+
+    const savedTheme = localStorage.getItem('olympiad_theme_v1');
+    if (savedTheme === 'light' || savedTheme === 'ocean' || savedTheme === 'dark') {
+      themeMode = savedTheme;
+    }
+    const savedScaleIdx = parseInt(localStorage.getItem('olympiad_fscale_v1') || '1', 10);
+    if (!Number.isNaN(savedScaleIdx) && savedScaleIdx >= 0 && savedScaleIdx < FONT_SCALES.length) {
+      fontScaleIdx = savedScaleIdx;
+    }
+    const savedLayout = localStorage.getItem('olympiad_layout_v1');
+    if (savedLayout === 'balanced' || savedLayout === 'viz-lg' || savedLayout === 'stack-xl' || savedLayout === 'custom') {
+      layoutMode = savedLayout;
+    }
+    const savedRatio = parseFloat(localStorage.getItem('olympiad_split_ratio_v18') || '');
+    if (!Number.isNaN(savedRatio) && savedRatio >= 0.34 && savedRatio <= 0.66) {
+      customLeftRatio = savedRatio;
+    }
+    soundEnabled = localStorage.getItem('olympiad_sound_v18') === '1';
+
+    const lastSession = JSON.parse(localStorage.getItem('olympiad_last_prob_v18') || 'null');
+    if (lastSession && lastSession.id) {
+      lastSavedProbId = parseInt(lastSession.id, 10);
+      lastSavedExam = parseInt(lastSession.exam || 1, 10) || 1;
+    }
+  } catch (_) {}
+
+  function saveSolved() {
+    try {
+      localStorage.setItem('olympiad_solved_v3', JSON.stringify(Array.from(solvedSet)));
+      localStorage.setItem('olympiad_mastery_v18', JSON.stringify(masteryMap));
+    } catch (_) {}
+  }
+
+  function saveSessionBookmark() {
+    if (!currentId) return;
+    try {
+      localStorage.setItem('olympiad_last_prob_v18', JSON.stringify({ id: currentId, exam: subExam }));
+    } catch (_) {}
+  }
+
+  function stopWalkthroughTimer() {
+    if (walkthroughTimer) {
+      clearInterval(walkthroughTimer);
+      walkthroughTimer = null;
+    }
+    const autoBtn = document.getElementById('btn-viz-auto');
+    if (autoBtn) autoBtn.textContent = '⏯';
+  }
 
   const TRAD_FLAG_MAP = { us: 'Mỹ', ru_eu: 'Nga/Âu', asia: 'Châu Á', cs_intl: 'KHMT', vn: 'VN' };
   function tradFlagsOf(p) {
@@ -429,19 +490,25 @@
     return (list || problems).reduce((acc, p) => acc + examsCountOf(p), 0);
   }
 
-  function isTypeSolved(id) {
-    return solvedSet.has(`${id}-1`) || solvedSet.has(`${id}-2`) || solvedSet.has(`${id}-3`) || solvedSet.has(`${id}-4`);
-  }
-
   function solvedCountOfType(id) {
-    return (solvedSet.has(`${id}-1`) ? 1 : 0)
-      + (solvedSet.has(`${id}-2`) ? 1 : 0)
-      + (solvedSet.has(`${id}-3`) ? 1 : 0)
-      + (solvedSet.has(`${id}-4`) ? 1 : 0);
+    return (solvedSet.has(id + '-1') ? 1 : 0)
+      + (solvedSet.has(id + '-2') ? 1 : 0)
+      + (solvedSet.has(id + '-3') ? 1 : 0)
+      + (solvedSet.has(id + '-4') ? 1 : 0);
   }
 
-  function starsStr(n) {
-    return '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+  function starsHtml(n) {
+    const on = Math.max(1, Math.min(5, n || 1));
+    const off = 5 - on;
+    return '<span class="stars-on">' + '★'.repeat(on) + '</span>'
+      + (off > 0 ? '<span class="stars-off">' + '★'.repeat(off) + '</span>' : '');
+  }
+
+  function masteryStatusOf(key) {
+    if (masteryMap[key] === 'star') return 'star';
+    if (solvedSet.has(key)) return masteryMap[key] === 'review' ? 'review' : 'solved';
+    if (masteryMap[key] === 'review') return 'review';
+    return 'todo';
   }
 
   function stripViDiacritics(str) {
@@ -459,7 +526,6 @@
       .replace(/[−–—]/g, '-')
       .replace(/\s*\/\s*/g, '/')
       .replace(/\s+/g, ' ');
-    // Convert decimal comma (e.g. 1,44 -> 1.44) without corrupting coordinate pairs like (6, 11)
     if (!out.includes('(') && /^\-?\d+,\d+$/.test(out)) {
       out = out.replace(',', '.');
     } else if (out.includes('(')) {
@@ -471,7 +537,6 @@
   function candidateNormForms(s) {
     const base = normalizeAns(s);
     const forms = new Set([base, stripViDiacritics(base)]);
-    // Strip optional leading variable assignment like "n = 34", "x + y = 17", "k_min = 6", "đáp số: 12"
     const afterColon = base.replace(/^(đáp số|dap so|đs|ds|ans|answer)\s*[:=]\s*/i, '').trim();
     forms.add(afterColon);
     forms.add(stripViDiacritics(afterColon));
@@ -492,17 +557,58 @@
     return { num: parseInt(m[1], 10), den: parseInt(m[2], 10), raw: clean };
   }
 
+  // Optional gentle harmonic chime on right answer (opt-in only)
+  function playGentleSuccessChime() {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, now + i * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.06 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.06);
+        osc.stop(now + i * 0.06 + 0.26);
+      });
+    } catch (_) {}
+  }
+
+  window.toggleSoundFeedback = function () {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem('olympiad_sound_v18', soundEnabled ? '1' : '0'); } catch (_) {}
+    syncSoundButtonUI();
+    if (soundEnabled) playGentleSuccessChime();
+  };
+
+  function syncSoundButtonUI() {
+    const btn = document.getElementById('btn-sound-toggle');
+    if (btn) {
+      btn.textContent = soundEnabled ? '🔔 Âm báo: Đang bật nhẹ' : '🔕 Âm báo: Đang tắt';
+    }
+  }
+
+  // ==========================================================================
+  // DISPLAY SETTINGS, THEME & RESIZABLE SPLIT-PANE
+  // ==========================================================================
   function applyThemeClasses() {
     document.documentElement.classList.toggle('light', themeMode === 'light');
     document.documentElement.classList.toggle('ocean', themeMode === 'ocean');
     const btn = document.getElementById('btn-theme');
     if (btn) {
       const lblMap = {
-        dark: '☀️ Sáng Sapphire',
-        light: '🌊 Xanh Ocean',
-        ocean: '🌌 Tối Aurora'
+        dark: 'Đang dùng: Tối Aurora → Đổi sang Sáng',
+        light: 'Đang dùng: Sáng Sapphire → Đổi sang Ocean',
+        ocean: 'Đang dùng: Xanh Ocean → Đổi sang Tối'
       };
-      btn.textContent = lblMap[themeMode] || '☀️ Đổi giao diện';
+      btn.textContent = lblMap[themeMode] || 'Đổi giao diện Sáng / Tối';
     }
   }
 
@@ -517,7 +623,7 @@
     const sc = FONT_SCALES[fontScaleIdx] || 1.0;
     document.documentElement.style.setProperty('--font-scale', String(sc));
     const lbl = document.getElementById('font-scale-lbl');
-    if (lbl) lbl.textContent = `${Math.round(sc * 100)}%`;
+    if (lbl) lbl.textContent = Math.round(sc * 100) + '%';
   }
 
   window.changeFontScale = function (delta) {
@@ -531,14 +637,22 @@
     if (ws) {
       ws.classList.toggle('layout-viz-lg', layoutMode === 'viz-lg');
       ws.classList.toggle('layout-stack-xl', layoutMode === 'stack-xl');
+      if (layoutMode === 'custom' && customLeftRatio) {
+        ws.style.setProperty('--left-col', customLeftRatio.toFixed(3) + 'fr');
+        ws.style.setProperty('--right-col', (1 - customLeftRatio).toFixed(3) + 'fr');
+      } else {
+        ws.style.removeProperty('--left-col');
+        ws.style.removeProperty('--right-col');
+      }
     }
     document.querySelectorAll('[data-lmode]').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-lmode') === layoutMode);
     });
     const wideBtn = document.getElementById('btn-viz-wide');
     if (wideBtn) {
-      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Về cân đối' : '↔ Hình lớn';
+      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Về 50:50' : '↔ Hình lớn';
     }
+    if (sketchOpen) resizeSketchCanvas(true);
   }
 
   window.setLayoutMode = function (mode) {
@@ -551,6 +665,47 @@
     window.setLayoutMode(layoutMode === 'viz-lg' ? 'balanced' : 'viz-lg');
   };
 
+  function initSplitPaneResizer() {
+    const handle = document.getElementById('split-resizer');
+    const ws = document.getElementById('workspace-top');
+    if (!handle || !ws) return;
+    let dragging = false;
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (window.innerWidth < 1100 || layoutMode === 'stack-xl') return;
+      dragging = true;
+      handle.classList.add('dragging');
+      handle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rect = ws.getBoundingClientRect();
+      if (rect.width < 600) return;
+      const ratio = Math.max(0.35, Math.min(0.65, (e.clientX - rect.left) / rect.width));
+      customLeftRatio = ratio;
+      layoutMode = 'custom';
+      applyLayoutMode();
+    });
+
+    const stopDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      handle.classList.remove('dragging');
+      try {
+        localStorage.setItem('olympiad_layout_v1', 'custom');
+        if (customLeftRatio) localStorage.setItem('olympiad_split_ratio_v18', String(customLeftRatio));
+      } catch (_) {}
+    };
+    handle.addEventListener('pointerup', stopDrag);
+    handle.addEventListener('pointercancel', stopDrag);
+    handle.addEventListener('dblclick', () => {
+      customLeftRatio = null;
+      window.setLayoutMode('balanced');
+    });
+  }
+
   window.toggleVizCinema = function (force) {
     cinemaOpen = typeof force === 'boolean' ? force : !cinemaOpen;
     const card = document.getElementById('viz-studio-card');
@@ -558,7 +713,8 @@
     const btn = document.getElementById('btn-viz-cinema');
     if (card) card.classList.toggle('cinema-open', cinemaOpen);
     if (bd) bd.classList.toggle('hidden', !cinemaOpen);
-    if (btn) btn.textContent = cinemaOpen ? '✕ Thu nhỏ (Esc)' : '⛶ Phóng cực đại';
+    if (btn) btn.textContent = cinemaOpen ? '✕ Thu nhỏ (Esc)' : '⛶ Toàn màn hình';
+    if (sketchOpen) setTimeout(() => resizeSketchCanvas(true), 50);
   };
 
   window.toggleDisplayPopover = function (e) {
@@ -567,11 +723,14 @@
     if (pop) pop.classList.toggle('hidden');
   };
 
+  // ==========================================================================
+  // 4 NON-OVERLAPPING WINDOWS & SUB-VIEWS
+  // ==========================================================================
   window.switchAppView = function (viewName) {
     const valid = ['studio', 'curriculum', 'vault', 'library'];
     activeAppView = valid.includes(viewName) ? viewName : 'studio';
     valid.forEach(v => {
-      const el = document.getElementById(`view-${v}`);
+      const el = document.getElementById('view-' + v);
       if (el) el.classList.toggle('hidden', v !== activeAppView);
     });
     document.querySelectorAll('[data-appview]').forEach(btn => {
@@ -583,29 +742,384 @@
     if (activeAppView === 'curriculum') {
       renderStrip();
     } else if (activeAppView === 'vault') {
-      window.switchVaultSubTab(vaultSubTab);
-    } else if (activeAppView === 'library') {
-      renderLibraryPanel();
-    }
-  };
-
-  window.switchVaultSubTab = function (tab) {
-    vaultSubTab = tab === 'catalog' ? 'catalog' : 'recent';
-    const recPanel = document.getElementById('recent-panel');
-    const catPanel = document.getElementById('catalog-panel');
-    const btnRec = document.getElementById('btn-vault-recent');
-    const btnCat = document.getElementById('btn-vault-catalog');
-    if (recPanel) recPanel.classList.toggle('hidden', vaultSubTab !== 'recent');
-    if (catPanel) catPanel.classList.toggle('hidden', vaultSubTab !== 'catalog');
-    if (btnRec) btnRec.classList.toggle('btn-primary', vaultSubTab === 'recent');
-    if (btnCat) btnCat.classList.toggle('btn-primary', vaultSubTab === 'catalog');
-    if (vaultSubTab === 'recent') {
-      renderRecentVault();
-    } else {
       renderCatalogTable();
+    } else if (activeAppView === 'library') {
+      window.switchLibrarySubTab(libSubTab);
     }
   };
 
+  window.switchLibrarySubTab = function (sub) {
+    libSubTab = sub === 'atlas' ? 'atlas' : 'books';
+    const booksP = document.getElementById('books-library-panel');
+    const atlasP = document.getElementById('recent-panel');
+    const bBooks = document.getElementById('btn-lib-tab-books');
+    const bAtlas = document.getElementById('btn-lib-tab-atlas');
+    if (booksP) booksP.classList.toggle('hidden', libSubTab !== 'books');
+    if (atlasP) atlasP.classList.toggle('hidden', libSubTab !== 'atlas');
+    if (bBooks) bBooks.classList.toggle('btn-primary', libSubTab === 'books');
+    if (bAtlas) bAtlas.classList.toggle('btn-primary', libSubTab === 'atlas');
+    if (libSubTab === 'books') renderLibraryPanel();
+    else renderRecentVault();
+  };
+
+  // Backward-compatible window toggles
+  window.switchVaultSubTab = function (tab) {
+    if (tab === 'recent') {
+      libSubTab = 'atlas';
+      window.switchAppView('library');
+    } else {
+      window.switchAppView('vault');
+    }
+  };
+
+  window.toggleLibrary = function () {
+    if (activeAppView === 'library' && libSubTab === 'books') {
+      window.switchAppView('studio');
+    } else {
+      libSubTab = 'books';
+      window.switchAppView('library');
+    }
+  };
+
+  window.toggleRecentContests = function () {
+    if (activeAppView === 'library' && libSubTab === 'atlas') {
+      window.switchAppView('studio');
+    } else {
+      libSubTab = 'atlas';
+      window.switchAppView('library');
+    }
+  };
+
+  window.toggleCatalog = function () {
+    if (activeAppView === 'vault') {
+      window.switchAppView('studio');
+    } else {
+      window.switchAppView('vault');
+    }
+  };
+
+  // ==========================================================================
+  // CONTEXT MATH KEYPAD, PERSONAL SCRATCHPAD & TRANSPARENT SKETCH OVERLAY
+  // ==========================================================================
+  window.insertMathToken = function (e, tok) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const inp = document.getElementById('ans-input');
+    if (!inp) return;
+    inp.focus();
+    if (tok === 'CLEAR') {
+      inp.value = '';
+      return;
+    }
+    const start = typeof inp.selectionStart === 'number' ? inp.selectionStart : inp.value.length;
+    const end = typeof inp.selectionEnd === 'number' ? inp.selectionEnd : inp.value.length;
+    inp.value = inp.value.slice(0, start) + tok + inp.value.slice(end);
+    const nextPos = start + tok.length;
+    try { inp.setSelectionRange(nextPos, nextPos); } catch (_) {}
+  };
+
+  function currentExamKey() {
+    return (currentId || 101) + '-' + subExam;
+  }
+
+  window.toggleTextScratchpad = function (force) {
+    const dr = document.getElementById('text-scratchpad-drawer');
+    const btn = document.getElementById('btn-scratchpad');
+    if (!dr) return;
+    const open = typeof force === 'boolean' ? force : dr.classList.contains('hidden');
+    dr.classList.toggle('hidden', !open);
+    if (btn) btn.classList.toggle('active-tool', open);
+    if (open) {
+      syncScratchpadContent();
+      const ta = document.getElementById('scratchpad-textarea');
+      if (ta) ta.focus();
+    }
+  };
+
+  function syncScratchpadContent() {
+    const ta = document.getElementById('scratchpad-textarea');
+    const meta = document.getElementById('scratchpad-meta');
+    if (!ta) return;
+    const key = currentExamKey();
+    ta.value = notesMap[key] || '';
+    if (meta) {
+      const prob = problems.find(p => p.id === currentId);
+      meta.textContent = prob ? '(' + prob.code + ' · Đề ' + subExam + '/4 — tự lưu)' : '(Tự động lưu)';
+    }
+  }
+
+  window.clearTextScratchpad = function () {
+    const ta = document.getElementById('scratchpad-textarea');
+    const key = currentExamKey();
+    delete notesMap[key];
+    if (ta) ta.value = '';
+    try { localStorage.setItem('olympiad_notes_v18', JSON.stringify(notesMap)); } catch (_) {}
+  };
+
+  function resizeSketchCanvas(preserveImage) {
+    const wrap = document.getElementById('sketch-overlay-wrap');
+    const canvas = document.getElementById('sketch-canvas');
+    const svgBox = document.querySelector('#viz-mount .viz-svg-wrap') || document.getElementById('viz-mount');
+    if (!wrap || !canvas || !svgBox) return;
+
+    let snapshot = null;
+    if (preserveImage && canvas.width > 0 && canvas.height > 0) {
+      try {
+        snapshot = document.createElement('canvas');
+        snapshot.width = canvas.width;
+        snapshot.height = canvas.height;
+        snapshot.getContext('2d').drawImage(canvas, 0, 0);
+      } catch (_) { snapshot = null; }
+    }
+
+    const rect = svgBox.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width || 480));
+    const h = Math.max(200, Math.round(rect.height || 280));
+    wrap.style.height = h + 'px';
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    sketchCtx = canvas.getContext('2d');
+    if (sketchCtx) {
+      sketchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sketchCtx.lineCap = 'round';
+      sketchCtx.lineJoin = 'round';
+      if (snapshot) {
+        sketchCtx.drawImage(snapshot, 0, 0, snapshot.width, snapshot.height, 0, 0, w, h);
+      }
+    }
+  }
+
+  window.toggleSketchOverlay = function (force) {
+    const wrap = document.getElementById('sketch-overlay-wrap');
+    const bar = document.getElementById('sketch-toolbar');
+    const btn = document.getElementById('btn-sketch-overlay');
+    if (!wrap) return;
+    sketchOpen = typeof force === 'boolean' ? force : !sketchOpen;
+    wrap.classList.toggle('hidden', !sketchOpen);
+    if (bar) bar.classList.toggle('hidden', !sketchOpen);
+    if (btn) btn.classList.toggle('active-tool', sketchOpen);
+    if (sketchOpen) {
+      sketchPassthrough = false;
+      syncSketchToolbarUI();
+      resizeSketchCanvas(false);
+    }
+  };
+
+  window.setSketchTool = function (col) {
+    sketchColor = col;
+    sketchPassthrough = false;
+    syncSketchToolbarUI();
+  };
+
+  window.toggleSketchPassthrough = function () {
+    sketchPassthrough = !sketchPassthrough;
+    syncSketchToolbarUI();
+  };
+
+  window.clearSketchCanvas = function () {
+    const canvas = document.getElementById('sketch-canvas');
+    if (!canvas || !sketchCtx) return;
+    sketchCtx.save();
+    sketchCtx.setTransform(1, 0, 0, 1, 0, 0);
+    sketchCtx.clearRect(0, 0, canvas.width, canvas.height);
+    sketchCtx.restore();
+  };
+
+  function syncSketchToolbarUI() {
+    const canvas = document.getElementById('sketch-canvas');
+    const passBtn = document.getElementById('btn-sketch-passthrough');
+    if (canvas) canvas.classList.toggle('passthrough', sketchPassthrough);
+    if (passBtn) passBtn.classList.toggle('active', sketchPassthrough);
+    document.querySelectorAll('[data-skcol]').forEach(b => {
+      b.classList.toggle('active', !sketchPassthrough && b.getAttribute('data-skcol') === sketchColor);
+    });
+  }
+
+  function initSketchCanvasEvents() {
+    const canvas = document.getElementById('sketch-canvas');
+    if (!canvas) return;
+    let lastX = 0, lastY = 0;
+
+    const getPos = (e) => {
+      const r = canvas.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!sketchOpen || sketchPassthrough) return;
+      if (!sketchCtx) resizeSketchCanvas(true);
+      if (!sketchCtx) return;
+      sketchDrawing = true;
+      [lastX, lastY] = getPos(e);
+      canvas.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!sketchDrawing || !sketchCtx) return;
+      const [nx, ny] = getPos(e);
+      sketchCtx.save();
+      if (sketchColor === 'ERASE') {
+        sketchCtx.globalCompositeOperation = 'destination-out';
+        sketchCtx.lineWidth = 18;
+      } else {
+        sketchCtx.globalCompositeOperation = 'source-over';
+        sketchCtx.strokeStyle = sketchColor;
+        sketchCtx.lineWidth = 2.6;
+      }
+      sketchCtx.beginPath();
+      sketchCtx.moveTo(lastX, lastY);
+      sketchCtx.lineTo(nx, ny);
+      sketchCtx.stroke();
+      sketchCtx.restore();
+      lastX = nx;
+      lastY = ny;
+    });
+
+    const endStroke = () => { sketchDrawing = false; };
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+  }
+
+  window.jumpMobileStudioPane = function (which) {
+    document.querySelectorAll('[data-mobpane]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mobpane') === which);
+    });
+    if (which === 'viz') {
+      const vCard = document.getElementById('viz-studio-card');
+      if (vCard) vCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (which === 'pad') {
+      window.toggleTextScratchpad(true);
+      const pad = document.getElementById('text-scratchpad-drawer');
+      if (pad) pad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      const pCard = document.getElementById('problem-panel-card');
+      if (pCard) pCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // ==========================================================================
+  // BOOK-GRADE MATH CLASSIFICATION & BIDIRECTIONAL TEXT ↔ SVG HOVER COUPLING
+  // ==========================================================================
+  const CS_TOKEN_RE = /^(PUSH|POP|TOP|LIFO|FIFO|RPN|BST|DFA|FSM|XOR|AND|OR|NOT|NAND|NOR|Pre|In|Post|Preorder|Inorder|Postorder|mod|[01]{4,}[₂2]?)$/i;
+
+  function autoFitSvgTextOverflow() {
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg || !svg.viewBox || !svg.viewBox.baseVal) return;
+    const vbW = svg.viewBox.baseVal.width || 520;
+    const pad = 8;
+    svg.querySelectorAll('text:not([data-autofit])').forEach(t => {
+      t.setAttribute('data-autofit', '1');
+      try {
+        const bb = t.getBBox();
+        if (!bb || bb.width <= 0) return;
+        const anchor = (t.getAttribute('text-anchor') || 'start').trim();
+        const curFs = parseFloat(t.getAttribute('font-size') || '12') || 12;
+        if (anchor === 'middle') {
+          const cx = parseFloat(t.getAttribute('x') || String(vbW / 2));
+          const maxHalf = Math.min(cx - pad, vbW - pad - cx);
+          const maxW = Math.max(80, 2 * maxHalf);
+          if (bb.width > maxW) {
+            const scaled = Math.max(9.2, +(curFs * (maxW / bb.width)).toFixed(2));
+            t.setAttribute('font-size', String(scaled));
+          }
+        } else if (bb.x < pad - 2) {
+          const dx = (pad - bb.x);
+          const curX = parseFloat(t.getAttribute('x') || '0');
+          t.setAttribute('x', (curX + dx).toFixed(1));
+        } else if (bb.x + bb.width > vbW - pad + 2) {
+          const avail = Math.max(50, vbW - pad - bb.x);
+          if (anchor === 'end') {
+            const curX = parseFloat(t.getAttribute('x') || String(vbW - pad));
+            t.setAttribute('x', Math.min(curX, vbW - pad).toFixed(1));
+          } else if (bb.width > avail) {
+            const scaled = Math.max(9.2, +(curFs * (avail / bb.width)).toFixed(2));
+            t.setAttribute('font-size', String(scaled));
+          }
+        }
+      } catch (_) {}
+    });
+  }
+
+  function enhanceMathAndSvgLinks() {
+    autoFitSvgTextOverflow();
+    // 1. Distinguish Computer Science tokens from Mathematical inline expressions
+    const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption');
+    containers.forEach(box => {
+      box.querySelectorAll('code').forEach(c => {
+        const txt = (c.textContent || '').trim();
+        if (CS_TOKEN_RE.test(txt)) c.classList.add('cs-tok');
+        else c.classList.remove('cs-tok');
+      });
+    });
+
+    // 2. Collect meaningful short labels currently visible in the SVG diagram
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg) return;
+    const svgLabels = new Map();
+    svg.querySelectorAll('text').forEach(t => {
+      const raw = (t.textContent || '').trim();
+      if (!raw || raw.length > 14) return;
+      // Extract primary geometric / coordinate / variable token (e.g. "A(0,1)", "B(2,0)", "(1, 2)", "MA", "P(5)", "A", "B", "C", "F", "H", "M")
+      const clean = raw.replace(/★|✓|✗|!/g, '').trim();
+      if (/^([A-Z][₀₁₂₃']?\([^)]+\)|\(-?\d+,\s*-?\d+\)|△[A-Z]{3}|[A-Z]{1,3}|P\(\d\))$/.test(clean)) {
+        if (!svgLabels.has(clean)) svgLabels.set(clean, []);
+        svgLabels.get(clean).push(t);
+        const baseLetter = clean.split('(')[0].trim();
+        if (baseLetter && baseLetter.length <= 3 && baseLetter !== clean) {
+          if (!svgLabels.has(baseLetter)) svgLabels.set(baseLetter, []);
+          svgLabels.get(baseLetter).push(t);
+        }
+      }
+    });
+    if (svgLabels.size === 0) return;
+
+    const proofContainers = document.querySelectorAll('#sol-body, #thinking-box');
+    proofContainers.forEach(box => {
+      box.querySelectorAll('code:not(.cs-tok)').forEach(c => {
+        const txt = (c.textContent || '').trim();
+        const key = svgLabels.has(txt) ? txt : (txt.startsWith('△') && txt.length === 4 ? txt.slice(1) : null);
+        if (!key) return;
+        if (!svgLabels.has(txt) && !(key.length === 3 && [...key].every(ch => svgLabels.has(ch)))) return;
+        c.classList.add('svg-hl-term');
+        c.onmouseenter = () => highlightSvgTargets(txt, true, svgLabels);
+        c.onmouseleave = () => highlightSvgTargets(txt, false, svgLabels);
+      });
+    });
+  }
+
+  function highlightSvgTargets(token, on, svgLabels) {
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg) return;
+    if (!on) {
+      svg.querySelectorAll('.svg-hl-glow').forEach(el => el.classList.remove('svg-hl-glow'));
+      return;
+    }
+    const targets = [];
+    if (svgLabels.has(token)) {
+      targets.push(...svgLabels.get(token));
+    } else {
+      const letters = token.replace(/^△|^∠/, '');
+      if (letters.length >= 2 && letters.length <= 3) {
+        [...letters].forEach(ch => {
+          if (svgLabels.has(ch)) targets.push(...svgLabels.get(ch));
+        });
+      }
+    }
+    targets.forEach(t => {
+      t.classList.add('svg-hl-glow');
+      const prev = t.previousElementSibling;
+      if (prev && /^(circle|polygon|line|rect|path)$/i.test(prev.tagName)) {
+        prev.classList.add('svg-hl-glow');
+      }
+    });
+  }
+
+  // ==========================================================================
+  // PROBLEM COLLAPSE, CURRICULUM FILTERS & 6-DOMAIN MASTERY MAP
+  // ==========================================================================
   function syncProblemCollapseUI() {
     const bodyEl = document.getElementById('problem-body-collapsible');
     const barEl = document.getElementById('prob-collapsed-bar');
@@ -617,7 +1131,7 @@
       barEl.classList.toggle('hidden', !problemCollapsed);
       const sumEl = document.getElementById('prob-collapsed-summary');
       if (sumEl && prob) {
-        sumEl.textContent = `${prob.code} · Đề ${subExam}/4: ${prob.shortTitle} (đang thu gọn đề bài)`;
+        sumEl.textContent = prob.code + ' · Đề ' + subExam + '/4: ' + prob.shortTitle + ' (đang thu gọn đề bài)';
       }
     }
     if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề bài' : '▴ Thu gọn đề';
@@ -654,10 +1168,6 @@
     if (!searchQuery && gradeFilter !== 'all') {
       const gNum = parseInt(gradeFilter, 10);
       return problems.filter(p => p.grade === gNum);
-    }
-    if (searchQuery && gradeFilter !== 'all') {
-      // Keep global instant search across all grades when typing, unless domain/tradition narrowed
-      return problems;
     }
     return problems;
   }
@@ -712,6 +1222,43 @@
     renderStrip();
   };
 
+  function renderDomainMasteryGrid() {
+    const gridEl = document.getElementById('domain-mastery-grid');
+    if (!gridEl) return;
+    const domains = window.DOMAIN_CATALOG_V15 || [];
+    const scopeProbs = gradeFilter === 'all'
+      ? problems
+      : problems.filter(p => p.grade === parseInt(gradeFilter, 10));
+
+    const cards = domains.map(d => {
+      const dProbs = scopeProbs.filter(p => p.domain === d.key);
+      if (dProbs.length === 0) return '';
+      const totalEx = countAllExams(dProbs);
+      let solvedEx = 0, starEx = 0;
+      dProbs.forEach(p => {
+        [1, 2, 3, 4].forEach(k => {
+          const key = p.id + '-' + k;
+          if (solvedSet.has(key)) solvedEx++;
+          if (masteryMap[key] === 'star') starEx++;
+        });
+      });
+      const pct = totalEx > 0 ? Math.round((solvedEx / totalEx) * 100) : 0;
+      const isAct = domainFilter === d.key;
+      return `
+        <div class="mastery-axis-card ${isAct ? 'active' : ''}" onclick="setDomainFilter('${isAct ? 'all' : d.key}')" title="Nhấp để lọc riêng trục ${d.label}">
+          <div class="mastery-axis-top">
+            <span>${d.icon} ${d.short}</span>
+            <span style="color:${solvedEx > 0 ? 'var(--primary)' : 'var(--muted)'}">${solvedEx}/${totalEx}${starEx > 0 ? ' (★' + starEx + ')' : ''}</span>
+          </div>
+          <div class="mastery-bar-track">
+            <div class="mastery-bar-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }).filter(Boolean).join('');
+    gridEl.innerHTML = cards;
+  }
+
   function renderTaxonomyBar() {
     const bar = document.getElementById('taxonomy-bar');
     if (!bar) return;
@@ -753,7 +1300,7 @@
             ${tradOptions}
           </select>
           <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày">
-            ${groupedStripMode ? '🗂️ Nhóm theo Trục' : '⚡ Lưới gọn'}
+            ${groupedStripMode ? 'Nhóm theo Trục' : 'Lưới gọn'}
           </button>
           ${hasSubFilter ? `<button type="button" class="tax-pill" style="border-color:var(--rose);color:var(--rose);" onclick="resetTaxonomyFilters()">✕ Đặt lại</button>` : ''}
         </div>
@@ -764,10 +1311,7 @@
   function countSolvedExamsInGrade(g) {
     let cnt = 0;
     problems.filter(p => p.grade === g).forEach(p => {
-      if (solvedSet.has(`${p.id}-1`)) cnt++;
-      if (solvedSet.has(`${p.id}-2`)) cnt++;
-      if (solvedSet.has(`${p.id}-3`)) cnt++;
-      if (solvedSet.has(`${p.id}-4`)) cnt++;
+      [1, 2, 3, 4].forEach(k => { if (solvedSet.has(p.id + '-' + k)) cnt++; });
     });
     return cnt;
   }
@@ -778,6 +1322,7 @@
       btn.classList.toggle('active', btn.getAttribute('data-gfilter') === gradeFilter);
     });
     renderLevelBanner();
+    renderDomainMasteryGrid();
     const list = filteredProblems();
     if (list.length && !list.some(p => p.id === currentId)) {
       selectProblem(list[0].id);
@@ -790,10 +1335,17 @@
     const banner = document.getElementById('level-banner');
     if (!banner) return;
     const grandTotal = countAllExams(problems);
+    let starCnt = 0, revCnt = 0;
+    Object.keys(masteryMap).forEach(k => {
+      if (masteryMap[k] === 'star') starCnt++;
+      else if (masteryMap[k] === 'review') revCnt++;
+    });
+    const badgeExtra = (starCnt > 0 ? ` · ★ ${starCnt} tự giải` : '') + (revCnt > 0 ? ` · ↺ ${revCnt} cần ôn` : '');
+
     if (gradeFilter === 'all') {
       banner.innerHTML = `
-        <div style="font-size:15px;font-weight:800;">Toàn Bộ 4 Khối Lớp (Lớp 6 → Lớp 9) — ${problems.length} Chuyên Đề • ${grandTotal} Đề</div>
-        <span class="badge badge-topic">Đã giải: ${solvedSet.size} / ${grandTotal} đề</span>
+        <div style="font-size:14.5px;font-weight:800;">Toàn Bộ 4 Khối Lớp (Lớp 6 → Lớp 9) — ${problems.length} Chuyên Đề • ${grandTotal} Đề</div>
+        <span class="badge badge-topic">Đã hoàn thành: ${solvedSet.size} / ${grandTotal} đề${badgeExtra}</span>
       `;
     } else {
       const g = parseInt(gradeFilter, 10);
@@ -801,8 +1353,8 @@
       const totalExamsG = countAllExams(gProbs);
       const doneExamsG = countSolvedExamsInGrade(g);
       banner.innerHTML = `
-        <div style="font-size:15px;font-weight:800;">Lộ Trình Lớp ${g} — ${gProbs.length} Chuyên Đề (${totalExamsG} Đề) phân theo 6 Trục Chuyên Môn</div>
-        <span class="badge badge-topic">Đã giải Lớp ${g}: ${doneExamsG} / ${totalExamsG} đề</span>
+        <div style="font-size:14.5px;font-weight:800;">Lộ Trình Lớp ${g} — ${gProbs.length} Chuyên Đề (${totalExamsG} Đề) theo 6 Trục Chuyên Môn</div>
+        <span class="badge badge-topic">Tiến độ Lớp ${g}: ${doneExamsG} / ${totalExamsG} đề${badgeExtra}</span>
       `;
     }
 
@@ -819,18 +1371,18 @@
 
   function renderStudioContextBar(prob) {
     if (!prob) return;
-    document.querySelectorAll('[data-sgrade]').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-sgrade') === String(prob.grade));
+    document.querySelectorAll('[data-sgrade]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-sgrade') === String(prob.grade));
     });
     const sel = document.getElementById('studio-prob-select');
     if (sel) {
-      const gProbs = problems.filter(p => p.grade === prob.grade);
+      const gradeList = problems.filter(p => p.grade === prob.grade);
       const groups = [];
       const byDom = {};
-      gProbs.forEach(p => {
+      gradeList.forEach(p => {
         const dk = p.domain || 'other';
         if (!byDom[dk]) {
-          byDom[dk] = { label: `${p.domainIcon || '📘'} ${p.domainShort || 'Chuyên đề'}`, list: [] };
+          byDom[dk] = { label: (p.domainIcon || '①') + ' ' + (p.domainShort || p.domainLabel || 'Chuyên đề'), list: [] };
           groups.push(byDom[dk]);
         }
         byDom[dk].list.push(p);
@@ -847,29 +1399,28 @@
       `).join('');
       sel.value = String(prob.id);
     }
-    const solvedTag = document.getElementById('studio-solved-tag');
-    if (solvedTag) {
-      const sc = solvedCountOfType(prob.id);
-      solvedTag.textContent = sc > 0 ? `✓ Đã hoàn thành ${sc}/4 đề` : '4 mức đề lũy tiến';
-    }
+    renderSprintBar();
   }
 
   function renderChipHtml(p) {
     const active = p.id === currentId;
     const shortTopic = p.topic.replace(/^Dạng\s*\d+:\s*/i, '');
     const examPills = [1, 2, 3, 4].map(k => {
-      const done = solvedSet.has(`${p.id}-${k}`);
-      return `<button type="button" class="chip-exam-pill ${done ? 'done' : ''}" onclick="event.stopPropagation(); openProblemInStudio(${p.id}, ${k})">${done ? '✓ ' : ''}Đề ${k}</button>`;
+      const key = p.id + '-' + k;
+      const st = masteryStatusOf(key);
+      const cls = st === 'star' || st === 'solved' ? 'done' : (st === 'review' ? 'review' : '');
+      const mark = st === 'star' ? '★ ' : (st === 'solved' ? '✓ ' : (st === 'review' ? '↺ ' : ''));
+      return `<button type="button" class="chip-exam-pill ${cls}" onclick="event.stopPropagation(); openProblemInStudio(${p.id}, ${k})">${mark}Đề ${k}</button>`;
     }).join('');
     return `
       <div class="prob-chip ${active ? 'active' : ''}" onclick="openProblemInStudio(${p.id}, 1)">
         <div>
           <div class="prob-chip-top">
             <span>${p.code} <span class="trad-flags" title="Trường phái xuất xứ">${tradFlagsOf(p)}</span></span>
-            <span class="prob-chip-stars">${starsStr(p.stars)}</span>
+            <span class="prob-chip-stars">${starsHtml(p.stars)}</span>
           </div>
           <div class="prob-chip-title" title="${p.shortTitle}">${p.shortTitle}</div>
-          <div style="font-size:12.3px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
+          <div style="font-size:12.2px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;" title="${shortTopic}">
             ${shortTopic}
           </div>
         </div>
@@ -880,12 +1431,14 @@
 
   function renderStrip() {
     renderTaxonomyBar();
+    renderDomainMasteryGrid();
     const strip = document.getElementById('problem-strip');
     const list = filteredProblems();
+    if (!strip) return;
     if (list.length === 0) {
       strip.innerHTML = `
         <div style="grid-column: 1 / -1; padding: 14px 18px; border-radius: 12px; background: var(--card-alt); border: 1px dashed var(--border-bright); font-size: 14px; color: var(--muted);">
-          🔎 Không có chuyên đề nào khớp tổ hợp bộ lọc hiện tại${searchQuery ? ` (từ khóa <b>"${searchQuery}"</b>)` : ''}.
+          Không có chuyên đề nào khớp tổ hợp bộ lọc hiện tại${searchQuery ? ` (từ khóa <b>"${searchQuery}"</b>)` : ''}.
           <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="document.getElementById('quick-search').value=''; resetTaxonomyFilters(); onQuickSearch('');">↺ Hiển thị lại toàn bộ</button>
         </div>
       `;
@@ -895,23 +1448,28 @@
       const groups = [];
       const byKey = {};
       list.forEach(p => {
-        const gKey = `${gradeFilter === 'all' ? p.grade : ''}_${p.domain || 'other'}`;
+        const gKey = (gradeFilter === 'all' ? p.grade : '') + '_' + (p.domain || 'other');
         if (!byKey[gKey]) {
           byKey[gKey] = {
-            title: `${gradeFilter === 'all' ? `Lớp ${p.grade} — ` : ''}${p.domainIcon || '📘'} ${p.domainLabel || 'Chuyên đề'}`,
+            title: (gradeFilter === 'all' ? 'Lớp ' + p.grade + ' — ' : '') + (p.domainIcon || '①') + ' ' + (p.domainLabel || 'Chuyên đề'),
             items: []
           };
           groups.push(byKey[gKey]);
         }
         byKey[gKey].items.push(p);
       });
-      strip.innerHTML = groups.map(grp => `
-        <div class="domain-group-header">
-          <span>${grp.title}</span>
-          <span class="domain-group-sub">${grp.items.length} chuyên đề • ${countAllExams(grp.items)} đề</span>
-        </div>
-        ${grp.items.map(renderChipHtml).join('')}
-      `).join('');
+      strip.innerHTML = groups.map(grp => {
+        let doneInGrp = 0;
+        const totInGrp = countAllExams(grp.items);
+        grp.items.forEach(p => { [1,2,3,4].forEach(k => { if (solvedSet.has(p.id + '-' + k)) doneInGrp++; }); });
+        return `
+          <div class="domain-group-header">
+            <span>${grp.title}</span>
+            <span class="domain-group-sub">${grp.items.length} chuyên đề • Đã giải ${doneInGrp}/${totInGrp} đề</span>
+          </div>
+          ${grp.items.map(renderChipHtml).join('')}
+        `;
+      }).join('');
     }
 
     const totalExams = countAllExams(problems);
@@ -920,27 +1478,94 @@
     renderLevelBanner();
   }
 
+  // ==========================================================================
+  // 4-QUESTION SMART PRACTICE SPRINT
+  // ==========================================================================
+  window.startPracticeSprint = function () {
+    const gTarget = gradeFilter === 'all'
+      ? ((problems.find(p => p.id === currentId) || { grade: 6 }).grade)
+      : parseInt(gradeFilter, 10);
+    const poolByTier = [[], [], [], []];
+    problems.filter(p => p.grade === gTarget).forEach(p => {
+      [1, 2, 3, 4].forEach(tier => {
+        const key = p.id + '-' + tier;
+        poolByTier[tier - 1].push({
+          id: p.id,
+          examNum: tier,
+          code: p.code,
+          shortTitle: p.shortTitle,
+          unsolved: !solvedSet.has(key)
+        });
+      });
+    });
+
+    sprintItems = [0, 1, 2, 3].map(idx => {
+      const tierPool = poolByTier[idx];
+      const candidates = tierPool.filter(x => x.unsolved);
+      const src = candidates.length > 0 ? candidates : tierPool;
+      return src[Math.floor(Math.random() * src.length)];
+    }).filter(Boolean);
+
+    sprintIdx = 0;
+    if (sprintItems.length > 0) {
+      window.switchAppView('studio');
+      selectProblem(sprintItems[0].id, sprintItems[0].examNum);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  window.jumpSprintSlot = function (idx) {
+    if (!sprintItems[idx]) return;
+    sprintIdx = idx;
+    selectProblem(sprintItems[idx].id, sprintItems[idx].examNum);
+  };
+
+  window.exitPracticeSprint = function () {
+    sprintItems = [];
+    sprintIdx = 0;
+    renderSprintBar();
+  };
+
+  function renderSprintBar() {
+    const bar = document.getElementById('sprint-bar');
+    if (!bar) return;
+    if (!sprintItems.length) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+    bar.classList.remove('hidden');
+    let doneCnt = 0;
+    const slotsHtml = sprintItems.map((it, i) => {
+      const isCur = it.id === currentId && it.examNum === subExam;
+      const isDone = solvedSet.has(it.id + '-' + it.examNum);
+      if (isDone) doneCnt++;
+      return `<button type="button" class="sprint-slot-btn ${isCur ? 'active' : (isDone ? 'done' : '')}" onclick="jumpSprintSlot(${i})">${isDone ? '✓ ' : ''}Câu ${i + 1} (Đề ${it.examNum})</button>`;
+    }).join('');
+    bar.innerHTML = `
+      <div class="sprint-slots">
+        <b>⚡ Đề luyện nhanh 4 câu (${doneCnt}/${sprintItems.length}):</b>
+        ${slotsHtml}
+      </div>
+      <button type="button" class="btn-strip-action" onclick="exitPracticeSprint()">✕ Kết thúc phiên</button>
+    `;
+  }
+
+  // ==========================================================================
+  // STUDIO PROBLEM SELECTION, MOUNTING & SYNCHRONIZED STAGE WALKTHROUGH
+  // ==========================================================================
   function mountCurrentExamVisualizer(prob) {
     const vizMountEl = document.getElementById('viz-mount');
-    const nextKey = `${prob.id}-${subExam}`;
+    const nextKey = prob.id + '-' + subExam;
     if (activeVizKey !== nextKey || !vizMountEl || vizMountEl.children.length === 0) {
       activeVizKey = nextKey;
       window.mountVisualizer(prob.vizId, vizMountEl, subExam, prob);
+      if (sketchOpen) {
+        window.clearSketchCanvas();
+        setTimeout(() => resizeSketchCanvas(false), 30);
+      }
     } else if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
       window.VIZ_ACTIVE_SET_STAGE(0);
-    }
-
-    const vg = document.getElementById('viz-guide');
-    if (vg) {
-      if (subExam === 1 && prob.vizGuideHtml) {
-        vg.classList.remove('hidden');
-        vg.innerHTML = `🔬 <b>Gợi ý tự tương tác thêm trên hình:</b> ${prob.vizGuideHtml}`;
-      } else if (subExam >= 2) {
-        vg.classList.remove('hidden');
-        vg.innerHTML = `🔬 <b>Mô hình tương tác trực tiếp của Đề ${subExam}/4:</b> Bấm <b>▶ Bước tiếp theo</b> để mở dần từng bước dựng hình khớp với thông số của bài biến đổi này, hoặc tự kéo thanh trượt / bấm nút thử nghiệm ngay trên đồ họa!`;
-      } else {
-        vg.classList.add('hidden');
-      }
     }
   }
 
@@ -952,10 +1577,12 @@
     subExam = examNum || 1;
     hintOpen = false;
     hintUnlocked = 1;
+    activeHintViewTier = 1;
     activeSolIdx = 0;
     activeSolPane = 'idea';
     problemCollapsed = false;
-    currentStage = 0; // Always start cleanly at Stage 0: Initial Problem Setup Figure without spoilers!
+    proofChunksShown = 2;
+    currentStage = 0;
 
     if (gradeFilter !== 'all' && String(prob.grade) !== gradeFilter) {
       gradeFilter = String(prob.grade);
@@ -963,23 +1590,24 @@
         btn.classList.toggle('active', btn.getAttribute('data-gfilter') === gradeFilter);
       });
     }
-    if (domainFilter !== 'all' && prob.domain !== domainFilter) {
-      domainFilter = 'all';
-    }
+    if (domainFilter !== 'all' && prob.domain !== domainFilter) domainFilter = 'all';
     if (traditionFilter !== 'all' && !(Array.isArray(prob.traditions) && prob.traditions.includes(traditionFilter))) {
       traditionFilter = 'all';
     }
     try {
       if (window.history && window.history.replaceState && location.protocol !== 'about:') {
-        window.history.replaceState(null, '', `#bai-${id}`);
+        window.history.replaceState(null, '', '#bai-' + id);
       }
     } catch (_) {}
 
+    saveSessionBookmark();
     renderStrip();
     renderStudioContextBar(prob);
     mountCurrentExamVisualizer(prob);
     renderProblemContent(prob);
     syncStepperUI(prob);
+    syncScratchpadContent();
+    enhanceMathAndSvgLinks();
   };
 
   window.switchSubExam = function (num) {
@@ -987,16 +1615,21 @@
     subExam = num;
     hintOpen = false;
     hintUnlocked = 1;
+    activeHintViewTier = 1;
     activeSolIdx = 0;
     activeSolPane = 'idea';
     problemCollapsed = false;
+    proofChunksShown = 2;
     currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
     if (prob) {
+      saveSessionBookmark();
       renderStudioContextBar(prob);
       mountCurrentExamVisualizer(prob);
       renderProblemContent(prob);
       syncStepperUI(prob);
+      syncScratchpadContent();
+      enhanceMathAndSvgLinks();
     }
   };
 
@@ -1011,21 +1644,29 @@
     }
   };
 
-  window.toggleFullOrResetSolutions = function () {
+  window.startOrAdvanceGuidedStep = function () {
     stopWalkthroughTimer();
     if (currentStage < 4) {
-      applyStage(4);
+      applyStage(currentStage + 1);
     } else {
       applyStage(0);
     }
   };
 
-  // Keep alias for backward compatibility if called anywhere
+  window.toggleFullOrResetSolutions = function () {
+    stopWalkthroughTimer();
+    if (currentStage < 4) {
+      viewedSolByExam[currentExamKey()] = true;
+      applyStage(4, 'proof');
+    } else {
+      applyStage(0);
+    }
+  };
   window.toggleShowSolutions = window.toggleFullOrResetSolutions;
 
   function syncSolutionSubPanes() {
     ['idea', 'proof', 'trap', 'variants'].forEach(k => {
-      const pane = document.getElementById(`spane-${k}`);
+      const pane = document.getElementById('spane-' + k);
       if (pane) pane.classList.toggle('hidden', k !== activeSolPane);
     });
     document.querySelectorAll('[data-spane]').forEach(btn => {
@@ -1052,9 +1693,28 @@
     syncSolutionSubPanes();
   };
 
+  function triggerControlledVizStageAnim() {
+    const mountEl = document.getElementById('viz-mount');
+    if (!mountEl) return;
+    mountEl.classList.remove('viz-stage-anim');
+    void mountEl.offsetWidth;
+    mountEl.classList.add('viz-stage-anim');
+    setTimeout(() => mountEl.classList.remove('viz-stage-anim'), 260);
+  }
+
   function applyStage(st, forcedPane) {
     const clamped = Math.max(0, Math.min(4, st));
+    const changed = clamped !== currentStage;
     currentStage = clamped;
+    if (clamped >= 2 && !solvedSet.has(currentExamKey())) {
+      viewedSolByExam[currentExamKey()] = true;
+    }
+    if (clamped <= 2) {
+      proofChunksShown = 2;
+    } else {
+      proofChunksShown = 99;
+    }
+
     if (forcedPane) {
       activeSolPane = forcedPane;
     } else if (clamped === 1) {
@@ -1065,13 +1725,16 @@
     } else if (clamped >= 3) {
       if (activeSolPane === 'idea') activeSolPane = 'proof';
     }
+
     const prob = problems.find(p => p.id === currentId);
     if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
       window.VIZ_ACTIVE_SET_STAGE(currentStage);
     }
+    if (changed) triggerControlledVizStageAnim();
     if (prob) {
       updateStageVisibility(prob);
       syncStepperUI(prob);
+      enhanceMathAndSvgLinks();
     }
   }
 
@@ -1098,22 +1761,18 @@
       applyStage(0);
     }
     const autoBtn = document.getElementById('btn-viz-auto');
-    if (autoBtn) autoBtn.textContent = '⏸ Dừng trình chiếu';
-    // Calm, deliberate 3.6 seconds per step so student reads each visual layer comfortably!
+    if (autoBtn) autoBtn.textContent = '⏸';
     walkthroughTimer = setInterval(() => {
       if (currentStage < 4) {
         applyStage(currentStage + 1);
-        if (currentStage >= 4) {
-          stopWalkthroughTimer();
-        }
+        if (currentStage >= 4) stopWalkthroughTimer();
       } else {
         stopWalkthroughTimer();
       }
-    }, 3600);
+    }, 3400);
   };
 
   function syncStepperUI(prob) {
-    // 1. Right-pane stage pills
     const pillsEl = document.getElementById('viz-stage-pills');
     if (pillsEl) {
       pillsEl.innerHTML = STAGE_PILL_LABELS.map((lbl, idx) => {
@@ -1122,36 +1781,39 @@
       }).join('');
     }
 
-    // 1b. Animated progress track fill
     const progFill = document.getElementById('viz-progress-fill');
     if (progFill) {
       const pcts = [8, 28, 52, 76, 100];
-      progFill.style.width = `${pcts[currentStage] || 8}%`;
+      progFill.style.width = (pcts[currentStage] || 8) + '%';
     }
 
-    // 2. Right-pane Prev / Next button states & dynamic label
     const prevVizBtn = document.getElementById('btn-viz-prev');
     const nextVizBtn = document.getElementById('btn-viz-next');
+    const guideBtn = document.getElementById('btn-step-guide');
     if (prevVizBtn) {
       prevVizBtn.disabled = (currentStage <= 0);
-      prevVizBtn.style.opacity = currentStage <= 0 ? '0.45' : '1';
+      prevVizBtn.style.opacity = currentStage <= 0 ? '0.42' : '1';
     }
     if (nextVizBtn) {
       if (currentStage < 3) {
-        nextVizBtn.textContent = `▶ Bước tiếp theo (${currentStage + 1}/4)`;
+        nextVizBtn.textContent = `▶ Bước tiếp (${currentStage + 1}/4)`;
       } else if (currentStage === 3) {
-        nextVizBtn.textContent = '🎯 Hiện Đáp án cuối (4/4)';
+        nextVizBtn.textContent = '🎯 Hiện Đáp án (4/4)';
       } else {
-        nextVizBtn.textContent = '↺ Xem lại từ Hình gốc (0/4)';
+        nextVizBtn.textContent = '↺ Về Hình gốc';
       }
     }
+    if (guideBtn) {
+      guideBtn.textContent = currentStage === 0
+        ? '▶ Từng bước'
+        : (currentStage < 4 ? `▶ Bước ${currentStage + 1}/4` : '↺ Làm lại');
+    }
 
-    // 3. Right-pane stage caption (per-variant when subExam >= 2, plus v15 ECAP extension fallback)
     const capEl = document.getElementById('viz-stage-caption');
     if (capEl && prob) {
       let arr = VIZ_STAGE_CAPTIONS[prob.vizId] || (window.VIZ_STAGE_CAPTIONS_EXT && window.VIZ_STAGE_CAPTIONS_EXT[prob.vizId]);
       if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
-        const vMeta = window.VARIANT_STAGE_CAPTIONS[`${prob.id}-${subExam}`];
+        const vMeta = window.VARIANT_STAGE_CAPTIONS[prob.id + '-' + subExam];
         if (vMeta && vMeta.caps) arr = vMeta.caps;
       }
       capEl.innerHTML = (arr && arr[currentStage])
@@ -1170,136 +1832,73 @@
   function renderVariantLadder(prob) {
     const box = document.getElementById('variant-ladder');
     if (!box || !prob) return;
-
     const tiers = [
-      {
-        num: 1,
-        obj: prob,
-        tagText: '📘 Mức 1/4 • Bài Mẫu Cốt Lõi',
-        tagBg: 'var(--blue-soft)',
-        tagColor: 'var(--blue)',
-        title: prob.shortTitle + ' — ' + prob.exam,
-        twist: 'Nền tảng phương pháp luận: Đầy đủ 3 cách giải độc lập, bẫy sai lầm, mở rộng Toán – Tin & mô hình gốc.',
-        btnCls: 'btn'
-      }
+      { num: 1, title: prob.shortTitle + ' — ' + prob.exam, twist: 'Bài mẫu cốt lõi với 3 cách giải độc lập.' }
     ];
-    if (prob.exam2) {
-      tiers.push({
-        num: 2,
-        obj: prob.exam2,
-        tagText: '🔥 Mức 2/4 • Bài Tương Tự & Biến Đổi',
-        tagBg: 'var(--amber-soft)',
-        tagColor: 'var(--amber)',
-        title: prob.exam2.title,
-        twist: prob.exam2.twistSummary || 'Biến đổi tham số và cấu trúc thực chiến từ Bài Mẫu.',
-        btnCls: 'btn btn-amber'
-      });
-    }
-    if (prob.exam3) {
-      tiers.push({
-        num: 3,
-        obj: prob.exam3,
-        tagText: '🏆 Mức 3/4 • Đề Thi Giải Trẻ 2024–2026',
-        tagBg: 'var(--violet-soft)',
-        tagColor: 'var(--violet)',
-        title: prob.exam3.title,
-        twist: prob.exam3.twistSummary || `Ứng dụng thực tế trong đề thi ${prob.exam3.exam}.`,
-        btnCls: 'btn btn-recent'
-      });
-    }
-    if (prob.exam4) {
-      tiers.push({
-        num: 4,
-        obj: prob.exam4,
-        tagText: '🔴 Mức 4/4 • Thử Thách Khó Hơn Cuối Dạng',
-        tagBg: 'var(--rose-soft)',
-        tagColor: 'var(--rose)',
-        title: prob.exam4.title,
-        twist: prob.exam4.twistSummary || 'Biến đổi sâu & nâng độ khó phân loại cuối chuyên đề.',
-        btnCls: 'btn btn-rose'
-      });
-    }
-
-    const cardsHtml = tiers.map(t => {
-      const isActive = (subExam === t.num);
-      const isDone = solvedSet.has(`${prob.id}-${t.num}`);
-      return `
-        <div class="variant-card ${isActive ? 'active-tier' : ''}">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-              <span class="variant-tier-tag" style="background:${t.tagBg};color:${t.tagColor};">${t.tagText}</span>
-              ${isDone
-                ? `<span class="badge badge-topic">✓ Đã giải đúng</span>`
-                : (isActive ? `<span class="badge badge-grade">● Đang mở</span>` : '')}
-            </div>
-            <div class="variant-card-title">${t.title}</div>
-            <div class="variant-twist-line" style="margin-top:7px;">
-              <b>Điểm biến đổi:</b> ${t.twist}
-            </div>
-          </div>
-          <div class="variant-card-actions">
-            ${isActive
-              ? `<span style="font-size:12px;font-weight:800;color:var(--primary);">👁️ Đang làm ở khung trên</span>
-                 <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 4)">📖 Xem lời giải &amp; đáp án</button>`
-              : `<button type="button" class="btn btn-primary stepper-btn" onclick="openVariantAndScroll(${t.num}, 0)">✍️ Bấm vào làm &amp; Tương tác →</button>
-                 <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 4)">📖 Lời giải</button>`}
-          </div>
-        </div>
-      `;
-    }).join('');
+    if (prob.exam2) tiers.push({ num: 2, title: prob.exam2.title, twist: prob.exam2.twistSummary || 'Biến đổi tương tự.' });
+    if (prob.exam3) tiers.push({ num: 3, title: prob.exam3.title, twist: prob.exam3.twistSummary || prob.exam3.exam });
+    if (prob.exam4) tiers.push({ num: 4, title: prob.exam4.title, twist: prob.exam4.twistSummary || 'Thử thách nâng cao.' });
 
     box.innerHTML = `
-      <div class="variant-ladder-head">
-        <div>
-          <h3 class="variant-ladder-title">🧗 Bài Tập Tương Tự, Có Biến Đổi &amp; Thử Thách Khó Hơn Cùng Dạng (${prob.code})</h3>
-          <div class="variant-ladder-sub">Mỗi bài biến đổi dưới đây đều có <b>ô tự chấm đáp số, lời giải chi tiết từng bước</b> và <b>mô hình đồ họa tương tác trực tiếp riêng</b> khi bấm vào làm!</div>
-        </div>
-        <span class="badge badge-topic"> Đã hoàn thành: ${solvedCountOfType(prob.id)} / ${tiers.length} mức</span>
+      <div class="variant-ladder-grid">
+        ${tiers.map(t => `
+          <div class="variant-card">
+            <div>
+              <div style="font-size:12px;font-weight:850;color:var(--blue);margin-bottom:4px;">Đề ${t.num}/4</div>
+              <div style="font-weight:800;font-size:13.5px;">${t.title}</div>
+              <div style="font-size:12.2px;color:var(--muted);margin-top:4px;">${t.twist}</div>
+            </div>
+            <div>
+              <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 0)">Mở Đề ${t.num} →</button>
+            </div>
+          </div>
+        `).join('')}
       </div>
-      <div class="variant-ladder-grid">${cardsHtml}</div>
     `;
   }
 
+  function renderNextTierStrip(prob) {
+    const strip = document.getElementById('next-tier-strip');
+    if (!strip || !prob) return;
+    const nextNum = subExam < 4 ? subExam + 1 : 1;
+    const nextMap = { 1: prob, 2: prob.exam2, 3: prob.exam3, 4: prob.exam4 };
+    const nextObj = nextMap[nextNum];
+    if (!nextObj) {
+      strip.innerHTML = '';
+      return;
+    }
+    const cleanNext = nextNum === 1
+      ? prob.shortTitle
+      : String(nextObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+    strip.innerHTML = `
+      <span>${subExam < 4 ? '🔥 <b>Bước luyện tiếp theo trong chuyên đề:</b>' : '↺ <b>Đã ở mức cuối chuyên đề:</b>'} Đề ${nextNum}/4 — ${cleanNext}</span>
+      <button type="button" class="btn btn-amber stepper-btn" onclick="openVariantAndScroll(${nextNum}, 0)">Làm Đề ${nextNum} →</button>
+    `;
+  }
+
+  function examDoneSymbol(key) {
+    const st = masteryStatusOf(key);
+    if (st === 'star') return ' ★';
+    if (st === 'solved') return ' ✓';
+    if (st === 'review') return ' ↺';
+    return '';
+  }
+
   function renderProblemContent(prob) {
-    const e1Btn = document.getElementById('btn-exam-1');
-    const e2Btn = document.getElementById('btn-exam-2');
-    const e3Btn = document.getElementById('btn-exam-3');
-    const e4Btn = document.getElementById('btn-exam-4');
-    const d1Done = solvedSet.has(`${prob.id}-1`) ? ' ✓' : '';
-    const d2Done = solvedSet.has(`${prob.id}-2`) ? ' ✓' : '';
-    const d3Done = solvedSet.has(`${prob.id}-3`) ? ' ✓' : '';
-    const d4Done = solvedSet.has(`${prob.id}-4`) ? ' ✓' : '';
-
-    e1Btn.textContent = `Đề 1: Bài mẫu${d1Done}`;
-    e1Btn.className = `hexam-tab ${subExam === 1 ? 'active' : ''}`;
-
-    if (prob.exam2) {
-      e2Btn.classList.remove('hidden');
-      e2Btn.textContent = `Đề 2: Tương tự${d2Done}`;
-      e2Btn.className = `hexam-tab ${subExam === 2 ? 'active' : ''}`;
-    } else {
-      e2Btn.classList.add('hidden');
-    }
-
-    if (e3Btn) {
-      if (prob.exam3) {
-        e3Btn.classList.remove('hidden');
-        e3Btn.textContent = `Đề 3: Đề mới${d3Done}`;
-        e3Btn.className = `hexam-tab ${subExam === 3 ? 'active' : ''}`;
+    const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
+    const labels = ['Đề 1: Bài mẫu', 'Đề 2: Tương tự', 'Đề 3: Đề mới', 'Đề 4: Thử thách'];
+    const objs = [prob, prob.exam2, prob.exam3, prob.exam4];
+    eBtns.forEach((btn, i) => {
+      if (!btn) return;
+      const n = i + 1;
+      if (!objs[i]) {
+        btn.classList.add('hidden');
       } else {
-        e3Btn.classList.add('hidden');
+        btn.classList.remove('hidden');
+        btn.textContent = labels[i] + examDoneSymbol(prob.id + '-' + n);
+        btn.className = 'hexam-tab ' + (subExam === n ? 'active' : '');
       }
-    }
-
-    if (e4Btn) {
-      if (prob.exam4) {
-        e4Btn.classList.remove('hidden');
-        e4Btn.textContent = `Đề 4: Thử thách${d4Done}`;
-        e4Btn.className = `hexam-tab ${subExam === 4 ? 'active' : ''}`;
-      } else {
-        e4Btn.classList.add('hidden');
-      }
-    }
+    });
 
     syncProblemCollapseUI();
 
@@ -1315,26 +1914,24 @@
       <span class="meta-sep">•</span>
       <span>${activeExamLabel}</span>
       <span class="meta-sep">•</span>
-      <span class="meta-stars">${starsStr(diffStars)}</span>
+      <span class="meta-stars">${starsHtml(diffStars)}</span>
     `;
 
-    let cleanTitle = '';
-    if (!subObj) {
-      cleanTitle = prob.shortTitle || prob.title;
-    } else {
-      cleanTitle = String(subObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
-    }
+    const cleanTitle = !subObj
+      ? (prob.shortTitle || prob.title)
+      : String(subObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
     document.getElementById('p-title').textContent = cleanTitle;
     document.getElementById('p-statement').innerHTML = subObj ? subObj.statementHtml : prob.statementHtml;
 
     const inp = document.getElementById('ans-input');
     inp.value = '';
+    inp.classList.remove('input-shake', 'input-correct');
     const rawPh = (subObj ? subObj.answerPlaceholder : prob.answerPlaceholder) || 'Nhập đáp số của bạn...';
-    inp.placeholder = rawPh.length > 34 ? 'Nhập đáp số rồi bấm Chấm bài...' : rawPh;
+    inp.placeholder = rawPh.length > 36 ? 'Nhập đáp số rồi bấm Chấm bài...' : rawPh;
 
     const fb = document.getElementById('ans-feedback');
     fb.className = 'feedback-msg hidden';
-    fb.textContent = '';
+    fb.innerHTML = '';
 
     const hb = document.getElementById('hint-box');
     hb.classList.toggle('hidden', !hintOpen);
@@ -1342,7 +1939,7 @@
 
     let vizHeadingText = prob.vizTitle;
     if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
-      const vMeta = window.VARIANT_STAGE_CAPTIONS[`${prob.id}-${subExam}`];
+      const vMeta = window.VARIANT_STAGE_CAPTIONS[prob.id + '-' + subExam];
       if (vMeta && vMeta.title) vizHeadingText = vMeta.title;
     }
     document.getElementById('viz-heading').textContent = vizHeadingText;
@@ -1354,62 +1951,39 @@
 
     if (!subObj) {
       thinkEl.innerHTML = prob.thinkingHtml
-        ? `<div class="thinking-title">🧭 Phân tích Ý tưởng &amp; Con đường tìm ra lời giải</div>${prob.thinkingHtml}`
-        : `<div class="thinking-title">🧭 Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`;
-
+        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${prob.thinkingHtml}`
+        : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`;
       trapEl.innerHTML = prob.trapHtml;
-
-      const ansHtml = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
-      const topAnsEl = document.getElementById('top-final-ans');
-      if (topAnsEl) topAnsEl.innerHTML = ansHtml;
-      document.getElementById('final-ans').innerHTML = ansHtml;
-
+      document.getElementById('final-ans').innerHTML = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
       mindsetEl.innerHTML = `
-        <div class="mindset-title">🚀 Mở rộng Tư duy &amp; Bản chất Toán – Tin</div>
-        ${prob.mindsetHtml || '<p style="margin:0;">Hãy chuyển sang tab <b>4. Bốn đề cùng dạng</b> hoặc thanh chọn Đề ở Khung 1 để luyện thêm các bài biến đổi tương ứng.</p>'}
+        <div class="mindset-title">Mở rộng Tư duy &amp; Bản chất Toán – Tin</div>
+        ${prob.mindsetHtml || '<p style="margin:0;">Hãy chuyển sang Đề 2, 3, 4 trên thanh tiêu đề để rèn khả năng thích ứng khi đề biến đổi cấu trúc.</p>'}
       `;
     } else {
       const labelIdx = subExam === 4
         ? 'Đề 4 (Thử thách nâng cao)'
         : (subExam === 3 ? 'Đề 3 (Đề thi mới)' : 'Đề 2 (Bài tương tự & biến đổi)');
       const twistNote = subObj.twistSummary
-        ? `<p style="margin:0 0 8px;"><b>🔄 Điểm biến đổi cốt lõi:</b> ${subObj.twistSummary}</p>`
+        ? `<p style="margin:0 0 8px;"><b>Điểm biến đổi cốt lõi:</b> ${subObj.twistSummary}</p>`
         : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
       let strategyBody = '';
       if (subObj.thinkingHtml) {
         strategyBody = subObj.thinkingHtml;
       } else if (Array.isArray(subObj.hints) && subObj.hints.length >= 2) {
-        strategyBody = `
-          <ol>
-            <li><b>Định hướng phá băng:</b> ${subObj.hints[0]}</li>
-            <li><b>Chìa khóa biến đổi:</b> ${subObj.hints[1]}</li>
-          </ol>
-        `;
+        strategyBody = `<ol><li><b>Định hướng:</b> ${subObj.hints[0]}</li><li><b>Chìa khóa:</b> ${subObj.hints[1]}</li></ol>`;
       } else {
-        strategyBody = `<div style="font-size:14px;opacity:0.96;">${subObj.hintHtml || prob.hintHtml}</div>`;
+        strategyBody = `<div>${subObj.hintHtml || prob.hintHtml}</div>`;
       }
-
-      thinkEl.innerHTML = `
-        <div class="thinking-title">🧭 Phân Tích Tư Duy &amp; Chiến Lược — ${labelIdx}</div>
-        ${twistNote}
-        ${strategyBody}
-      `;
+      thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}`;
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
-      const ansSubHtml = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
-      const topAnsEl = document.getElementById('top-final-ans');
-      if (topAnsEl) topAnsEl.innerHTML = ansSubHtml;
-      document.getElementById('final-ans').innerHTML = ansSubHtml;
-      mindsetEl.innerHTML = `
-        <div class="mindset-title">🔄 Liên Hệ Phương Pháp Trong Chuyên Đề</div>
-        ${twistNote}
-        <p style="margin:0;">Bạn có thể bấm sang ngăn <b>4. Bốn đề cùng dạng</b> để đối chiếu sự thay đổi cấu trúc giữa 4 mức độ.</p>
-      `;
+      document.getElementById('final-ans').innerHTML = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
+      mindsetEl.innerHTML = `<div class="mindset-title">Liên Hệ Trong Chuyên Đề</div>${twistNote}`;
     }
 
     renderVariantLadder(prob);
+    renderNextTierStrip(prob);
     updateStageVisibility(prob);
 
-    // Top Context Bar Prev/Next Archetype Navigation
     const idx = problems.findIndex(p => p.id === prob.id);
     const prevBtn = document.getElementById('btn-prev');
     const nextBtn = document.getElementById('btn-next');
@@ -1417,16 +1991,55 @@
     prevBtn.style.opacity = idx <= 0 ? '0.4' : '1';
     nextBtn.disabled = (idx >= problems.length - 1);
     nextBtn.style.opacity = idx >= problems.length - 1 ? '0.4' : '1';
-
     if (idx < problems.length - 1) {
       const nxt = problems[idx + 1];
-      nextBtn.textContent = (nxt.grade !== prob.grade)
-        ? `Sang Lớp ${nxt.grade} →`
-        : `CĐ tiếp →`;
+      nextBtn.textContent = (nxt.grade !== prob.grade) ? `Sang Lớp ${nxt.grade} →` : 'CĐ tiếp →';
     } else {
       nextBtn.textContent = 'CĐ cuối';
     }
   }
+
+  // Format proof HTML into progressive chunks when at Stage 2 so long 200-470 word proofs reveal rhythmically
+  function buildProgressiveProofHtml(rawHtml, allowChunking) {
+    if (!allowChunking || currentStage >= 3 || proofChunksShown >= 50) {
+      return rawHtml;
+    }
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rawHtml || '';
+    const children = Array.from(tmp.children);
+    if (children.length <= 2) return rawHtml;
+
+    const visCount = Math.min(children.length, Math.max(1, proofChunksShown));
+    if (visCount >= children.length) return rawHtml;
+
+    const out = children.map((el, idx) => {
+      const clone = el.outerHTML;
+      return idx < visCount
+        ? `<div class="proof-step-chunk">${clone}</div>`
+        : `<div class="proof-step-chunk chunk-locked">${clone}</div>`;
+    }).join('');
+
+    const rem = children.length - visCount;
+    return out + `
+      <div class="proof-reveal-bar">
+        <span>Đang mở nhịp chứng minh ${visCount}/${children.length} để bạn đối chiếu từng bước với hình bên phải.</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-primary stepper-btn" onclick="revealNextProofChunk()">▾ Hiện bước kế tiếp (+${rem})</button>
+          <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(3)">Mở trọn bài</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.revealNextProofChunk = function () {
+    proofChunksShown += 2;
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    const subObj = getSubExamObj(prob);
+    if (!subObj) renderE1Solutions(prob, currentStage === 2);
+    else renderVariantSolutions(prob, subObj, currentStage === 2);
+    enhanceMathAndSvgLinks();
+  };
 
   function updateStageVisibility(prob) {
     const subObj = getSubExamObj(prob);
@@ -1438,22 +2051,24 @@
     const stageLabels = [
       '· Đang ẩn',
       '· Bước 1/4: Ý tưởng',
-      '· Bước 2/4: Lời giải',
+      '· Bước 2/4: Lời giải từng nhịp',
       '· Bước 3/4: Đa cách & Bẫy',
       '· Bước 4/4: Hoàn chỉnh'
     ];
     const indEl = document.getElementById('sol-stage-indicator');
     if (indEl) indEl.textContent = stageLabels[currentStage] || '';
 
-    const lockedBox = document.getElementById('sol-locked-placeholder');
+    const solPanelCard = document.getElementById('solution-panel-card');
     const fullWrap = document.getElementById('full-solution-wrap');
     const botAns = document.getElementById('final-ans');
 
+    // SUBTRACTIVE CLEANLINESS: Completely hide Solution Panel Card at Stage 0!
     if (currentStage === 0) {
-      if (lockedBox) lockedBox.classList.remove('hidden');
+      if (solPanelCard) solPanelCard.classList.add('hidden');
       fullWrap.classList.add('hidden');
+      botAns.classList.add('hidden');
     } else {
-      if (lockedBox) lockedBox.classList.add('hidden');
+      if (solPanelCard) solPanelCard.classList.remove('hidden');
       fullWrap.classList.remove('hidden');
       botAns.classList.toggle('hidden', currentStage < 4);
 
@@ -1470,13 +2085,13 @@
     const footerEl = document.getElementById('sol-step-footer');
     if (footerEl) {
       footerEl.innerHTML = `
-        <span>Tiến trình mở bài giải: <b>Bước ${currentStage}/4</b></span>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Bước trước</button>` : ''}
+        <span>Nhịp dẫn dắt đồng bộ Chữ ↔ Hình: <b>Bước ${currentStage}/4</b></span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Lùi</button>` : ''}
           ${currentStage < 4
-            ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Mở bước tiếp (${currentStage + 1}/4)</button>
-               <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)">📖 Mở hết</button>`
-            : `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)">↺ Thu gọn lời giải</button>`}
+            ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Bước tiếp (${currentStage + 1}/4)</button>
+               <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(4)">Mở đủ</button>`
+            : `<button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(0)">↺ Thu gọn về tự giải</button>`}
         </div>
       `;
     }
@@ -1487,15 +2102,13 @@
     const tabsEl = document.getElementById('sol-tabs');
 
     if (firstWayOnly) {
-      if (heading) heading.textContent = 'Lời giải cốt lõi';
+      if (heading) heading.textContent = 'Lời giải cốt lõi (Từng nhịp)';
       tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / ${prob.solutions.length}</span>`;
       const s0 = prob.solutions[0];
       document.getElementById('sol-body').innerHTML = `
-        <div class="sol-card step-reveal-anim">
-          <h4 class="sol-card-title">
-            <span>${s0.tab} — ${s0.title}</span>
-          </h4>
-          <div>${s0.bodyHtml}</div>
+        <div class="sol-card">
+          <h4 class="sol-card-title"><span>${s0.tab} — ${s0.title}</span></h4>
+          <div>${buildProgressiveProofHtml(s0.bodyHtml, true)}</div>
         </div>
       `;
       return;
@@ -1509,13 +2122,13 @@
     let tHtml = prob.solutions.map((s, idx) => {
       const hasStar = /★/.test(s.tab) ? ' ★' : '';
       return `
-        <button class="sol-tab ${safeIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})" title="${String(s.tab || '').replace(/"/g, '&quot;')}">
+        <button type="button" class="sol-tab ${safeIdx === idx ? 'active' : ''}" onclick="setSolTab(${idx})" title="${String(s.tab || '').replace(/"/g, '&quot;')}">
           Cách ${idx + 1}${hasStar}
         </button>
       `;
     }).join('');
     tHtml += `
-      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">
+      <button type="button" class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">
         Xem gộp (${prob.solutions.length})
       </button>
     `;
@@ -1527,9 +2140,7 @@
 
     document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
       <div class="sol-card">
-        <h4 class="sol-card-title">
-          <span>${s.tab} — ${s.title}</span>
-        </h4>
+        <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
         <div>${s.bodyHtml}</div>
       </div>
     `).join('');
@@ -1546,9 +2157,9 @@
       if (heading) heading.textContent = `Lời giải chi tiết — ${dLabel}`;
       tabsEl.innerHTML = '';
       document.getElementById('sol-body').innerHTML = `
-        <div class="sol-card step-reveal-anim">
+        <div class="sol-card">
           <h4 class="sol-card-title">Trình bày từng bước — ${subObj.exam}</h4>
-          <div>${subObj.solutionHtml}</div>
+          <div>${buildProgressiveProofHtml(subObj.solutionHtml, firstWayOnly)}</div>
         </div>
       `;
       return;
@@ -1570,12 +2181,12 @@
     ];
 
     if (firstWayOnly) {
-      if (heading) heading.textContent = 'Lời giải cốt lõi:';
+      if (heading) heading.textContent = 'Lời giải cốt lõi (Từng nhịp):';
       tabsEl.innerHTML = `<span class="badge badge-topic">Cách 1 / 2</span>`;
       document.getElementById('sol-body').innerHTML = `
-        <div class="sol-card step-reveal-anim">
+        <div class="sol-card">
           <h4 class="sol-card-title"><span>${vWays[0].tab} — ${vWays[0].title}</span></h4>
-          <div>${vWays[0].bodyHtml}</div>
+          <div>${buildProgressiveProofHtml(vWays[0].bodyHtml, true)}</div>
         </div>
       `;
       return;
@@ -1584,9 +2195,9 @@
     if (heading) heading.textContent = 'Phương pháp giải:';
     const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : (activeSolIdx === 'all' ? 'all' : 0);
     tabsEl.innerHTML = `
-      <button class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].shortTab}</button>
-      <button class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].shortTab}</button>
-      <button class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">Xem gộp (2)</button>
+      <button type="button" class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].shortTab}</button>
+      <button type="button" class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].shortTab}</button>
+      <button type="button" class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">Xem gộp (2)</button>
     `;
     const list = safeIdx === 'all' ? vWays : [vWays[safeIdx]];
     document.getElementById('sol-body').innerHTML = list.map(s => `
@@ -1602,13 +2213,14 @@
     const prob = problems.find(p => p.id === currentId);
     if (!prob) return;
     const subObj = getSubExamObj(prob);
-    if (!subObj) {
-      renderE1Solutions(prob, false);
-    } else {
-      renderVariantSolutions(prob, subObj, false);
-    }
+    if (!subObj) renderE1Solutions(prob, false);
+    else renderVariantSolutions(prob, subObj, false);
+    enhanceMathAndSvgLinks();
   };
 
+  // ==========================================================================
+  // COMPACT SINGLE-TIER SOCRATIC HINTS (NO TALL STACKED WALLS)
+  // ==========================================================================
   function renderHintBox(prob) {
     const hb = document.getElementById('hint-box');
     const hBtn = document.getElementById('btn-hint');
@@ -1630,27 +2242,30 @@
     }
 
     const tierMeta = [
-      { icon: '💡', short: 'Tầng 1: Định hướng', full: 'Tầng 1/3 — Định hướng góc nhìn (Gợi mở nhẹ, chưa lộ chìa khóa)' },
-      { icon: '🔑', short: 'Tầng 2: Chìa khóa', full: 'Tầng 2/3 — Chìa khóa biến đổi / Bất biến cốt lõi' },
-      { icon: '🧭', short: 'Tầng 3: Phép tính chốt', full: 'Tầng 3/3 — Thiết lập phép tính chốt tới đáp số' }
+      { icon: '💡', short: 'Tầng 1: Định hướng', full: 'Tầng 1/3 — Định hướng góc nhìn' },
+      { icon: '🔑', short: 'Tầng 2: Chìa khóa', full: 'Tầng 2/3 — Chìa khóa biến đổi / Bất biến' },
+      { icon: '🧭', short: 'Tầng 3: Phép tính chốt', full: 'Tầng 3/3 — Thiết lập phép tính chốt' }
     ];
     const maxT = hints.length;
     const curU = Math.max(1, Math.min(maxT, hintUnlocked));
+    const viewT = Math.max(1, Math.min(curU, activeHintViewTier));
 
     const tabsHtml = hints.map((_, i) => {
       const tNum = i + 1;
-      const meta = tierMeta[i] || { icon: '💡', short: `Tầng ${tNum}` };
-      const isActive = tNum === curU;
+      const meta = tierMeta[i] || { icon: '💡', short: 'Tầng ' + tNum };
+      const isActive = tNum === viewT;
       const isUnlocked = tNum <= curU;
       const lockIcon = isUnlocked ? meta.icon : '🔒';
-      const cls = `hint-tier-btn ${isActive ? 'active' : (isUnlocked ? 'unlocked' : '')}`;
+      const cls = 'hint-tier-btn ' + (isActive ? 'active' : (isUnlocked ? 'unlocked' : ''));
       return `<button type="button" class="${cls}" onclick="unlockHintTier(${tNum})">${lockIcon} ${meta.short}</button>`;
     }).join('');
 
+    // Keep all curU unlocked cards in DOM for integrity, display only viewT card for compactness!
     const cardsHtml = hints.slice(0, curU).map((hText, i) => {
-      const meta = tierMeta[i] || { icon: '💡', full: `Gợi ý tầng ${i + 1}` };
+      const tNum = i + 1;
+      const meta = tierMeta[i] || { icon: '💡', full: 'Gợi ý tầng ' + tNum };
       return `
-        <div class="hint-step-card step-reveal-anim">
+        <div class="hint-step-card ${tNum !== viewT ? 'inactive-tier' : ''}">
           <div class="hint-step-label">${meta.icon} ${meta.full}</div>
           <div>${hText}</div>
         </div>
@@ -1659,44 +2274,50 @@
 
     const footerHtml = curU < maxT
       ? `
-        <span style="font-size:12.5px;color:var(--muted);">Hãy tự nháp thử với gợi ý trên trước; nếu vẫn bí mới bấm mở tầng tiếp theo nhé!</span>
-        <button type="button" class="btn btn-amber stepper-btn" onclick="unlockNextHint()">🔓 Mở tiếp Gợi ý Tầng ${curU + 1}/${maxT} →</button>
+        <span style="font-size:12px;color:var(--muted);">Thử tự nháp với tầng này trước khi mở nấc tiếp theo.</span>
+        <button type="button" class="btn btn-amber stepper-btn" onclick="unlockNextHint()">🔓 Mở Tầng ${curU + 1}/${maxT} →</button>
       `
-      : `
-        <span style="font-size:12.5px;font-weight:700;color:var(--fg);">✨ Đã mở đủ ${maxT}/${maxT} tầng gợi ý! Hãy nhập đáp số vào ô trên để hệ thống chấm ngay.</span>
-      `;
+      : `<span style="font-size:12px;font-weight:700;color:var(--muted);">Đã mở đủ ${maxT}/${maxT} tầng gợi ý — bấm các nút Tầng 1..3 ở trên để xem lại từng nấc.</span>`;
 
     hb.innerHTML = `
       <div class="hint-header">
-        <span class="hint-header-title">💡 HỆ THỐNG GỢI Ý SOCRATIC TỪNG TẦNG — ĐỀ ${subExam}/4</span>
-        <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Đã mở: ${curU} / ${maxT} tầng</span>
+        <span class="hint-header-title">GỢI Ý SOCRATIC TỪNG NẤC — ĐỀ ${subExam}/4</span>
+        <button type="button" class="btn-strip-action" onclick="toggleHint()">✕ Thu gọn</button>
       </div>
       <div class="hint-tier-tabs">${tabsHtml}</div>
       <div class="hint-tier-list">${cardsHtml}</div>
       <div class="hint-footer">${footerHtml}</div>
     `;
+    enhanceMathAndSvgLinks();
   }
 
   window.unlockHintTier = function (tierNum) {
     const prob = problems.find(p => p.id === currentId);
     if (!prob) return;
     hintOpen = true;
-    hintUnlocked = Math.max(1, tierNum);
+    usedHintByExam[currentExamKey()] = true;
+    hintUnlocked = Math.max(hintUnlocked, tierNum);
+    activeHintViewTier = Math.max(1, tierNum);
     document.getElementById('hint-box').classList.remove('hidden');
     renderHintBox(prob);
   };
 
   window.unlockNextHint = function () {
-    window.unlockHintTier(hintUnlocked + 1);
+    const next = hintUnlocked + 1;
+    window.unlockHintTier(next);
   };
 
   window.toggleHint = function () {
     hintOpen = !hintOpen;
+    if (hintOpen) usedHintByExam[currentExamKey()] = true;
     const prob = problems.find(p => p.id === currentId);
     document.getElementById('hint-box').classList.toggle('hidden', !hintOpen);
     if (prob) renderHintBox(prob);
   };
 
+  // ==========================================================================
+  // WINDOW 4: TRADITIONS ATLAS & 8 CLASSIC TEXTBOOK COLLECTIONS
+  // ==========================================================================
   function classifyContestTradition(rawReg, contestName, fallbackProb) {
     if (rawReg === 'ru_eu' || rawReg === 'asia' || rawReg === 'cs_intl' || rawReg === 'vn' || rawReg === 'us') {
       return rawReg;
@@ -1755,14 +2376,14 @@
           return `
             <div class="library-card">
               <div>
-                <div style="font-size:11.5px;font-weight:850;color:var(--primary);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.03em;">${b.badge}</div>
-                <div style="font-size:15.5px;font-weight:850;color:var(--fg);line-height:1.35;">${b.title}</div>
-                <div style="font-size:12.2px;font-weight:700;color:var(--blue);margin-top:3px;">Tác giả / Nguồn: ${b.authors}</div>
-                <div style="font-size:12.5px;color:var(--fg);margin-top:8px;line-height:1.52;"><b>Trọng tâm:</b> ${b.focus}</div>
-                <div style="font-size:12.3px;color:var(--muted);margin-top:5px;line-height:1.52;"><b>Giá trị sư phạm:</b> ${b.whyGreat}</div>
+                <div style="font-size:11.3px;font-weight:850;color:var(--primary);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.03em;">${b.badge}</div>
+                <div style="font-size:15.2px;font-weight:850;color:var(--fg);line-height:1.35;">${b.title}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:3px;">Tác giả / Nguồn: ${b.authors}</div>
+                <div style="font-size:12.4px;color:var(--fg);margin-top:8px;line-height:1.52;"><b>Trọng tâm:</b> ${b.focus}</div>
+                <div style="font-size:12.2px;color:var(--muted);margin-top:5px;line-height:1.52;"><b>Giá trị sư phạm:</b> ${b.whyGreat}</div>
               </div>
               <div style="margin-top:4px;padding-top:10px;border-top:1px solid var(--border);">
-                <div style="font-size:11.3px;font-weight:800;color:var(--muted);margin-bottom:6px;">Chuyên đề thực hành tương ứng:</div>
+                <div style="font-size:11.2px;font-weight:800;color:var(--muted);margin-bottom:6px;">Chuyên đề thực hành tương ứng:</div>
                 <div style="display:flex;flex-direction:column;gap:5px;">${sampleBtns}</div>
               </div>
             </div>
@@ -1771,14 +2392,6 @@
       </div>
     `;
   }
-
-  window.toggleLibrary = function () {
-    if (activeAppView !== 'library') {
-      window.switchAppView('library');
-    } else {
-      window.switchAppView('studio');
-    }
-  };
 
   window.setLibraryFilter = function (tr, gr) {
     libTradFilter = tr;
@@ -1866,13 +2479,7 @@
         grdOpts.map(o => `<button type="button" class="btn stepper-btn ${recentGradeFilter === o.k ? 'btn-amber' : ''}" onclick="setRecentFilter('${recentRegionFilter}', '${o.k}')">${o.lbl}</button>`).join('');
     }
 
-    const regionTagMap = {
-      us: 'Bắc Mỹ',
-      ru_eu: 'Nga & Âu',
-      asia: 'Châu Á',
-      cs_intl: 'Tin học',
-      vn: 'Chuyên VN'
-    };
+    const regionTagMap = { us: 'Bắc Mỹ', ru_eu: 'Nga & Âu', asia: 'Châu Á', cs_intl: 'Tin học', vn: 'Chuyên VN' };
     const regionTag = (r) => regionTagMap[r] || 'Quốc tế';
     const rows = filtered.map(it => `
       <tr style="border-bottom:1px solid var(--border);">
@@ -1880,8 +2487,8 @@
         <td style="padding:8px 9px;white-space:nowrap;"><span class="cat-tier-tag">${regionTag(it.region)}</span> <span style="font-size:12.2px;color:var(--muted);font-weight:650;">${it.contest}</span></td>
         <td style="padding:8px 9px;font-weight:700;color:var(--fg);">${String(it.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '')}</td>
         <td style="padding:8px 9px;white-space:nowrap;">
-          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 0)">Mở bài</button>
-          <button type="button" class="btn stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 4)">Đáp án</button>
+          <button type="button" class="btn btn-primary stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 0)">Làm bài</button>
+          <button type="button" class="btn stepper-btn" onclick="jumpFromRecent(${it.id}, ${it.examNum}, 4)">Lời giải</button>
         </td>
       </tr>
     `).join('');
@@ -1892,44 +2499,38 @@
       return `
       <div style="padding:13px 15px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
         <div>
-          <div style="font-size:11.3px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:0.03em;">${g.region} • ${g.ages}</div>
-          <div style="font-size:14.2px;font-weight:850;color:var(--fg);margin:4px 0 6px;line-height:1.35;">${g.name}</div>
-          <div style="font-size:12.2px;color:var(--muted);line-height:1.48;"><b>Thể thức:</b> ${g.format}</div>
-          <div style="font-size:12.2px;color:var(--fg);line-height:1.48;margin-top:4px;"><b>Đặc trưng:</b> ${g.signature}</div>
+          <div style="font-size:11.2px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:0.03em;">${g.region} • ${g.ages}</div>
+          <div style="font-size:14px;font-weight:850;color:var(--fg);margin:4px 0 6px;line-height:1.35;">${g.name}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.48;"><b>Thể thức:</b> ${g.format}</div>
+          <div style="font-size:12px;color:var(--fg);line-height:1.48;margin-top:4px;"><b>Đặc trưng:</b> ${g.signature}</div>
         </div>
         <button type="button" class="btn-calm-link" onclick="jumpFromRecent(${g.sampleId}, ${g.sampleExam}, 0)">
           <span><b>Tiêu biểu:</b> ${spCode}</span>
           <span class="btn-calm-arrow">→</span>
         </button>
       </div>
-    `;
+      `;
     }).join('');
 
-    document.getElementById('recent-body').innerHTML = `
-      ${atlas ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:18px;">${atlas}</div>` : ''}
-      <div style="font-size:13px;color:var(--fg);font-weight:800;margin-bottom:8px;padding-top:10px;border-top:1px solid var(--border);">Danh sách ${filtered.length} đề thi thực hành khớp bộ lọc</div>
-      <table style="width:100%;border-collapse:collapse;font-size:12.8px;text-align:left;">
-        <thead>
-          <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
-            <th style="padding:7px 9px;">Khối lớp</th>
-            <th style="padding:7px 9px;">Khu vực &amp; Kỳ thi</th>
-            <th style="padding:7px 9px;">Tên bài toán</th>
-            <th style="padding:7px 9px;">Thao tác</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    `;
-  }
-
-  window.toggleRecentContests = function () {
-    if (activeAppView === 'vault' && vaultSubTab === 'recent') {
-      window.switchAppView('studio');
-    } else {
-      vaultSubTab = 'recent';
-      window.switchAppView('vault');
+    const bodyEl = document.getElementById('recent-body');
+    if (bodyEl) {
+      bodyEl.innerHTML = `
+        ${atlas ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:11px;margin-bottom:16px;">${atlas}</div>` : ''}
+        <div style="font-size:13px;color:var(--fg);font-weight:800;margin-bottom:8px;padding-top:10px;border-top:1px solid var(--border);">Danh mục ${filtered.length} đề thi tiêu biểu theo khu vực</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12.6px;text-align:left;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
+              <th style="padding:7px 9px;">Khối lớp</th>
+              <th style="padding:7px 9px;">Khu vực &amp; Kỳ thi</th>
+              <th style="padding:7px 9px;">Tên bài toán</th>
+              <th style="padding:7px 9px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
     }
-  };
+  }
 
   window.setRecentFilter = function (reg, grd) {
     recentRegionFilter = reg;
@@ -1940,12 +2541,35 @@
   window.jumpFromRecent = function (id, examNum, targetStage) {
     selectProblem(id, examNum);
     window.switchAppView('studio');
-    if (targetStage > 0) applyStage(targetStage);
+    if (targetStage > 0) applyStage(targetStage, 'proof');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // ==========================================================================
+  // WINDOW 3: SPOILER-FREE 256-PROBLEM PRACTICE VAULT
+  // ==========================================================================
+  window.toggleCatalogSpoilerMode = function () {
+    catalogShowAnswers = !catalogShowAnswers;
+    const btn = document.getElementById('btn-toggle-cat-answers');
+    if (btn) {
+      btn.textContent = catalogShowAnswers ? '🙈 Ẩn đáp án (Chế độ tự luyện)' : '👁 Hiện đáp án tra cứu';
+      btn.classList.toggle('btn-amber', catalogShowAnswers);
+    }
+    renderCatalogTable();
   };
 
   window.setCatalogGradeFilter = function (g) {
     catalogGradeFilter = String(g || 'all');
+    renderCatalogTable();
+  };
+
+  window.setCatalogStatusFilter = function (st) {
+    catalogStatusFilter = String(st || 'all');
+    renderCatalogTable();
+  };
+
+  window.setCatalogTradFilter = function (tr) {
+    catalogTradFilter = String(tr || 'all');
     renderCatalogTable();
   };
 
@@ -1958,31 +2582,94 @@
     return String(t || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
   }
 
+  function renderCatalogStatusOrAns(key, ansHtml) {
+    if (catalogShowAnswers) {
+      return `<div class="cat-ans-line">${ansHtml}</div>`;
+    }
+    const st = masteryStatusOf(key);
+    if (st === 'star') return `<span class="cat-status-tag st-star">★ Đã tự giải độc lập</span>`;
+    if (st === 'solved') return `<span class="cat-status-tag st-solved">✓ Đã hoàn thành</span>`;
+    if (st === 'review') return `<span class="cat-status-tag st-review">↺ Cần tự làm lại</span>`;
+    return `<span class="cat-status-tag st-todo">Chưa làm · Đang ẩn ĐS</span>`;
+  }
+
+  function matchesCatStatus(key) {
+    if (catalogStatusFilter === 'all') return true;
+    const st = masteryStatusOf(key);
+    if (catalogStatusFilter === 'todo') return st === 'todo';
+    if (catalogStatusFilter === 'review') return st === 'review';
+    if (catalogStatusFilter === 'done') return st === 'star' || st === 'solved';
+    return true;
+  }
+
+  function renderCatalogCell(p, tier, titleStr, ansHtml) {
+    const key = p.id + '-' + tier;
+    const matchSt = matchesCatStatus(key);
+    const dimStyle = matchSt ? '' : 'opacity:0.28;';
+    return `
+      <td style="padding:9px 8px;${dimStyle}">
+        <div class="cat-cell-head">
+          <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, ${tier}, 0)">
+            <span class="cat-tier-tag">Đề ${tier}</span>${titleStr}
+          </button>
+          <span role="button" tabindex="0" class="cat-peek-sol-btn" onclick="jumpFromCatalog(${p.id}, ${tier}, 4)" title="Mở thẳng lời giải Đề ${tier}">📖</span>
+        </div>
+        ${renderCatalogStatusOrAns(key, ansHtml)}
+      </td>
+    `;
+  }
+
   function renderCatalogTable() {
     const cfEl = document.getElementById('catalog-filters');
     if (cfEl) {
       const gOpts = [
-        { k: 'all', lbl: 'Tất cả (256 đề)' },
-        { k: '6', lbl: 'Lớp 6 (64)' },
-        { k: '7', lbl: 'Lớp 7 (64)' },
-        { k: '8', lbl: 'Lớp 8 (64)' },
-        { k: '9', lbl: 'Lớp 9 (64)' }
+        { k: 'all', lbl: 'Tất cả (256)' },
+        { k: '6', lbl: 'Lớp 6' },
+        { k: '7', lbl: 'Lớp 7' },
+        { k: '8', lbl: 'Lớp 8' },
+        { k: '9', lbl: 'Lớp 9' }
+      ];
+      const stOpts = [
+        { k: 'all', lbl: 'Mọi trạng thái' },
+        { k: 'todo', lbl: 'Chưa làm' },
+        { k: 'review', lbl: '↺ Cần ôn lại' },
+        { k: 'done', lbl: '✓ Đã giải' }
+      ];
+      const trOpts = [
+        { k: 'all', lbl: 'Mọi trường phái' },
+        { k: 'us', lbl: 'Bắc Mỹ' },
+        { k: 'ru_eu', lbl: 'Nga & Âu' },
+        { k: 'asia', lbl: 'Châu Á' },
+        { k: 'cs_intl', lbl: 'Tin học QT' },
+        { k: 'vn', lbl: 'Chuyên VN' }
       ];
       cfEl.innerHTML =
         `<div class="mini-grade-pills">` +
         gOpts.map(o => `<button type="button" class="mini-gpill ${catalogGradeFilter === o.k ? 'active' : ''}" onclick="setCatalogGradeFilter('${o.k}')">${o.lbl}</button>`).join('') +
         `</div>` +
-        `<input type="search" class="search-input" style="max-width:240px;padding:6px 12px;" placeholder="Tìm nhanh trong mục lục..." value="${catalogSearchQuery.replace(/"/g, '&quot;')}" oninput="onCatalogSearch(this.value)" />`;
+        `<select class="tax-trad-select" aria-label="Lọc theo trạng thái làm bài" onchange="setCatalogStatusFilter(this.value)">` +
+        stOpts.map(o => `<option value="${o.k}" ${catalogStatusFilter === o.k ? 'selected' : ''}>${o.lbl}</option>`).join('') +
+        `</select>` +
+        `<select class="tax-trad-select" aria-label="Lọc theo trường phái" onchange="setCatalogTradFilter(this.value)">` +
+        trOpts.map(o => `<option value="${o.k}" ${catalogTradFilter === o.k ? 'selected' : ''}>${o.lbl}</option>`).join('') +
+        `</select>` +
+        `<input type="search" class="search-input" style="max-width:215px;padding:6px 11px;" placeholder="Tìm tên bài, kỳ thi..." value="${catalogSearchQuery.replace(/"/g, '&quot;')}" oninput="onCatalogSearch(this.value)" />`;
     }
 
     const catList = problems.filter(p => {
       if (catalogGradeFilter !== 'all' && String(p.grade) !== catalogGradeFilter) return false;
+      if (catalogTradFilter !== 'all' && !(Array.isArray(p.traditions) && p.traditions.includes(catalogTradFilter))) return false;
+      if (catalogStatusFilter !== 'all') {
+        const anyTierMatch = [1, 2, 3, 4].some(k => matchesCatStatus(p.id + '-' + k));
+        if (!anyTierMatch) return false;
+      }
       if (!catalogSearchQuery) return true;
       const hay = [
-        p.code, p.shortTitle, p.exam, p.finalAnswerHtml,
-        p.exam2 && p.exam2.title, p.exam2 && p.exam2.finalAnswerHtml,
-        p.exam3 && p.exam3.title, p.exam3 && p.exam3.finalAnswerHtml,
-        p.exam4 && p.exam4.title, p.exam4 && p.exam4.finalAnswerHtml
+        p.code, p.shortTitle, p.exam,
+        p.exam2 && p.exam2.title, p.exam2 && p.exam2.exam,
+        p.exam3 && p.exam3.title, p.exam3 && p.exam3.exam,
+        p.exam4 && p.exam4.title, p.exam4 && p.exam4.exam,
+        catalogShowAnswers ? p.finalAnswerHtml : ''
       ].filter(Boolean).join(' ').toLowerCase();
       return hay.includes(catalogSearchQuery);
     });
@@ -1995,7 +2682,7 @@
         lastSection = secKey;
         headerRow = `
           <tr style="background:var(--card-alt);border-top:1.5px solid var(--border-bright);border-bottom:1px solid var(--border);">
-            <td colspan="5" style="padding:8px 10px;font-weight:850;font-size:12.8px;color:var(--primary);">${secKey}</td>
+            <td colspan="5" style="padding:8px 10px;font-weight:850;font-size:12.6px;color:var(--primary);">${secKey}</td>
           </tr>
         `;
       }
@@ -2003,45 +2690,20 @@
         <tr style="border-bottom:1px solid var(--border);vertical-align:top;">
           <td style="padding:9px 8px;font-weight:800;white-space:nowrap;color:var(--blue);">
             ${p.code}
-            <div style="font-size:10.8px;font-weight:650;color:var(--muted);margin-top:2px;">${tradFlagsOf(p)}</div>
+            <div style="font-size:10.6px;font-weight:650;color:var(--muted);margin-top:2px;">${tradFlagsOf(p)}</div>
           </td>
-          <td style="padding:9px 8px;">
-            <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 1)">
-              <span class="cat-tier-tag">Đề 1</span>${p.shortTitle}
-            </button>
-            <div class="cat-ans-line">${p.finalAnswerHtml}</div>
-          </td>
-          <td style="padding:9px 8px;">
-            ${p.exam2 ? `
-              <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 2)">
-                <span class="cat-tier-tag">Đề 2</span>${shortCatTitle(p.exam2.title)}
-              </button>
-              <div class="cat-ans-line">${p.exam2.finalAnswerHtml}</div>
-            ` : '—'}
-          </td>
-          <td style="padding:9px 8px;">
-            ${p.exam3 ? `
-              <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 3)">
-                <span class="cat-tier-tag">Đề 3</span>${shortCatTitle(p.exam3.title)}
-              </button>
-              <div class="cat-ans-line">${p.exam3.finalAnswerHtml}</div>
-            ` : '—'}
-          </td>
-          <td style="padding:9px 8px;">
-            ${p.exam4 ? `
-              <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, 4)">
-                <span class="cat-tier-tag">Đề 4</span>${shortCatTitle(p.exam4.title)}
-              </button>
-              <div class="cat-ans-line">${p.exam4.finalAnswerHtml}</div>
-            ` : '—'}
-          </td>
+          ${renderCatalogCell(p, 1, p.shortTitle, p.finalAnswerHtml)}
+          ${p.exam2 ? renderCatalogCell(p, 2, shortCatTitle(p.exam2.title), p.exam2.finalAnswerHtml) : '<td>—</td>'}
+          ${p.exam3 ? renderCatalogCell(p, 3, shortCatTitle(p.exam3.title), p.exam3.finalAnswerHtml) : '<td>—</td>'}
+          ${p.exam4 ? renderCatalogCell(p, 4, shortCatTitle(p.exam4.title), p.exam4.finalAnswerHtml) : '<td>—</td>'}
         </tr>
       `;
     }).join('');
+
     const bodyEl = document.getElementById('catalog-body');
     if (bodyEl) {
       bodyEl.innerHTML = `
-        <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
+        <table style="width:100%;border-collapse:collapse;font-size:12.4px;text-align:left;">
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
               <th style="padding:8px;">Mã CĐ</th>
@@ -2054,39 +2716,40 @@
           <tbody>${rows}</tbody>
         </table>
       `;
+      enhanceMathAndSvgLinks();
     }
   }
 
-  window.toggleCatalog = function () {
-    if (activeAppView === 'vault' && vaultSubTab === 'catalog') {
-      window.switchAppView('studio');
-    } else {
-      vaultSubTab = 'catalog';
-      window.switchAppView('vault');
-    }
-  };
-
-  window.jumpFromCatalog = function (id, examNum) {
+  // Default targetStage = 0 (Practice without spoiling the answer!)
+  window.jumpFromCatalog = function (id, examNum, targetStage) {
     selectProblem(id, examNum);
     window.switchAppView('studio');
-    applyStage(4);
+    if (typeof targetStage === 'number' && targetStage > 0) {
+      viewedSolByExam[id + '-' + examNum] = true;
+      applyStage(targetStage, 'proof');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // ==========================================================================
+  // PROGRESSIVE ANSWER CHECKING & MULTI-STEP COACHING
+  // ==========================================================================
   window.checkUserAnswer = function () {
     const prob = problems.find(p => p.id === currentId);
     if (!prob) return;
     const subObj = getSubExamObj(prob);
     const accepted = subObj ? subObj.acceptedAnswers : prob.acceptedAnswers;
-
-    const rawInputStr = String(document.getElementById('ans-input').value || '').trim();
+    const inp = document.getElementById('ans-input');
+    const rawInputStr = String((inp && inp.value) || '').trim();
     const raw = normalizeAns(rawInputStr);
     const fb = document.getElementById('ans-feedback');
+    const examKey = currentExamKey();
+
     if (!raw) {
       fb.className = 'feedback-msg';
       fb.style.background = 'var(--amber-soft)';
       fb.style.color = 'var(--amber)';
-      fb.textContent = 'Hãy nhập đáp số của em vào ô trước khi bấm kiểm tra nhé!';
+      fb.textContent = 'Hãy nhập đáp số của bạn vào ô trước khi bấm Chấm bài.';
       return;
     }
 
@@ -2095,29 +2758,44 @@
     accepted.forEach(a => candidateNormForms(a).forEach(f => acceptedForms.add(f)));
 
     const ok = userForms.some(uf => acceptedForms.has(uf));
-    fb.className = 'feedback-msg';
     if (ok) {
       stopWalkthroughTimer();
-      solvedSet.add(`${prob.id}-${subExam}`);
+      const independent = !viewedSolByExam[examKey] && !usedHintByExam[examKey];
+      solvedSet.add(examKey);
+      masteryMap[examKey] = viewedSolByExam[examKey] ? 'review' : (independent ? 'star' : 'solved');
       saveSolved();
+      playGentleSuccessChime();
+
       currentStage = 4;
       activeSolPane = 'proof';
+      proofChunksShown = 99;
       if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
         window.VIZ_ACTIVE_SET_STAGE(4);
       }
       renderStrip();
-      renderStudioContextBar(prob);
       renderProblemContent(prob);
       syncStepperUI(prob);
+      enhanceMathAndSvgLinks();
+
+      const inpAfter = document.getElementById('ans-input');
+      if (inpAfter) {
+        inpAfter.value = rawInputStr;
+        inpAfter.classList.add('input-correct');
+      }
       const fbNew = document.getElementById('ans-feedback');
       fbNew.className = 'feedback-msg celebrate-pop';
       fbNew.style.background = 'var(--primary-soft)';
       fbNew.style.color = 'var(--primary)';
-      fbNew.textContent = '🎉 Chính xác tuyệt đối! Toàn bộ 4/4 bước lời giải, đa góc tiếp cận và hình đáp án cuối đã được mở khóa để em đối chiếu!';
+      const badgeTxt = independent ? '★ Tự giải độc lập xuất sắc!' : '✓ Chính xác!';
+      let nextSprintBtn = '';
+      if (sprintItems.length > 0 && sprintIdx < sprintItems.length - 1) {
+        nextSprintBtn = `<button type="button" class="btn btn-primary stepper-btn" onclick="jumpSprintSlot(${sprintIdx + 1})">Sang Câu ${sprintIdx + 2}/4 →</button>`;
+      }
+      fbNew.innerHTML = `<span>${badgeTxt} Lời giải đa góc nhìn và hình đáp án cuối đã mở để bạn đối chiếu phương pháp.</span>${nextSprintBtn}`;
       return;
     }
 
-    // Smart coaching check: did the student enter an equal but unsimplified fraction (e.g. 22/64 for 11/32)?
+    // Check unsimplified fraction (e.g. 14/32 for 7/16)
     let unsimplifiedMatch = null;
     for (const uf of userForms) {
       const uFrac = parseSimpleFraction(uf);
@@ -2132,14 +2810,42 @@
       if (unsimplifiedMatch) break;
     }
 
+    fb.className = 'feedback-msg';
     if (unsimplifiedMatch) {
       fb.style.background = 'var(--amber-soft)';
       fb.style.color = 'var(--amber)';
-      fb.textContent = `💡 Giá trị phân số "${unsimplifiedMatch.raw}" của em ĐÃ ĐÚNG rồi, nhưng chưa tối giản! Trong các kỳ thi AMC / MATHCOUNTS / Chuyên Toán cần rút gọn tử và mẫu về phân số tối giản — em rút gọn rồi bấm chấm lại nhé!`;
+      fb.textContent = `💡 Giá trị phân số "${unsimplifiedMatch.raw}" ĐÃ ĐÚNG nhưng chưa tối giản! Hãy rút gọn tử và mẫu về phân số tối giản rồi bấm Chấm bài lại nhé.`;
+      return;
+    }
+
+    // Gentle shake + progressive coaching
+    attemptCountByExam[examKey] = (attemptCountByExam[examKey] || 0) + 1;
+    const tries = attemptCountByExam[examKey];
+    if (!solvedSet.has(examKey) && tries >= 2) {
+      masteryMap[examKey] = 'review';
+      saveSolved();
+    }
+    if (inp) {
+      inp.classList.remove('input-shake');
+      void inp.offsetWidth;
+      inp.classList.add('input-shake');
+    }
+
+    fb.style.background = 'var(--rose-soft)';
+    fb.style.color = 'var(--rose)';
+    if (tries === 1) {
+      fb.innerHTML = `
+        <span>Chưa khớp đáp số — đừng vội xem lời giải, thử kiểm tra lại điều kiện hoặc mở Gợi ý Tầng 1 nhé!</span>
+        <button type="button" class="btn btn-amber stepper-btn" onclick="unlockHintTier(1)">💡 Mở Gợi ý Tầng 1</button>
+      `;
     } else {
-      fb.style.background = 'var(--rose-soft)';
-      fb.style.color = 'var(--rose)';
-      fb.textContent = 'Chưa chính xác! Hãy bấm "💡 Gợi ý Socratic (3 tầng)" để xem gợi mở từng nấc, hoặc bấm "▶ Bước tiếp theo" để dò từng bước hình vẽ nhé!';
+      fb.innerHTML = `
+        <span>Lần thử #${tries} chưa khớp — bạn có thể xem tiếp Gợi ý Tầng 2 hoặc bật Bước 1 trên Mô hình.</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-amber stepper-btn" onclick="unlockHintTier(2)">🔑 Gợi ý Tầng 2</button>
+          <button type="button" class="btn stepper-btn" onclick="setWalkthroughStage(1)">▶ Mở Bước 1</button>
+        </div>
+      `;
     }
   };
 
@@ -2161,19 +2867,49 @@
     applyThemeClasses();
     applyFontScale();
     applyLayoutMode();
+    syncSoundButtonUI();
+    initSplitPaneResizer();
+    initSketchCanvasEvents();
+
+    const vizMountEl = document.getElementById('viz-mount');
+    if (vizMountEl && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => autoFitSvgTextOverflow());
+      obs.observe(vizMountEl, { childList: true, subtree: true });
+    }
 
     const ansInp = document.getElementById('ans-input');
+    const keypad = document.getElementById('math-keypad');
     if (ansInp) {
       ansInp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') window.checkUserAnswer();
       });
+      if (keypad) {
+        ansInp.addEventListener('focus', () => keypad.classList.remove('hidden'));
+        ansInp.addEventListener('blur', () => {
+          setTimeout(() => {
+            if (document.activeElement !== ansInp) keypad.classList.add('hidden');
+          }, 150);
+        });
+      }
     }
+
+    const padTa = document.getElementById('scratchpad-textarea');
+    if (padTa) {
+      padTa.addEventListener('input', () => {
+        const key = currentExamKey();
+        if (padTa.value.trim()) notesMap[key] = padTa.value;
+        else delete notesMap[key];
+        try { localStorage.setItem('olympiad_notes_v18', JSON.stringify(notesMap)); } catch (_) {}
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (sketchOpen) resizeSketchCanvas(true);
+    });
 
     document.addEventListener('click', () => {
       const pop = document.getElementById('display-popover');
-      if (pop && !pop.classList.contains('hidden')) {
-        pop.classList.add('hidden');
-      }
+      if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
     });
 
     window.addEventListener('keydown', (e) => {
@@ -2194,13 +2930,16 @@
 
     const m = (location.hash || '').match(/#bai-(\d+)/);
     const hashId = m ? parseInt(m[1], 10) : null;
-    const found = problems.find(p => p.id === hashId);
-    if (found) {
-      gradeFilter = String(found.grade);
+    const foundHash = problems.find(p => p.id === hashId);
+    const foundSaved = !foundHash && lastSavedProbId ? problems.find(p => p.id === lastSavedProbId) : null;
+    const initialProb = foundHash || foundSaved;
+
+    if (initialProb) {
+      gradeFilter = String(initialProb.grade);
       document.querySelectorAll('[data-gfilter]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-gfilter') === gradeFilter);
       });
-      selectProblem(found.id, 1);
+      selectProblem(initialProb.id, foundHash ? 1 : lastSavedExam);
     } else {
       setGradeFilter('6');
       const firstList = filteredProblems();

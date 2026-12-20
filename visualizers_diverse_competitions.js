@@ -1865,19 +1865,29 @@
   REG.g9_polyaux = function (el) {
     el.innerHTML = `
       <div class="viz-svg-wrap"><svg id="dv410-svg" viewBox="0 0 520 268" class="viz-svg"></svg></div>
-      <div class="viz-controls"><div class="readout-box readout-mono" id="dv410-info"></div></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>📈 Kéo điểm trên đồ thị (hoặc thanh trượt) khảo sát <b>x = <span id="dv410-xlbl" class="readout-mono">4.00</span></b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="dv410-x" type="range" min="80" max="505" step="5" value="400" class="ctrl-slider" style="width:135px;" />
+            <button type="button" id="dv410-b5" class="btn btn-primary stepper-btn">★ Tại x = 5 (P=29)</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="dv410-info"></div>
+      </div>
     `;
-    let stage = 0;
-    const svg = el.querySelector('#dv410-svg');
+    let stage = 0, px = 4.0, dragging = false;
+    const svg = el.querySelector('#dv410-svg'), xIn = el.querySelector('#dv410-x');
 
     function P(x) { return (x - 1) * (x - 2) * (x - 3) * (x - 4) + x; }
 
-    function render() {
-      const ox = 42, oy = 228, sx = 46, sy = 6.4;
-      const X = x => ox + (x - 0.5) * sx, Y = y => oy - y * sy;
+    const ox = 52, oy = 232, sx = 72, sy = 6.5;
+    const X = x => ox + (x - 0.5) * sx, Y = y => oy - y * sy;
 
+    function render() {
+      el.querySelector('#dv410-xlbl').textContent = px.toFixed(2);
       let polyPts = [], linePts = [];
-      const maxX = stage >= 3 ? 5.05 : 4.25;
+      const maxX = Math.max(px + 0.05, stage >= 3 ? 5.05 : 4.25);
       for (let x = 0.7; x <= maxX; x += 0.05) {
         polyPts.push(`${X(x).toFixed(1)},${Y(P(x)).toFixed(1)}`);
         linePts.push(`${X(x).toFixed(1)},${Y(x).toFixed(1)}`);
@@ -1889,37 +1899,60 @@
                  <text x="${X(k).toFixed(1)}" y="${oy + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">x=${k}</text>`;
       });
 
+      const py = P(px), qx = py - px;
       svg.innerHTML = `
-        <line x1="${ox}" y1="${oy}" x2="290" y2="${oy}" stroke="var(--border-bright)" stroke-width="1.5" />
-        <line x1="${ox}" y1="24" x2="${ox}" y2="${oy}" stroke="var(--border-bright)" stroke-width="1.5" />
-        <!-- Linear trap y = x -->
+        <text x="260" y="19" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Đa Thức Phụ Q(x) = P(x) − x = (x−1)(x−2)(x−3)(x−4) — Kéo Điểm Thử Tới x = 5!</text>
+        <line x1="${ox}" y1="${oy}" x2="405" y2="${oy}" stroke="var(--border-bright)" stroke-width="1.5" />
+        <line x1="${ox}" y1="26" x2="${ox}" y2="${oy}" stroke="var(--border-bright)" stroke-width="1.5" />
         <polyline points="${linePts.join(' ')}" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,3" />
-        ${stage >= 2 ? `<polyline points="${polyPts.join(' ')}" fill="none" stroke="#10b981" stroke-width="2.8" />` : ''}
+        ${(stage >= 2 || px > 4.05) ? `<polyline points="${polyPts.join(' ')}" fill="none" stroke="#10b981" stroke-width="2.8" />` : ''}
         ${dots}
-        ${stage >= 3 ? `
-          <circle cx="${X(5).toFixed(1)}" cy="${Y(5).toFixed(1)}" r="4.8" fill="#f43f5e" />
-          <text x="${X(5)-8}" y="${Y(5)-6}" text-anchor="end" font-size="11.5" font-weight="850" fill="#f43f5e">Bẫy y=5 ✗</text>
-          <line x1="${X(5).toFixed(1)}" y1="${Y(5).toFixed(1)}" x2="${X(5).toFixed(1)}" y2="${Y(29).toFixed(1)}" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3,3" />
-          <circle cx="${X(5).toFixed(1)}" cy="${Y(29).toFixed(1)}" r="6" fill="#10b981" stroke="#fde047" stroke-width="2" />
-          <text x="${X(5)-8}" y="${Y(29)+5}" text-anchor="end" font-size="13" font-weight="900" fill="#10b981">P(5) = 29 ★</text>
-          <text x="${X(5).toFixed(1)}" y="${oy + 18}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">x=5</text>
-        ` : ''}
-
-        <rect x="302" y="24" width="204" height="220" rx="11" fill="var(--card-alt)" stroke="var(--border)" />
-        <text x="404" y="48" text-anchor="middle" font-size="12.5" font-weight="900" fill="#38bdf8">ĐA THỨC PHỤ Q(x) = P(x) − x</text>
-        <text x="404" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Q(1) = Q(2) = Q(3) = Q(4) = 0</text>
-        <text x="404" y="102" text-anchor="middle" font-size="11.8" font-weight="850" fill="#10b981">⇒ Q(x) = (x−1)(x−2)(x−3)(x−4)</text>
-        <line x1="316" y1="120" x2="492" y2="120" stroke="var(--border)" />
-        <text x="404" y="146" text-anchor="middle" font-size="12.2" font-weight="800" fill="#fbbf24">Tại x = 5: Q(5) = 4! = 24</text>
-        <text x="404" y="172" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">P(5) = Q(5) + 5 = 24 + 5</text>
-        <text x="404" y="210" text-anchor="middle" font-size="15.5" font-weight="900" fill="#10b981">${stage >= 3 ? '★ P(5) = 29!' : ''}</text>
+        <text x="${X(5).toFixed(1)}" y="${oy + 18}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">x=5</text>
+        <!-- Active Draggable Probe on Curve -->
+        <line x1="${X(px).toFixed(1)}" y1="${Y(px).toFixed(1)}" x2="${X(px).toFixed(1)}" y2="${Y(py).toFixed(1)}" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3,3" />
+        <circle cx="${X(px).toFixed(1)}" cy="${Y(px).toFixed(1)}" r="4.5" fill="#f43f5e" />
+        <circle class="viz-drag-halo" cx="${X(px).toFixed(1)}" cy="${Y(py).toFixed(1)}" r="12" fill="none" stroke="#10b981" stroke-width="2"/>
+        <circle class="viz-drag-handle" cx="${X(px).toFixed(1)}" cy="${Y(py).toFixed(1)}" r="6.5" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+        <!-- Clean Floating Readout -->
+        <text x="414" y="76" font-size="12" font-weight="800" fill="#f43f5e">Đường y = x: ${px.toFixed(2)}</text>
+        <text x="414" y="104" font-size="12" font-weight="800" fill="#fbbf24">Q(x) = ${qx.toFixed(2)}</text>
+        <text x="414" y="136" font-size="14" font-weight="900" fill="#10b981">P(${px.toFixed(2)}) = ${py.toFixed(2)}</text>
+        ${Math.abs(px - 5) < 0.06 ? `<text x="414" y="168" font-size="13.5" font-weight="900" fill="#10b981">🎯 4! + 5 = 29 ★</text>` : ''}
       `;
 
       el.querySelector('#dv410-info').innerHTML =
-        `Đường cong bậc 4 màu xanh lá chỉ đi sát đường thẳng <code>y = x</code> trong đoạn <code>[1..4]</code> rồi bứt tốc vọt lên <b>P(5) = 29</b> (chênh lệch đúng <code>4! = 24</code>)!`;
+        `Tại <b>x = ${px.toFixed(2)}</b>: bẫy tuyến tính cho <code>y = ${px.toFixed(2)}</code>, còn đa thức bậc bốn cộng thêm <b>Q(x) = ${qx.toFixed(2)}</b> ⇒ <b>P(${px.toFixed(2)}) = ${py.toFixed(2)}</b>!`;
     }
 
-    window.VIZ_ACTIVE_SET_STAGE = function (st) { stage = st; render(); };
+    function updateFromPtr(e) {
+      const rect = svg.getBoundingClientRect();
+      const svgX = ((e.clientX - rect.left) / rect.width) * 520;
+      const val = 0.5 + (svgX - ox) / sx;
+      px = Math.round(Math.max(0.8, Math.min(5.05, val)) * 20) / 20;
+      xIn.value = String(Math.round(px * 100));
+      stage = Math.max(stage, 2);
+      render();
+    }
+
+    svg.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      svg.setPointerCapture(e.pointerId);
+      updateFromPtr(e);
+      e.preventDefault();
+    });
+    svg.addEventListener('pointermove', (e) => { if (dragging) updateFromPtr(e); });
+    svg.addEventListener('pointerup', () => { dragging = false; });
+    svg.addEventListener('pointercancel', () => { dragging = false; });
+
+    xIn.addEventListener('input', () => { px = +xIn.value / 100; stage = Math.max(stage, 2); render(); });
+    el.querySelector('#dv410-b5').addEventListener('click', () => { px = 5.0; xIn.value = '500'; stage = 4; render(); });
+
+    window.VIZ_ACTIVE_SET_STAGE = function (st) {
+      stage = st;
+      px = [1.0, 2.5, 3.5, 5.0, 5.0][st] || 1.0;
+      xIn.value = String(Math.round(px * 100));
+      render();
+    };
     window.VIZ_ACTIVE_SET_STAGE(0);
   };
 

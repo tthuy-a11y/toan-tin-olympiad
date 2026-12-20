@@ -1057,7 +1057,8 @@ function mountCauchyTrap(el) {
     const cy = Math.min(yMax + 0.2, pv);
     html += `
       <line x1="${sx(x)}" y1="${oy}" x2="${sx(x)}" y2="${sy(cy)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3" />
-      <circle cx="${sx(x)}" cy="${sy(cy)}" r="6.5" fill="${(opt && stage>=3) ? '#10b981' : '#f59e0b'}" stroke="#ffffff" stroke-width="2" />
+      <circle class="viz-drag-halo" cx="${sx(x)}" cy="${sy(cy)}" r="12" fill="none" stroke="${(opt && stage>=3) ? '#10b981' : '#f59e0b'}" stroke-width="2" />
+      <circle class="viz-drag-handle" cx="${sx(x)}" cy="${sy(cy)}" r="6.8" fill="${(opt && stage>=3) ? '#10b981' : '#f59e0b'}" stroke="#ffffff" stroke-width="2" />
     `;
     svg.innerHTML = html;
   }
@@ -1070,6 +1071,25 @@ function mountCauchyTrap(el) {
     else xIn.value = 200;
     render();
   };
+
+  let draggingCauchy = false;
+  function updateCauchyFromPtr(e) {
+    const rect = svg.getBoundingClientRect();
+    const svgX = ((e.clientX - rect.left) / rect.width) * 440;
+    const vx = Math.max(0.45, Math.min(4.55, ((svgX - 46) / 368) * 5));
+    xIn.value = String(Math.round(vx * 100));
+    stage = Math.max(stage, 3);
+    render();
+  }
+  svg.addEventListener('pointerdown', (e) => {
+    draggingCauchy = true;
+    svg.setPointerCapture(e.pointerId);
+    updateCauchyFromPtr(e);
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove', (e) => { if (draggingCauchy) updateCauchyFromPtr(e); });
+  svg.addEventListener('pointerup', () => { draggingCauchy = false; });
+  svg.addEventListener('pointercancel', () => { draggingCauchy = false; });
 
   xIn.oninput = () => { stage = Math.max(stage, 3); render(); };
   el.querySelector('#v8-bad').onclick = () => { stage = Math.max(stage, 2); xIn.value = 250; render(); };

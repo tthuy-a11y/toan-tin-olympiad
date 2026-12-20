@@ -1,3 +1,3 @@
-# Toán – Tin Olympiad Lab (Lớp 6 → Lớp 9)
+# Toán – Tin Olympiad Studio (Lớp 6 → Lớp 9 • 64 Chuyên Đề • 256 Đề Thi)
 
-Chuyên trang học thuật tương tác gồm **4 Cấp độ (Lớp 6, 7, 8, 9) × 6 Dạng Toán × 2 Đề = 48 Đề Toán Điển Hình** (chuẩn MOEMS, AMC 8, MATHCOUNTS, AMC 10, AIME & Thi vào 10 Chuyên Toán – Tin Việt Nam), kèm phân tích ý tưởng, bài giải đa góc nhìn, phát triển tư duy và 24 mô hình đồ họa tương tác trực quan.
+Phòng học tương tác Toán – Tin dành cho lứa tuổi 11–15 gồm **4 Khối lớp (Lớp 6–9) × 16 Chuyên đề × 4 Mức đề = 256 Đề thi**, tổng hợp hệ thống từ **5 trường phái Toán – Tin thiếu niên thế giới** (Bắc Mỹ AMC/MATHCOUNTS/Fryer, Vòng tròn Toán học Nga & Đông Âu, Châu Á – TBD JJMO/APMOPS/SMO, Khoa học Máy tính trẻ ACSL/Bebras/ZIO/CCC và Tuyển sinh Chuyên Toán – Tin Việt Nam), đi kèm **576 lời giải đa góc nhìn**, **768 gợi ý Socratic 3 tầng**, **256 mô hình đồ họa SVG tương tác (1.280 trạng thái dựng hình)**, lớp giấy can vẽ đường phụ trực tiếp, bàn phím ký hiệu Toán ngữ cảnh và bản đồ làm chủ 6 trục chuyên môn.

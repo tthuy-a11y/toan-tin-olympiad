@@ -322,49 +322,91 @@
     el.innerHTML = `
       <div class="viz-svg-wrap"><svg id="v15-114a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
       <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>Kéo góc <b>G</b> (hoặc thanh trượt) đổi cạnh vuông dưới <b>b = <span id="v15-114a-blbl" class="readout-mono">4.0</span> cm</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="v15-114a-b" type="range" min="20" max="60" step="2" value="40" class="ctrl-slider" style="width:140px;" />
+            <button type="button" id="v15-114a-orig" class="btn btn-primary stepper-btn">★ Đề Ams (b = 4)</button>
+          </div>
+        </div>
         <div class="readout-box readout-mono" id="v15-114a-info"></div>
       </div>
     `;
-    let stage = 0;
-    const svg = el.querySelector('#v15-114a-svg');
-    // Coordinate mapping: D=(110, 152), scale = 19 px/cm -> A(110, 38), B(224, 38), C(224, 152), H(186, 152), G(186, 228), I(110, 228), F(155.6, 152)
+    let stage = 0, bSide = 4.0, dragging = false;
+    const svg = el.querySelector('#v15-114a-svg'), bSlider = el.querySelector('#v15-114a-b');
+    const ox = 166, oy = 144, sc = 19.5; // 1 cm = 19.5 px, wide uncluttered geometric stage
+
     function render() {
-      const D = [104, 152], A = [104, 38], B = [218, 38], C = [218, 152], H = [180, 152], G = [180, 228], I = [104, 228], F = [149.6, 152];
-      const pt = p => p.join(',');
+      const a = 6.0, b = bSide;
+      const D = [ox, oy], A = [ox, oy - a * sc], B = [ox + a * sc, oy - a * sc], C = [ox + a * sc, oy];
+      const H = [ox + b * sc, oy], G = [ox + b * sc, oy + b * sc], I = [ox, oy + b * sc];
+      const df = (a * b) / (a + b);
+      const fh = Math.max(0, b - df);
+      const F = [ox + df * sc, oy];
+      const sBDI = 0.5 * b * a, sBCI = 0.5 * a * a, sFHI = 0.5 * Math.abs(b - df) * b;
+      const pt = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+      el.querySelector('#v15-114a-blbl').textContent = b.toFixed(1);
+
       svg.innerHTML = `
-        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Đề Vào Lớp 6 Chuyên Hà Nội – Amsterdam 2023–2024: ABCD (6 cm) &amp; DHGI (4 cm)</text>
-        <polygon points="${pt(A)} ${pt(B)} ${pt(C)} ${pt(D)}" fill="rgba(59,130,246,0.16)" stroke="#38bdf8" stroke-width="2"/>
-        <polygon points="${pt(D)} ${pt(H)} ${pt(G)} ${pt(I)}" fill="rgba(139,92,246,0.16)" stroke="#a78bfa" stroke-width="2"/>
-        ${stage >= 1 ? `<polygon points="${pt(B)} ${pt(D)} ${pt(I)}" fill="rgba(250,204,21,0.22)" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3"/>` : ''}
-        ${stage >= 2 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(I)}" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3"/>` : ''}
-        <polygon points="${pt(F)} ${pt(H)} ${pt(I)}" fill="${stage >= 4 ? 'rgba(16,185,129,0.48)' : 'rgba(244,63,94,0.32)'}" stroke="${stage >= 4 ? '#10b981' : '#f43f5e'}" stroke-width="2.2"/>
-        <line x1="${B[0]}" y1="${B[1]}" x2="${I[0]}" y2="${I[1]}" stroke="#fde047" stroke-width="2.4"/>
+        <text x="260" y="19" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Đề Vào 6 Hà Nội – Amsterdam: ABCD (6 cm) &amp; DHGI (b = ${b.toFixed(1)} cm) — Kéo Đỉnh G Trực Tiếp!</text>
+        <polygon points="${pt(A)} ${pt(B)} ${pt(C)} ${pt(D)}" fill="rgba(59,130,246,0.14)" stroke="#38bdf8" stroke-width="2.1"/>
+        <polygon points="${pt(D)} ${pt(H)} ${pt(G)} ${pt(I)}" fill="rgba(139,92,246,0.15)" stroke="#a78bfa" stroke-width="2.1"/>
+        ${stage >= 1 ? `<polygon points="${pt(B)} ${pt(D)} ${pt(I)}" fill="rgba(250,204,21,0.20)" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3"/>` : ''}
+        ${stage >= 2 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(I)}" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3"/>` : ''}
+        <polygon points="${pt(F)} ${pt(H)} ${pt(I)}" fill="${stage >= 4 ? 'rgba(16,185,129,0.46)' : 'rgba(244,63,94,0.30)'}" stroke="${stage >= 4 ? '#10b981' : '#f43f5e'}" stroke-width="2.3"/>
+        <line x1="${B[0]}" y1="${B[1]}" x2="${I[0]}" y2="${I[1]}" stroke="#fbbf24" stroke-width="2.5"/>
         <line x1="${H[0]}" y1="${H[1]}" x2="${I[0]}" y2="${I[1]}" stroke="#f43f5e" stroke-width="1.8"/>
-        <circle cx="${F[0]}" cy="${F[1]}" r="4.5" fill="#fde047" stroke="#000" stroke-width="1.2"/>
-        <text x="90" y="42" font-size="11.5" font-weight="900" fill="var(--fg)">A</text>
-        <text x="225" y="42" font-size="11.5" font-weight="900" fill="var(--fg)">B</text>
-        <text x="225" y="164" font-size="11.5" font-weight="900" fill="var(--fg)">C</text>
-        <text x="89" y="156" font-size="11.5" font-weight="900" fill="var(--fg)">D</text>
-        <text x="182" y="146" font-size="11.5" font-weight="900" fill="#a78bfa">H</text>
-        <text x="186" y="238" font-size="11.5" font-weight="900" fill="#a78bfa">G</text>
-        <text x="90" y="236" font-size="11.5" font-weight="900" fill="#a78bfa">I</text>
-        <text x="145" y="145" font-size="12" font-weight="900" fill="#fde047">F</text>
-        <rect x="256" y="42" width="246" height="196" rx="11" fill="var(--card)" stroke="var(--border)"/>
-        <text x="379" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">SUY LUẬN THUẦN LỚP 6 (KHÔNG THALES)</text>
-        <text x="270" y="96" font-size="11.6" font-weight="700" fill="${stage >= 1 ? '#fde047' : 'var(--muted)'}">1) S(△BDI) = ½ × 4 × 6 = 12 cm²</text>
-        <text x="270" y="120" font-size="11.6" font-weight="700" fill="${stage >= 2 ? '#38bdf8' : 'var(--muted)'}">2) S(△BCI) = ½ × 6 × 6 = 18 cm²</text>
-        <text x="270" y="146" font-size="11.6" font-weight="800" fill="${stage >= 3 ? 'var(--fg)' : 'var(--muted)'}">3) DF / FC = 12 / 18 = 2 / 3</text>
-        <text x="270" y="170" font-size="11.6" font-weight="800" fill="${stage >= 3 ? 'var(--fg)' : 'var(--muted)'}">   ⇒ DF = 2.4 cm; FH = 4 − 2.4 = 1.6 cm</text>
-        <line x1="270" y1="184" x2="488" y2="184" stroke="var(--border)"/>
-        <text x="379" y="214" text-anchor="middle" font-size="14" font-weight="900" fill="${stage >= 4 ? '#10b981' : 'var(--muted)'}">
-          ${stage >= 4 ? 'S(△FHI) = ½ × 1.6 × 4 = 3.2 cm²!' : 'Mục tiêu: Tính S(△FHI)'}
-        </text>
+        <circle cx="${F[0].toFixed(1)}" cy="${F[1].toFixed(1)}" r="4.8" fill="#fbbf24" stroke="#0f172a" stroke-width="1.3"/>
+        <!-- Draggable vertex G with glowing halo -->
+        <circle class="viz-drag-halo" cx="${G[0].toFixed(1)}" cy="${G[1].toFixed(1)}" r="12" fill="none" stroke="#10b981" stroke-width="2"/>
+        <circle class="viz-drag-handle" data-drag="g" cx="${G[0].toFixed(1)}" cy="${G[1].toFixed(1)}" r="6.5" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+        <text x="${A[0]-12}" y="${A[1]+4}" font-size="12" font-weight="900" fill="var(--fg)">A</text>
+        <text x="${B[0]+8}" y="${B[1]+4}" font-size="12" font-weight="900" fill="var(--fg)">B</text>
+        <text x="${C[0]+8}" y="${C[1]+4}" font-size="12" font-weight="900" fill="var(--fg)">C</text>
+        <text x="${D[0]-14}" y="${D[1]+4}" font-size="12" font-weight="900" fill="var(--fg)">D</text>
+        <text x="${H[0]+6}" y="${H[1]-6}" font-size="12" font-weight="900" fill="#a78bfa">H</text>
+        <text x="${G[0]+14}" y="${G[1]+5}" font-size="12" font-weight="900" fill="#10b981">G (kéo)</text>
+        <text x="${I[0]-13}" y="${I[1]+4}" font-size="12" font-weight="900" fill="#a78bfa">I</text>
+        <text x="${F[0].toFixed(1)}" y="${F[1]-8}" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">F</text>
+        <!-- Compact floating metric badges instead of giant boxed prose -->
+        <text x="348" y="84" font-size="12" font-weight="800" fill="#fbbf24">S(△BDI) = ${sBDI.toFixed(1)} cm²</text>
+        <text x="348" y="108" font-size="12" font-weight="800" fill="#38bdf8">S(△BCI) = ${sBCI.toFixed(1)} cm²</text>
+        <text x="348" y="134" font-size="12" font-weight="800" fill="var(--fg)">DF = ${df.toFixed(2)} cm • FH = ${fh.toFixed(2)} cm</text>
+        <text x="348" y="164" font-size="14.5" font-weight="900" fill="#10b981">S(△FHI) = ${sFHI.toFixed(2)} cm²</text>
       `;
-      el.querySelector('#v15-114a-info').innerHTML = stage >= 3
-        ? `Tỉ số diện tích chung đáy BI: <b>DF : FC = 2 : 3</b> trên DC = 6 cm ⇒ <b>DF = 2.4 cm, FH = 1.6 cm</b> ⇒ <b>S(△FHI) = 3.2 cm²</b>.`
-        : `Đang ở Bước ${stage}/4: Bấm <b>▶ Bước tiếp theo</b> để mở hai tam giác kẹp chung đáy <code>BI</code>!`;
+      el.querySelector('#v15-114a-info').innerHTML =
+        `Chung đáy BI ⇒ <b>DF : FC = ${sBDI.toFixed(1)} : ${sBCI.toFixed(1)}</b> ⇒ <b>DF = ${df.toFixed(2)} cm, FH = ${fh.toFixed(2)} cm</b> ⇒ <b>S(△FHI) = ${sFHI.toFixed(2)} cm²</b>.`;
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (st) { stage = st; render(); };
+
+    bSlider.addEventListener('input', () => { bSide = +bSlider.value / 10; stage = Math.max(stage, 3); render(); });
+    el.querySelector('#v15-114a-orig').addEventListener('click', () => { bSide = 4.0; bSlider.value = '40'; stage = 4; render(); });
+
+    svg.addEventListener('pointerdown', (e) => {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      const gx = ox + bSide * sc, gy = oy + bSide * sc;
+      if (Math.hypot(sx - gx, sy - gy) < 28) {
+        dragging = true;
+        svg.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      }
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      const est = (((sx - ox) + (sy - oy)) / 2) / sc;
+      bSide = Math.round(Math.max(2.0, Math.min(5.8, est)) * 5) / 5;
+      bSlider.value = String(Math.round(bSide * 10));
+      stage = Math.max(stage, 3);
+      render();
+    });
+    svg.addEventListener('pointerup', () => { dragging = false; });
+    svg.addEventListener('pointercancel', () => { dragging = false; });
+
+    window.VIZ_ACTIVE_SET_STAGE = function (st) { stage = st; if (st === 0 || st === 4) { bSide = 4.0; bSlider.value = '40'; } render(); };
     render();
   };
 
@@ -504,37 +546,69 @@
   ];
 
   REG.g6_barmodel = function (el) {
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="v15-115a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="v15-115a-info"></div></div>`;
-    let st = 0;
-    const svg = el.querySelector('#v15-115a-svg');
+    el.innerHTML = `
+      <div class="viz-svg-wrap"><svg id="v15-115a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>⏱ Kéo mốc thời gian chạy thử: <b id="v15-115a-tlbl" class="readout-mono">t = 2.50 giờ (Giờ hẹn)</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="v15-115a-t" type="range" min="0" max="300" step="10" value="250" class="ctrl-slider" style="width:155px;" />
+            <button type="button" id="v15-115a-due" class="btn btn-primary stepper-btn">⏰ Mốc 2.5h</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="v15-115a-info"></div>
+      </div>
+    `;
+    let st = 0, tHr = 2.5;
+    const svg = el.querySelector('#v15-115a-svg'), tSlider = el.querySelector('#v15-115a-t');
     function render() {
+      const d1 = Math.min(120, 40 * tHr), d2 = Math.min(120, 60 * tHr);
+      const xStart = 138, roadW = 336;
+      const p1 = xStart + (d1 / 120) * roadW, p2 = xStart + (d2 / 120) * roadW;
+      el.querySelector('#v15-115a-tlbl').textContent = `t = ${tHr.toFixed(2)} giờ${Math.abs(tHr - 2.5) < 0.05 ? ' (Giờ hẹn)' : ''}`;
+
       svg.innerHTML = `
-        <text x="260" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Singapore Bar Model: Tỉ Số Vận Tốc 2 : 3 ⇄ Tỉ Số Thời Gian 3 : 2</text>
-        <!-- Bar t1 (3 units) -->
-        <text x="28" y="84" font-size="12" font-weight="900" fill="#fb7185">Xe 40 km/h (t₁):</text>
-        <rect x="148" y="64" width="104" height="32" rx="5" fill="rgba(244,63,94,0.28)" stroke="#f43f5e" stroke-width="2"/>
-        <rect x="256" y="64" width="104" height="32" rx="5" fill="rgba(244,63,94,0.28)" stroke="#f43f5e" stroke-width="2"/>
-        <rect x="364" y="64" width="104" height="32" rx="5" fill="${st >= 1 ? 'rgba(250,204,21,0.36)' : 'rgba(244,63,94,0.28)'}" stroke="#fbbf24" stroke-width="2.2"/>
-        <text x="200" y="85" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">1 phần</text>
-        <text x="308" y="85" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">1 phần</text>
-        <text x="416" y="85" text-anchor="middle" font-size="12" font-weight="900" fill="#fde047">${st >= 1 ? 'Δt = 1 giờ' : '1 phần'}</text>
-        <!-- Bar t2 (2 units) -->
-        <text x="28" y="142" font-size="12" font-weight="900" fill="#34d399">Xe 60 km/h (t₂):</text>
-        <rect x="148" y="122" width="104" height="32" rx="5" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2"/>
-        <rect x="256" y="122" width="104" height="32" rx="5" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2"/>
-        <text x="200" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">1 phần</text>
-        <text x="308" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">1 phần</text>
-        <!-- Scheduled deadline vertical line at 2.5h = 148 + 2.5*108 = 414 -->
-        <line x1="414" y1="48" x2="414" y2="174" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3"/>
-        <text x="414" y="190" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">⏰ Giờ hẹn (2.5h): −30p | +30p</text>
-        <rect x="44" y="206" width="432" height="48" rx="10" fill="var(--card)" stroke="var(--border)"/>
-        <text x="260" y="235" text-anchor="middle" font-size="13.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
-          ${st >= 4 ? '🎯 Quãng đường AB = 40 × 3 = 60 × 2 = 120 km!' : 'Hiệu 3 − 2 = 1 phần = 30 phút + 30 phút = 1 giờ ⇒ t₁ = 3h, t₂ = 2h'}
+        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Singapore Bar Model: Tỉ Số Vận Tốc 2 : 3 ⇄ Tỉ Số Thời Gian 3 : 2 (AB = 120 km)</text>
+        <!-- Bar t1 (3 units = 3 hours) -->
+        <text x="22" y="68" font-size="11.8" font-weight="900" fill="#fb7185">Xe 40 km/h (t₁):</text>
+        <rect x="138" y="50" width="108" height="28" rx="5" fill="rgba(244,63,94,0.26)" stroke="#f43f5e" stroke-width="1.8"/>
+        <rect x="250" y="50" width="108" height="28" rx="5" fill="rgba(244,63,94,0.26)" stroke="#f43f5e" stroke-width="1.8"/>
+        <rect x="362" y="50" width="108" height="28" rx="5" fill="${st >= 1 ? 'rgba(250,204,21,0.34)' : 'rgba(244,63,94,0.26)'}" stroke="#fbbf24" stroke-width="2"/>
+        <text x="192" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">1 phần (1h)</text>
+        <text x="304" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">1 phần (1h)</text>
+        <text x="416" y="69" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047">${st >= 1 ? 'Δt = 1 giờ' : '1 phần (1h)'}</text>
+        <!-- Bar t2 (2 units = 2 hours) -->
+        <text x="22" y="114" font-size="11.8" font-weight="900" fill="#34d399">Xe 60 km/h (t₂):</text>
+        <rect x="138" y="96" width="108" height="28" rx="5" fill="rgba(16,185,129,0.26)" stroke="#10b981" stroke-width="1.8"/>
+        <rect x="250" y="96" width="108" height="28" rx="5" fill="rgba(16,185,129,0.26)" stroke="#10b981" stroke-width="1.8"/>
+        <text x="192" y="115" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">1 phần (1h)</text>
+        <text x="304" y="115" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">1 phần (1h)</text>
+        <!-- Scheduled deadline vertical line at 2.5h = 138 + 2.5*112 = 416 -->
+        <line x1="416" y1="40" x2="416" y2="140" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="416" y="154" text-anchor="middle" font-size="11.2" font-weight="900" fill="#38bdf8">⏰ Giờ hẹn 2.5h (−30p | +30p)</text>
+        <!-- Live Road Track AB = 120 km -->
+        <text x="22" y="198" font-size="11.5" font-weight="800" fill="var(--muted)">Đường AB (120 km):</text>
+        <line x1="${xStart}" y1="194" x2="${xStart + roadW}" y2="194" stroke="var(--border-bright)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${p1.toFixed(1)}" cy="194" r="7" fill="#f43f5e" stroke="#ffffff" stroke-width="1.8"/>
+        <text x="${p1.toFixed(1)}" y="180" text-anchor="middle" font-size="11" font-weight="900" fill="#fb7185">${d1.toFixed(0)} km</text>
+        <circle cx="${p2.toFixed(1)}" cy="218" r="7" fill="#10b981" stroke="#ffffff" stroke-width="1.8"/>
+        <line x1="${xStart}" y1="218" x2="${xStart + roadW}" y2="218" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+        <text x="${p2.toFixed(1)}" y="238" text-anchor="middle" font-size="11" font-weight="900" fill="#10b981">${d2.toFixed(0)} km</text>
+        <text x="260" y="262" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
+          ${st >= 4 ? '🎯 Quãng đường AB = 40 × 3 = 60 × 2 = 120 km!' : 'Hiệu 3 − 2 = 1 phần = 0.5h + 0.5h = 1 giờ ⇒ t₁ = 3h, t₂ = 2h'}
         </text>
       `;
-      el.querySelector('#v15-115a-info').innerHTML = `Tỉ lệ nghịch trên cùng quãng đường: <b>v₁ : v₂ = 2 : 3 ⇒ t₁ : t₂ = 3 : 2</b>; hiệu <b>1 giờ</b> ⇒ <b>AB = 120 km</b>.`;
+      el.querySelector('#v15-115a-info').innerHTML =
+        `Tại <b>t = ${tHr.toFixed(2)}h</b>: Xe 40 km/h đi được <b>${d1.toFixed(0)} km</b> • Xe 60 km/h đi được <b>${d2.toFixed(0)} km</b> (Đích B = 120 km).`;
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; render(); };
+    tSlider.addEventListener('input', () => { tHr = +tSlider.value / 100; render(); });
+    el.querySelector('#v15-115a-due').addEventListener('click', () => { tHr = 2.5; tSlider.value = '250'; render(); });
+    window.VIZ_ACTIVE_SET_STAGE = function (s) {
+      st = s;
+      tHr = [0.5, 2.0, 2.5, 3.0, 3.0][s] || 2.5;
+      tSlider.value = String(Math.round(tHr * 100));
+      render();
+    };
     render();
   };
 
@@ -1076,40 +1150,118 @@
   ];
 
   REG.g7_jjmogrid = function (el) {
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="v15-214a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="v15-214a-info"></div></div>`;
-    let st = 0;
-    const svg = el.querySelector('#v15-214a-svg');
-    function render() {
-      // Grid 3x2: origin O(64, 214), cell = 76 px => (3*76=228, 2*76=152): A(64, 138), B(216, 214), C(292, 62), D(292, 214)
-      const ox = 56, oy = 218, s = 76;
-      const gp = (gx, gy) => [ox + gx * s, oy - gy * s];
-      const A = gp(0,1), B = gp(2,0), C = gp(3,2), O = gp(0,0), D = gp(3,0), pt = p => p.join(',');
-      let grid = '';
-      for (let i = 0; i <= 3; i++) grid += `<line x1="${ox+i*s}" y1="${oy-2*s}" x2="${ox+i*s}" y2="${oy}" stroke="var(--border-bright)" stroke-width="1.3"/>`;
-      for (let j = 0; j <= 2; j++) grid += `<line x1="${ox}" y1="${oy-j*s}" x2="${ox+3*s}" y2="${oy-j*s}" stroke="var(--border-bright)" stroke-width="1.3"/>`;
-      svg.innerHTML = `
-        <text x="260" y="22" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">JJMO Nhật Bản: Hai Tam Giác Vuông Góc 1×2 Tạo Tam Giác Vuông Cân 45°!</text>
-        ${grid}
-        ${st >= 2 ? `<polygon points="${pt(A)} ${pt(O)} ${pt(B)}" fill="rgba(250,204,21,0.28)" stroke="#fbbf24" stroke-width="2"/>
-                     <polygon points="${pt(B)} ${pt(D)} ${pt(C)}" fill="rgba(250,204,21,0.28)" stroke="#fbbf24" stroke-width="2"/>` : ''}
-        ${st >= 1 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="${st >= 4 ? 'rgba(16,185,129,0.28)' : 'rgba(56,189,248,0.18)'}" stroke="none"/>` : ''}
-        <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#38bdf8" stroke-width="2.6"/>
-        <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#38bdf8" stroke-width="2.6"/>
-        ${st >= 1 ? `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="${st>=3?'none':'6 3'}"/>` : ''}
-        <circle cx="${A[0]}" cy="${A[1]}" r="5" fill="#fde047"/><text x="${A[0]-9}" y="${A[1]+4}" text-anchor="end" font-size="12" font-weight="900" fill="#fde047">A(0,1)</text>
-        <circle cx="${B[0]}" cy="${B[1]}" r="5" fill="#38bdf8"/><text x="${B[0]}" y="${B[1]+20}" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">B(2,0)</text>
-        <circle cx="${C[0]}" cy="${C[1]}" r="5" fill="#10b981"/><text x="${C[0]+6}" y="${C[1]-6}" font-size="12" font-weight="900" fill="#34d399">C(3,2)</text>
-        <rect x="310" y="58" width="192" height="164" rx="11" fill="var(--card)" stroke="var(--border)"/>
-        <text x="406" y="84" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">CHỨNG MINH JJMO</text>
-        <text x="406" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">△AOB = △BDC (1 × 2)</text>
-        <text x="406" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">⇒ BA = BC = √5</text>
-        <text x="406" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fb7185">⇒ ∠ABC = 90°</text>
-        <line x1="326" y1="172" x2="486" y2="172" stroke="var(--border)"/>
-        <text x="406" y="202" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">∠BAC = 45°!</text>
-      `;
-      el.querySelector('#v15-214a-info').innerHTML = `Hai tam giác góc lưới <code>1 × 2</code> xoay <code>90°</code> làm <code>△ABC</code> vuông cân tại <code>B</code> ⇒ <b>∠BAC = 45°</b>.`;
+    el.innerHTML = `
+      <div class="viz-svg-wrap"><svg id="v15-214a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>↻ Kéo đỉnh vàng trên hình (hoặc thanh trượt) xoay <b>△BOA</b> quanh <b>B</b>: <b id="v15-214a-albl" class="readout-mono">0°</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="v15-214a-ang" type="range" min="0" max="90" step="1" value="0" class="ctrl-slider" style="width:135px;" />
+            <button type="button" id="v15-214a-snap90" class="btn btn-primary stepper-btn">↻ Xoay 90° khớp C</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="v15-214a-info"></div>
+      </div>
+    `;
+    let st = 0, deg = 0, dragging = false;
+    const svg = el.querySelector('#v15-214a-svg'), angIn = el.querySelector('#v15-214a-ang');
+    // Centered spacious 3x2 grid (no cramped prose box inside SVG!)
+    const ox = 122, oy = 224, s = 88;
+    const gp = (gx, gy) => [ox + gx * s, oy - gy * s];
+
+    function rotCW(gx, gy, thDeg) {
+      const r = (thDeg * Math.PI) / 180;
+      const dx = gx - 2, dy = gy - 0;
+      return gp(2 + dx * Math.cos(r) + dy * Math.sin(r), -dx * Math.sin(r) + dy * Math.cos(r));
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; render(); };
+
+    function render() {
+      const A = gp(0, 1), B = gp(2, 0), C = gp(3, 2), O = gp(0, 0), D = gp(3, 0);
+      const Ar = rotCW(0, 1, deg), Or = rotCW(0, 0, deg);
+      const pt = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+      el.querySelector('#v15-214a-albl').textContent = `${deg}°`;
+
+      let grid = '';
+      for (let i = 0; i <= 3; i++) {
+        grid += `<line x1="${ox + i * s}" y1="${oy - 2 * s}" x2="${ox + i * s}" y2="${oy}" stroke="var(--border-bright)" stroke-width="1.4"/>`;
+      }
+      for (let j = 0; j <= 2; j++) {
+        grid += `<line x1="${ox}" y1="${oy - j * s}" x2="${ox + 3 * s}" y2="${oy - j * s}" stroke="var(--border-bright)" stroke-width="1.4"/>`;
+      }
+
+      // Swept arc from BA to Ar around B
+      const rArc = 34;
+      const a0 = Math.atan2(A[1] - B[1], A[0] - B[0]);
+      const a1 = Math.atan2(Ar[1] - B[1], Ar[0] - B[0]);
+      const sx0 = B[0] + rArc * Math.cos(a0), sy0 = B[1] + rArc * Math.sin(a0);
+      const sx1 = B[0] + rArc * Math.cos(a1), sy1 = B[1] + rArc * Math.sin(a1);
+
+      svg.innerHTML = `
+        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">JJMO Nhật Bản: Phép Quay 90° Quanh B Biến Cạnh BA (√5) Trùng Khít Cạnh BC (√5)</text>
+        ${grid}
+        ${st >= 2 ? `<polygon points="${pt(A)} ${pt(O)} ${pt(B)}" fill="rgba(250,204,21,0.18)" stroke="#fbbf24" stroke-width="1.6"/>
+                     <polygon points="${pt(B)} ${pt(D)} ${pt(C)}" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.6"/>` : ''}
+        ${st >= 1 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="${st >= 4 || deg === 90 ? 'rgba(16,185,129,0.26)' : 'rgba(56,189,248,0.14)'}" stroke="none"/>` : ''}
+        <!-- Rotating congruent 1x2 triangle -->
+        ${(deg > 0 || st >= 2) ? `
+          <polygon points="${pt(Ar)} ${pt(Or)} ${pt(B)}" fill="rgba(245,158,11,0.32)" stroke="#f59e0b" stroke-width="2.2"/>
+          ${deg > 2 ? `<path d="M ${sx0.toFixed(1)} ${sy0.toFixed(1)} A ${rArc} ${rArc} 0 0 1 ${sx1.toFixed(1)} ${sy1.toFixed(1)}" fill="none" stroke="#f59e0b" stroke-width="2.2"/>` : ''}
+        ` : ''}
+        <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#38bdf8" stroke-width="2.8"/>
+        <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#10b981" stroke-width="2.8"/>
+        ${(st >= 1 || deg > 0) ? `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="${st >= 3 || deg === 90 ? 'none' : '6 3'}"/>` : ''}
+        <circle cx="${A[0]}" cy="${A[1]}" r="5.5" fill="#38bdf8"/><text x="${A[0] - 10}" y="${A[1] + 4}" text-anchor="end" font-size="12.2" font-weight="900" fill="#38bdf8">A(0,1)</text>
+        <circle cx="${B[0]}" cy="${B[1]}" r="5.5" fill="#38bdf8"/><text x="${B[0]}" y="${B[1] + 20}" text-anchor="middle" font-size="12.2" font-weight="900" fill="#38bdf8">B(2,0)</text>
+        <circle cx="${C[0]}" cy="${C[1]}" r="5.5" fill="#10b981"/><text x="${C[0] + 9}" y="${C[1] + 4}" font-size="12.2" font-weight="900" fill="#10b981">C(3,2)</text>
+        <!-- Draggable rotated handle Ar -->
+        <circle class="viz-drag-halo" cx="${Ar[0].toFixed(1)}" cy="${Ar[1].toFixed(1)}" r="12" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        <circle class="viz-drag-handle" cx="${Ar[0].toFixed(1)}" cy="${Ar[1].toFixed(1)}" r="6.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+        ${deg === 90 || st >= 4 ? `<text x="${B[0] - 6}" y="${B[1] - 16}" text-anchor="middle" font-size="12.2" font-weight="900" fill="#f43f5e">∠ABC = 90°</text>
+          <text x="${A[0] + 44}" y="${A[1] - 2}" font-size="13.5" font-weight="900" fill="#10b981">∠BAC = 45° ★</text>` : ''}
+      `;
+      el.querySelector('#v15-214a-info').innerHTML = deg === 90
+        ? `<b>Đã xoay đủ 90°!</b> Đỉnh <code>A</code> trùng khít <code>C(3,2)</code> ⇒ <b>BA = BC = √5</b> và <b>∠ABC = 90°</b> (vuông cân tại B) ⇒ <b>∠BAC = 45°</b>!`
+        : `Đang xoay <b>${deg}° / 90°</b> quanh tâm <code>B(2,0)</code> — kéo chấm tròn vàng chạm đỉnh <code>C(3,2)</code> để kiểm chứng <code>△ABC</code> vuông cân!`;
+    }
+
+    angIn.addEventListener('input', () => { deg = +angIn.value; st = Math.max(st, 2); render(); });
+    el.querySelector('#v15-214a-snap90').addEventListener('click', () => { deg = 90; angIn.value = '90'; st = 4; render(); });
+
+    svg.addEventListener('pointerdown', (e) => {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      const Ar = rotCW(0, 1, deg);
+      if (Math.hypot(sx - Ar[0], sy - Ar[1]) < 32) {
+        dragging = true;
+        svg.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      }
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      const B = gp(2, 0), A = gp(0, 1);
+      const baseAng = Math.atan2(A[1] - B[1], A[0] - B[0]);
+      let curAng = Math.atan2(sy - B[1], sx - B[0]) - baseAng;
+      while (curAng < -Math.PI) curAng += 2 * Math.PI;
+      while (curAng > Math.PI) curAng -= 2 * Math.PI;
+      deg = Math.round(Math.max(0, Math.min(90, (curAng * 180) / Math.PI)));
+      angIn.value = String(deg);
+      st = deg >= 88 ? 4 : Math.max(st, 2);
+      render();
+    });
+    svg.addEventListener('pointerup', () => { dragging = false; });
+    svg.addEventListener('pointercancel', () => { dragging = false; });
+
+    window.VIZ_ACTIVE_SET_STAGE = function (s) {
+      st = s;
+      deg = [0, 0, 35, 90, 90][s] || 0;
+      angIn.value = String(deg);
+      render();
+    };
     render();
   };
 

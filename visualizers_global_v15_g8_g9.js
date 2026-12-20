@@ -371,9 +371,25 @@
   ];
 
   REG.g8_eulerplanar = function (el) {
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="v15-314a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="v15-314a-info"></div></div>`;
-    let st = 0;
-    const svg = el.querySelector('#v15-314a-svg');
+    const SOLIDS = [
+      { key: 'c60', name: '★ Bóng đá C₆₀', V: 60, E: 90, F: 32, note: '12 ngũ giác Đen + 20 lục giác Trắng (5B = 3W = 60)' },
+      { key: 'dod', name: '12 mặt đều', V: 20, E: 30, F: 12, note: '12 ngũ giác đều, mỗi đỉnh tụ 3 mặt (20 − 30 + 12 = 2)' },
+      { key: 'ico', name: '20 mặt đều', V: 12, E: 30, F: 20, note: '20 tam giác đều, mỗi đỉnh tụ 5 mặt (12 − 30 + 20 = 2)' },
+      { key: 'cub', name: 'Lập phương', V: 8, E: 12, F: 6, note: '6 hình vuông, mỗi đỉnh tụ 3 mặt (8 − 12 + 6 = 2)' }
+    ];
+    el.innerHTML = `
+      <div class="viz-svg-wrap"><svg id="v15-314a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>Kiểm chứng bất biến <b>V − E + F = 2</b> trên khối đa diện:</span>
+          <div id="v15-314a-btns" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="readout-box readout-mono" id="v15-314a-info"></div>
+      </div>
+    `;
+    let st = 0, selIdx = 0, activeSeam = -1;
+    const svg = el.querySelector('#v15-314a-svg'), btnWrap = el.querySelector('#v15-314a-btns');
+
     function polyPts(cx, cy, r, n, rotDeg) {
       const arr = [];
       for (let i = 0; i < n; i++) {
@@ -382,32 +398,53 @@
       }
       return arr.join(' ');
     }
+
     function render() {
-      const cx = 144, cy = 142;
+      const sol = SOLIDS[selIdx];
+      btnWrap.innerHTML = SOLIDS.map((s, idx) =>
+        `<button type="button" data-sidx="${idx}" class="btn stepper-btn ${idx === selIdx ? 'btn-primary' : ''}">${s.name}</button>`
+      ).join('');
+      btnWrap.querySelectorAll('[data-sidx]').forEach(b => {
+        b.onclick = () => { selIdx = +b.getAttribute('data-sidx'); render(); };
+      });
+
+      const cx = 178, cy = 144;
       let hexes = '';
       for (let i = 0; i < 5; i++) {
         const a = ((-90 + i * 72) * Math.PI) / 180;
-        const hx = cx + 56 * Math.cos(a), hy = cy + 56 * Math.sin(a);
-        hexes += `<polygon points="${polyPts(hx, hy, 28, 6, -90 + i * 72)}" fill="${st >= 3 ? 'rgba(248,250,252,0.92)' : 'rgba(226,232,240,0.75)'}" stroke="${st >= 3 ? '#10b981' : '#475569'}" stroke-width="2"/>`;
+        const hx = cx + 64 * Math.cos(a), hy = cy + 64 * Math.sin(a);
+        const hi = activeSeam === i;
+        hexes += `
+          <g data-hex="${i}" style="cursor:pointer">
+            <polygon points="${polyPts(hx, hy, 32, 6, -90 + i * 72)}"
+              fill="${hi ? 'rgba(16,185,129,0.34)' : (st >= 3 ? 'rgba(248,250,252,0.92)' : 'rgba(226,232,240,0.78)')}"
+              stroke="${hi || st >= 3 ? '#10b981' : '#475569'}" stroke-width="${hi ? 2.8 : 2}"/>
+            <text x="${hx.toFixed(1)}" y="${(hy + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Trắng #${i + 1}</text>
+          </g>
+        `;
       }
+
       svg.innerHTML = `
-        <text x="260" y="22" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Quả Bóng Đá Đa Diện Cụt C₆₀: Euler V − E + F = 2 &amp; Đếm Đôi 5B = 3W</text>
-        <circle cx="${cx}" cy="${cy}" r="96" fill="rgba(56,189,248,0.10)" stroke="var(--border-bright)" stroke-width="2"/>
+        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Quả Bóng Đá C₆₀: Mỗi Miếng Đen Khâu Với 5 Trắng (Nhấp Từng Miếng Lục Giác!)</text>
+        <circle cx="${cx}" cy="${cy}" r="108" fill="rgba(56,189,248,0.09)" stroke="var(--border-bright)" stroke-width="1.8"/>
         ${hexes}
-        <polygon points="${polyPts(cx, cy, 29, 5, -90)}" fill="#0f172a" stroke="#fbbf24" stroke-width="2.4"/>
-        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">Đen (5)</text>
-        <rect x="266" y="42" width="236" height="206" rx="12" fill="var(--card)" stroke="var(--border)"/>
-        <text x="384" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">HỆ PHƯƠNG TRÌNH ĐA DIỆN</text>
-        <text x="384" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">V = (5B + 6W)/3 • E = (5B + 6W)/2</text>
-        <text x="384" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="${st >= 2 ? '#fbbf24' : 'var(--muted)'}">Euler V−E+F = 2 ⇒ B/6 = 2 ⇒ B = 12</text>
-        <text x="384" y="148" text-anchor="middle" font-size="12" font-weight="900" fill="${st >= 3 ? '#38bdf8' : 'var(--muted)'}">Cạnh Đen–Trắng: 5B = 3W = 60</text>
-        <line x1="284" y1="166" x2="484" y2="166" stroke="var(--border)"/>
-        <text x="384" y="196" text-anchor="middle" font-size="17" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">${st >= 4 ? '🎯 W = 20 Lục Giác Trắng!' : 'W = 5 × 12 ÷ 3 = ?'}</text>
-        <text x="384" y="224" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Kiểm chứng: V=60, E=90, F=12+20=32 (60−90+32=2 ✓)</text>
+        <polygon points="${polyPts(cx, cy, 33, 5, -90)}" fill="#0f172a" stroke="#fbbf24" stroke-width="2.6"/>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047">Đen (5 cạnh)</text>
+        <!-- Clean Open Euler Balance Bars on Right -->
+        <text x="398" y="62" text-anchor="middle" font-size="12.5" font-weight="900" fill="#38bdf8">${sol.name}</text>
+        <text x="322" y="96" font-size="12.5" font-weight="800" fill="var(--fg)">Đỉnh V = ${sol.V}</text>
+        <text x="322" y="124" font-size="12.5" font-weight="800" fill="#fbbf24">Cạnh E = ${sol.E}</text>
+        <text x="322" y="152" font-size="12.5" font-weight="800" fill="#10b981">Mặt  F = ${sol.F}</text>
+        <line x1="322" y1="168" x2="484" y2="168" stroke="var(--border-bright)"/>
+        <text x="322" y="196" font-size="14" font-weight="900" fill="#10b981">V − E + F = ${sol.V} − ${sol.E} + ${sol.F} = 2 ✓</text>
+        ${selIdx === 0 ? `<text x="322" y="226" font-size="12.2" font-weight="900" fill="#fbbf24">${st >= 4 ? '🎯 B = 12 Đen ⇒ W = 20 Trắng!' : 'Đếm đôi chỉ khâu: 5B = 3W'}</text>` : ''}
       `;
-      el.querySelector('#v15-314a-info').innerHTML = `Euler khử sạch <code>W</code> cho <b>B = 12 ngũ giác Đen</b>; đếm đôi cạnh giáp nhau <code>3W = 5B = 60</code> chốt <b>W = 20 lục giác Trắng</b>!`;
+      svg.querySelectorAll('[data-hex]').forEach(g => {
+        g.addEventListener('click', () => { activeSeam = +g.getAttribute('data-hex'); st = Math.max(st, 3); render(); });
+      });
+      el.querySelector('#v15-314a-info').innerHTML = `<b>${sol.name}:</b> ${sol.note} • Bất biến Euler: <b>${sol.V} − ${sol.E} + ${sol.F} = 2</b>.`;
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; render(); };
+    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; if (s === 0) selIdx = 0; render(); };
     render();
   };
 
@@ -865,52 +902,99 @@
   ];
 
   REG.g8_bstdffsm = function (el) {
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="v15-316a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="v15-316a-info"></div></div>`;
-    let st = 0;
-    const svg = el.querySelector('#v15-316a-svg');
+    el.innerHTML = `
+      <div class="viz-svg-wrap"><svg id="v15-316a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>🌲 Số khóa đã chèn: <b id="v15-316a-lbl" class="readout-mono">0 / 7 khóa</b> (Nhấp nút cây để dò đường đi!)</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="v15-316a-cnt" type="range" min="0" max="7" step="1" value="0" class="ctrl-slider" style="width:115px;" />
+            <button type="button" id="v15-316a-plus" class="btn btn-primary stepper-btn">+1 Chèn khóa</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="v15-316a-info"></div>
+      </div>
+    `;
+    let st = 0, cnt = 0, selNode = -1;
+    const svg = el.querySelector('#v15-316a-svg'), cntIn = el.querySelector('#v15-316a-cnt');
+    // Spacious full-width tree coordinates (no cramped right prose box!)
     const nodes = [
-      { v: 40, d: 0, x: 205, y: 48, p: -1 },
-      { v: 20, d: 1, x: 122, y: 104, p: 0 },
-      { v: 60, d: 1, x: 288, y: 104, p: 0 },
-      { v: 10, d: 2, x: 70,  y: 164, p: 1 },
-      { v: 30, d: 2, x: 178, y: 164, p: 1 },
-      { v: 25, d: 3, x: 136, y: 226, p: 4 },
-      { v: 35, d: 3, x: 220, y: 226, p: 4 }
+      { v: 40, d: 0, x: 260, y: 48,  p: -1, dir: 'Gốc' },
+      { v: 20, d: 1, x: 164, y: 106, p: 0,  dir: '20 < 40 (Trái)' },
+      { v: 60, d: 1, x: 356, y: 106, p: 0,  dir: '60 > 40 (Phải)' },
+      { v: 10, d: 2, x: 92,  y: 168, p: 1,  dir: '10 < 20 (Trái)' },
+      { v: 30, d: 2, x: 236, y: 168, p: 1,  dir: '30 > 20 (Phải)' },
+      { v: 25, d: 3, x: 184, y: 230, p: 4,  dir: '25 < 30 (Trái)' },
+      { v: 35, d: 3, x: 288, y: 230, p: 4,  dir: '35 > 30 (Phải)' }
     ];
+
+    function pathSetOf(idx) {
+      const s = new Set();
+      let cur = idx;
+      while (cur >= 0) { s.add(cur); cur = nodes[cur].p; }
+      return s;
+    }
+
     function render() {
-      const cnt = [0, 3, 5, 7, 7][st];
+      const hiSet = selNode >= 0 && selNode < cnt ? pathSetOf(selNode) : new Set();
       let edges = '', circles = '', sumD = 0;
       for (let i = 0; i < cnt; i++) {
         sumD += nodes[i].d;
         if (nodes[i].p >= 0) {
           const par = nodes[nodes[i].p];
-          edges += `<line x1="${par.x}" y1="${par.y}" x2="${nodes[i].x}" y2="${nodes[i].y}" stroke="#38bdf8" stroke-width="2.2"/>`;
+          const onPath = hiSet.has(i) && hiSet.has(nodes[i].p);
+          edges += `<line x1="${par.x}" y1="${par.y}" x2="${nodes[i].x}" y2="${nodes[i].y}"
+            stroke="${onPath ? '#fbbf24' : '#38bdf8'}" stroke-width="${onPath ? 3.2 : 2.2}"/>`;
         }
       }
       for (let i = 0; i < cnt; i++) {
         const nd = nodes[i];
+        const onPath = hiSet.has(i);
         circles += `
-          <circle cx="${nd.x}" cy="${nd.y}" r="18" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2.2"/>
-          <text x="${nd.x}" y="${nd.y + 4}" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">${nd.v}</text>
-          <text x="${nd.x + 24}" y="${nd.y + 4}" font-size="10.2" font-weight="800" fill="#fbbf24">d=${nd.d}</text>
+          <g data-nidx="${i}" style="cursor:pointer">
+            <circle cx="${nd.x}" cy="${nd.y}" r="19"
+              fill="${onPath ? 'rgba(245,158,11,0.34)' : 'rgba(16,185,129,0.26)'}"
+              stroke="${onPath ? '#fbbf24' : '#10b981'}" stroke-width="${onPath ? 3 : 2.2}"/>
+            <text x="${nd.x}" y="${nd.y + 4}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${nd.v}</text>
+            <text x="${nd.x + 25}" y="${nd.y + 4}" font-size="10.8" font-weight="800" fill="#fbbf24">d=${nd.d}</text>
+          </g>
         `;
       }
+      const remKeys = nodes.slice(cnt).map(x => x.v).join(', ');
       svg.innerHTML = `
-        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">ACSL Binary Search Tree: Chèn [40, 20, 60, 10, 30, 25, 35]</text>
+        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">ACSL Binary Search Tree: Chèn [40, 20, 60, 10, 30, 25, 35] • Tổng Độ Sâu ∑d = ${sumD}</text>
+        ${cnt === 0 ? `<text x="260" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="var(--muted)">Cây đang rỗng — Bấm "+1 Chèn khóa" hoặc "▶ Bước tiếp" để dựng cây!</text>` : ''}
         ${edges}
         ${circles}
-        <rect x="336" y="48" width="166" height="188" rx="11" fill="var(--card)" stroke="var(--border)"/>
-        <text x="419" y="74" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">THỐNG KÊ ĐỘ SÂU</text>
-        <text x="419" y="100" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Tầng 0: [40] → 0</text>
-        <text x="419" y="122" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Tầng 1: [20, 60] → +2</text>
-        <text x="419" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Tầng 2: [10, 30] → +4</text>
-        <text x="419" y="166" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Tầng 3: [25, 35] → +6</text>
-        <line x1="350" y1="182" x2="488" y2="182" stroke="var(--border)"/>
-        <text x="419" y="212" text-anchor="middle" font-size="15.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">∑d = ${sumD}${st >= 4 ? ' 🎯' : ''}</text>
+        ${cnt > 0 && remKeys ? `<text x="415" y="232" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">Chờ chèn: [${remKeys}]</text>` : ''}
+        ${cnt === 7 ? `<text x="422" y="206" text-anchor="middle" font-size="14.5" font-weight="900" fill="#10b981">🎯 ∑d = 12!</text>` : ''}
       `;
-      el.querySelector('#v15-316a-info').innerHTML = `Đã chèn <b>${cnt}/7</b> nút • Tổng độ sâu (cũng là tổng số phép so sánh khi chèn!) bằng <b>0 + 1 + 1 + 2 + 2 + 3 + 3 = 12</b>.`;
+      svg.querySelectorAll('[data-nidx]').forEach(g => {
+        g.addEventListener('click', () => { selNode = +g.getAttribute('data-nidx'); render(); });
+      });
+      el.querySelector('#v15-316a-lbl').textContent = `${cnt} / 7 khóa (∑d = ${sumD})`;
+      if (selNode >= 0 && selNode < cnt) {
+        const chain = Array.from(hiSet).reverse().map(idx => nodes[idx].v).join(' → ');
+        el.querySelector('#v15-316a-info').innerHTML = `Đường tìm khóa <b>${nodes[selNode].v}</b>: <b>${chain}</b> (độ sâu <b>d = ${nodes[selNode].d}</b> nhánh rẽ • ${nodes[selNode].dir}).`;
+      } else {
+        el.querySelector('#v15-316a-info').innerHTML = `Đã chèn <b>${cnt}/7</b> nút • Tổng độ sâu hiện tại <b>∑d = ${sumD}</b>${cnt === 7 ? ' = <b>0 + 1 + 1 + 2 + 2 + 3 + 3 = 12</b>!' : '.'}`;
+      }
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; render(); };
+
+    cntIn.addEventListener('input', () => { cnt = +cntIn.value; selNode = cnt - 1; render(); });
+    el.querySelector('#v15-316a-plus').addEventListener('click', () => {
+      cnt = cnt < 7 ? cnt + 1 : 0;
+      cntIn.value = String(cnt);
+      selNode = cnt - 1;
+      render();
+    });
+    window.VIZ_ACTIVE_SET_STAGE = function (s) {
+      st = s;
+      cnt = [0, 3, 5, 7, 7][s] || 0;
+      cntIn.value = String(cnt);
+      selNode = cnt > 0 ? cnt - 1 : -1;
+      render();
+    };
     render();
   };
 
@@ -1098,14 +1182,26 @@
   ];
 
   REG.g9_vnchuyendioph = function (el) {
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="v15-413a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="v15-413a-info"></div></div>`;
-    let st = 0;
+    el.innerHTML = `
+      <div class="viz-svg-wrap"><svg id="v15-413a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>🎯 Nhấp / Kéo đầu dò lưới nguyên: <b id="v15-413a-ptlbl" class="readout-mono">(1, 2) ★</b></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="v15-413a-b12" class="btn btn-primary stepper-btn">★ (1, 2) Nguyên dương</button>
+            <button type="button" id="v15-413a-bm13" class="btn btn-amber stepper-btn">⚠ (−1, 3) Bẫy x âm</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="v15-413a-info"></div>
+      </div>
+    `;
+    let st = 0, px = 1, py = 2, dragging = false;
     const svg = el.querySelector('#v15-413a-svg');
+    // Wide spacious coordinate stage (no giant prose box eating 45% of the SVG!)
+    const ox = 166, oy = 216, sc = 44;
+    const toSvg = (x, y) => [ox + x * sc, oy - y * sc];
+
     function render() {
-      // Exact ellipse (10x + 5y - 7)^2 + 3(5y - 7)^2 = 196
-      // Parameterize: 5y - 7 = (14 / sqrt(3)) * sin(t), 10x + 5y - 7 = 14 * cos(t)
-      const ox = 126, oy = 216, sc = 44;
-      const toSvg = (x, y) => [ox + x * sc, oy - y * sc];
       const pts = [];
       for (let i = 0; i <= 120; i++) {
         const t = (2 * Math.PI * i) / 120;
@@ -1116,40 +1212,101 @@
         const p = toSvg(x, y);
         pts.push(`${p[0].toFixed(1)},${p[1].toFixed(1)}`);
       }
-      let grid = '';
+      let grid = '', latticeDots = '';
       for (let gx = -2; gx <= 3; gx++) {
-        const [px] = toSvg(gx, 0);
-        grid += `<line x1="${px}" y1="28" x2="${px}" y2="252" stroke="${gx===0?'var(--border-bright)':'rgba(148,163,184,0.16)'}" stroke-width="${gx===0?1.8:1}"/>`;
+        const [sx] = toSvg(gx, 0);
+        grid += `<line x1="${sx}" y1="30" x2="${sx}" y2="254" stroke="${gx === 0 ? 'var(--border-bright)' : 'rgba(148,163,184,0.16)'}" stroke-width="${gx === 0 ? 1.8 : 1}"/>`;
+        if (gx !== 0) grid += `<text x="${sx}" y="${oy + 14}" text-anchor="middle" font-size="10" fill="var(--muted)">${gx}</text>`;
       }
       for (let gy = -1; gy <= 4; gy++) {
-        const [, py] = toSvg(0, gy);
-        grid += `<line x1="32" y1="${py}" x2="266" y2="${py}" stroke="${gy===0?'var(--border-bright)':'rgba(148,163,184,0.16)'}" stroke-width="${gy===0?1.8:1}"/>`;
+        const [, sy] = toSvg(0, gy);
+        grid += `<line x1="48" y1="${sy}" x2="328" y2="${sy}" stroke="${gy === 0 ? 'var(--border-bright)' : 'rgba(148,163,184,0.16)'}" stroke-width="${gy === 0 ? 1.8 : 1}"/>`;
+        if (gy !== 0) grid += `<text x="${ox - 8}" y="${sy + 3}" text-anchor="end" font-size="10" fill="var(--muted)">${gy}</text>`;
       }
-      const p00 = toSvg(0, 0), pm13 = toSvg(-1, 3), p12 = toSvg(1, 2);
-      const [bxMin] = toSvg(-14/Math.sqrt(75), 0), [bxMax] = toSvg(14/Math.sqrt(75), 0);
+      for (let gx = -2; gx <= 3; gx++) {
+        for (let gy = 0; gy <= 4; gy++) {
+          const [sx, sy] = toSvg(gx, gy);
+          const onCurve = 5 * (gx * gx + gx * gy + gy * gy) === 7 * (gx + 2 * gy);
+          latticeDots += `<circle data-gp="${gx},${gy}" cx="${sx}" cy="${sy}" r="${onCurve ? 5 : 3.2}"
+            fill="${onCurve ? (gx > 0 && gy > 0 ? '#10b981' : '#f43f5e') : 'rgba(148,163,184,0.35)'}" style="cursor:pointer"/>`;
+        }
+      }
+
+      const lhs = 5 * (px * px + px * py + py * py);
+      const rhs = 7 * (px + 2 * py);
+      const deltaX = -75 * py * py + 210 * py + 49;
+      const hit = lhs === rhs;
+      const posHit = hit && px > 0 && py > 0;
+      const [prX, prY] = toSvg(px, py);
+      const [bxMin] = toSvg(-14 / Math.sqrt(75), 0), [bxMax] = toSvg(14 / Math.sqrt(75), 0);
+      const [, ySliceSvg] = toSvg(0, py);
+
+      el.querySelector('#v15-413a-ptlbl').textContent = `(${px}, ${py}) ${posHit ? '★ Nghiệm nguyên dương!' : (hit ? '⚠ Trên Elip nhưng không nguyên dương' : '✗ Ngoài Elip')}`;
+
       svg.innerHTML = `
-        <text x="260" y="20" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Đề Chuyên Lam Sơn 2024–2025: Elip 5(x² + xy + y²) = 7(x + 2y)</text>
+        <text x="260" y="19" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Đề Chuyên Lam Sơn 2024–2025: Elip 5(x² + xy + y²) = 7(x + 2y) — Dò Điểm Lưới Nguyên!</text>
         ${grid}
-        ${st >= 2 ? `<line x1="${bxMin.toFixed(1)}" y1="28" x2="${bxMin.toFixed(1)}" y2="252" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1.5"/>
-                     <line x1="${bxMax.toFixed(1)}" y1="28" x2="${bxMax.toFixed(1)}" y2="252" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1.5"/>` : ''}
-        <polygon points="${pts.join(' ')}" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2.5"/>
-        <circle cx="${p00[0]}" cy="${p00[1]}" r="5" fill="#94a3b8"/>
-        <text x="${p00[0]+8}" y="${p00[1]+14}" font-size="10.5" font-weight="800" fill="var(--muted)">(0,0)</text>
-        ${st >= 3 ? `<circle cx="${pm13[0]}" cy="${pm13[1]}" r="5.5" fill="#f43f5e"/><text x="${pm13[0]-6}" y="${pm13[1]-9}" font-size="10.8" font-weight="900" fill="#fb7185">(−1,3) loại</text>` : ''}
-        ${st >= 1 ? `<circle cx="${p12[0]}" cy="${p12[1]}" r="7" fill="#10b981" stroke="#fde047" stroke-width="2"/><text x="${p12[0]+10}" y="${p12[1]-6}" font-size="12" font-weight="900" fill="#10b981">(1, 2) ★</text>` : ''}
-        <rect x="278" y="38" width="226" height="210" rx="11" fill="var(--card)" stroke="var(--border)"/>
-        <text x="391" y="64" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">KHÓA BIỆT THỨC Δ ≥ 0</text>
-        <text x="391" y="90" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Δₓ = −75y² + 210y + 49 ≥ 0</text>
-        <text x="391" y="112" text-anchor="middle" font-size="11.2" font-weight="800" fill="#38bdf8">⇒ y ∈ {1, 2, 3}</text>
-        <text x="391" y="138" text-anchor="middle" font-size="11.2" font-weight="800" fill="#fde047">Δᵧ = −75x² + 196 ≥ 0 ⇒ x = 1!</text>
-        <text x="391" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#fb7185">y=3 cho (−1, 3) âm → loại!</text>
-        <line x1="294" y1="180" x2="488" y2="180" stroke="var(--border)"/>
-        <text x="391" y="214" text-anchor="middle" font-size="15.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">${st >= 4 ? '🎯 (1,2) ⇒ x + y = 3!' : 'Duy nhất (1,2) ∈ ℤ⁺×ℤ⁺'}</text>
+        <line x1="48" y1="${ySliceSvg}" x2="328" y2="${ySliceSvg}" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.75"/>
+        ${st >= 2 ? `<line x1="${bxMin.toFixed(1)}" y1="30" x2="${bxMin.toFixed(1)}" y2="254" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1.6"/>
+                     <line x1="${bxMax.toFixed(1)}" y1="30" x2="${bxMax.toFixed(1)}" y2="254" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1.6"/>` : ''}
+        <polygon points="${pts.join(' ')}" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2.6"/>
+        ${latticeDots}
+        <!-- Active Draggable Lattice Probe -->
+        <circle class="viz-drag-halo" cx="${prX}" cy="${prY}" r="12.5" fill="none" stroke="${posHit ? '#10b981' : '#fbbf24'}" stroke-width="2"/>
+        <circle class="viz-drag-handle" cx="${prX}" cy="${prY}" r="6.8" fill="${posHit ? '#10b981' : (hit ? '#f43f5e' : '#fbbf24')}" stroke="#ffffff" stroke-width="2"/>
+        <text x="${prX + 11}" y="${prY - 7}" font-size="12" font-weight="900" fill="${posHit ? '#10b981' : 'var(--fg)'}">(${px}, ${py})${posHit ? ' ★' : ''}</text>
+        <!-- Clean Floating Readout on Right Margin (No Heavy Box!) -->
+        <text x="348" y="64" font-size="12.2" font-weight="900" fill="#fbbf24">Đang xét (${px}, ${py}):</text>
+        <text x="348" y="92" font-size="12" font-weight="800" fill="var(--fg)">VT = 5(x²+xy+y²) = ${lhs}</text>
+        <text x="348" y="116" font-size="12" font-weight="800" fill="#38bdf8">VP = 7(x + 2y) = ${rhs}</text>
+        <text x="348" y="142" font-size="12.2" font-weight="900" fill="${hit ? '#10b981' : '#fb7185'}">${hit ? 'VT = VP (Thuộc Elip ✓)' : `Lệch VT − VP = ${lhs - rhs}`}</text>
+        <line x1="348" y1="158" x2="500" y2="158" stroke="var(--border)"/>
+        <text x="348" y="182" font-size="11.5" font-weight="800" fill="var(--muted)">Tại y = ${py}: Δₓ = ${deltaX} ${deltaX >= 0 ? '≥ 0' : '< 0'}</text>
+        <text x="348" y="214" font-size="13.8" font-weight="900" fill="#10b981">${posHit || st >= 4 ? '🎯 (1, 2) ⇒ x + y = 3!' : 'Miền x ∈ ℤ⁺ khóa x = 1'}</text>
       `;
-      el.querySelector('#v15-413a-info').innerHTML = `Cả mặt phẳng chỉ có 3 điểm nguyên <code>(0,0), (−1,3), (1,2)</code> trên Elip, và duy nhất <b>(1, 2)</b> nguyên dương ⇒ <b>x + y = 3</b>!`;
+
+      el.querySelector('#v15-413a-info').innerHTML = posHit
+        ? `Tại <b>(1, 2)</b>: <code>VT = 5(1 + 2 + 4) = 35 = 7(1 + 4) = VP</code> và <code>x, y ∈ ℤ⁺</code> ⇒ Nghiệm nguyên dương duy nhất, <b>x + y = 3</b>!`
+        : `Tại <b>(${px}, ${py})</b>: <code>VT = ${lhs}</code>, <code>VP = ${rhs}</code> • <code>Δₓ(${py}) = −75(${py})² + 210(${py}) + 49 = ${deltaX}</code>.`;
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; render(); };
-    render();
+
+    function snapFromEvent(e) {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      const gx = Math.round((sx - ox) / sc);
+      const gy = Math.round((oy - sy) / sc);
+      if (gx >= -2 && gx <= 3 && gy >= -1 && gy <= 4) {
+        px = gx; py = gy;
+        render();
+      }
+    }
+
+    svg.addEventListener('pointerdown', (e) => {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      if (sx <= 338) {
+        dragging = true;
+        svg.setPointerCapture(e.pointerId);
+        snapFromEvent(e);
+        e.preventDefault();
+      }
+    });
+    svg.addEventListener('pointermove', (e) => { if (dragging) snapFromEvent(e); });
+    svg.addEventListener('pointerup', () => { dragging = false; });
+    svg.addEventListener('pointercancel', () => { dragging = false; });
+
+    el.querySelector('#v15-413a-b12').addEventListener('click', () => { px = 1; py = 2; st = 4; render(); });
+    el.querySelector('#v15-413a-bm13').addEventListener('click', () => { px = -1; py = 3; st = Math.max(st, 3); render(); });
+
+    window.VIZ_ACTIVE_SET_STAGE = function (s) {
+      st = s;
+      if (s === 0) { px = 2; py = 2; }
+      else if (s === 3) { px = -1; py = 3; }
+      else { px = 1; py = 2; }
+      render();
+    };
+    window.VIZ_ACTIVE_SET_STAGE(0);
   };
 
   regVar('413-2', 'Mở Rộng Ý b Chuyên Lam Sơn (n = 12): Ước d | 3n² = 432 Để n² + d Chính Phương → Kẹp k² + 3k = t² Khóa k = 1, d = 432!', [
@@ -1481,52 +1638,111 @@
   ];
 
   REG.g9_ptolemycircle = function (el) {
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="v15-415a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="v15-415a-info"></div></div>`;
-    let st = 0;
-    const svg = el.querySelector('#v15-415a-svg');
+    const goldDeg = 30 + (360 / Math.PI) * Math.asin(4 / Math.sqrt(43));
+    el.innerHTML = `
+      <div class="viz-svg-wrap"><svg id="v15-415a-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
+      <div class="viz-controls">
+        <div class="ctrl-row">
+          <span>🟢 Kéo trực tiếp điểm <b>M</b> dọc cung <b>BC</b>: <b id="v15-415a-lbl" class="readout-mono">MB = 5.00, MC = 8.00 ⇒ MA = 13.00</b></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input id="v15-415a-ang" type="range" min="38" max="142" step="1" value="${Math.round(goldDeg)}" class="ctrl-slider" style="width:120px;" />
+            <button type="button" id="v15-415a-gold" class="btn btn-primary stepper-btn">★ Đề gốc (5 + 8 = 13)</button>
+          </div>
+        </div>
+        <div class="readout-box readout-mono" id="v15-415a-info"></div>
+      </div>
+    `;
+    let st = 0, degM = goldDeg, dragging = false;
+    const svg = el.querySelector('#v15-415a-svg'), angIn = el.querySelector('#v15-415a-ang');
+    const cx = 166, cy = 138, R = 94, Rmath = Math.sqrt(43);
+
     function render() {
-      // Exact circle where equilateral ABC has M on minor arc BC with MB : MC = 5 : 8!
-      // Using law of cosines in B-M-C with angle BMC = 120°: BC^2 = 5^2 + 8^2 - 2*5*8*cos(120°) = 25 + 64 + 40 = 129!
-      // Circumradius R = sqrt(129) / sqrt(3) = sqrt(43) ≈ 6.5574 units! Scale by sc = 13.8 -> R_px = 90.5!
-      const cx = 144, cy = 138, R = 90;
-      const sc = R / Math.sqrt(43); // 1 math unit in px
       const A = [cx, cy - R];
       const B = [cx - R * Math.sin(Math.PI / 3), cy + R * Math.cos(Math.PI / 3)];
       const C = [cx + R * Math.sin(Math.PI / 3), cy + R * Math.cos(Math.PI / 3)];
-      // Angle of M on minor arc BC (between 30° and 150° in SVG where +y is down: A is -90°, C is +30°, B is +150°):
-      // Wait: sin((theta_M - 30°)/2) * 2R = MC = 8 => sin = 8 / (2*sqrt(43)) = 4/sqrt(43) => theta_M - 30° = 2*arcsin(4/sqrt(43)) = 75.18° => theta_M = 105.18° (closer to B=150° so MB=5, MC=8)!
-      const thM = ((30 + (360 / Math.PI) * Math.asin(4 / Math.sqrt(43))) * Math.PI) / 180;
+      const thM = (degM * Math.PI) / 180;
       const M = [cx + R * Math.cos(thM), cy + R * Math.sin(thM)];
-      // Point D on MA at distance MB = 5 from M (i.e. 5/13 of way from M to A!)
-      const D = [M[0] + (5 / 13) * (A[0] - M[0]), M[1] + (5 / 13) * (A[1] - M[1])];
+
+      const mb = 2 * Rmath * Math.sin(((150 - degM) * Math.PI) / 360);
+      const mc = 2 * Rmath * Math.sin(((degM - 30) * Math.PI) / 360);
+      const ma = mb + mc;
+      const D = [M[0] + (mb / ma) * (A[0] - M[0]), M[1] + (mb / ma) * (A[1] - M[1])];
+
+      el.querySelector('#v15-415a-lbl').textContent = `MB = ${mb.toFixed(2)}, MC = ${mc.toFixed(2)} ⇒ MA = ${ma.toFixed(2)}`;
+
+      // Live visual Segment Comparison Bars on right side (instead of static prose box!)
+      const bScale = 11.2, bx = 314;
+      const wB = mb * bScale, wC = mc * bScale, wA = ma * bScale;
+
       svg.innerHTML = `
-        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Định Lý Pompeiu – Ptolemy Trên Tam Giác Đều Nội Tiếp: MA = MB + MC</text>
+        <text x="260" y="20" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Định Lý Pompeiu – Ptolemy: Kéo Trực Tiếp M Trên Cung BC Để Thấy MA = MB + MC!</text>
         <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(56,189,248,0.08)" stroke="var(--border-bright)" stroke-width="2"/>
         <polygon points="${A[0].toFixed(1)},${A[1].toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)} ${C[0].toFixed(1)},${C[1].toFixed(1)}"
           fill="rgba(59,130,246,0.12)" stroke="#38bdf8" stroke-width="2.2"/>
-        <line x1="${M[0].toFixed(1)}" y1="${M[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#f59e0b" stroke-width="2.5"/>
-        <line x1="${M[0].toFixed(1)}" y1="${M[1].toFixed(1)}" x2="${C[0].toFixed(1)}" y2="${C[1].toFixed(1)}" stroke="#a855f7" stroke-width="2.5"/>
-        <line x1="${M[0].toFixed(1)}" y1="${M[1].toFixed(1)}" x2="${A[0].toFixed(1)}" y2="${A[1].toFixed(1)}" stroke="#10b981" stroke-width="2.8"/>
+        <line x1="${M[0].toFixed(1)}" y1="${M[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#f59e0b" stroke-width="2.6"/>
+        <line x1="${M[0].toFixed(1)}" y1="${M[1].toFixed(1)}" x2="${C[0].toFixed(1)}" y2="${C[1].toFixed(1)}" stroke="#a855f7" stroke-width="2.6"/>
+        <line x1="${M[0].toFixed(1)}" y1="${M[1].toFixed(1)}" x2="${A[0].toFixed(1)}" y2="${A[1].toFixed(1)}" stroke="#10b981" stroke-width="3"/>
         ${st >= 3 ? `<polygon points="${B[0].toFixed(1)},${B[1].toFixed(1)} ${M[0].toFixed(1)},${M[1].toFixed(1)} ${D[0].toFixed(1)},${D[1].toFixed(1)}"
-          fill="rgba(245,158,11,0.28)" stroke="#fde047" stroke-width="1.8"/>
-          <circle cx="${D[0].toFixed(1)}" cy="${D[1].toFixed(1)}" r="4.5" fill="#fde047"/><text x="${(D[0]+10).toFixed(1)}" y="${(D[1]+3).toFixed(1)}" font-size="11" font-weight="900" fill="#fde047">D</text>` : ''}
+          fill="rgba(245,158,11,0.26)" stroke="#fbbf24" stroke-width="1.8"/>
+          <circle cx="${D[0].toFixed(1)}" cy="${D[1].toFixed(1)}" r="4.5" fill="#fbbf24"/><text x="${(D[0]+9).toFixed(1)}" y="${(D[1]+4).toFixed(1)}" font-size="11.2" font-weight="900" fill="#fbbf24">D</text>` : ''}
         <circle cx="${A[0]}" cy="${A[1]}" r="5" fill="#38bdf8"/><text x="${A[0]}" y="${A[1]-8}" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">A</text>
         <circle cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="5" fill="#38bdf8"/><text x="${(B[0]-14).toFixed(1)}" y="${(B[1]+5).toFixed(1)}" font-size="12" font-weight="900" fill="#38bdf8">B</text>
         <circle cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="5" fill="#38bdf8"/><text x="${(C[0]+8).toFixed(1)}" y="${(C[1]+5).toFixed(1)}" font-size="12" font-weight="900" fill="#38bdf8">C</text>
-        <circle cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="6" fill="#10b981" stroke="#fff" stroke-width="1.5"/><text x="${(M[0]-4).toFixed(1)}" y="${(M[1]+18).toFixed(1)}" font-size="12" font-weight="900" fill="#10b981">M</text>
-        <rect x="266" y="42" width="236" height="204" rx="11" fill="var(--card)" stroke="var(--border)"/>
-        <text x="384" y="68" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">TỨ GIÁC NỘI TIẾP ABMC</text>
-        <text x="384" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">MA · a = MB · a + MC · a</text>
-        <text x="384" y="120" text-anchor="middle" font-size="12.2" font-weight="900" fill="#38bdf8">⇒ MA = MB + MC</text>
-        <text x="384" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">MB = 5 (vàng) • MC = 8 (tím)</text>
-        <line x1="282" y1="166" x2="486" y2="166" stroke="var(--border)"/>
-        <text x="384" y="206" text-anchor="middle" font-size="17" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
-          ${st >= 4 ? '🎯 MA = 5 + 8 = 13!' : 'Dựng △BMD đều: MD=5, DA=8'}
-        </text>
+        <!-- Draggable vertex M with pulsing halo -->
+        <circle class="viz-drag-halo" cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="13" fill="none" stroke="#10b981" stroke-width="2.2"/>
+        <circle class="viz-drag-handle" cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="7" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+        <text x="${(M[0]-4).toFixed(1)}" y="${(M[1]+22).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">M (kéo)</text>
+        <!-- Live Visual Segment Addition Bars: [MB] + [MC] === [MA] -->
+        <text x="${bx}" y="78" font-size="11.8" font-weight="800" fill="var(--muted)">Ghép trực tiếp hai đoạn MB + MC:</text>
+        <rect x="${bx}" y="90" width="${wB.toFixed(1)}" height="20" rx="4" fill="rgba(245,158,11,0.75)"/>
+        <rect x="${(bx + wB + 1.5).toFixed(1)}" y="90" width="${wC.toFixed(1)}" height="20" rx="4" fill="rgba(168,85,247,0.75)"/>
+        <text x="${bx}" y="126" font-size="11.5" font-weight="800" fill="#f59e0b">MB = ${mb.toFixed(2)}</text>
+        <text x="${bx + 92}" y="126" font-size="11.5" font-weight="800" fill="#c084fc">+ MC = ${mc.toFixed(2)}</text>
+        <text x="${bx}" y="158" font-size="11.8" font-weight="800" fill="var(--muted)">Đối chiếu độ dài đoạn MA:</text>
+        <rect x="${bx}" y="170" width="${wA.toFixed(1)}" height="20" rx="4" fill="rgba(16,185,129,0.82)"/>
+        <text x="${bx}" y="212" font-size="14.5" font-weight="900" fill="#10b981">MA = ${ma.toFixed(2)} = MB + MC ✓</text>
       `;
-      el.querySelector('#v15-415a-info').innerHTML = `Cả Định lý Ptolemy lẫn phép dựng tam giác đều <code>△BMD</code> trên đoạn <code>MA</code> đều cho thẳng <b>MA = MB + MC = 5 + 8 = 13</b>!`;
+      el.querySelector('#v15-415a-info').innerHTML =
+        `Định lý Ptolemy <code>MA·a = MB·a + MC·a</code> ⇒ <b>MA = ${mb.toFixed(2)} + ${mc.toFixed(2)} = ${ma.toFixed(2)}</b> (đúng tại mọi vị trí trên cung nhỏ BC!).`;
     }
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { st = s; render(); };
+
+    function updateFromPointer(e) {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      let ang = (Math.atan2(sy - cy, sx - cx) * 180) / Math.PI;
+      if (ang < -90) ang += 360;
+      degM = Math.max(36, Math.min(144, ang));
+      angIn.value = String(Math.round(degM));
+      render();
+    }
+
+    svg.addEventListener('pointerdown', (e) => {
+      const rect = svg.getBoundingClientRect();
+      const sx = ((e.clientX - rect.left) / rect.width) * 520;
+      const sy = ((e.clientY - rect.top) / rect.height) * 274;
+      const thM = (degM * Math.PI) / 180;
+      const mx = cx + R * Math.cos(thM), my = cy + R * Math.sin(thM);
+      if (Math.hypot(sx - mx, sy - my) < 34 || (sx < 280 && Math.abs(Math.hypot(sx - cx, sy - cy) - R) < 22)) {
+        dragging = true;
+        svg.setPointerCapture(e.pointerId);
+        updateFromPointer(e);
+        e.preventDefault();
+      }
+    });
+    svg.addEventListener('pointermove', (e) => { if (dragging) updateFromPointer(e); });
+    svg.addEventListener('pointerup', () => { dragging = false; });
+    svg.addEventListener('pointercancel', () => { dragging = false; });
+
+    angIn.addEventListener('input', () => { degM = +angIn.value; render(); });
+    el.querySelector('#v15-415a-gold').addEventListener('click', () => { degM = goldDeg; angIn.value = String(Math.round(goldDeg)); st = 4; render(); });
+
+    window.VIZ_ACTIVE_SET_STAGE = function (s) {
+      st = s;
+      degM = goldDeg;
+      angIn.value = String(Math.round(goldDeg));
+      render();
+    };
     render();
   };
 
