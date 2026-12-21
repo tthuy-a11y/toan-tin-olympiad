@@ -2727,6 +2727,249 @@ html.light .viz-svg text[fill="#a78bfa"] {
 }
 
 /* ==========================================================================
+   8C. V24 EDITORIAL STEP-CARD TIMELINE, CONCEPT PRIMER & UNIVERSAL SVG FX
+   ========================================================================== */
+.sol-steps-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sol-intro-lead p {
+  margin: 0 0 6px;
+}
+
+.sol-step-card {
+  position: relative;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--blue);
+  border-radius: 11px;
+  padding: 11px 14px 10px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sol-step-card:hover {
+  border-color: var(--border-bright);
+  border-left-color: var(--blue);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.sol-step-card.sol-step-verify {
+  border-left-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary-soft), var(--card-alt) 64%);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.sol-step-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sol-step-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+}
+
+.sol-step-verify .sol-step-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.sol-step-heading {
+  font-size: calc(14.5px * var(--font-scale));
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.38;
+}
+
+.sol-step-body > p {
+  margin: 0 0 7px;
+}
+
+.sol-step-body > p:last-child,
+.sol-step-body > .sol-sublist:last-child,
+.sol-step-body > .math-block:last-child {
+  margin-bottom: 0;
+}
+
+.sol-step-body .math-block {
+  margin: 8px 0;
+}
+
+.sol-sublead {
+  margin: 0 0 6px !important;
+}
+
+.sol-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 8px;
+  padding-left: 11px;
+  border-left: 2px solid var(--border-bright);
+}
+
+.sol-subitem {
+  position: relative;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: calc(14.7px * var(--font-scale));
+  line-height: 1.64;
+}
+
+/* Concept & Symbol Primer Card inside #thinking-box */
+.concept-primer-card {
+  margin: 6px 0 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-left: 3.5px solid var(--blue);
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+}
+
+.concept-primer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.concept-primer-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.6px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.concept-primer-title {
+  font-size: calc(13.8px * var(--font-scale));
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.concept-primer-body {
+  font-size: calc(14.3px * var(--font-scale));
+  line-height: 1.66;
+  color: var(--fg);
+}
+
+/* Numbered Circular Strategy Roadmap inside #thinking-box */
+.thinking-roadmap {
+  list-style: none;
+  counter-reset: thinkStep;
+  padding-left: 0;
+  margin: 8px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thinking-roadmap > li {
+  counter-increment: thinkStep;
+  position: relative;
+  padding: 7px 11px 7px 38px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  line-height: 1.66;
+}
+
+.thinking-roadmap > li::before {
+  content: counter(thinkStep);
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid rgba(56, 189, 248, 0.40);
+  font-size: 11.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Universal V24 Visualizer Depth, Lighting & Micro-Motion FX */
+@keyframes fxAuxFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fxTargetPulse {
+  0%, 100% { stroke-opacity: 0.72; filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.25)); }
+  50% { stroke-opacity: 1; filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.62)); }
+}
+
+@keyframes fxProgressShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.fx-aux-flow {
+  animation: fxAuxFlow 2.6s linear infinite;
+}
+
+.fx-target-pulse {
+  animation: fxTargetPulse 2.1s ease-in-out infinite;
+}
+
+.viz-svg-wrap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 18px rgba(2, 6, 23, 0.14);
+}
+
+html.light .viz-svg-wrap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 3px 14px rgba(15, 23, 42, 0.06);
+}
+
+.stage-progress-fill {
+  background: linear-gradient(90deg, var(--primary), var(--blue), var(--primary));
+  background-size: 200% 100%;
+  animation: fxProgressShimmer 4.2s linear infinite;
+}
+
+html.light .sol-step-card {
+  background: #f8fafc;
+}
+
+html.light .sol-step-card.sol-step-verify {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), #f8fafc 68%);
+}
+
+html.light .sol-subitem,
+html.light .concept-primer-card,
+html.light .thinking-roadmap > li {
+  background: #ffffff;
+}
+
+/* ==========================================================================
    9. THREE CONSOLIDATED RESPONSIVE & ACCESSIBILITY MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1099px) {

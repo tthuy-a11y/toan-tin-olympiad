@@ -163,8 +163,8 @@
     ],
     g8_masspoints: [
       '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tam giác <code>ABC</code> có diện tích 120 cm², <code>BD:DC = 1:2</code>, <code>AE:EC = 3:1</code>, hai đường cắt nhau tại <code>P</code>. Tìm <code>S(ABP)</code>.',
-      '👣 <b>Bước 1/4:</b> Đặt quả nặng <code>m_C = 3</code> ⇒ Cân bằng đòn bẩy <code>BC</code> tại điểm tựa <code>D</code> suy ra <code>m_B = 6</code> và khối lượng gộp tại D là <code>m_D = 9</code>.',
-      '🔎 <b>Bước 2/4:</b> Cân bằng cạnh <code>AC</code> tại <code>E</code> cho <code>m_A = 1</code> ⇒ Trên thanh <code>AD</code> cân bằng tại P ta thu được ngay tỉ số <b>AP : PD = 9 : 1</b>!',
+      '👣 <b>Bước 1/4:</b> Đặt quả nặng <code>m<sub>C</sub> = 3</code> ⇒ Cân bằng đòn bẩy <code>BC</code> tại điểm tựa <code>D</code> suy ra <code>m<sub>B</sub> = 6</code> và khối lượng gộp tại D là <code>m<sub>D</sub> = 9</code>.',
+      '🔎 <b>Bước 2/4:</b> Cân bằng cạnh <code>AC</code> tại <code>E</code> cho <code>m<sub>A</sub> = 1</code> ⇒ Trên thanh <code>AD</code> cân bằng tại P ta thu được ngay tỉ số <b>AP : PD = 9 : 1</b>!',
       '📐 <b>Bước 3/4:</b> Ta có <code>S(ABD) = (1/3)·120 = 40 cm²</code>; mà <code>AP/AD = 9/10</code> nên <code>S(ABP) = (9/10) × 40 = 36 cm²</code>!',
       '🎯 <b>Đáp án cuối (Bước 4/4):</b> <b>S(ABP) = 36 cm²</b> (ba mảnh quanh P có diện tích 36 cm², 72 cm², 12 cm² cộng lại đúng bằng 120 cm²)!'
     ],
@@ -180,7 +180,7 @@
       '👣 <b>Bước 1/4:</b> Thử đoán điểm đối xứng <code>x = y = 2.5</code> ⇒ Được <code>P = 5.200</code>, chấm cam vẫn nằm lệch bên phải đáy thấp nhất của đường cong!',
       '🚫 <b>Bước 2/4:</b> Cảnh báo bẫy Cauchy sai (<code>4.80</code>) — đường đứt đỏ 4.80 nằm lơ lửng dưới đáy vì điều kiện dấu bằng <code>4/x = 9/y</code> và <code>x = y</code> xung đột!',
       '📐 <b>Bước 3/4:</b> Dùng bất đẳng thức Cauchy–Schwarz (Titu): <code>4/x + 9/y ≥ (2+3)² / (x+y) = 25/5 = 5</code>, dấu bằng khi <code>x/2 = y/3 = 1</code>!',
-      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giá trị nhỏ nhất <b>P_min = 5</b> đạt được chính xác tại điểm rơi <b>(x = 2, y = 3)</b>!'
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giá trị nhỏ nhất <b>P<sub>min</sub> = 5</b> đạt được chính xác tại điểm rơi <b>(x = 2, y = 3)</b>!'
     ],
     g8_nim: [
       '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Mô hình thu nhỏ 21 viên sỏi (cùng chia 5 dư 1 giống 2026 viên), mỗi lượt được bốc từ 1 đến 4 viên.',
@@ -292,7 +292,7 @@
       '👣 <b>Bước 1/4 (Chiếu Bằng — Xanh lá):</b> Chiếu thẳng từ trên xuống được hình vuông 2D <code>3 × 3 = 9 cm²</code> (bằng luôn mặt đáy!).',
       '🔎 <b>Bước 2/4 (Chiếu Đứng — Xanh dương):</b> Chiếu thẳng từ phía trước được bậc thang 2D <code>3 + 2 + 1 = 6 cm²</code> (bằng mặt sau!).',
       '📐 <b>Bước 3/4 (Chiếu Cạnh — Vàng cam):</b> Chiếu từ bên phải cũng được bậc thang 2D <code>3 + 2 + 1 = 6 cm²</code> (bằng mặt trái!).',
-      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Khối không có hốc lõm nên <b>S_toàn_phần = 2 × (9 + 6 + 6) = 42 cm²</b>!'
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Khối không có hốc lõm nên <b>S<sub>tp</sub> = 2 × (9 + 6 + 6) = 42 cm²</b>!'
     ],
     g6_cubenet: [
       '🖼️ <b>Hình 2D ban đầu (Bước 0/4):</b> Lưới phẳng 6 ô bậc thang chữ Z đánh số <code>1..6</code>. Kéo thanh trượt để gấp mượt lên không gian 3D!',
@@ -1074,8 +1074,91 @@
     });
   }
 
+  let v24VizMutGuard = false;
+
+  function enhanceVisualizerStageFx() {
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg || svg.querySelector('[data-v24-defs]')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    v24VizMutGuard = true;
+    try {
+      const defs = document.createElementNS(ns, 'defs');
+      defs.setAttribute('data-v24-defs', '1');
+      defs.innerHTML = `
+        <radialGradient id="v24-ambient-spot" cx="50%" cy="44%" r="62%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.09" />
+          <stop offset="68%" stop-color="#10b981" stop-opacity="0.03" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <filter id="v24-card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+          <feDropShadow dx="0" dy="2.2" stdDeviation="2.6" flood-color="#020617" flood-opacity="0.22" />
+        </filter>
+      `;
+      svg.insertBefore(defs, svg.firstChild);
+
+      // Soft non-interactive atmospheric spotlight behind diagram geometry
+      const bg = document.createElementNS(ns, 'rect');
+      bg.setAttribute('class', 'v24-ambient-bg');
+      bg.setAttribute('x', '0');
+      bg.setAttribute('y', '0');
+      bg.setAttribute('width', '100%');
+      bg.setAttribute('height', '100%');
+      bg.setAttribute('fill', 'url(#v24-ambient-spot)');
+      bg.setAttribute('pointer-events', 'none');
+      defs.insertAdjacentElement('afterend', bg);
+
+      // Subtle card elevation shadow on large informational summary boxes
+      let cardCount = 0;
+      svg.querySelectorAll('rect[rx]').forEach(r => {
+        if (cardCount >= 5) return;
+        const fill = (r.getAttribute('fill') || '').trim();
+        const w = parseFloat(r.getAttribute('width') || '0');
+        const h = parseFloat(r.getAttribute('height') || '0');
+        if ((fill === 'var(--card)' || fill === 'var(--card-alt)') && w >= 140 && h >= 38 && !r.getAttribute('filter')) {
+          r.setAttribute('filter', 'url(#v24-card-shadow)');
+          cardCount++;
+        }
+      });
+
+      // Gentle directional flow on dashed construction / auxiliary lines (capped for visual calm)
+      let flowCount = 0;
+      svg.querySelectorAll('line[stroke-dasharray], path[stroke-dasharray]').forEach(el => {
+        if (flowCount >= 8) return;
+        const cls = el.getAttribute('class') || '';
+        if (/\bfx-/.test(cls)) return;
+        const dash = (el.getAttribute('stroke-dasharray') || '').trim();
+        if (!dash || dash === 'none') return;
+        const sw = parseFloat(el.getAttribute('stroke-width') || '1.2');
+        if (sw >= 1.1) {
+          el.classList.add('fx-aux-flow');
+          flowCount++;
+        }
+      });
+
+      // Gentle emerald breathing halo on Stage-4 winning highlight boxes/shapes
+      if (currentStage === 4) {
+        let pulseCount = 0;
+        svg.querySelectorAll('rect, polygon, circle').forEach(el => {
+          if (pulseCount >= 3) return;
+          const cls = el.getAttribute('class') || '';
+          if (/\bfx-/.test(cls)) return;
+          const stroke = (el.getAttribute('stroke') || '').toLowerCase();
+          const sw = parseFloat(el.getAttribute('stroke-width') || '1');
+          if ((stroke === '#10b981' || stroke === '#34d399') && sw >= 2) {
+            el.classList.add('fx-target-pulse');
+            pulseCount++;
+          }
+        });
+      }
+    } catch (_) {
+    } finally {
+      v24VizMutGuard = false;
+    }
+  }
+
   function enhanceMathAndSvgLinks() {
     autoFitSvgTextOverflow();
+    enhanceVisualizerStageFx();
     // 1. Distinguish Computer Science tokens from Mathematical inline expressions
     const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption, #formula-primer-drawer, #exam-formula-callout, #formula-encyclopedia-box, #formula-atlas-body');
     containers.forEach(box => {
@@ -2165,7 +2248,7 @@
 
     if (!subObj) {
       thinkEl.innerHTML = (prob.thinkingHtml
-        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${prob.thinkingHtml}`
+        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${formatThinkingBoxHtml(prob.thinkingHtml)}`
         : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`) + glossaryBoxOpen;
       trapEl.innerHTML = prob.trapHtml;
       document.getElementById('final-ans').innerHTML = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
@@ -2182,9 +2265,9 @@
         : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
       let strategyBody = '';
       if (subObj.thinkingHtml) {
-        strategyBody = subObj.thinkingHtml;
+        strategyBody = formatThinkingBoxHtml(subObj.thinkingHtml);
       } else if (Array.isArray(subObj.hints) && subObj.hints.length >= 2) {
-        strategyBody = `<ol><li><b>Định hướng:</b> ${subObj.hints[0]}</li><li><b>Chìa khóa:</b> ${subObj.hints[1]}</li></ol>`;
+        strategyBody = `<ol class="thinking-roadmap"><li><b>Định hướng:</b> ${subObj.hints[0]}</li><li><b>Chìa khóa:</b> ${subObj.hints[1]}</li></ol>`;
       } else {
         strategyBody = `<div>${subObj.hintHtml || prob.hintHtml}</div>`;
       }
@@ -2217,18 +2300,170 @@
     }
   }
 
+  // Format Concept & Symbol Primer inside #thinking-box into a dedicated visual card + numbered roadmap across all 4 grades
+  function formatThinkingBoxHtml(rawHtml) {
+    if (!rawHtml) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rawHtml;
+    const primerRe = /^\s*<(?:b|strong)>\s*(?:(?:Mục\s*)?0\s*[.—–\-:]\s*)?((?:Giải nghĩa|Khái niệm)[\s\S]*?)\s*:?\s*<\/(?:b|strong)>\s*:?\s*([\s\S]*)$/i;
+    const makePrimerCard = (titleRaw, bodyHtml) => {
+      const card = document.createElement('div');
+      card.className = 'concept-primer-card';
+      const titleClean = titleRaw.replace(/:\s*$/, '').trim();
+      card.innerHTML = `
+        <div class="concept-primer-head">
+          <span class="concept-primer-badge">📖 TỪ GỐC</span>
+          <span class="concept-primer-title">${titleClean}</span>
+        </div>
+        <div class="concept-primer-body">${bodyHtml.trim()}</div>
+      `;
+      return card;
+    };
+
+    const strategyPs = [];
+    Array.from(tmp.children).forEach(el => {
+      if (el.tagName === 'P') {
+        const html = el.innerHTML || '';
+        const m = html.match(primerRe);
+        if (m) {
+          el.replaceWith(makePrimerCard(m[1], m[2]));
+        } else if (/^\s*<b>\s*(Câu hỏi mở đường|Chìa khóa mở bài toán|Định hướng|Mở khóa)/i.test(html)) {
+          strategyPs.push(el);
+        }
+      } else if (el.tagName === 'UL') {
+        const lis = Array.from(el.children).filter(c => c.tagName === 'LI');
+        if (lis.length && primerRe.test(lis[0].innerHTML || '')) {
+          const m = (lis[0].innerHTML || '').match(primerRe);
+          const card = makePrimerCard(m[1], m[2]);
+          el.parentNode.insertBefore(card, el);
+          lis[0].remove();
+          if (el.children.length) {
+            const ol = document.createElement('ol');
+            ol.className = 'thinking-roadmap';
+            ol.innerHTML = el.innerHTML;
+            el.replaceWith(ol);
+          } else {
+            el.remove();
+          }
+        }
+      } else if (el.tagName === 'OL') {
+        el.classList.add('thinking-roadmap');
+      }
+    });
+
+    // Convert Grade 7/8 consecutive strategy <p> ("Câu hỏi mở đường" + "Chìa khóa mở bài toán") into matching numbered roadmap!
+    if (strategyPs.length >= 2) {
+      const ol = document.createElement('ol');
+      ol.className = 'thinking-roadmap';
+      strategyPs[0].parentNode.insertBefore(ol, strategyPs[0]);
+      strategyPs.forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = p.innerHTML;
+        ol.appendChild(li);
+        p.remove();
+      });
+    }
+    return tmp.innerHTML;
+  }
+
+  // Split dense inline <br>• / <br>– bullet clusters inside a <p> into airy spaced sub-items
+  function expandInlineBulletParagraph(pEl) {
+    const html = pEl.innerHTML || '';
+    const parts = html.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-✓✗★]\s+)/i);
+    if (parts.length < 3) return [pEl.outerHTML];
+    const lead = parts[0].trim();
+    const items = parts.slice(1).map(seg => {
+      const clean = seg.replace(/^(<b>\s*)?[•–—\-]\s*/i, '$1').trim();
+      return `<div class="sol-subitem">${clean}</div>`;
+    }).join('');
+    const out = [];
+    if (lead) out.push(`<p class="sol-sublead">${lead}</p>`);
+    out.push(`<div class="sol-sublist">${items}</div>`);
+    return out;
+  }
+
+  // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) with badges & verify highlight
+  function formatEditorialSolutionHtml(rawHtml) {
+    if (!rawHtml) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rawHtml;
+    const nodes = Array.from(tmp.children);
+    if (!nodes.length) return rawHtml;
+
+    const stepHeaderRe = /^\s*<(?:b|strong)>\s*Bước\s*(\d+)(?!\d)\s*([\s\S]*?)\s*:?\s*<\/(?:b|strong)>\s*:?\s*([\s\S]*)$/i;
+    const hasSteps = nodes.some(el => el.tagName === 'P' && stepHeaderRe.test(el.innerHTML || ''));
+
+    if (!hasSteps) {
+      // Secondary / alternative methods without explicit Bước N headers: still expand dense bullet walls cleanly
+      return nodes.map(el => {
+        if (el.tagName === 'P') {
+          const expanded = expandInlineBulletParagraph(el);
+          return expanded.join('');
+        }
+        return el.outerHTML;
+      }).join('');
+    }
+
+    const groups = [];
+    let current = null;
+    nodes.forEach(el => {
+      if (el.tagName === 'P' && stepHeaderRe.test(el.innerHTML || '')) {
+        const m = (el.innerHTML || '').match(stepHeaderRe);
+        const num = m[1];
+        let subTitle = (m[2] || '').trim().replace(/^[:–—\-]\s*/, '').replace(/:\s*$/, '').trim();
+        if (subTitle.startsWith('(') && subTitle.endsWith(')')) {
+          subTitle = subTitle.slice(1, -1).trim();
+        }
+        const restHtml = (m[3] || '').trim();
+        current = { type: 'step', num, subTitle, bodyNodes: [] };
+        if (restHtml) {
+          const pRest = document.createElement('p');
+          pRest.innerHTML = restHtml;
+          current.bodyNodes.push(pRest);
+        }
+        groups.push(current);
+      } else if (current) {
+        current.bodyNodes.push(el);
+      } else {
+        groups.push({ type: 'intro', el });
+      }
+    });
+
+    const lastStepIdx = groups.map(g => g.type).lastIndexOf('step');
+    return groups.map((g, idx) => {
+      if (g.type === 'intro') {
+        return `<div class="sol-intro-lead">${g.el.outerHTML}</div>`;
+      }
+      const isVerify = idx === lastStepIdx && /thử lại|kiểm chứng|kiểm tra|kết luận|đối chiếu/i.test(g.subTitle + ' ' + (g.bodyNodes[0] ? g.bodyNodes[0].textContent : ''));
+      const bodyHtml = g.bodyNodes.map(el => {
+        if (el.tagName === 'P') return expandInlineBulletParagraph(el).join('');
+        return el.outerHTML;
+      }).join('');
+      return `
+        <div class="sol-step-card${isVerify ? ' sol-step-verify' : ''}">
+          <div class="sol-step-head">
+            <span class="sol-step-badge">${isVerify ? '✓ ' : ''}BƯỚC ${g.num}</span>
+            ${g.subTitle ? `<span class="sol-step-heading">${g.subTitle}</span>` : ''}
+          </div>
+          <div class="sol-step-body">${bodyHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
   // Format proof HTML into progressive chunks when at Stage 2 so long 200-470 word proofs reveal rhythmically
   function buildProgressiveProofHtml(rawHtml, allowChunking) {
+    const formatted = formatEditorialSolutionHtml(rawHtml);
     if (!allowChunking || currentStage >= 3 || proofChunksShown >= 50) {
-      return rawHtml;
+      return formatted;
     }
     const tmp = document.createElement('div');
-    tmp.innerHTML = rawHtml || '';
+    tmp.innerHTML = formatted || '';
     const children = Array.from(tmp.children);
-    if (children.length <= 2) return rawHtml;
+    if (children.length <= 2) return formatted;
 
     const visCount = Math.min(children.length, Math.max(1, proofChunksShown));
-    if (visCount >= children.length) return rawHtml;
+    if (visCount >= children.length) return formatted;
 
     const out = children.map((el, idx) => {
       const clone = el.outerHTML;
@@ -2326,7 +2561,7 @@
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title"><span>${s0.tab} — ${s0.title}</span></h4>
-          <div>${buildProgressiveProofHtml(s0.bodyHtml, true)}</div>
+          <div class="sol-steps-timeline">${buildProgressiveProofHtml(s0.bodyHtml, true)}</div>
         </div>
       `;
       return;
@@ -2359,7 +2594,7 @@
     document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
       <div class="sol-card">
         <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
-        <div>${s.bodyHtml}</div>
+        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml)}</div>
       </div>
     `).join('');
   }
@@ -2377,7 +2612,7 @@
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title">Trình bày từng bước — ${subObj.exam}</h4>
-          <div>${buildProgressiveProofHtml(subObj.solutionHtml, firstWayOnly)}</div>
+          <div class="sol-steps-timeline">${buildProgressiveProofHtml(subObj.solutionHtml, firstWayOnly)}</div>
         </div>
       `;
       return;
@@ -2404,7 +2639,7 @@
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title"><span>${vWays[0].tab} — ${vWays[0].title}</span></h4>
-          <div>${buildProgressiveProofHtml(vWays[0].bodyHtml, true)}</div>
+          <div class="sol-steps-timeline">${buildProgressiveProofHtml(vWays[0].bodyHtml, true)}</div>
         </div>
       `;
       return;
@@ -2421,7 +2656,7 @@
     document.getElementById('sol-body').innerHTML = list.map(s => `
       <div class="sol-card">
         <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
-        <div>${s.bodyHtml}</div>
+        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml)}</div>
       </div>
     `).join('');
   }
@@ -3166,7 +3401,11 @@
 
     const vizMountEl = document.getElementById('viz-mount');
     if (vizMountEl && typeof MutationObserver !== 'undefined') {
-      const obs = new MutationObserver(() => autoFitSvgTextOverflow());
+      const obs = new MutationObserver(() => {
+        if (v24VizMutGuard) return;
+        autoFitSvgTextOverflow();
+        enhanceVisualizerStageFx();
+      });
       obs.observe(vizMountEl, { childList: true, subtree: true });
     }
 

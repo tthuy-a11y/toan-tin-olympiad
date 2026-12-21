@@ -1133,6 +1133,7 @@
       else if (stage === 3) info.innerHTML = `<div style="color:var(--amber);font-weight:700;"><b>Bước 3 (Kẹp bình phương):</b> Với mọi <code>x = 2k ≥ 10</code>, giá trị bị kẹp chặt giữa <code>(2ᵏ)²</code> và <code>(2ᵏ + 1)²</code> nên vô nghiệm tới vô cùng!</div>`;
       else info.innerHTML = `<div style="color:var(--primary);font-weight:800;">★ Đáp án duy nhất tại x = 6: 2⁶ + 57 = 64 + 57 = 121 = 11² ⇒ (x, y) = (6, 11), tổng x + y = 17!</div>`;
 
+      const toSup = n => String(n).replace(/[0-9]/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
       let cells = '';
       for (let i = 0; i <= 10; i++) {
         const v = (1 << i) + 57, odd = (i % 2 === 1), hit = (i === 6), sel = (i === x);
@@ -1141,29 +1142,33 @@
         const showHit = stage >= 4 && hit;
 
         cells += `
+          ${showHit ? `<rect x="${cx - 3}" y="${cy - 3}" width="40" height="64" rx="8" fill="none" stroke="#10b981" stroke-width="2.2" class="fx-target-pulse" />` : ''}
           <rect x="${cx}" y="${cy}" width="34" height="58" rx="6"
-            fill="${showHit ? 'rgba(16,185,129,0.36)' : (showOddFilter ? 'rgba(239,68,68,0.18)' : 'var(--card)')}"
+            fill="${showHit ? 'rgba(16,185,129,0.34)' : (showOddFilter ? 'rgba(239,68,68,0.16)' : 'var(--card)')}"
             stroke="${sel ? '#f59e0b' : (showHit ? '#10b981' : (showOddFilter ? '#ef4444' : 'var(--border)'))}"
-            stroke-width="${sel ? 2.8 : 1.5}" />
-          <text x="${cx + 17}" y="${cy + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">x=${i}</text>
-          <text x="${cx + 17}" y="${cy + 36}" text-anchor="middle" font-size="12" font-weight="700"
+            stroke-width="${sel ? 2.6 : (showHit ? 2.2 : 1.4)}" />
+          ${showOddFilter ? `<line x1="${cx + 4}" y1="${cy + 54}" x2="${cx + 30}" y2="${cy + 4}" stroke="#ef4444" stroke-opacity="0.34" stroke-width="1.6" stroke-linecap="round" />` : ''}
+          <text x="${cx + 17}" y="${cy + 18}" text-anchor="middle" font-size="11.6" font-weight="850" fill="var(--fg)">x=${i}</text>
+          <text x="${cx + 17}" y="${cy + 36}" text-anchor="middle" font-size="11.2" font-weight="800"
             fill="${showHit ? '#10b981' : (showOddFilter ? '#ef4444' : 'var(--muted)')}">${showHit ? '11²★' : (showOddFilter ? 'dư 2' : (stage>=3&&i>=8?'kẹp':'?'))}</text>
-          <text x="${cx + 17}" y="${cy + 51}" text-anchor="middle" font-size="12" fill="var(--muted)">${i <= 7 ? v : '..'}</text>
+          <text x="${cx + 17}" y="${cy + 51}" text-anchor="middle" font-size="11.2" fill="var(--muted)">${i <= 7 ? v : '..'}</text>
         `;
       }
 
       svg.innerHTML = `
-        <text x="220" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Sàng Nghiệm Nguyên Từng Bước Cho 2ˣ + 57 = y²</text>
+        <text x="220" y="27" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Sàng Nghiệm Nguyên Từng Bước Cho 2ˣ + 57 = y²</text>
         ${cells}
-        <rect x="34" y="126" width="372" height="106" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="220" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="${stage>=2?'#10b981':'var(--muted)'}">
-          ${stage >= 2 ? 'Hằng đẳng thức: y² − (2ᵏ)² = 57 ⇔ (y − 2ᵏ)(y + 2ᵏ) = 3 × 19' : 'Đang xét giá trị: 2^' + x + ' + 57 = ' + val}
+        ${stage >= 4 ? `<line x1="${14 + 6 * 38 + 17}" y1="108" x2="${14 + 6 * 38 + 17}" y2="124" stroke="#10b981" stroke-width="2" stroke-dasharray="3,2" class="fx-aux-flow" />` : ''}
+        <rect x="26" y="124" width="388" height="108" rx="11" fill="var(--card)" stroke="${stage >= 4 ? '#10b981' : 'var(--border-bright)'}" stroke-width="${stage >= 4 ? 2 : 1.3}" />
+        <rect x="26" y="124" width="388" height="4" rx="2" fill="${stage >= 4 ? '#10b981' : (stage >= 2 ? '#38bdf8' : '#f59e0b')}" opacity="0.82" />
+        <text x="220" y="151" text-anchor="middle" font-size="12.4" font-weight="900" fill="${stage>=2?'#10b981':'#38bdf8'}">
+          ${stage >= 2 ? 'Hằng đẳng thức: y² − (2ᵏ)² = 57 ⇔ (y − 2ᵏ)(y + 2ᵏ) = 3 × 19' : 'Đang thử x = ' + x + ':  2' + toSup(x) + ' + 57 = ' + val}
         </text>
-        <text x="220" y="178" text-anchor="middle" font-size="12" fill="var(--fg)">
-          ${stage >= 1 ? '✓ Bước 1: Loại toàn bộ x lẻ vì y² chia 3 không thể dư 2' : '• Bấm "▶ Bước tiếp theo" để bật bộ lọc đồng dư mod 3'}
+        <text x="220" y="177" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--fg)">
+          ${stage >= 1 ? '✓ Bước 1 (mod 3): Loại sạch x lẻ vì y² chia 3 chỉ dư 0 hoặc 1' : '• Bấm "▶ Bước tiếp" để bật bộ lọc số dư chia 3 (mod 3)'}
         </text>
-        <text x="220" y="202" text-anchor="middle" font-size="12" fill="var(--fg)">
-          ${stage >= 4 ? '★ Bước 4: 2·2ᵏ = 19 − 3 = 16 ⇒ 2ᵏ = 8 ⇒ k = 3 ⇒ x = 6, y = 11!' : (stage >= 3 ? '✓ Bước 3: Mọi x ≥ 10 đều bị kẹp giữa hai bình phương liên tiếp' : '')}
+        <text x="220" y="203" text-anchor="middle" font-size="12" font-weight="850" fill="${stage >= 4 ? '#10b981' : 'var(--fg)'}">
+          ${stage >= 4 ? '★ Bước 4: 2·2ᵏ = 19 − 3 = 16 ⇒ 2ᵏ = 8 ⇒ k = 3 ⇒ x = 6, y = 11!' : (stage >= 3 ? '✓ Bước 3: Mọi x ≥ 10 bị kẹp giữa (2ᵏ)² và (2ᵏ + 1)² → Vô nghiệm' : '')}
         </text>
       `;
     }

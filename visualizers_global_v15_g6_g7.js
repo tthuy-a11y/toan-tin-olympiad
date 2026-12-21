@@ -490,8 +490,8 @@
     let st = 0;
     const svg = el.querySelector('#v15-114d-svg');
     function render() {
-      // A(170, 34), B(52, 232), C(298, 232)
-      const A=[170,34], B=[52,232], C=[298,232];
+      // A(170, 48), B(52, 246), C(298, 246) — clear gap below title at y=21
+      const A=[170,48], B=[52,246], C=[298,246];
       const lerp = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
       const D = lerp(B, C, 2/3), E = lerp(C, A, 2/3), F = lerp(A, B, 2/3);
       // Barycentric of Q = AD ∩ BE: BD=2DC -> C gets 2, B gets 1; CE=2EA -> A gets 2, C gets 1 => A:4, B:1, C:2 (/7)
@@ -499,18 +499,18 @@
       const Q = bary(4, 1, 2), R = bary(2, 4, 1), P = bary(1, 2, 4), pt = p => p.join(',');
       svg.innerHTML = `
         <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Định Lý 1/7 Diện Tích (Routh–Feynman): v + 2v + 4v = 7v = 70 cm²</text>
-        <polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="rgba(148,163,184,0.1)" stroke="var(--border-bright)" stroke-width="2"/>
-        ${st >= 2 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(Q)}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>` : ''}
-        ${st >= 3 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(R)}" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="1.5"/>
-                     <polygon points="${pt(C)} ${pt(A)} ${pt(P)}" fill="rgba(168,85,247,0.26)" stroke="#a855f7" stroke-width="1.5"/>` : ''}
-        <polygon points="${pt(P)} ${pt(Q)} ${pt(R)}" fill="${st >= 4 ? 'rgba(16,185,129,0.52)' : 'rgba(250,204,21,0.32)'}" stroke="#fde047" stroke-width="2.3"/>
-        <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--fg)" stroke-width="1.3" opacity="0.7"/>
-        <line x1="${B[0]}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" stroke="var(--fg)" stroke-width="1.3" opacity="0.7"/>
-        <line x1="${C[0]}" y1="${C[1]}" x2="${F[0]}" y2="${F[1]}" stroke="var(--fg)" stroke-width="1.3" opacity="0.7"/>
-        <text x="174" y="170" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">${st >= 4 ? '10' : 'PQR'}</text>
-        <text x="166" y="28" font-size="11" font-weight="800" fill="var(--fg)">A</text>
-        <text x="38" y="238" font-size="11" font-weight="800" fill="var(--fg)">B</text>
-        <text x="304" y="238" font-size="11" font-weight="800" fill="var(--fg)">C</text>
+        <polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="rgba(148,163,184,0.12)" stroke="var(--border-bright)" stroke-width="2"/>
+        ${st >= 2 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(Q)}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.6"/>` : ''}
+        ${st >= 3 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(R)}" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="1.6"/>
+                     <polygon points="${pt(C)} ${pt(A)} ${pt(P)}" fill="rgba(168,85,247,0.26)" stroke="#a855f7" stroke-width="1.6"/>` : ''}
+        <polygon points="${pt(P)} ${pt(Q)} ${pt(R)}" class="${st >= 4 ? 'fx-target-pulse' : ''}" fill="${st >= 4 ? 'rgba(16,185,129,0.56)' : 'rgba(250,204,21,0.32)'}" stroke="${st >= 4 ? '#10b981' : '#fde047'}" stroke-width="2.4"/>
+        <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
+        <line x1="${B[0]}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
+        <line x1="${C[0]}" y1="${C[1]}" x2="${F[0]}" y2="${F[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
+        <text x="174" y="184" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">${st >= 4 ? '10' : 'PQR'}</text>
+        <text x="170" y="41" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">A</text>
+        <text x="38" y="252" font-size="11.5" font-weight="850" fill="var(--fg)">B</text>
+        <text x="304" y="252" font-size="11.5" font-weight="850" fill="var(--fg)">C</text>
         <rect x="322" y="48" width="184" height="178" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="414" y="74" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">PHÂN HOẠCH 4 MẢNH</text>
         <text x="414" y="102" text-anchor="middle" font-size="11.8" font-weight="800" fill="#38bdf8">S(△ABQ) = 20 cm²</text>

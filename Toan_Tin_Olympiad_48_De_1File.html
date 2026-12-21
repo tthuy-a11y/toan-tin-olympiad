@@ -2733,6 +2733,249 @@ html.light .viz-svg text[fill="#a78bfa"] {
 }
 
 /* ==========================================================================
+   8C. V24 EDITORIAL STEP-CARD TIMELINE, CONCEPT PRIMER & UNIVERSAL SVG FX
+   ========================================================================== */
+.sol-steps-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sol-intro-lead p {
+  margin: 0 0 6px;
+}
+
+.sol-step-card {
+  position: relative;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--blue);
+  border-radius: 11px;
+  padding: 11px 14px 10px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sol-step-card:hover {
+  border-color: var(--border-bright);
+  border-left-color: var(--blue);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.sol-step-card.sol-step-verify {
+  border-left-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary-soft), var(--card-alt) 64%);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.sol-step-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sol-step-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  flex-shrink: 0;
+}
+
+.sol-step-verify .sol-step-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.sol-step-heading {
+  font-size: calc(14.5px * var(--font-scale));
+  font-weight: 800;
+  color: var(--fg);
+  line-height: 1.38;
+}
+
+.sol-step-body > p {
+  margin: 0 0 7px;
+}
+
+.sol-step-body > p:last-child,
+.sol-step-body > .sol-sublist:last-child,
+.sol-step-body > .math-block:last-child {
+  margin-bottom: 0;
+}
+
+.sol-step-body .math-block {
+  margin: 8px 0;
+}
+
+.sol-sublead {
+  margin: 0 0 6px !important;
+}
+
+.sol-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 8px;
+  padding-left: 11px;
+  border-left: 2px solid var(--border-bright);
+}
+
+.sol-subitem {
+  position: relative;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: calc(14.7px * var(--font-scale));
+  line-height: 1.64;
+}
+
+/* Concept & Symbol Primer Card inside #thinking-box */
+.concept-primer-card {
+  margin: 6px 0 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-left: 3.5px solid var(--blue);
+  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+}
+
+.concept-primer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.concept-primer-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.6px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.concept-primer-title {
+  font-size: calc(13.8px * var(--font-scale));
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.concept-primer-body {
+  font-size: calc(14.3px * var(--font-scale));
+  line-height: 1.66;
+  color: var(--fg);
+}
+
+/* Numbered Circular Strategy Roadmap inside #thinking-box */
+.thinking-roadmap {
+  list-style: none;
+  counter-reset: thinkStep;
+  padding-left: 0;
+  margin: 8px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thinking-roadmap > li {
+  counter-increment: thinkStep;
+  position: relative;
+  padding: 7px 11px 7px 38px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  line-height: 1.66;
+}
+
+.thinking-roadmap > li::before {
+  content: counter(thinkStep);
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid rgba(56, 189, 248, 0.40);
+  font-size: 11.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Universal V24 Visualizer Depth, Lighting & Micro-Motion FX */
+@keyframes fxAuxFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fxTargetPulse {
+  0%, 100% { stroke-opacity: 0.72; filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.25)); }
+  50% { stroke-opacity: 1; filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.62)); }
+}
+
+@keyframes fxProgressShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.fx-aux-flow {
+  animation: fxAuxFlow 2.6s linear infinite;
+}
+
+.fx-target-pulse {
+  animation: fxTargetPulse 2.1s ease-in-out infinite;
+}
+
+.viz-svg-wrap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 18px rgba(2, 6, 23, 0.14);
+}
+
+html.light .viz-svg-wrap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 3px 14px rgba(15, 23, 42, 0.06);
+}
+
+.stage-progress-fill {
+  background: linear-gradient(90deg, var(--primary), var(--blue), var(--primary));
+  background-size: 200% 100%;
+  animation: fxProgressShimmer 4.2s linear infinite;
+}
+
+html.light .sol-step-card {
+  background: #f8fafc;
+}
+
+html.light .sol-step-card.sol-step-verify {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), #f8fafc 68%);
+}
+
+html.light .sol-subitem,
+html.light .concept-primer-card,
+html.light .thinking-roadmap > li {
+  background: #ffffff;
+}
+
+/* ==========================================================================
    9. THREE CONSOLIDATED RESPONSIVE & ACCESSIBILITY MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1099px) {
@@ -19877,7 +20120,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[104] = {
     name: 'Vận Tốc Tương Đối & Chuyển Đổi Hệ Quy Chiếu Động Học',
     formulaHtml: `t<sub>gặp</sub> = ${frac('S₀', 'v₁ + v₂')} &nbsp;(ngược chiều) &nbsp;;&nbsp; t<sub>đuổi kịp</sub> = ${frac('S₀', '|v₁ − v₂|')} &nbsp;(cùng chiều) &nbsp;;&nbsp; S<sub>phụ</sub> = v<sub>phụ</sub> · t<sub>gặp</sub>`,
-    symbolsHtml: `<code>S₀</code> là khoảng cách ban đầu giữa hai vật; <code>v₁, v₂</code> là vận tốc hai vật chính; <code>v_phụ</code> là tốc độ không đổi của vật thứ ba (chim/drone) bay qua lại liên tục trong suốt thời gian chuyển động.`,
+    symbolsHtml: `<code>S₀</code> là khoảng cách ban đầu giữa hai vật; <code>v₁, v₂</code> là vận tốc hai vật chính; <code>v<sub>phụ</sub></code> là tốc độ không đổi của vật thứ ba (chim/drone) bay qua lại liên tục trong suốt thời gian chuyển động.`,
     operationHtml: `<b>Bản chất phép tính (Đổi góc nhìn vĩ mô):</b> Khi một vật bay ngoằn ngoèo vô số chặng nhỏ với <b>tốc độ không đổi</b> <code>v</code>, đừng cộng từng chặng! Quãng đường luôn bằng <code>v × (Tổng thời gian bay)</code>, mà tổng thời gian bay đúng bằng thời gian hai vật chính gặp nhau. Đặc biệt trên dòng nước tốc độ <code>u</code>: vật xuôi dòng có vận tốc <code>v₁ + u</code>, vật ngược dòng có vận tốc <code>v₂ − u</code>, nên vận tốc tiếp cận <span class="m-inline">(v₁ + u) + (v₂ − u) = v₁ + v₂</span> <b>triệt tiêu hoàn toàn vận tốc dòng nước</b>!`,
     applicationsHtml: `<b>• Hàng không, Hàng hải &amp; Dẫn đường Radar:</b> Hệ thống cảnh báo va chạm trên máy bay (TCAS) tính thời gian tiếp cận trực tiếp bằng vector vận tốc tương đối bất chấp gió tầng cao.<br/><b>• Vật lý va chạm hạt &amp; Mô phỏng Game 2D/3D:</b> Engine vật lý gắn hệ quy chiếu lên một vật để biến bài toán hai vật chuyển động thành một vật đứng yên.`,
     examFormulas: {
@@ -19891,7 +20134,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[115] = {
     name: 'Năng Suất Công Việc Chung & Mô Hình Đàn Bò Ăn Cỏ Isaac Newton',
     formulaHtml: `G₀ + r · t = N<sub>bò</sub> · c · t &nbsp;⟹&nbsp; ${frac('G₀', 'c')} + ${frac('r', 'c')}·t = N<sub>bò</sub> · t`,
-    symbolsHtml: `<code>G₀</code> là lượng cỏ có sẵn ban đầu trên đồng; <code>r</code> là tốc độ cỏ mọc thêm mỗi ngày; <code>c</code> là lượng cỏ 1 con bò ăn trong 1 ngày (chọn <code>c = 1</code> "suất cỏ/ngày" làm đơn vị chuẩn); <code>N_bò · t</code> là tổng số suất bò-ngày.`,
+    symbolsHtml: `<code>G₀</code> là lượng cỏ có sẵn ban đầu trên đồng; <code>r</code> là tốc độ cỏ mọc thêm mỗi ngày; <code>c</code> là lượng cỏ 1 con bò ăn trong 1 ngày (chọn <code>c = 1</code> "suất cỏ/ngày" làm đơn vị chuẩn); <code>N<sub>bò</sub> · t</code> là tổng số suất bò-ngày.`,
     operationHtml: `<b>Bản chất phép tính:</b> Khác với bể nước tĩnh, đồng cỏ của Newton vừa bị ăn bớt vừa <b>tự sinh sôi đều đặn mỗi ngày</b>. Khi lấy hiệu tổng suất ăn của hai kịch bản <code>(N₁·t₁ − N₂·t₂)</code>, phần cỏ gốc <code>G₀</code> tự triệt tiêu sạch, để lộ ngay tốc độ cỏ mọc mỗi ngày <span class="m-inline">r = (N₂t₂ − N₁t₁) / (t₂ − t₁)</span>! Từ đó ta dành riêng <code>r</code> con bò "chuyên ăn phần cỏ mọc mới", số bò còn lại chỉ việc ăn hết lượng cỏ tĩnh <code>G₀</code>.`,
     applicationsHtml: `<b>• Quản trị Tài nguyên Tái tạo &amp; Sinh thái học:</b> Xác định ngưỡng khai thác bền vững (hồ cá, rừng trồng, pin mặt trời vừa nạp vừa xả): nếu số bò <code>N ≤ r</code> thì đồng cỏ không bao giờ cạn!<br/><b>• Kỹ thuật Hàng đợi Mạng máy tính (Queueing Theory):</b> Cân bằng tốc độ gói tin mới đổ vào bộ đệm (<code>r</code>) với số luồng CPU xử lý (<code>N</code>) để chống tràn bộ nhớ.`,
     examFormulas: {
@@ -19924,7 +20167,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     applicationsHtml: `<b>• Tọa độ Trọng tâm Barycentric trong Đồ họa 3D (GPU Ray-Tracing):</b> Card đồ họa kiểm tra tia sáng bắn trúng điểm nào trên lưới tam giác 3D và nội suy màu sắc bằng chính tỉ số diện tích 3 tam giác con đối diện!<br/><b>• Kiến trúc Kết cấu Giàn (Truss Analysis):</b> Phân bổ tải trọng lên các thanh giằng chéo trong mái vòm và cầu thép.`,
     examFormulas: {
       1: `<b>Công thức Đề 1 (Cánh bướm &amp; Tỉ số đáy qua giao điểm):</b> Trong hình thang <code>AB ∥ CD</code>, <span class="m-inline">S<sub>△AOD</sub> = S<sub>△BOC</sub></span>.`,
-      2: `<b>Công thức Đề 2 (Hình thang biết diện tích 2 đáy S_trên, S_dưới):</b> <span class="m-inline">S<sub>cánh</sub> = √(S<sub>trên</sub> · S<sub>dưới</sub>)</span> ⇒ <span class="m-inline">S<sub>thang</sub> = (√S<sub>trên</sub> + √S<sub>dưới</sub>)²</span>.`,
+      2: `<b>Công thức Đề 2 (Hình thang biết diện tích 2 đáy S<sub>trên</sub>, S<sub>dưới</sub>):</b> <span class="m-inline">S<sub>cánh</sub> = √(S<sub>trên</sub> · S<sub>dưới</sub>)</span> ⇒ <span class="m-inline">S<sub>thang</sub> = (√S<sub>trên</sub> + √S<sub>dưới</sub>)²</span>.`,
       3: `<b>Công thức Đề 3 (Tích chéo 4 mảnh tứ giác bất kỳ):</b> Hai mảnh đối đỉnh nhân nhau luôn bằng nhau: <span class="m-inline">S₁ × S₃ = S₂ × S₄</span>.`,
       4: `<b>Công thức Đề 4 (Định lý Routh sơ cấp — Chia 3 cạnh tỉ lệ k : 1):</b> Với tỉ số chia đều <span class="m-inline">k = 2</span> (tức điểm chia 1/3 cạnh), tam giác lõi luôn bằng <span class="m-inline">${frac('(k − 1)²', 'k² + k + 1')} · S = ${frac('1', '7')} · S</span>.`
     }
@@ -19933,14 +20176,14 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[109] = {
     name: 'Hình Chiếu Vuông Góc 3 Hướng & Nguyên Lý Diện Tích Mặt Nhìn Thấy 3D',
     formulaHtml: `S<sub>toàn phần (không rỗng khuất)</sub> = 2 · (S<sub>Trước</sub> + S<sub>Phải</sub> + S<sub>Trên</sub>) + S<sub>hốc khuất trong</sub>`,
-    symbolsHtml: `<code>S_Trước, S_Phải, S_Trên</code> là diện tích bóng chiếu vuông góc của khối 3D lên 3 mặt phẳng tọa độ (Chính diện, Cạnh phải, Mặt bằng từ trên nhìn xuống).`,
-    operationHtml: `<b>Bản chất phép tính:</b> Thay vì đếm thủ công từng mặt vuông nhỏ dễ nhầm lẫn trên khối bậc thang 3D, hãy chiếu ánh sáng vuông góc từ 6 hướng (Trước–Sau, Trái–Phải, Trên–Dưới). Nếu khối không có đường hầm hay giếng lõm bị che khuất, số mặt hướng ra phía Trước luôn bằng đúng số mặt hướng ra phía Sau và bằng <code>S_Trước</code>! Đặc biệt, khoét 1 khối lập phương con ở <b>đỉnh góc</b> làm mất 3 mặt cũ nhưng lộ đúng 3 mặt mới ⇒ <b>diện tích toàn phần không đổi</b>!`,
+    symbolsHtml: `<code>S<sub>Trước</sub>, S<sub>Phải</sub>, S<sub>Trên</sub></code> là diện tích bóng chiếu vuông góc của khối 3D lên 3 mặt phẳng tọa độ (Chính diện, Cạnh phải, Mặt bằng từ trên nhìn xuống).`,
+    operationHtml: `<b>Bản chất phép tính:</b> Thay vì đếm thủ công từng mặt vuông nhỏ dễ nhầm lẫn trên khối bậc thang 3D, hãy chiếu ánh sáng vuông góc từ 6 hướng (Trước–Sau, Trái–Phải, Trên–Dưới). Nếu khối không có đường hầm hay giếng lõm bị che khuất, số mặt hướng ra phía Trước luôn bằng đúng số mặt hướng ra phía Sau và bằng <code>S<sub>Trước</sub></code>! Đặc biệt, khoét 1 khối lập phương con ở <b>đỉnh góc</b> làm mất 3 mặt cũ nhưng lộ đúng 3 mặt mới ⇒ <b>diện tích toàn phần không đổi</b>!`,
     applicationsHtml: `<b>• Thiết kế Cơ khí CAD/CAM &amp; Bản vẽ Kỹ thuật Xây dựng:</b> Mọi chi tiết máy và tòa nhà đều được biểu diễn chuẩn quốc tế ISO bằng 3 hình chiếu vuông góc.<br/><b>• Chụp cắt lớp Y học (CT Scan) &amp; Khối Voxel trong Minecraft:</b> Tái tạo mô hình 3D nội tạng hoặc thế giới khối vuông từ các lát chiếu 2D và khử mặt ẩn (Back-face Culling) để tăng tốc dựng hình.`,
     examFormulas: {
       1: `<b>Công thức Đề 1 (Tháp bậc thang không lõm):</b> <span class="m-inline">S<sub>TP</sub> = 2 · (S<sub>Trước</sub> + S<sub>Phải</sub> + S<sub>Trên</sub>)</span>; trong đó <span class="m-inline">S<sub>Trước</sub> = ∑ max<sub>cột</sub></span>, <span class="m-inline">S<sub>Phải</sub> = ∑ max<sub>hàng</sub></span>.`,
       2: `<b>Công thức Đề 2 (Độ biến thiên diện tích khi khoét 1 ô con):</b> Khoét ở <b>Góc</b>: <code>ΔS = 0</code>; khoét ở <b>Cạnh</b>: <code>ΔS = +2</code>; khoét ở <b>Tâm mặt</b>: <code>ΔS = +4</code>.`,
       3: `<b>Công thức Đề 3 (Cực trị thể tích từ 2 hình chiếu):</b> Cực đại <span class="m-inline">V<sub>max</sub> = ∑<sub>i,j</sub> min(Rᵢ, Cⱼ)</span>; cực tiểu đạt khi ghép cặp chung các cột cao nhất có cùng độ cao.`,
-      4: `<b>Công thức Đề 4 (Khoan xuyên tâm theo 3 trục — Bao hàm Loại trừ 3D):</b> <span class="m-inline">V<sub>còn</sub> = V<sub>gốc</sub> − (Vₓ + Vᵧ + V_z − Giao đôi + Giao ba)</span>.`
+      4: `<b>Công thức Đề 4 (Khoan xuyên tâm theo 3 trục — Bao hàm Loại trừ 3D):</b> <span class="m-inline">V<sub>còn</sub> = V<sub>gốc</sub> − (Vₓ + Vᵧ + V<sub>z</sub> − Giao đôi + Giao ba)</span>.`
     }
   };
 
@@ -20035,8 +20278,8 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[203] = {
     name: 'Trung Bình Trọng Số, Quy Tắc Đòn Bẩy Archimedes & Trung Bình Điều Hòa Vận Tốc',
     formulaHtml: `c<sub>TB</sub> = ${frac('m₁c₁ + m₂c₂', 'm₁ + m₂')} &nbsp;⟺&nbsp; ${frac('m₁', 'm₂')} = ${frac('|c₂ − c<sub>TB</sub>|', '|c<sub>TB</sub> − c₁|')} &nbsp;;&nbsp; v<sub>TB (đi–về cùng quãng đường)</sub> = ${frac('2v₁v₂', 'v₁ + v₂')}`,
-    symbolsHtml: `<code>m₁, m₂</code> là khối lượng/thể tích (hoặc số phần tử) của hai nhóm; <code>c₁, c₂</code> là nồng độ (hoặc điểm trung bình) riêng của từng nhóm; <code>c_TB</code> là giá trị trung bình sau khi gộp chung.`,
-    operationHtml: `<b>Bản chất phép tính:</b><br/>1. <b>Đòn bẩy pha trộn:</b> Lượng chất thừa của bên giàu <code>m₂(c₂ − c_TB)</code> phải bù khít cho lượng chất thiếu của bên nghèo <code>m₁(c_TB − c₁)</code>. Do đó tỉ số khối lượng <b>tỉ lệ nghịch</b> với khoảng cách tới điểm cân bằng <code>c_TB</code> (giống hệt bập bênh cơ học!).<br/>2. <b>Bẫy vận tốc trung bình:</b> Khi đi và về trên <b>cùng quãng đường</b> (chứ không phải cùng thời gian!), trọng số thời gian ở chặng đi chậm lớn hơn chặng đi nhanh, dẫn tới <b>trung bình điều hòa</b> <span class="m-inline">2v₁v₂/(v₁+v₂)</span> luôn nhỏ hơn trung bình cộng!`,
+    symbolsHtml: `<code>m₁, m₂</code> là khối lượng/thể tích (hoặc số phần tử) của hai nhóm; <code>c₁, c₂</code> là nồng độ (hoặc điểm trung bình) riêng của từng nhóm; <code>c<sub>TB</sub></code> là giá trị trung bình sau khi gộp chung.`,
+    operationHtml: `<b>Bản chất phép tính:</b><br/>1. <b>Đòn bẩy pha trộn:</b> Lượng chất thừa của bên giàu <code>m₂(c₂ − c<sub>TB</sub>)</code> phải bù khít cho lượng chất thiếu của bên nghèo <code>m₁(c<sub>TB</sub> − c₁)</code>. Do đó tỉ số khối lượng <b>tỉ lệ nghịch</b> với khoảng cách tới điểm cân bằng <code>c<sub>TB</sub></code> (giống hệt bập bênh cơ học!).<br/>2. <b>Bẫy vận tốc trung bình:</b> Khi đi và về trên <b>cùng quãng đường</b> (chứ không phải cùng thời gian!), trọng số thời gian ở chặng đi chậm lớn hơn chặng đi nhanh, dẫn tới <b>trung bình điều hòa</b> <span class="m-inline">2v₁v₂/(v₁+v₂)</span> luôn nhỏ hơn trung bình cộng!`,
     applicationsHtml: `<b>• Dược học, Hóa công nghiệp &amp; Luyện kim:</b> Phối trộn chính xác nồng độ dung dịch truyền y tế, hợp kim và xăng sinh học.<br/><b>• Kinh tế học Tài chính &amp; Chỉ số Hiệu năng CPU (SPEC):</b> Dùng trung bình điều hòa để tính tốc độ xử lý trung bình (MIPS/FPS) và định giá trung bình chi phí đầu tư (DCA).`,
     examFormulas: {
       1: `<b>Công thức Đề 1 (Sơ đồ đường chéo / Đòn bẩy nồng độ):</b> <span class="m-inline">m₁ · (c<sub>TB</sub> − c₁) = m₂ · (c₂ − c<sub>TB</sub>)</span>; luôn kiểm tra chất không bay hơi (lượng muối/nước nguyên chất bất biến).`,
@@ -20161,7 +20404,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[210] = {
     name: 'Bảo Toàn Thể Tích Chất Lỏng Khi Nghiêng Bể & Quy Chiếu Tiết Diện 2D',
     formulaHtml: `V<sub>nước</sub> = S<sub>tiết diện bên</sub> × Rộng = hằng số &nbsp;;&nbsp; h<sub>TB (hình thang đứng)</sub> = ${frac('h₁ + h₂', '2')} &nbsp;;&nbsp; h<sub>mới (cọc đặc)</sub> = ${frac('V<sub>nước</sub>', 'S<sub>đáy</sub> − S<sub>cọc</sub>')}`,
-    symbolsHtml: `<code>h₁, h₂</code> là mực nước ở hai thành đối diện khi nghiêng bể quanh một cạnh đáy (khi nước vẫn phủ kín đáy thành hình thang vuông); <code>S_đáy, S_cọc</code> là diện tích đáy bể và diện tích tiết diện ngang thanh sắt cắm chạm đáy.`,
+    symbolsHtml: `<code>h₁, h₂</code> là mực nước ở hai thành đối diện khi nghiêng bể quanh một cạnh đáy (khi nước vẫn phủ kín đáy thành hình thang vuông); <code>S<sub>đáy</sub>, S<sub>cọc</sub></code> là diện tích đáy bể và diện tích tiết diện ngang thanh sắt cắm chạm đáy.`,
     operationHtml: `<b>Bản chất phép tính:</b> Nước biến dạng theo bình chứa nhưng <b>thể tích nước không đổi</b>! Khi nghiêng bể hộp chữ nhật quanh một cạnh song song với chiều rộng <code>W</code>, mọi lát cắt dọc đều giống hệt nhau nên ta <b>bỏ qua chiều rộng <code>W</code></b>, thu gọn bài toán 3D về diện tích tiết diện 2D:<br/>• Nếu mặt nước chạm hai thành đứng (hình thang vuông): mực nước tại tâm đáy luôn bằng trung bình cộng <code>(h₁ + h₂)/2</code>.<br/>• Nếu nghiêng sâu hơn làm lộ một phần đáy khô: tiết diện nước thu thành <b>tam giác vuông</b> có diện tích <code>½ · x · y = Dài × h₀</code>!`,
     applicationsHtml: `<b>• Kỹ thuật Hàng không, Tàu biển &amp; Tên lửa Đẩy:</b> Tính toán cảm biến nhiên liệu và độ ổn định trọng tâm khi máy bay/tàu thủy nghiêng trong thùng chứa chất lỏng.<br/><b>• Thủy lực học Đập nước &amp; Thiết kế Bình định lượng Công nghiệp:</b> Đo lường dung tích chính xác chỉ bằng vạch chia mực nước.`,
     examFormulas: {
@@ -20217,7 +20460,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[206] = {
     name: 'Tô Màu Bất Biến Lát Gạch Đa Ô (Polyomino Coloring) & Đồ Thị Đường Đi Hamilton',
     formulaHtml: `Domino  1×2  phủ  1  Đen + 1  Trắng &nbsp;⟹&nbsp; Lát kín  ⟹ N<sub>Đen</sub> = N<sub>Trắng</sub>`,
-    symbolsHtml: `Bàn cờ 2 màu có <code>N_Đen, N_Trắng</code> ô từng màu; với gạch thẳng <code>1×3</code> (tromino), ta tô <b>3 màu chu kỳ đường chéo</b> <code>(r + c) mod 3 ∈ {0, 1, 2}</code> sao cho mọi viên <code>1×3</code> ngang hay dọc đều phủ đúng 1 ô mỗi màu!`,
+    symbolsHtml: `Bàn cờ 2 màu có <code>N<sub>Đen</sub>, N<sub>Trắng</sub></code> ô từng màu; với gạch thẳng <code>1×3</code> (tromino), ta tô <b>3 màu chu kỳ đường chéo</b> <code>(r + c) mod 3 ∈ {0, 1, 2}</code> sao cho mọi viên <code>1×3</code> ngang hay dọc đều phủ đúng 1 ô mỗi màu!`,
     operationHtml: `<b>Bản chất phép tính:</b> Điều kiện tổng số ô chia hết cho diện tích viên gạch (<code>S ⋮ k</code>) chỉ là điều kiện sơ bộ rất yếu! Muốn chứng minh <b>không thể lát kín</b> hoặc <b>không thể đi hết mỗi ô đúng 1 lần</b>, ta thiết kế một phép tô màu (hoặc gán trọng số) sao cho <b>mỗi viên gạch / mỗi bước đi luôn tiêu thụ cân bằng</b> các màu, trong khi bản thân bảng bị khuyết lại có số lượng các màu <b>lệch nhau</b>! Lưu ý chiều ngược lại: khi màu đã cân bằng, muốn khẳng định "Lát được" hay "Đi được" bắt buộc phải <b>chỉ ra một cấu hình lát / đường đi tường minh</b>!`,
     applicationsHtml: `<b>• Thiết kế Bố cục Vi mạch VLSI &amp; Cắt Tấm Vật liệu Công nghiệp:</b> Tối ưu hóa việc xếp các linh kiện hình chữ nhật lên đế chip silicon không chồng lấn.<br/><b>• Cơ học Thống kê (Mô hình Dimer Kasteleyn) &amp; Quy hoạch Lộ trình Robot Hút bụi:</b> Kiểm tra điều kiện tồn tại chu trình quét sạch mọi ô phòng một lần duy nhất.`,
     examFormulas: {
@@ -20238,7 +20481,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
       1: `<b>Công thức Đề 1 (Xóa a, b viết a + b − c):</b> Mỗi lượt tổng toàn bảng giảm cố định một lượng <code>c</code> ⇒ sau <code>n − 1</code> lượt xóa còn 1 số duy nhất: <span class="m-inline">X = ∑ xᵢ − (n − 1)·c</span>!`,
       2: `<b>Công thức Đề 2 (Xóa a, b viết ab + a + b):</b> Cộng 1 hai vế: <span class="m-inline">(a ∘ b) + 1 = (a + 1)(b + 1)</span> ⇒ số cuối cùng <code>X</code> luôn thỏa <span class="m-inline">X + 1 = ∏ (xᵢ + 1)</span>!`,
       3: `<b>Công thức Đề 3 (Xóa a, b viết hiệu tuyệt đối |a − b|):</b> Vì <span class="m-inline">|a − b| ≡ a + b (mod 2)</span> nên tính chẵn lẻ của tổng toàn bảng là <b>bất biến mod 2</b>!`,
-      4: `<b>Công thức Đề 4 (Đơn biến Tổng / Số nghịch thế / Trọng số vị trí):</b> Tìm hàm nguyên <span class="m-inline">M ∈ ℕ</span> giảm ít nhất 1 ở mỗi bước (hoặc tăng có chặn trên <code>M ≤ M_max</code>) ⇒ số bước tối đa bị chặn chặt bởi <span class="m-inline">M<sub>đầu</sub> − M<sub>cuối</sub></span>!`
+      4: `<b>Công thức Đề 4 (Đơn biến Tổng / Số nghịch thế / Trọng số vị trí):</b> Tìm hàm nguyên <span class="m-inline">M ∈ ℕ</span> giảm ít nhất 1 ở mỗi bước (hoặc tăng có chặn trên <code>M ≤ M<sub>max</sub></code>) ⇒ số bước tối đa bị chặn chặt bởi <span class="m-inline">M<sub>đầu</sub> − M<sub>cuối</sub></span>!`
     }
   };
 
@@ -20319,9 +20562,9 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[303] = {
     name: 'Định Lý Ceva, Menelaus & Phương Pháp Tâm Tỉ Cự (Mass Points)',
     formulaHtml: `Ceva:  ${frac('DB', 'DC')}·${frac('EC', 'EA')}·${frac('FA', 'FB')} = 1 &nbsp;;&nbsp; Mass Points:  m<sub>B</sub>·BD = m<sub>C</sub>·CD ⟹ m<sub>D</sub> = m<sub>B</sub> + m<sub>C</sub>`,
-    symbolsHtml: `<code>AD, BE, CF</code> là 3 đường thẳng nối từ đỉnh tam giác tới cạnh đối diện (các đường <i>Cevian</i>) đồng quy tại điểm <code>P</code>; <code>m_A, m_B, m_C</code> là khối lượng giả định đặt tại 3 đỉnh sao cho <code>P</code> trở thành trọng tâm cân bằng của hệ.`,
-    operationHtml: `<b>Bản chất phép tính (Cơ học Archimedes giải Hình học phẳng trong 20 giây!):</b> Thay vì kẻ 3–4 đường thẳng song song phụ rất dễ nhầm tỉ số, hãy đặt các quả nặng <code>m_A, m_B, m_C</code> lên 3 đỉnh tam giác sao cho từng cạnh cân bằng tại chân đường đồng quy (<code>Khối lượng × Cánh tay đòn = Hằng số</code>)! Khi đó điểm đồng quy <code>P</code> chính là tâm khối của toàn hệ, nên trên đường nối từ đỉnh <code>A</code> qua <code>P</code> tới điểm chia <code>D</code> (mang tổng khối lượng <code>m_D = m_B + m_C</code>), ta đọc ra ngay lập tức tỉ số đoạn thẳng trên đường đồng quy: <b><code>AP / PD = (m_B + m_C) / m_A</code></b>!`,
-    applicationsHtml: `<b>• Kỹ thuật Hàng không Vũ trụ &amp; Cân bằng Trọng tâm Tàu/Máy bay:</b> Tính tâm khối (Center of Mass) của hệ nhiều khoang nhiên liệu và hàng hóa.<br/><b>• Đồ họa Máy tính (Nội suy Phong / Gouraud Shading &amp; Lưới Bézier):</b> Trọng số Barycentric tại điểm <code>P</code> chính là tỉ lệ khối lượng chuẩn hóa <span class="m-inline">(m_A, m_B, m_C)/(m_A+m_B+m_C)</span>!`,
+    symbolsHtml: `<code>AD, BE, CF</code> là 3 đường thẳng nối từ đỉnh tam giác tới cạnh đối diện (các đường <i>Cevian</i>) đồng quy tại điểm <code>P</code>; <code>m<sub>A</sub>, m<sub>B</sub>, m<sub>C</sub></code> là khối lượng giả định đặt tại 3 đỉnh sao cho <code>P</code> trở thành trọng tâm cân bằng của hệ.`,
+    operationHtml: `<b>Bản chất phép tính (Cơ học Archimedes giải Hình học phẳng trong 20 giây!):</b> Thay vì kẻ 3–4 đường thẳng song song phụ rất dễ nhầm tỉ số, hãy đặt các quả nặng <code>m<sub>A</sub>, m<sub>B</sub>, m<sub>C</sub></code> lên 3 đỉnh tam giác sao cho từng cạnh cân bằng tại chân đường đồng quy (<code>Khối lượng × Cánh tay đòn = Hằng số</code>)! Khi đó điểm đồng quy <code>P</code> chính là tâm khối của toàn hệ, nên trên đường nối từ đỉnh <code>A</code> qua <code>P</code> tới điểm chia <code>D</code> (mang tổng khối lượng <code>m<sub>D</sub> = m<sub>B</sub> + m<sub>C</sub></code>), ta đọc ra ngay lập tức tỉ số đoạn thẳng trên đường đồng quy: <b><code>AP / PD = (m<sub>B</sub> + m<sub>C</sub>) / m<sub>A</sub></code></b>!`,
+    applicationsHtml: `<b>• Kỹ thuật Hàng không Vũ trụ &amp; Cân bằng Trọng tâm Tàu/Máy bay:</b> Tính tâm khối (Center of Mass) của hệ nhiều khoang nhiên liệu và hàng hóa.<br/><b>• Đồ họa Máy tính (Nội suy Phong / Gouraud Shading &amp; Lưới Bézier):</b> Trọng số Barycentric tại điểm <code>P</code> chính là tỉ lệ khối lượng chuẩn hóa <span class="m-inline">(m<sub>A</sub>, m<sub>B</sub>, m<sub>C</sub>)/(m<sub>A</sub>+m<sub>B</sub>+m<sub>C</sub>)</span>!`,
     examFormulas: {
       1: `<b>Quy tắc Đề 1 (Gán khối lượng Mass Points từ 2 tỉ số cạnh):</b> Chọn khối lượng đỉnh chung là BCNN để tránh phân số, tính hai đỉnh còn lại theo quy tắc đòn bẩy ngược, rồi suy ra cả tỉ số cạnh thứ 3 lẫn tỉ số đoạn cắt bên trong <span class="m-inline">AP / PD = (m<sub>B</sub> + m<sub>C</sub>) / m<sub>A</sub></span>!`,
       2: `<b>Công thức Đề 2 (Định lý Ceva &amp; Tỉ số Diện tích Cộng tính Van Aubel):</b> <span class="m-inline">${frac('AP', 'PD')} = ${frac('AE', 'EC')} + ${frac('AF', 'FB')}</span>!`,
@@ -20402,9 +20645,9 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
 
   F[313] = {
     name: 'Nguyên Lý Phần Tử Cực Hạn (Extremal Principle — Trường Phái Vòng Tròn Toán Nga)',
-    formulaHtml: `Chọn  x^* = argmin<sub>x ∈ S</sub> f(x)  hoặc  argmax<sub>x ∈ S</sub> f(x) &nbsp;⟹&nbsp; Mọi biến đổi làm giảm  f  dưới  f(x^*)  đều mâu thuẫn!`,
+    formulaHtml: `Chọn  x<sup>*</sup> = argmin<sub>x ∈ S</sub> f(x)  hoặc  argmax<sub>x ∈ S</sub> f(x) &nbsp;⟹&nbsp; Mọi biến đổi làm giảm  f  dưới  f(x<sup>*</sup>)  đều mâu thuẫn!`,
     symbolsHtml: `<code>S</code> là một tập hợp <b>hữu hạn</b> khác rỗng các cấu hình/đối tượng (hoặc một tập hợp các số nguyên dương, vốn luôn tồn tại phần tử nhỏ nhất theo Nguyên lý Sắp thứ tự tốt!).`,
-    operationHtml: `<b>Bản chất phép tính ("Bắt lấy kẻ đứng đầu hàng!"):</b> Khi đề toán có hàng nghìn đối tượng đan chéo phức tạp (như đồ thị giải đấu mọi cặp đều đấu với nhau, các điểm trên mặt phẳng, hay các con số đứng quanh vòng tròn), nếu chọn một phần tử ngẫu nhiên ta không biết gì về nó. Nhưng nếu trong một tập hữu hạn ta <b>chọn ngay phần tử CỰC ĐẠI hoặc CỰC TIỂU</b> (người thắng nhiều trận nhất, khoảng cách nhỏ nhất, đường đi có tổng chiều dài ngắn nhất...), thì ngay lập tức ta có hàng loạt bất đẳng thức một chiều <code>f(x) ≥ f(x_min)</code> khóa chặt các phần tử lân cận, buộc cấu hình phải bộc lộ cấu trúc hoặc sinh mâu thuẫn!`,
+    operationHtml: `<b>Bản chất phép tính ("Bắt lấy kẻ đứng đầu hàng!"):</b> Khi đề toán có hàng nghìn đối tượng đan chéo phức tạp (như đồ thị giải đấu mọi cặp đều đấu với nhau, các điểm trên mặt phẳng, hay các con số đứng quanh vòng tròn), nếu chọn một phần tử ngẫu nhiên ta không biết gì về nó. Nhưng nếu trong một tập hữu hạn ta <b>chọn ngay phần tử CỰC ĐẠI hoặc CỰC TIỂU</b> (người thắng nhiều trận nhất, khoảng cách nhỏ nhất, đường đi có tổng chiều dài ngắn nhất...), thì ngay lập tức ta có hàng loạt bất đẳng thức một chiều <code>f(x) ≥ f(x<sub>min</sub>)</code> khóa chặt các phần tử lân cận, buộc cấu hình phải bộc lộ cấu trúc hoặc sinh mâu thuẫn!`,
     applicationsHtml: `<b>• Thiết kế Thuật toán Đồ thị &amp; Tối ưu Tổ hợp (Cây khung nhỏ nhất Prim/Kruskal, Đường đi ngắn nhất Dijkstra, Ghép cặp Ổn định Gale–Shapley):</b> Chứng minh tính đúng đắn bằng cách xét cạnh nhỏ nhất hoặc cấu hình giao chéo cực tiểu.<br/><b>• Vật lý Nguyên lý Tác dụng Tối thiểu Maupertuis–Hamilton.</b>`,
     examFormulas: {
       1: `<b>Định lý Vua Đồ thị Giải đấu Đề 1 (Tournament King):</b> Trong giải đấu vòng tròn 1 lượt không hòa, <b>người có số trận thắng nhiều nhất</b> luôn là một "Vị Vua" (thắng trực tiếp hoặc thắng bắc cầu 2 bước tới mọi đấu thủ khác)!`,
@@ -20505,7 +20748,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[409] = {
     name: 'Hàm Tổng Chữ Số S(n), Bất Đẳng Thức Chặn 9·Số Chữ Số & Đồng Dư Mod 9',
     formulaHtml: `S(n) ≡ n  (mod  9) &nbsp;;&nbsp; 1 ≤ S(n) ≤ 9 · d(n) &nbsp;(d(n) = số chữ số của  n) &nbsp;;&nbsp; S(a + b) = S(a) + S(b) − 9·c<sub>nhớ</sub>`,
-    symbolsHtml: `<code>S(n)</code> là tổng các chữ số thập phân của số tự nhiên <code>n</code>; <code>c_nhớ</code> là tổng số lần <b>có nhớ sang hàng bên trái</b> khi thực hiện phép cộng đặt cột dọc <code>a + b</code>!`,
+    symbolsHtml: `<code>S(n)</code> là tổng các chữ số thập phân của số tự nhiên <code>n</code>; <code>c<sub>nhớ</sub></code> là tổng số lần <b>có nhớ sang hàng bên trái</b> khi thực hiện phép cộng đặt cột dọc <code>a + b</code>!`,
     operationHtml: `<b>Bản chất phép tính (Sự kết hợp giữa Kẹp độ lớn và Đồng dư Mod 9!):</b> Hàm tổng chữ số <code>S(n)</code> tăng cực kỳ chậm so với bản thân <code>n</code>: một số có 4 chữ số (<code>≤ 9999</code>) có tổng chữ số tối đa chỉ là <code>9 × 4 = 36</code>, và <code>S(S(n)) ≤ S(29) = 11</code>! Vì vậy trong phương trình <code>n + S(n) + S(S(n)) = M</code>:<br/>• <b>Bước 1 (Kẹp miền cực hẹp):</b> Từ <code>n ≤ M</code> suy ra trần của <code>S(n)</code> và <code>S(S(n))</code>, nhốt chặt <code>n</code> vào một đoạn ngắn chỉ khoảng 30–50 số!<br/>• <b>Bước 2 (Lọc siêu tốc bằng Mod 9):</b> Vì <span class="m-inline">n ≡ S(n) ≡ S(S(n)) (mod 9)</span> nên <span class="m-inline">3n ≡ M (mod 9)</span>! Điều kiện này loại một lúc 2/3 hoặc 8/9 số ứng viên, chỉ còn đúng 3–5 số để thử trực tiếp!`,
     applicationsHtml: `<b>• Thuật toán Kiểm tra Chẵn lẻ Thập phân (Casting Out Nines) &amp; Mã Checksum Ngân hàng:</b> Phát hiện lỗi truyền dữ liệu số và số lần tràn bit nhớ (carry propagation) trong bộ cộng phần cứng máy tính.<br/><b>• Phân tích Bất biến Số học &amp; Định lý Kummer (Số lần nhớ khi cộng trong cơ số <code>p</code> đúng bằng <span class="m-inline">vₚ(C(a+b, a))</span>!).</b>`,
     examFormulas: {
@@ -20574,7 +20817,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
 
   F[414] = {
     name: 'Định Lý Biểu Diễn Duy Nhất Fibonacci (Zeckendorf), Dãy Khử Ai Cập Sylvester & Tỉ Lệ Vàng φ',
-    formulaHtml: `∀ N ∈ ℕ^*,  ∃!  N = F<sub>i₁</sub> + F<sub>i₂</sub> + ··· + F<sub>iᵣ</sub>  (i₁ ≫ i₂ ≫ ··· ≫ iᵣ ≥ 2,  |iᵤ − iᵥ| ≥ 2)`,
+    formulaHtml: `∀ N ∈ ℕ<sup>*</sup>,  ∃!  N = F<sub>i₁</sub> + F<sub>i₂</sub> + ··· + F<sub>iᵣ</sub>  (i₁ ≫ i₂ ≫ ··· ≫ iᵣ ≥ 2,  |iᵤ − iᵥ| ≥ 2)`,
     symbolsHtml: `Dãy Fibonacci chuẩn Zeckendorf bắt đầu từ <span class="m-inline">F₂ = 1,  F₃ = 2,  F₄ = 3,  F₅ = 5,  F₆ = 8, ...</span> (bỏ <span class="m-inline">F₁ = 1</span> để không trùng hai số 1); ký hiệu <span class="m-inline">i ≫ j</span> nghĩa là <span class="m-inline">i − j ≥ 2</span> (<b>không có hai số Fibonacci liên tiếp</b>!); dãy Sylvester thỏa <span class="m-inline">s<sub>k+1</sub> = sₖ(sₖ − 1) + 1</span> (<span class="m-inline">2, 3, 7, 43, 1807...</span>).`,
     operationHtml: `<b>Bản chất phép tính:</b><br/>1. <b>Thuật toán Tham lam Zeckendorf:</b> Ở mỗi bước luôn bốc số Fibonacci <b>lớn nhất <code>≤ N</code></b> rồi lặp lại với phần dư <code>N − Fₖ</code>. Vì <span class="m-inline">N &lt; F<sub>k+1</sub> = Fₖ + F<sub>k−1</sub></span> nên phần dư <code>N − Fₖ &lt; F<sub>k−1</sub></code> tự khắc cấm số kế bên <span class="m-inline">F<sub>k−1</sub></span> xuất hiện!<br/>2. <b>Dãy phân số đơn vị Sylvester:</b> Từ <span class="m-inline">s<sub>k+1</sub> − 1 = sₖ(sₖ − 1)</span>, chia hai vế cho tích ta được hằng đẳng thức khử <span class="m-inline">${frac('1', 'sₖ')} = ${frac('1', 'sₖ − 1')} − ${frac('1', 's<sub>k+1</sub> − 1')}</span>, giúp tính tổng nghịch đảo khổng lồ trong 1 dòng!`,
     applicationsHtml: `<b>• Mã Hóa Nén Dữ Liệu Tự Đồng Bộ (Fibonacci Coding):</b> Vì biểu diễn Zeckendorf không bao giờ chứa hai bit <code>11</code> cạnh nhau, các chuẩn nén dùng cặp <code>11</code> làm dấu kết thúc từ mã — nếu 1 bit bị hỏng trên đường truyền, bộ giải mã tự hồi phục ngay ở từ kế tiếp!<br/><b>• Cấu trúc Heap Fibonacci trong Thuật toán Đồ thị Tốc độ Cao &amp; Hình học Tỉ lệ Vàng Ngũ giác Đều.</b>`,
@@ -20589,7 +20832,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[402] = {
     name: 'Tiếp Tuyến Chung Của Đường Tròn Tiếp Xúc Ngoài & Công Thức Descartes – Căn Thức Ford',
     formulaHtml: `d<sub>tiếp tuyến chung</sub> = √((R + r)² − (R − r)²) = 2√(R · r) &nbsp;;&nbsp; ${frac('1', '√(r<sub>kẹp</sub>)')} = ${frac('1', '√R₁')} + ${frac('1', '√R₂')}`,
-    symbolsHtml: `<code>R, r</code> là bán kính của hai đường tròn tiếp xúc ngoài với nhau và cùng tiếp xúc với một đường thẳng mặt sàn; <code>d</code> là khoảng cách giữa hai tiếp điểm trên mặt sàn; <code>r_kẹp</code> là bán kính viên bi tròn nhỏ lọt khít vào khe giữa hai bánh xe và mặt sàn!`,
+    symbolsHtml: `<code>R, r</code> là bán kính của hai đường tròn tiếp xúc ngoài với nhau và cùng tiếp xúc với một đường thẳng mặt sàn; <code>d</code> là khoảng cách giữa hai tiếp điểm trên mặt sàn; <code>r<sub>kẹp</sub></code> là bán kính viên bi tròn nhỏ lọt khít vào khe giữa hai bánh xe và mặt sàn!`,
     operationHtml: `<b>Bản chất phép tính (Hạ hình chữ nhật nối hai tâm!):</b> Đừng bao giờ đặt hệ trục tọa độ viết phương trình đường tròn bậc hai dài cả trang giấy! Chỉ cần nối đoạn nối tâm <code>O₁O₂ = R + r</code> và từ tâm nhỏ kẻ đường song song mặt sàn cắt bán kính lớn tại <code>H</code>, ta thu được ngay một tam giác vuông có cạnh huyền <code>R + r</code> và một cạnh góc vuông là hiệu hai bán kính <code>|R − r|</code>. Theo Pythagoras, đoạn tiếp tuyến chung trên mặt sàn bật ra kỳ diệu: <span class="m-inline">√((R+r)² − (R−r)²) = √4Rr = 2√Rr</span>! Áp dụng công thức này 3 lần cho viên bi kẹp giữa <code>(d₁₂ = d₁₃ + d₂₃)</code> rồi chia cho <span class="m-inline">2√R₁R₂r</span> cho ngay công thức nghịch đảo căn bậc hai!`,
     applicationsHtml: `<b>• Thiết kế Truyền động Bánh răng, Vòng bi Bạc đạn (Ball Bearings) &amp; Đóng gói Hạt Cầu Cơ khí.</b><br/><b>• Hình học Đường tròn Ford, Phân số Liên tục &amp; Lát phẳng Apollonius trong Đồ họa Fractal.</b>`,
     examFormulas: {
@@ -20646,7 +20889,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     name: 'Bất Biến Chu Vi Lan Truyền Ô Đỏ (Bootstrap Percolation) & Đánh Giá Bậc Đồ Thị Tổ Hợp',
     formulaHtml: `Ô mới lây có  ≥ 2  cạnh giáp ô đỏ cũ (mất  ≥ 2  cạnh biên, thêm  ≤ 2  cạnh mới) ⟹ P<sub>sau</sub> ≤ P<sub>trước</sub>`,
     symbolsHtml: `<code>P</code> là tổng chu vi (tổng số đoạn cạnh đơn vị giáp ranh giữa vùng ô Đỏ và vùng ô Trắng/biên bảng) của tập tất cả các ô đã tô Đỏ trên bảng <code>n × n</code>.`,
-    operationHtml: `<b>Bản chất phép tính (Kiệt tác 3 dòng của Stanislav Smirnov — Huy chương Fields!):</b> Quy tắc lan truyền: <i>"Một ô trắng sẽ hóa đỏ nếu có ít nhất 2 ô kề cạnh đã đỏ. Hỏi ban đầu cần tô ít nhất bao nhiêu ô đỏ để lan kín cả bảng <code>n × n</code>?"</i> Nếu thử vẽ tay trên bảng <code>6×6</code> hay <code>8×8</code> rất dễ kết luận sai! Hãy xét <b>Chu vi <code>P</code> của miền ô đỏ</b>: ban đầu có <code>k</code> ô đỏ thì chu vi tối đa là <code>P₀ ≤ 4k</code>. Mỗi khi 1 ô trắng hóa đỏ, nó có 4 cạnh nhưng ít nhất 2 cạnh giáp ô đỏ cũ đã biến mất khỏi biên ngoài, và nó chỉ đóng góp tối đa <code>2</code> cạnh biên mới ⇒ <b>Chu vi <code>P</code> không bao giờ tăng</b> (<code>P_cuối ≤ P_đầu ≤ 4k</code>)! Mà khi cả bảng <code>n × n</code> hóa đỏ hoàn toàn, chu vi của bảng là <code>4n</code> ⇒ bắt buộc <code>4n ≤ 4k ⇔ k ≥ n</code> (và <code>n</code> ô trên đường chéo chính lan kín thật)!`,
+    operationHtml: `<b>Bản chất phép tính (Kiệt tác 3 dòng của Stanislav Smirnov — Huy chương Fields!):</b> Quy tắc lan truyền: <i>"Một ô trắng sẽ hóa đỏ nếu có ít nhất 2 ô kề cạnh đã đỏ. Hỏi ban đầu cần tô ít nhất bao nhiêu ô đỏ để lan kín cả bảng <code>n × n</code>?"</i> Nếu thử vẽ tay trên bảng <code>6×6</code> hay <code>8×8</code> rất dễ kết luận sai! Hãy xét <b>Chu vi <code>P</code> của miền ô đỏ</b>: ban đầu có <code>k</code> ô đỏ thì chu vi tối đa là <code>P₀ ≤ 4k</code>. Mỗi khi 1 ô trắng hóa đỏ, nó có 4 cạnh nhưng ít nhất 2 cạnh giáp ô đỏ cũ đã biến mất khỏi biên ngoài, và nó chỉ đóng góp tối đa <code>2</code> cạnh biên mới ⇒ <b>Chu vi <code>P</code> không bao giờ tăng</b> (<code>P<sub>cuối</sub> ≤ P<sub>đầu</sub> ≤ 4k</code>)! Mà khi cả bảng <code>n × n</code> hóa đỏ hoàn toàn, chu vi của bảng là <code>4n</code> ⇒ bắt buộc <code>4n ≤ 4k ⇔ k ≥ n</code> (và <code>n</code> ô trên đường chéo chính lan kín thật)!`,
     applicationsHtml: `<b>• Mô hình Dịch tễ học Lan truyền Ngưỡng, Vật lý Vật liệu Từ (Ising Model) &amp; Lan truyền Tin tức trên Mạng Xã hội.</b><br/><b>• Dung sai Lỗi Bộ nhớ Mảng Lưới 2D trong Siêu máy tính.</b>`,
     examFormulas: {
       1: `<b>Định lý Chu vi Đề 1 (Lan truyền ngưỡng ≥ 2 láng giềng trên bảng vuông n × n):</b> <span class="m-inline">4n = P<sub>cuối</sub> ≤ P<sub>đầu</sub> ≤ 4k ⟹ k<sub>min</sub> = n</span>!`,
@@ -20659,7 +20902,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   F[406] = {
     name: 'Xích Markov Trạng Thái Hữu Hạn, Truy Hồi Xác Suất Đối Xứng & Kỳ Vọng Thời Gian Quay Lại',
     formulaHtml: `pₙ = P(Xₙ = A) = ${frac('1', 'd')} · (1 − p<sub>n−1</sub>) &nbsp;(trên đồ thị đều  K<sub>d+1</sub>) &nbsp;;&nbsp; E[T<sub>A → A</sub>] = ${frac('1', 'π<sub>A</sub>')} = |V|  (đồ thị đều)`,
-    symbolsHtml: `<code>pₙ</code> là xác suất hạt/con ếch đứng tại đỉnh xuất phát <code>A</code> sau đúng <code>n</code> bước nhảy ngẫu nhiên đều sang các đỉnh kề; <code>π_A</code> là phân phối dừng (xác suất dài hạn ở đỉnh <code>A</code>).`,
+    symbolsHtml: `<code>pₙ</code> là xác suất hạt/con ếch đứng tại đỉnh xuất phát <code>A</code> sau đúng <code>n</code> bước nhảy ngẫu nhiên đều sang các đỉnh kề; <code>π<sub>A</sub></code> là phân phối dừng (xác suất dài hạn ở đỉnh <code>A</code>).`,
     operationHtml: `<b>Bản chất phép tính (Gộp các trạng thái đối xứng để giảm từ 4–8 biến xuống chỉ còn 1 biến!):</b> Khi con ếch nhảy ngẫu nhiên trên Tam giác đều <code>ABC</code> hay Tứ diện đều <code>ABCD</code>, đừng viết hệ 4 phương trình 4 ẩn! Vì mọi đỉnh khác <code>A</code> đều bình đẳng đối xứng với nhau nên ta chỉ cần <b>2 nhóm trạng thái</b>: <i>"Đang ở A"</i> (xác suất <code>pₙ</code>) và <i>"Đang không ở A"</i> (xác suất <code>1 − pₙ</code>). Nếu ở bước <code>n − 1</code> ếch đang ở <code>A</code> thì bước <code>n</code> chắc chắn rời khỏi <code>A</code>; nếu đang ở một đỉnh ngoài <code>A</code> (xác suất <code>1 − p<sub>n−1</sub></code>) thì có xác suất <code>1/d</code> nhảy về lại <code>A</code> ⇒ thu ngay công thức 1 dòng <b><code>pₙ = (1 − p<sub>n−1</sub>) / d</code></b> với <code>p₀ = 1</code>!`,
     applicationsHtml: `<b>• Thuật toán Xếp hạng Trang Web Google PageRank:</b> Mô hình hóa người lướt web nhảy ngẫu nhiên qua các liên kết dưới dạng Xích Markov tỷ đỉnh.<br/><b>• Mô hình Ngôn ngữ AI, Tài chính Định lượng (Phỏng vấn Jane Street / Citadel) &amp; Động lực học Phân tử Sinh học.</b>`,
     examFormulas: {
@@ -20686,12 +20929,12 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
 
   F[411] = {
     name: 'Tối Ưu Hóa Thuật Toán: Tham Lam (Greedy), Cây Nén Huffman & Quy Hoạch Động Đổi Tiền',
-    formulaHtml: `Lập lịch đoạn: Chọn  min(end_i) &nbsp;;&nbsp; Đổi tiền DP:  dp[x] = 1 + min<sub>c ∈ C,  c ≤ x</sub> dp[x − c]`,
-    symbolsHtml: `<code>[start_i, end_i)</code> là các ca họp cần chọn tập con lớn nhất đôi một không giao nhau; <code>C</code> là tập mệnh giá đồng xu; <code>dp[x]</code> là số đồng xu ít nhất tạo thành tổng tiền <code>x</code>.`,
+    formulaHtml: `Lập lịch đoạn: Chọn  min(end<sub>i</sub>) &nbsp;;&nbsp; Đổi tiền DP:  dp[x] = 1 + min<sub>c ∈ C,  c ≤ x</sub> dp[x − c]`,
+    symbolsHtml: `<code>[start<sub>i</sub>, end<sub>i</sub>)</code> là các ca họp cần chọn tập con lớn nhất đôi một không giao nhau; <code>C</code> là tập mệnh giá đồng xu; <code>dp[x]</code> là số đồng xu ít nhất tạo thành tổng tiền <code>x</code>.`,
     operationHtml: `<b>Bản chất phép tính (Phân biệt ranh giới sống còn giữa Tham lam và Quy hoạch động!):</b><br/>• <b>Khi nào Tham lam (Greedy) đúng 100%?</b> Trong bài toán <i>Lập lịch chọn nhiều ca họp nhất</i> (luôn chọn ca <b>kết thúc sớm nhất</b> để nhường nhiều thời gian trống nhất cho phần sau — chứng minh bằng <i>Exchange Argument</i>) và bài toán <i>Hàn nối cáp / Mã nén Huffman</i> (luôn gộp <b>2 đoạn ngắn nhất</b> hiện có vì chúng sẽ bị cộng lặp lại nhiều tầng nhất ở đáy cây!).<br/>• <b>Khi nào Tham lam THẤT BẠI?</b> Trong bài toán <i>Đổi tiền với bộ mệnh giá bất kỳ</i> (như <code>{1, 6, 10}</code> đổi <code>28</code>: tham lam bốc <code>10+10+6+1+1 = 5</code> xu, nhưng tối ưu thật sự là <code>10+6+6+6 = 4</code> xu!), hoặc <i>Qua cầu đêm với 1 đèn pin</i> (để người nhanh nhất cầm đèn dẫn từng người chậm sẽ chậm hơn việc cho <b>2 người chậm nhất đi cùng nhau 1 lượt</b>!). Lúc đó phải dùng Quy hoạch động hoặc so sánh hai chiến lược ghép cặp!`,
     applicationsHtml: `<b>• Chuẩn Nén Tệp ZIP / GZIP / Ảnh JPEG / MP3 (Mã hóa Huffman):</b> Được hàng tỷ thiết bị sử dụng mỗi ngày để giảm dung lượng tệp không mất dữ liệu.<br/><b>• Hệ điều hành Lập lịch Tiến trình CPU, Điều phối Cổng Sân bay &amp; Tối ưu Chi phí Logistics.</b>`,
     examFormulas: {
-      1: `<b>Thuật toán Tham lam Lập lịch Đoạn Đề 1 (Earliest Finish Time First):</b> Sắp xếp các đoạn tăng dần theo <b>thời điểm kết thúc <code>end_i</code></b> (KHÔNG phải theo thời điểm bắt đầu hay độ dài ngắn nhất!), chọn đoạn đầu tiên rồi lặp chọn đoạn kế tiếp có <code>start ≥ end_vừa_chọn</code>.`,
+      1: `<b>Thuật toán Tham lam Lập lịch Đoạn Đề 1 (Earliest Finish Time First):</b> Sắp xếp các đoạn tăng dần theo <b>thời điểm kết thúc <code>end<sub>i</sub></code></b> (KHÔNG phải theo thời điểm bắt đầu hay độ dài ngắn nhất!), chọn đoạn đầu tiên rồi lặp chọn đoạn kế tiếp có <code>start ≥ end<sub>vừa chọn</sub></code>.`,
       2: `<b>Thuật toán Huffman Đề 2 (Gộp n đoạn chi phí tổng nhỏ nhất):</b> Đưa vào hàng đợi ưu tiên (Min-Heap): mỗi bước rút <b>2 số nhỏ nhất <code>u, v</code></b>, cộng <code>u + v</code> vào tổng chi phí rồi đẩy <code>(u + v)</code> trở lại tập hợp cho tới khi còn 1 phần tử!`,
       3: `<b>Quy hoạch động Đổi tiền Đề 3:</b> Khởi tạo <code>dp[0] = 0</code>, tính tuần tự từ <code>1..S</code> theo <span class="m-inline">dp[x] = 1 + min<sub>c ≤ x</sub> dp[x − c]</span> để tìm nghiệm tối ưu toàn cục.`,
       4: `<b>Định lý Qua cầu Đêm Đề 4 (Tốc độ t₁ ≤ t₂ ≤ t₃ ≤ t₄):</b> Luôn so sánh <b>2 chiến lược chuẩn</b> cho 2 người chậm nhất <code>(t₃, t₄)</code>: Chiến lược A (<code>t₁</code> làm tài xế riêng): <span class="m-inline">2t₁ + t₂ + t₃ + t₄</span>; Chiến lược B (<code>t₁, t₂</code> qua trước làm trạm trung chuyển cho <code>t₃, t₄</code> đi chung!): <span class="m-inline">t₁ + 3t₂ + t₄</span>!`
@@ -21155,7 +21398,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     }
     if (byId[310].exam3) {
       byId[310].exam3.secondWayHtml = `
-        <p><b>Cách 2 (Cộng tổng góc của 7 tam giác lớn — Thuần Hình học Lớp 8 trong 3 dòng):</b> Xét 7 tam giác nối mỗi dây cung với đỉnh đối diện <code>△A₁A₄A₅, △A₂A₅A₆, ..., △A₇A₃A₄</code>: tổng tất cả các góc trong của 7 tam giác này bằng <code>7 × 180° = 1260°</code>. Mặt khác, nhìn tại từng đỉnh <code>Aᵢ</code> của thất giác lồi bao ngoài (có tổng 7 góc trong thất giác bằng <code>(7 − 2) × 180° = 900°</code>), hai góc đáy của các tam giác gặp nhau tại <code>Aᵢ</code> phủ chồng lên nhau đúng phần góc nhọn ngôi sao <code>αᵢ</code> (tức tổng hai góc đáy tại <code>Aᵢ</code> bằng <code>∠Thất_giác_i + αᵢ</code>)! Cộng trên cả 7 đỉnh: <span class="m-inline">1260° = ∑ αᵢ + ∑ (∠Thất_giác_i + αᵢ) = 900° + 2∑ αᵢ ⇒ 2∑ αᵢ = 360° ⇒ ∑ αᵢ = <b>180°</b></span>!</p>
+        <p><b>Cách 2 (Cộng tổng góc của 7 tam giác lớn — Thuần Hình học Lớp 8 trong 3 dòng):</b> Xét 7 tam giác nối mỗi dây cung với đỉnh đối diện <code>△A₁A₄A₅, △A₂A₅A₆, ..., △A₇A₃A₄</code>: tổng tất cả các góc trong của 7 tam giác này bằng <code>7 × 180° = 1260°</code>. Mặt khác, nhìn tại từng đỉnh <code>Aᵢ</code> của thất giác lồi bao ngoài (có tổng 7 góc trong thất giác bằng <code>(7 − 2) × 180° = 900°</code>), hai góc đáy của các tam giác gặp nhau tại <code>Aᵢ</code> phủ chồng lên nhau đúng phần góc nhọn ngôi sao <code>αᵢ</code> (tức tổng hai góc đáy tại <code>Aᵢ</code> bằng <code>∠Thất giác<sub>i</sub> + αᵢ</code>)! Cộng trên cả 7 đỉnh: <span class="m-inline">1260° = ∑ αᵢ + ∑ (∠Thất giác<sub>i</sub> + αᵢ) = 900° + 2∑ αᵢ ⇒ 2∑ αᵢ = 360° ⇒ ∑ αᵢ = <b>180°</b></span>!</p>
       `;
     }
   }
@@ -21169,7 +21412,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     if (byId[313].exam2) {
       byId[313].exam2.solutionHtml = `
         <p><b>Bước 1 (Chứng minh không thể tất cả 2025 học sinh đều bị ướt — Nguyên lý Khoảng cách Nhỏ nhất):</b> Vì các khoảng cách đôi một khác nhau nên tập hữu hạn các khoảng cách có <b>khoảng cách nhỏ nhất duy nhất</b>, giả sử là cặp <code>(A, B)</code>. Khi đó <code>A</code> và <code>B</code> bắn súng nước vào nhau (tốn 2 phát bắn chỉ làm ướt 2 người). Nếu có thêm người thứ ba bắn vào <code>A</code> hoặc <code>B</code> thì tổng cộng <code>2025</code> phát bắn rơi vào tối đa <code>2024</code> mục tiêu (vắt kiệt ⇒ phải có ít nhất 1 người không bị ai bắn!); còn nếu không ai ngoài <code>{A, B}</code> bắn vào <code>{A, B}</code> thì bỏ cặp <code>{A, B}</code> ra, bài toán lùi quy nạp từ <code>2025</code> (số lẻ!) xuống <code>2023 → ··· → 1</code> người cuối cùng chắc chắn khô ráo!</p>
-        <p><b>Bước 2 (Xây dựng cấu hình tường minh có đúng 1 học sinh khô ráo với tọa độ lũy thừa <code>xₖ = 2ᵏ</code>):</b> Đặt 2025 học sinh trên trục số tại <span class="m-inline">xₖ = 2ᵏ</span> (<code>k = 1, 2, ..., 2025</code>). Mọi khoảng cách <span class="m-inline">xₐ − x_b = 2ᵇ(2<sup>a−b</sup> − 1)</span> (<code>a &gt; b</code>) đều đôi một phân biệt tuyệt đối (vì phần lũy thừa của 2 là <span class="m-inline">2ᵇ</span> và phần lẻ <span class="m-inline">2<sup>a−b</sup> − 1</span> xác định duy nhất cặp <code>(a, b)</code>!). Hơn nữa, với mỗi <code>k ≥ 2</code>, người lân cận bên trái cách <code>2ᵏ − 2<sup>k−1</sup> = 2<sup>k−1</sup></code> nhỏ hơn hẳn người lân cận bên phải cách <code>2<sup>k+1</sup> − 2ᵏ = 2ᵏ</code>, nên:</p>
+        <p><b>Bước 2 (Xây dựng cấu hình tường minh có đúng 1 học sinh khô ráo với tọa độ lũy thừa <code>xₖ = 2ᵏ</code>):</b> Đặt 2025 học sinh trên trục số tại <span class="m-inline">xₖ = 2ᵏ</span> (<code>k = 1, 2, ..., 2025</code>). Mọi khoảng cách <span class="m-inline">xₐ − x<sub>b</sub> = 2ᵇ(2<sup>a−b</sup> − 1)</span> (<code>a &gt; b</code>) đều đôi một phân biệt tuyệt đối (vì phần lũy thừa của 2 là <span class="m-inline">2ᵇ</span> và phần lẻ <span class="m-inline">2<sup>a−b</sup> − 1</span> xác định duy nhất cặp <code>(a, b)</code>!). Hơn nữa, với mỗi <code>k ≥ 2</code>, người lân cận bên trái cách <code>2ᵏ − 2<sup>k−1</sup> = 2<sup>k−1</sup></code> nhỏ hơn hẳn người lân cận bên phải cách <code>2<sup>k+1</sup> − 2ᵏ = 2ᵏ</code>, nên:</p>
         <div class="math-block">x₁ ↔ x₂ (bắn nhau), &nbsp; và mọi xₖ → x<sub>k−1</sub> (∀k = 3..2025) &nbsp;⇒&nbsp; Duy nhất <b>1 học sinh</b> (x₂₀₂₅) khô ráo!</div>
         <p><b>Bước 3 (Kết luận):</b> Các người từ <code>x₁</code> đến <code>x₂₀₂₄</code> đều bị bắn ướt, riêng người đứng cuối cùng <code>x₂₀₂₅</code> không bị bất kỳ ai nhắm bắn ⇒ giá trị nhỏ nhất là <b>1 học sinh</b>.</p>
       `;
@@ -21688,6 +21931,48 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   probs.forEach(p => {
     sanitizeAnswerPlaceholder(p);
     [2, 3, 4].forEach(k => sanitizeAnswerPlaceholder(p['exam' + k]));
+  });
+
+  // ==========================================================================
+  // 9. V24 LÀM GIÀU 8 HỘP CẢNH BÁO BẪY NGẮN & GIẢI NGHĨA "SỐ DƯ" CHO 11 GỢI Ý MOD
+  // ==========================================================================
+  const richTrapsV24 = {
+    101: `<div class="trap-title">⚠ Bẫy kinh điển: Tưởng số nguyên tố ít ước nên để tủ Mở, hoặc bỏ sót tủ số 1!</div>Nhiều bạn nghĩ tủ số <code>7</code> hay tủ số <code>13</code> "đặc biệt" vì là số nguyên tố nên sẽ mở — nhưng thực tế mọi số nguyên tố đều có đúng <b>2 ước</b> là <code>1</code> và chính nó (Học sinh 1 mở ra, rồi học sinh thứ <code>p</code> đóng sập lại → kết thúc là <b>ĐÓNG</b>!). Ngược lại, nhiều bạn lại quên mất <b>tủ số 1 = 1²</b> (chỉ có 1 ước là chính nó → mở mãi không ai đóng!), khiến đếm thiếu còn 9 tủ thay vì đúng <b>10 tủ</b> (<code>1, 4, 9, ..., 100</code>)!`,
+    102: `<div class="trap-title">⚠ Bẫy quên chia hệ số khoảng cách mẫu số (d &gt; 1) khi tách phân số khử!</div>Trong bài mẫu này hai thừa số dưới mẫu hơn kém nhau đúng <code>1</code> đơn vị nên <span class="m-inline">${frac('1', 'n(n+1)')} = ${frac('1', 'n')} − ${frac('1', 'n+1')}</span> rất gọn. Nhưng hễ bước nhảy giữa hai thừa số dưới mẫu là <code>d &gt; 1</code> — ví dụ <span class="m-inline">${frac('1', '1×3')} + ${frac('1', '3×5')} + ···</span> — thì quy đồng hiệu <span class="m-inline">${frac('1', '1')} − ${frac('1', '3')} = ${frac('2', '1×3')}</span> bị <b>gấp đôi tử số</b>! Nếu quên đặt thừa số <span class="m-inline">${frac('1', '2')}</span> ra ngoài ngoặc, đáp số của bạn sẽ sai gấp đúng <code>2</code> lần!`,
+    106: `<div class="trap-title">⚠ Bẫy bỏ cuộc vì tưởng đề "thiếu cạnh x", hoặc đoán bừa x = 8 rồi không chứng minh!</div>Đề bài cố tình không cho biết cạnh hình vuông lớn <code>x</code> để đánh lừa thí sinh rằng "không đủ dữ kiện tính chiều cao". Sự thật tuyệt đẹp là dù hình vuông lớn có cạnh <code>x = 10 cm</code>, <code>x = 100 cm</code> hay <code>x = 1 km</code>, hai đường chéo cùng nghiêng <code>45°</code> luôn song song nên khi trượt đỉnh, ẩn <code>x</code> <b>triệt tiêu sạch 100%</b>! Khi làm tự luận, bạn chỉ được dùng cách thử <code>x = 8</code> để kiểm tra nháp kết quả <code>32 cm²</code>, chứ tuyệt đối không được lấy 1 giá trị riêng thay cho chứng minh tổng quát!`,
+    204: `<div class="trap-title">⚠ Bẫy chỉ trải phẳng 1 cặp mặt ngẫu nhiên mà không so sánh đủ cả 3 phương án!</div>Rất nhiều thí sinh chỉ mở mặt Đáy + mặt Phải thành hình chữ nhật <code>(12 + 5) × 4</code> rồi bấm ngay <code>√(17² + 4²) = √305 ≈ 17.46 cm</code> và tưởng đó là ngắn nhất! Sai lầm chết người: một hình hộp <code>a × b × c</code> luôn có <b>3 cách trải phẳng cặp mặt kề nhau</b> ứng với tổng bình phương <code>a² + (b+c)²</code>, <code>b² + (a+c)²</code>, <code>c² + (a+b)²</code>. Muốn cạnh huyền ngắn nhất, luôn phải giữ cạnh <b>lớn nhất (12 cm)</b> đứng riêng và cộng gộp 2 cạnh nhỏ (<code>4 + 5 = 9 cm</code>) để được <code>√(12² + 9²) = 15 cm</code>!`,
+    205: `<div class="trap-title">⚠ Bẫy đếm thừa điểm dừng ở góc đích hoặc quên rút gọn tỉ số bước nhảy!</div>Học sinh hay tính số lần chạm tường bằng <code>L/p + L/q</code> mà quên trừ đi <b>2 điểm ở chính góc đích <code>(12, 12)</code></b>: tại góc đích tia laser kết thúc hành trình chứ không nảy bật tiếp, nên phải trừ <code>1</code> ở vách dọc và trừ <code>1</code> ở vách ngang: <code>(L/p − 1) + (L/q − 1)</code>! Ngoài ra, nếu tỉ số kích thước chiều dài – chiều rộng chưa tối giản (ví dụ hộp <code>12 × 8</code> rút gọn thành <code>3 × 2</code>), quên chia cho <code>ƯCLN(12, 8) = 4</code> sẽ khiến bạn đếm lặp gấp 4 lần số lần phản xạ thật!`,
+    206: `<div class="trap-title">⚠ Bẫy ngộ nhận "số ô chia hết cho 2 là lát được Domino"!</div>Nhìn thấy bàn cờ còn <code>64 − 2 = 62</code> ô (là số chẵn, chia hết cho <code>2</code> nên tưởng vừa khít <code>31</code> quân Domino <code>1×2</code>) là cái bẫy kinh điển nhất của Toán Tổ hợp! Chia hết cho diện tích viên gạch chỉ là <b>điều kiện cần rất yếu</b>, hoàn toàn chưa đủ: mỗi viên Domino bắt buộc phủ đúng <b>1 ô Đen + 1 ô Trắng</b>, nhưng cắt 2 góc đối diện theo đường chéo đã lấy đi 2 ô <b>cùng màu</b> (để lại <code>32</code> ô màu này và chỉ <code>30</code> ô màu kia) nên 31 quân Domino vĩnh viễn bất khả thi!`,
+    402: `<div class="trap-title">⚠ Bẫy vẽ vội tưởng 3 tâm O₁, O₂, O₃ thẳng hàng hoặc nhầm R + r với R − r!</div>Nếu bạn nhìn thoáng qua hình rồi tưởng tâm viên bi nhỏ <code>O₃</code> nằm trên đoạn nối hai tâm lớn <code>O₁O₂</code>, bạn sẽ tính sai ngay từ dòng đầu tiên vì thực tế <code>O₃</code> tụt hẳn xuống sát mặt đất! Cách dựng chuẩn mực không bao giờ sai là <b>chiếu khoảng cách giữa từng cặp tiếp điểm xuống thẳng đường tiếp tuyến chung (mặt đất)</b> bằng công thức Pythagore <code>d = 2√(R·r)</code>, rồi dùng tính cộng độ dài trên đường thẳng mặt sàn <code>d₁₂ = d₁₃ + d₂₃</code>!`,
+    406: `<div class="trap-title">⚠ Bẫy trực giác đoán ngay đáp số 1/3 vì thấy 3 đỉnh A, B, C đối xứng!</div>Rất nhiều bạn nghĩ tam giác <code>ABC</code> đều nên xác suất ở đỉnh <code>A</code> sau 6 bước là <code>1/3</code> — hoàn toàn sai ở bước hữu hạn! Thử ngay kiểm chứng số học cực nhanh: tổng số đường đi sau 6 bước là <code>2⁶ = 64</code>, mà <code>64</code> <b>không chia hết cho 3</b> nên không thể tồn tại số nguyên <code>a₆</code> nào để <code>a₆/64 = 1/3</code>! Giá trị <code>1/3 ≈ 33.33%</code> chỉ là <i>giới hạn dài hạn</i> khi số bước <code>n → ∞</code>, còn tại <code>n = 6</code> xác suất chính xác nhỉnh hơn một chút là <code>22/64 = 11/32 = 34.375%</code>!`
+  };
+  Object.keys(richTrapsV24).forEach(id => {
+    if (byId[id]) byId[id].trapHtml = richTrapsV24[id];
+  });
+
+  // Thêm lời nhắc "số dư khi chia cho..." thân thiện người mới cho 11 gợi ý dùng mod/≡
+  const modHintFixes = [
+    ['206-2', 0, 'Tổng số ô còn lại là <code>64 − 1 = 63</code> ô (chia hết cho 3!). Nhưng chia hết cho 3 mới chỉ là điều kiện sơ bộ! Hãy tô bàn cờ bằng <b>3 màu chu kỳ theo số dư khi chia cho 3: <code>(hàng + cột) mod 3</code></b> (nhắc nhanh: <code>a mod 3</code> là số dư khi chia <code>a</code> cho <code>3</code>!) xuất phát từ ô góc dưới-trái <code>(0, 0)</code> mang Màu 0!'],
+    ['301-1', 0, 'Chữ số tận cùng của một tổng phụ thuộc hoàn toàn vào chữ số tận cùng của từng số hạng — tức <b>số dư khi chia cho 10</b> (viết gọn là <span class="m-inline">mod 10</span>). Hãy viết thử 5 lũy thừa đầu tiên (mũ 1, 2, 3, 4, 5) của <code>2</code>, của <code>3</code> và của <code>7</code> để xem chữ số tận cùng lặp lại theo chu kỳ mấy nhịp!'],
+    ['301-2', 1, 'Xét <b>số dư khi chia cho 9</b> (<code>mod 9</code>): vì <span class="m-inline">2³ = 8 = 9 − 1 ≡ −1 (mod 9)</span> nên <span class="m-inline">2⁶ = 64 = 9×7 + 1 ≡ 1 (mod 9)</span> (chu kỳ số dư dài <b>6 nhịp</b>!). Tương tự <span class="m-inline">5³ = 125 = 9×14 − 1 ≡ −1 (mod 9)</span> nên <span class="m-inline">5⁶ ≡ 1 (mod 9)</span>!'],
+    ['301-3', 2, 'Tìm <b>số dư khi chia cho 7</b> của <span class="m-inline">2<sup>2026</sup></span> (viết gọn <span class="m-inline">mod 7</span>): nhận xét <span class="m-inline">2³ = 8 = 7 + 1 ≡ 1 (mod 7)</span> (số dư lặp theo chu kỳ 3). Chia số mũ <code>2026</code> cho <code>3</code> lấy số dư rồi cộng hai số dư của hai hạng tử lại!'],
+    ['316-3', 0, 'Cách 1 (Vết chuyển trạng thái trực tiếp theo <b>số dư khi chia cho 3</b>): mỗi lần ghép bit <code>b</code>, số dư mới là <code>(2r + b) mod 3</code> (số dư khi chia <code>2r + b</code> cho 3). Xuất phát ở <code>S₀</code> → đọc <code>1</code> sang <code>S₁</code> → đọc <code>1</code> sang <code>S<sub>(2×1+1) mod 3</sub> = S₀</code> → đọc <code>0</code> ở lại <code>S₀</code>! Hãy đi nốt 4 bit cuối <code>1, 0, 0, 1</code>!'],
+    ['316-3', 2, 'Đổi <code>1101001₂</code> sang thập phân (<code>64 + 32 + 8 + 1 = 105</code>) hoặc dùng dấu hiệu chia hết cho 3 trong hệ nhị phân (tổng đan dấu các bit vì <code>2 = 3 − 1</code> có cùng số dư với <code>−1</code> khi chia cho 3, viết <code>2 ≡ −1 mod 3</code>) để kiểm tra chéo!'],
+    ['405-3', 2, 'Xét <b>số dư khi chia cho 3</b> (<code>mod 3</code>): khi <code>p &gt; 3</code> là số nguyên tố thì <code>p</code> lẻ ⇒ <span class="m-inline">2<sup>p</sup> ≡ (−1)<sup>p</sup> = −1 (mod 3)</span> (tức chia 3 dư 2); đồng thời <code>p</code> không chia hết cho 3 nên <span class="m-inline">p² ≡ 1 (mod 3)</span> (chia 3 dư 1). Cộng hai số dư này lại (<code>2 + 1 = 3</code> chia hết cho 3)!'],
+    ['409-1', 1, 'Ta có <span class="m-inline">2025 − 28 − 10 = 1987 ≤ n ≤ 2025</span>! Khoảng thử chỉ còn chưa tới 40 số! Bây giờ dùng <b>Vũ khí Đồng dư mod 9 (so sánh số dư khi chia cho 9)</b> để cắt đi 2/3 số ứng viên ngay lập tức: nhớ rằng mọi số đều có <b>cùng số dư khi chia cho 9</b> với tổng các chữ số của nó (<span class="m-inline">S(S(n)) ≡ S(n) ≡ n (mod 9)</span>)!'],
+    ['409-1', 2, 'So sánh <b>số dư khi chia cho 9</b> (<code>mod 9</code>) ở hai vế: vế trái <span class="m-inline">n + S(n) + S(S(n)) ≡ 3n (mod 9)</span>, còn vế phải <code>2025</code> chia hết cho 9 (số dư <code>0</code>) ⇒ <span class="m-inline">3n ≡ 0 (mod 9) ⇔ n ⋮ 3</span>! Hãy kiểm tra các số chia hết cho 3 từ <code>1989</code> đến <code>2022</code> (chỉ có đúng 12 số!) để đếm đủ không sót nghiệm nào!'],
+    ['410-3', 1, 'Tính thử <b>số dư khi chia cho 7</b> (<code>rₙ = aₙ mod 7</code>): <span class="m-inline">r₂ = 4(2) − 1 = 7 ≡ <b>0</b></span>! Tiếp tục: <span class="m-inline">r₃ ≡ 4(0) − 2 = −2 ≡ 5</span>; <span class="m-inline">r₄ ≡ 4(5) − 0 = 20 ≡ 6 ≡ −1</span>; <span class="m-inline">r₅ ≡ 4(6) − 5 = 19 ≡ 5 ≡ −2</span>! Nhìn cặp <span class="m-inline">(r₄, r₅) = (−1, −2)</span> ngược dấu hệt với <span class="m-inline">(r₀, r₁) = (1, 2)</span>!'],
+    ['410-3', 2, 'Vì <span class="m-inline">(r₄, r₅) ≡ −(r₀, r₁) (mod 7)</span> nên cứ sau mỗi <b><code>4</code> chỉ số</b>, dãy <b>số dư khi chia cho 7</b> chỉ đảo dấu (chu kỳ đầy đủ dài <code>8</code>: <code>r₁..r₈ = 2, 0, 5, 6, 5, 0, 2, 1</code>)! Trong mỗi khối 4 số liên tiếp có mấy số chia hết cho 7 (số dư <code>0</code>)? Từ <code>1</code> đến <code>100</code> có bao nhiêu số như vậy?']
+  ];
+  modHintFixes.forEach(([key, idx, text]) => {
+    const [idStr, exStr] = key.split('-');
+    const p = byId[idStr];
+    if (!p) return;
+    const obj = exStr === '1' ? p : p['exam' + exStr];
+    if (obj && Array.isArray(obj.hints) && obj.hints[idx] !== undefined) {
+      obj.hints[idx] = text;
+      if (idx === 0) obj.hintHtml = '<b>Gợi ý Socratic:</b> ' + text;
+    }
   });
 })();
 </script>
@@ -24082,7 +24367,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   // =========================================================================
 
   upgradeExam('204-1', {
-    thinkingHtml: `<p><b>Giải nghĩa khái niệm từ gốc:</b> <i>Trải phẳng hình không gian 3D sang mặt phẳng 2D</i> giống như bạn dùng kéo cắt vỏ hộp giấy bánh kẹo dọc theo vài mép cạnh rồi mở bẹt tờ bìa ra mặt bàn. Việc gập hay mở phẳng tờ bìa hoàn toàn không làm co giãn mặt giấy, mà trên mặt bàn phẳng thì <b>đường ngắn nhất nối hai điểm luôn luôn là đoạn thẳng</b> (tính bằng <i>Định lý Pythagore</i> trong tam giác vuông: <code>cạnh huyền = √(cạnh_1² + cạnh_2²)</code>)!</p>
+    thinkingHtml: `<p><b>Giải nghĩa khái niệm từ gốc:</b> <i>Trải phẳng hình không gian 3D sang mặt phẳng 2D</i> giống như bạn dùng kéo cắt vỏ hộp giấy bánh kẹo dọc theo vài mép cạnh rồi mở bẹt tờ bìa ra mặt bàn. Việc gập hay mở phẳng tờ bìa hoàn toàn không làm co giãn mặt giấy, mà trên mặt bàn phẳng thì <b>đường ngắn nhất nối hai điểm luôn luôn là đoạn thẳng</b> (tính bằng <i>Định lý Pythagore</i> trong tam giác vuông: <code>cạnh huyền = √(cạnh<sub>1</sub>² + cạnh<sub>2</sub>²)</code>)!</p>
 <p><b>Câu hỏi mở đường:</b> Tại sao con kiến không bò dọc theo hai mặt theo đường chéo từng mặt (ví dụ chéo mặt đáy rồi bò thẳng đứng lên <code>4 cm</code>)? Vì đường gấp khúc qua đỉnh góc khi trải phẳng ra mặt bàn sẽ bị gãy khúc, luôn dài hơn đoạn thẳng nối trực tiếp từ <code>A</code> tới <code>B</code>!</p>
 <p><b>Chìa khóa mở bài toán:</b> Có <code>3</code> cách mở phẳng cặp mặt kề nhau nối <code>A</code> tới <code>B</code>; ta tính đủ cả <code>3</code> cạnh huyền để chọn đường ngắn nhất (luôn là cách gộp hai cạnh nhỏ nhất <code>5 + 4 = 9</code> làm một cạnh góc vuông)!</p>`,
     solutionHtml: `<p><b>Bước 1 (Hiểu vì sao đường ngắn nhất chỉ đi qua đúng 2 mặt hộp kề nhau):</b> Hình hộp chữ nhật <code>12 cm × 5 cm × 4 cm</code> có <code>6</code> mặt: trong đó <code>3</code> mặt chung nhau đỉnh xuất phát <code>A</code> (Mặt Trước, Mặt Đáy, Mặt Trái) và <code>3</code> mặt còn lại chung nhau đỉnh đích <code>B</code> (Mặt Nắp, Mặt Sau, Mặt Phải). Ngay khi con kiến bò từ một mặt chứa <code>A</code> vượt qua một cạnh mép hộp sang mặt kế tiếp, mặt thứ hai đó đã chứa sẵn đỉnh <code>B</code> rồi! Khi mở phẳng hai mặt chữ nhật kề nhau này lên mặt bàn, chúng ghép thành một hình chữ nhật lớn, và đường bò ngắn nhất từ <code>A</code> đến <code>B</code> chính là đường chéo thẳng tắp của hình chữ nhật lớn đó.</p>
@@ -25338,7 +25623,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     thinkingHtml: `<p><b>Giải nghĩa khái niệm từ gốc:</b> Hãy hình dung <i>Ngăn xếp (<code>Stack</code>)</i> giống hệt một <b>chồng đĩa sạch trong bếp</b> theo quy tắc <i>"Vào sau – Ra trước"</i>: lệnh <code>Push</code> là úp thêm một chiếc đĩa ghi số lên đỉnh chồng; lệnh <code>Pop</code> là nhấc chiếc đĩa đang nằm trên đỉnh chồng ra trước! Còn <i>Ký pháp Hậu tố (RPN)</i> là cách máy tính viết dấu phép tính ở <b>phía sau</b> hai con số để không bao giờ cần dấu ngoặc: ví dụ thay vì viết <code>10 − 3</code>, máy viết <code>10  3  −</code> (úp đĩa <code>10</code> xuống đáy, úp đĩa <code>3</code> lên trên; gặp dấu <code>−</code> thì nhấc hai đĩa ra lấy <b>số vào trước trừ số vào sau</b>: <code>10 − 3 = 7</code>)!</p>
 <p><b>Câu hỏi mở đường:</b> Sai lầm làm mất điểm nhiều nhất của thí sinh thi Tin học Mỹ ACSL ở bài này là gì? Đó là khi nhấc đĩa đỉnh <code>2</code> rồi đĩa dưới <code>7</code> gặp dấu trừ <code>−</code>, nhiều bạn lấy nhầm <code>2 − 7 = −5</code> thay vì đúng thứ tự trái–phải <code>7 − 2 = 5</code>!</p>
 <p><b>Chìa khóa mở bài toán:</b> Viết chồng <code>Stack</code> nằm ngang từ trái sang phải (số mới đẩy vào đứng ở ngoài cùng bên phải): mỗi khi gặp phép tính, cứ <b>ghép đúng hai số ngoài cùng bên phải theo thứ tự từ trái sang phải</b>!</p>`,
-    solutionHtml: `<p><b>Bước 1 (Hiểu quy tắc viết mảng Stack [đáy → đỉnh] để không bao giờ nhầm thứ tự Trừ và Chia):</b> Ta biểu diễn Ngăn xếp <code>Stack</code> dưới dạng một hàng số trong ngoặc vuông <code>[số_1, số_2, ..., đỉnh]</code> theo thứ tự từ trái sang phải (con số vừa mới <code>Push</code> vào luôn đứng ở tận cùng bên phải). Ưu điểm tuyệt vời của cách viết này là: mỗi khi gặp một dấu phép tính (<code>+, −, &#42;, /</code>, trong đó <code>&#42;</code> là phép nhân và <code>/</code> là phép chia), ta chỉ việc nhìn <b><code>2</code> con số đứng ngoài cùng bên phải</b> của <code>Stack</code>, đặt dấu phép tính vào ngay chính giữa chúng theo đúng chiều thuận từ trái sang phải, rồi thay cả hai số đó bằng kết quả vừa tính!</p>
+    solutionHtml: `<p><b>Bước 1 (Hiểu quy tắc viết mảng Stack [đáy → đỉnh] để không bao giờ nhầm thứ tự Trừ và Chia):</b> Ta biểu diễn Ngăn xếp <code>Stack</code> dưới dạng một hàng số trong ngoặc vuông <code>[số<sub>1</sub>, số<sub>2</sub>, ..., đỉnh]</code> theo thứ tự từ trái sang phải (con số vừa mới <code>Push</code> vào luôn đứng ở tận cùng bên phải). Ưu điểm tuyệt vời của cách viết này là: mỗi khi gặp một dấu phép tính (<code>+, −, &#42;, /</code>, trong đó <code>&#42;</code> là phép nhân và <code>/</code> là phép chia), ta chỉ việc nhìn <b><code>2</code> con số đứng ngoài cùng bên phải</b> của <code>Stack</code>, đặt dấu phép tính vào ngay chính giữa chúng theo đúng chiều thuận từ trái sang phải, rồi thay cả hai số đó bằng kết quả vừa tính!</p>
 <p><b>Bước 2 (Tóm tắt sơ đồ biến đổi của Stack qua toàn bộ 15 phần tử của biểu thức):</b> Biểu thức cần tính gồm hai nhánh lớn nối nhau ở dấu trừ cuối cùng:</p>
 <div class="math-block">[15, 7, 1, 1] →(+) [15, 7, 2] →(−) [15, 5] →(/) [3] →(3, ×) [9] →(2, 1, 1, +, +) [9, 4] →(−) [5]</div>
 <p><b>Bước 3 (Thực thi tỉ mỉ từng lệnh một từ phần tử thứ 1 đến phần tử thứ 15 không bỏ bước):</b></p>
@@ -25360,7 +25645,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
   <li><b>Lượt thu gọn 2:</b> Lại xuất hiện hai bộ ba mới là <code>(7  2  −) = 5</code> và <code>(2  2  +) = 4</code> ⇒ Dãy co gọn thành: <code>15 &nbsp; 5 &nbsp; / &nbsp; 3 &nbsp; &#42; &nbsp; 4 &nbsp; −</code>.</li>
   <li><b>Lượt thu gọn 3:</b> Thu gọn <code>(15  5  /) = 3</code> thành <code>3 &nbsp; 3 &nbsp; &#42; &nbsp; 4 &nbsp; −</code>; tiếp tục thu gọn <code>(3  3  &#42;) = 9</code> thành <code>9 &nbsp; 4 &nbsp; −</code>; và bước cuối <code>9 − 4 =</code> <b>5</b>!</li>
 </ul>`,
-    sol2Html: `<p><b>Cách 3 (Dựng lại biểu thức có dấu ngoặc từ trong ra ngoài để hiểu bản chất trình biên dịch máy tính):</b> Mỗi dấu phép tính trong ký pháp Hậu tố đóng vai trò một nút gom hai nhánh biểu thức đứng ngay trước nó thành một ngoặc đơn hoàn chỉnh <code>(Nhánh_Trái  dấu  Nhánh_Phải)</code>:</p>
+    sol2Html: `<p><b>Cách 3 (Dựng lại biểu thức có dấu ngoặc từ trong ra ngoài để hiểu bản chất trình biên dịch máy tính):</b> Mỗi dấu phép tính trong ký pháp Hậu tố đóng vai trò một nút gom hai nhánh biểu thức đứng ngay trước nó thành một ngoặc đơn hoàn chỉnh <code>(Nhánh Trái  dấu  Nhánh Phải)</code>:</p>
 <ul>
   <li>Đi từ trái sang phải ở nửa đầu: <code>1  1  +</code> tạo thành <code>(1 + 1)</code>; gặp <code>−</code> ghép với <code>7</code> phía trước thành <code>(7 − (1 + 1))</code>; gặp <code>/</code> ghép với <code>15</code> phía trước thành <code>(15 ÷ (7 − (1 + 1)))</code>; đọc <code>3</code> rồi gặp phép nhân ghép thành <code>((15 ÷ (7 − (1 + 1))) × 3)</code>.</li>
   <li>Đi tiếp nửa sau: <code>1  1  +</code> tạo thành <code>(1 + 1)</code>; gặp <code>+</code> ghép với <code>2</code> phía trước thành <code>(2 + (1 + 1))</code>.</li>
@@ -25373,7 +25658,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     thinkingHtml: `<p><b>Giải nghĩa khái niệm từ gốc:</b> Ngược lại với Hậu tố ở Đề 1 (dấu đặt sau hai số), <i>Ký pháp Tiền tố (Prefix / Ký pháp Ba Lan)</i> là cách viết <b>dấu phép tính đứng ngay phía trước hai con số mà nó tác động lên</b> (và vẫn không cần bất kỳ dấu ngoặc nào!). Ví dụ siêu nhỏ: <code>+  2  3</code> nghĩa là <code>2 + 3 = 5</code>; <code>−  11  6</code> nghĩa là lấy số đứng trước trừ số đứng sau: <code>11 − 6 = 5</code>; <code>/  18  3</code> nghĩa là <code>18 ÷ 3 = 6</code>!</p>
 <p><b>Câu hỏi mở đường:</b> Nhìn đầu biểu thức Tiền tố thấy hai dấu phép tính đứng liền nhau <code>&#42;  +  4  ...</code> (dấu nhân rồi dấu cộng luôn mà chưa đủ hai số!), nhiều bạn đọc từ trái sang phải bị khựng lại không biết nhân cái gì với cái gì!</p>
 <p><b>Chìa khóa mở bài toán:</b> Có hai cách cực dễ không bao giờ kẹt: (1) Tìm trên dòng chữ những cụm <b><code>[Dấu  Số₁  Số₂]</code></b> đã có sẵn đủ 2 số đứng liền sau 1 dấu để tính trước; hoặc (2) <b>Đọc ngược từ Phải sang Trái bằng Ngăn xếp <code>Stack</code></b>!</p>`,
-    solutionHtml: `<p><b>Bước 1 (Nhận diện các cụm hạt nhân [Dấu  Số₁  Số₂] trong biểu thức Tiền tố):</b> Trong biểu thức Tiền tố gồm <code>9</code> phần tử đã cho (trong đó ký hiệu <code>&#42;</code> là phép nhân và <code>/</code> là phép chia): <code>&#42; &nbsp; + &nbsp; 4 &nbsp; / &nbsp; 18 &nbsp; 3 &nbsp; − &nbsp; 11 &nbsp; 6</code>, quy tắc vàng là mỗi dấu phép tính luôn ăn đúng <code>2</code> con số (hoặc <code>2</code> kết quả con đã tính xong) nằm liền ngay bên phải nó theo đúng thứ tự <code>Số_1 (dấu) Số_2</code>. Quét mắt dọc biểu thức, ta phát hiện ngay <code>2</code> cụm hạt nhân đã có đủ một dấu đi kèm hai con số nguyên đứng sát sau nó:</p>
+    solutionHtml: `<p><b>Bước 1 (Nhận diện các cụm hạt nhân [Dấu  Số₁  Số₂] trong biểu thức Tiền tố):</b> Trong biểu thức Tiền tố gồm <code>9</code> phần tử đã cho (trong đó ký hiệu <code>&#42;</code> là phép nhân và <code>/</code> là phép chia): <code>&#42; &nbsp; + &nbsp; 4 &nbsp; / &nbsp; 18 &nbsp; 3 &nbsp; − &nbsp; 11 &nbsp; 6</code>, quy tắc vàng là mỗi dấu phép tính luôn ăn đúng <code>2</code> con số (hoặc <code>2</code> kết quả con đã tính xong) nằm liền ngay bên phải nó theo đúng thứ tự <code>Số<sub>1</sub> (dấu) Số<sub>2</sub></code>. Quét mắt dọc biểu thức, ta phát hiện ngay <code>2</code> cụm hạt nhân đã có đủ một dấu đi kèm hai con số nguyên đứng sát sau nó:</p>
 <ul>
   <li><b>Cụm hạt nhân thứ nhất:</b> <code>/ &nbsp; 18 &nbsp; 3</code> có giá trị bằng <code>18 ÷ 3 = 6</code>.</li>
   <li><b>Cụm hạt nhân thứ hai:</b> <code>− &nbsp; 11 &nbsp; 6</code> có giá trị bằng <code>11 − 6 = 5</code>.</li>
@@ -26325,7 +26610,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
       <p><b>Bước 2 (Tìm hệ số của <code>x<sup>1</sup>y<sup>1</sup></code> khi nhân 4 ô <code>[f(x, y)]<sup>4</sup></code>):</b> Mật khẩu có đúng 1 chẵn (<code>x<sup>1</sup></code>) và 1 nguyên tố (<code>y<sup>1</sup></code>) chính là hệ số đứng trước <code>xy</code> trong khai triển <code>(2 + 3x + 3y + xy)<sup>4</sup></code>. Tích <code>xy</code> chỉ sinh ra từ hai cách ghép: (a) Lấy <code>1</code> ô là <code>(xy)</code> và <code>3</code> ô là hằng số <code>2</code>: có <code>4 × (xy) × 2<sup>3</sup> = 32xy</code>; (b) Lấy <code>1</code> ô là <code>(3x)</code>, <code>1</code> ô là <code>(3y)</code> và <code>2</code> ô là hằng số <code>2</code>: có <code>(4 × 3) × (3x) × (3y) × 2<sup>2</sup> = 12 × 9 × 4 xy = 432xy</code>. Tổng hệ số là <code>32 + 432 =</code> <b>464</b>.</p>
     `,
     sol2Html: `
-      <p><b>Cách 3 — Quy hoạch động từng chữ số <code>dp[k][chẵn][nguyên_tố]</code> (Góc nhìn Thuật toán Chuyên Tin):</b></p>
+      <p><b>Cách 3 — Quy hoạch động từng chữ số <code>dp[k][chẵn][nguyên tố]</code> (Góc nhìn Thuật toán Chuyên Tin):</b></p>
       <p><b>Bước 1 (Định nghĩa bảng trạng thái 4 ô):</b> Gọi <code>dp[k][e][p]</code> là số chuỗi độ dài <code>k</code> chữ số (từ <code>{1..9}</code>) hiện có <code>e</code> chữ số chẵn và <code>p</code> chữ số nguyên tố (chỉ cần giữ <code>e, p ∈ {0, 1}</code> vì vượt quá <code>1</code> là loại ngay). Tại <code>k = 1</code> (mật khẩu 1 chữ số): <code>(0,0) = 2</code> <i>({1,9})</i>; <code>(1,0) = 3</code> <i>({4,6,8})</i>; <code>(0,1) = 3</code> <i>({3,5,7})</i>; <code>(1,1) = 1</code> <i>({2})</i>.</p>
       <p><b>Bước 2 (Tính tuần tự <code>k = 2 → 3 → 4</code> bằng phép cộng – nhân cơ bản):</b> Mỗi khi nối thêm 1 chữ số ở cuối, ta có công thức chuyển: <code>dp[k+1][0][0] = 2 × dp[k][0][0]</code>; <code>dp[k+1][1][0] = 2 × dp[k][1][0] + 3 × dp[k][0][0]</code>; <code>dp[k+1][0][1] = 2 × dp[k][0][1] + 3 × dp[k][0][0]</code>; và <code>dp[k+1][1][1] = 2 × dp[k][1][1] + 1 × dp[k][0][0] + 3 × dp[k][0][1] + 3 × dp[k][1][0]</code>:</p>
       <ul>
@@ -26810,7 +27095,7 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
     secondWayHtml: `
       <p><b>Phương pháp Cộng tổng góc của 7 tam giác lớn bao ngoài — Thuần Hình học Lớp 8 không dùng góc quay!</b></p>
       <p><b>Bước 1 (Xét 7 tam giác lớn tạo bởi 7 cạnh ngôi sao và các cạnh bên của thất giác lồi):</b> Hãy nối thêm 7 cạnh biên của thất giác lồi bao ngoài <code>A<sub>1</sub>A<sub>2</sub>A<sub>3</sub>A<sub>4</sub>A<sub>5</sub>A<sub>6</sub>A<sub>7</sub></code> (nhớ công thức Lớp 8: tổng 7 góc trong của mọi thất giác lồi bằng <code>(7 − 2) × 180° = 5 × 180° = 900°</code>). Bây giờ xét <code>7</code> tam giác lớn sau đây: <code>△A<sub>1</sub>A<sub>4</sub>A<sub>5</sub></code>, <code>△A<sub>2</sub>A<sub>5</sub>A<sub>6</sub></code>, <code>△A<sub>3</sub>A<sub>6</sub>A<sub>7</sub></code>, <code>△A<sub>4</sub>A<sub>7</sub>A<sub>1</sub></code>, <code>△A<sub>5</sub>A<sub>1</sub>A<sub>2</sub></code>, <code>△A<sub>6</sub>A<sub>2</sub>A<sub>3</sub></code> và <code>△A<sub>7</sub>A<sub>3</sub>A<sub>4</sub></code>. Tổng tất cả các góc của 7 tam giác này là <code>7 × 180° = 1260°</code>.</p>
-      <p><b>Bước 2 (So sánh các góc tụ lại tại mỗi đỉnh <code>A<sub>i</sub></code>):</b> Nhìn riêng tại đỉnh <code>A<sub>1</sub></code>: đỉnh <code>A<sub>1</sub></code> xuất hiện trong 3 tam giác của danh sách trên — góc thứ nhất là chính góc cánh ngôi sao <code>α<sub>1</sub> = ∠A<sub>5</sub>A<sub>1</sub>A<sub>4</sub></code> (của <code>△A<sub>1</sub>A<sub>4</sub>A<sub>5</sub></code>); còn hai góc kia là <code>∠A<sub>7</sub>A<sub>1</sub>A<sub>4</sub></code> và <code>∠A<sub>5</sub>A<sub>1</sub>A<sub>2</sub></code> phủ trùm hết toàn bộ góc lớn của thất giác tại <code>A<sub>1</sub></code> và đè chồng lên nhau đúng phần lõi <code>α<sub>1</sub></code> ở giữa (nên tổng của hai góc này bằng <code>∠Thất_giác(A<sub>1</sub>) + α<sub>1</sub></code>)! Cộng trên cả 7 đỉnh: <code>1260° = ∑ α<sub>i</sub> + ∑ (∠Thất_giác(A<sub>i</sub>) + α<sub>i</sub>) = 900° + 2 × ∑ α<sub>i</sub> ⇒ 2 × ∑ α<sub>i</sub> = 360° ⇒ ∑ α<sub>i</sub> =</code> <b>180</b> độ!</p>
+      <p><b>Bước 2 (So sánh các góc tụ lại tại mỗi đỉnh <code>A<sub>i</sub></code>):</b> Nhìn riêng tại đỉnh <code>A<sub>1</sub></code>: đỉnh <code>A<sub>1</sub></code> xuất hiện trong 3 tam giác của danh sách trên — góc thứ nhất là chính góc cánh ngôi sao <code>α<sub>1</sub> = ∠A<sub>5</sub>A<sub>1</sub>A<sub>4</sub></code> (của <code>△A<sub>1</sub>A<sub>4</sub>A<sub>5</sub></code>); còn hai góc kia là <code>∠A<sub>7</sub>A<sub>1</sub>A<sub>4</sub></code> và <code>∠A<sub>5</sub>A<sub>1</sub>A<sub>2</sub></code> phủ trùm hết toàn bộ góc lớn của thất giác tại <code>A<sub>1</sub></code> và đè chồng lên nhau đúng phần lõi <code>α<sub>1</sub></code> ở giữa (nên tổng của hai góc này bằng <code>∠Thất giác(A<sub>1</sub>) + α<sub>1</sub></code>)! Cộng trên cả 7 đỉnh: <code>1260° = ∑ α<sub>i</sub> + ∑ (∠Thất giác(A<sub>i</sub>) + α<sub>i</sub>) = 900° + 2 × ∑ α<sub>i</sub> ⇒ 2 × ∑ α<sub>i</sub> = 360° ⇒ ∑ α<sub>i</sub> =</code> <b>180</b> độ!</p>
     `
   });
 
@@ -31290,19 +31575,28 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
       <g class="svg-beaker">
         <!-- Translucent Glass Tint -->
         <rect x="${(x + 1).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(h - 3).toFixed(1)}" rx="7" fill="rgba(186,230,253,0.08)" />
+        ${o.pourColor ? `
+          <line x1="${(x + w * 0.5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(x + w * 0.5).toFixed(1)}" y2="${liqY.toFixed(1)}"
+            stroke="${o.pourColor}" stroke-width="4.2" stroke-linecap="round" class="fx-water-stream" />
+          <ellipse cx="${(x + w * 0.5).toFixed(1)}" cy="${liqY.toFixed(1)}" rx="10" ry="2.8"
+            fill="none" stroke="${o.pourColor}" stroke-width="1.4" class="fx-ripple-ring" />
+        ` : ''}
         ${liqH > 1 ? `
           <rect x="${(x + 3).toFixed(1)}" y="${liqY.toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${liqH.toFixed(1)}" rx="5"
             fill="${col}" fill-opacity="${o.fillOpacity || 0.38}" />
           <ellipse cx="${(x + w / 2).toFixed(1)}" cy="${liqY.toFixed(1)}" rx="${((w - 6) / 2).toFixed(1)}" ry="3.5"
-            fill="${col}" fill-opacity="0.58" stroke="#e0f2fe" stroke-opacity="0.8" stroke-width="1" />
+            fill="${col}" fill-opacity="0.58" stroke="#e0f2fe" stroke-opacity="0.82" stroke-width="1" />
+          <path d="M ${(x + 12).toFixed(1)} ${liqY.toFixed(1)} Q ${(x + w * 0.35).toFixed(1)} ${(liqY - 2.2).toFixed(1)} ${(x + w * 0.5).toFixed(1)} ${liqY.toFixed(1)} T ${(x + w - 12).toFixed(1)} ${liqY.toFixed(1)}"
+            fill="none" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.2" class="fx-wave-drift" />
         ` : ''}
         ${subH > 1 ? `
           <rect x="${(x + 3).toFixed(1)}" y="${subY.toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${subH.toFixed(1)}" rx="5"
-            fill="${o.subColor || '#10b981'}" fill-opacity="0.55" />
+            fill="${o.subColor || '#10b981'}" fill-opacity="0.52" />
         ` : ''}
         ${liqH > 14 ? `
-          <circle cx="${(x + w * 0.32).toFixed(1)}" cy="${(y + h - 9).toFixed(1)}" r="1.9" fill="#e0f2fe" class="fx-bubble-rise" />
-          <circle cx="${(x + w * 0.65).toFixed(1)}" cy="${(y + h - 7).toFixed(1)}" r="1.5" fill="#e0f2fe" class="fx-bubble-rise-d2" />
+          <circle cx="${(x + w * 0.30).toFixed(1)}" cy="${(y + h - 9).toFixed(1)}" r="2.1" fill="#e0f2fe" class="fx-bubble-rise" />
+          <circle cx="${(x + w * 0.54).toFixed(1)}" cy="${(y + h - 13).toFixed(1)}" r="1.4" fill="#bae6fd" class="fx-bubble-rise-d2" />
+          <circle cx="${(x + w * 0.72).toFixed(1)}" cy="${(y + h - 7).toFixed(1)}" r="1.8" fill="#e0f2fe" class="fx-bubble-rise-d2" />
         ` : ''}
         <!-- Borosilicate Glass Spout, Thick Base & Dual Specular Highlights -->
         <path d="M ${(x - 4.5).toFixed(1)} ${y.toFixed(1)} L ${x.toFixed(1)} ${(y + 4).toFixed(1)} L ${x.toFixed(1)} ${(y + h - 7).toFixed(1)}
@@ -34309,6 +34603,7 @@ window.mountVisualizer = function (vizId, mountEl) {
       else if (stage === 3) info.innerHTML = `<div style="color:var(--amber);font-weight:700;"><b>Bước 3 (Kẹp bình phương):</b> Với mọi <code>x = 2k ≥ 10</code>, giá trị bị kẹp chặt giữa <code>(2ᵏ)²</code> và <code>(2ᵏ + 1)²</code> nên vô nghiệm tới vô cùng!</div>`;
       else info.innerHTML = `<div style="color:var(--primary);font-weight:800;">★ Đáp án duy nhất tại x = 6: 2⁶ + 57 = 64 + 57 = 121 = 11² ⇒ (x, y) = (6, 11), tổng x + y = 17!</div>`;
 
+      const toSup = n => String(n).replace(/[0-9]/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
       let cells = '';
       for (let i = 0; i <= 10; i++) {
         const v = (1 << i) + 57, odd = (i % 2 === 1), hit = (i === 6), sel = (i === x);
@@ -34317,29 +34612,33 @@ window.mountVisualizer = function (vizId, mountEl) {
         const showHit = stage >= 4 && hit;
 
         cells += `
+          ${showHit ? `<rect x="${cx - 3}" y="${cy - 3}" width="40" height="64" rx="8" fill="none" stroke="#10b981" stroke-width="2.2" class="fx-target-pulse" />` : ''}
           <rect x="${cx}" y="${cy}" width="34" height="58" rx="6"
-            fill="${showHit ? 'rgba(16,185,129,0.36)' : (showOddFilter ? 'rgba(239,68,68,0.18)' : 'var(--card)')}"
+            fill="${showHit ? 'rgba(16,185,129,0.34)' : (showOddFilter ? 'rgba(239,68,68,0.16)' : 'var(--card)')}"
             stroke="${sel ? '#f59e0b' : (showHit ? '#10b981' : (showOddFilter ? '#ef4444' : 'var(--border)'))}"
-            stroke-width="${sel ? 2.8 : 1.5}" />
-          <text x="${cx + 17}" y="${cy + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">x=${i}</text>
-          <text x="${cx + 17}" y="${cy + 36}" text-anchor="middle" font-size="12" font-weight="700"
+            stroke-width="${sel ? 2.6 : (showHit ? 2.2 : 1.4)}" />
+          ${showOddFilter ? `<line x1="${cx + 4}" y1="${cy + 54}" x2="${cx + 30}" y2="${cy + 4}" stroke="#ef4444" stroke-opacity="0.34" stroke-width="1.6" stroke-linecap="round" />` : ''}
+          <text x="${cx + 17}" y="${cy + 18}" text-anchor="middle" font-size="11.6" font-weight="850" fill="var(--fg)">x=${i}</text>
+          <text x="${cx + 17}" y="${cy + 36}" text-anchor="middle" font-size="11.2" font-weight="800"
             fill="${showHit ? '#10b981' : (showOddFilter ? '#ef4444' : 'var(--muted)')}">${showHit ? '11²★' : (showOddFilter ? 'dư 2' : (stage>=3&&i>=8?'kẹp':'?'))}</text>
-          <text x="${cx + 17}" y="${cy + 51}" text-anchor="middle" font-size="12" fill="var(--muted)">${i <= 7 ? v : '..'}</text>
+          <text x="${cx + 17}" y="${cy + 51}" text-anchor="middle" font-size="11.2" fill="var(--muted)">${i <= 7 ? v : '..'}</text>
         `;
       }
 
       svg.innerHTML = `
-        <text x="220" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Sàng Nghiệm Nguyên Từng Bước Cho 2ˣ + 57 = y²</text>
+        <text x="220" y="27" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Sàng Nghiệm Nguyên Từng Bước Cho 2ˣ + 57 = y²</text>
         ${cells}
-        <rect x="34" y="126" width="372" height="106" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="220" y="152" text-anchor="middle" font-size="12.5" font-weight="800" fill="${stage>=2?'#10b981':'var(--muted)'}">
-          ${stage >= 2 ? 'Hằng đẳng thức: y² − (2ᵏ)² = 57 ⇔ (y − 2ᵏ)(y + 2ᵏ) = 3 × 19' : 'Đang xét giá trị: 2^' + x + ' + 57 = ' + val}
+        ${stage >= 4 ? `<line x1="${14 + 6 * 38 + 17}" y1="108" x2="${14 + 6 * 38 + 17}" y2="124" stroke="#10b981" stroke-width="2" stroke-dasharray="3,2" class="fx-aux-flow" />` : ''}
+        <rect x="26" y="124" width="388" height="108" rx="11" fill="var(--card)" stroke="${stage >= 4 ? '#10b981' : 'var(--border-bright)'}" stroke-width="${stage >= 4 ? 2 : 1.3}" />
+        <rect x="26" y="124" width="388" height="4" rx="2" fill="${stage >= 4 ? '#10b981' : (stage >= 2 ? '#38bdf8' : '#f59e0b')}" opacity="0.82" />
+        <text x="220" y="151" text-anchor="middle" font-size="12.4" font-weight="900" fill="${stage>=2?'#10b981':'#38bdf8'}">
+          ${stage >= 2 ? 'Hằng đẳng thức: y² − (2ᵏ)² = 57 ⇔ (y − 2ᵏ)(y + 2ᵏ) = 3 × 19' : 'Đang thử x = ' + x + ':  2' + toSup(x) + ' + 57 = ' + val}
         </text>
-        <text x="220" y="178" text-anchor="middle" font-size="12" fill="var(--fg)">
-          ${stage >= 1 ? '✓ Bước 1: Loại toàn bộ x lẻ vì y² chia 3 không thể dư 2' : '• Bấm "▶ Bước tiếp theo" để bật bộ lọc đồng dư mod 3'}
+        <text x="220" y="177" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--fg)">
+          ${stage >= 1 ? '✓ Bước 1 (mod 3): Loại sạch x lẻ vì y² chia 3 chỉ dư 0 hoặc 1' : '• Bấm "▶ Bước tiếp" để bật bộ lọc số dư chia 3 (mod 3)'}
         </text>
-        <text x="220" y="202" text-anchor="middle" font-size="12" fill="var(--fg)">
-          ${stage >= 4 ? '★ Bước 4: 2·2ᵏ = 19 − 3 = 16 ⇒ 2ᵏ = 8 ⇒ k = 3 ⇒ x = 6, y = 11!' : (stage >= 3 ? '✓ Bước 3: Mọi x ≥ 10 đều bị kẹp giữa hai bình phương liên tiếp' : '')}
+        <text x="220" y="203" text-anchor="middle" font-size="12" font-weight="850" fill="${stage >= 4 ? '#10b981' : 'var(--fg)'}">
+          ${stage >= 4 ? '★ Bước 4: 2·2ᵏ = 19 − 3 = 16 ⇒ 2ᵏ = 8 ⇒ k = 3 ⇒ x = 6, y = 11!' : (stage >= 3 ? '✓ Bước 3: Mọi x ≥ 10 bị kẹp giữa (2ᵏ)² và (2ᵏ + 1)² → Vô nghiệm' : '')}
         </text>
       `;
     }
@@ -36882,24 +37181,38 @@ window.VARIANT_STAGE_CAPTIONS = {};
     '🎯 <b>Đáp án Đề 4:</b> Rót bù 100 ml dung dịch 35% (+35 g muối) ⇒ Tổng muối <code>45 + 35 = 80 g</code> trên 400 ml = <b>20%</b>!'
   ], function (el) {
     el.innerHTML = `
-      <div class="viz-svg-wrap"><svg id="vmx-svg" viewBox="0 0 440 236" class="viz-svg"></svg></div>
+      <div class="viz-svg-wrap"><svg id="vmx-svg" viewBox="0 0 490 242" class="viz-svg"></svg></div>
       <div class="viz-controls"><div class="readout-box readout-mono" id="vmx-info"></div></div>
     `;
     const states = [
-      { vol: 400, salt: 80, conc: '20%', desc: 'Ban đầu: 400 ml dung dịch 20% (80 g muối)' },
-      { vol: 300, salt: 60, conc: '20%', desc: 'Lần 1a: Đổ bớt 100 ml → Còn 300 ml (60 g muối)' },
-      { vol: 400, salt: 60, conc: '15%', desc: 'Lần 1b: Pha thêm 100 ml nước 0% → 400 ml nồng độ 15%' },
-      { vol: 300, salt: 45, conc: '15%', desc: 'Lần 2a: Đổ bớt 100 ml loại 15% → Còn 300 ml (45 g muối)' },
-      { vol: 400, salt: 80, conc: '20% ★', desc: 'Lần 2b: Thêm 100 ml loại 35% (+35 g) → 80 g / 400 ml = 20% ★' }
+      { vol: 400, salt: 80, conc: '20%',   tag: 'BAN ĐẦU',      delta: 'Khởi điểm: 400 ml × 20% = 80 g muối', pour: null,      col: '#3b82f6', desc: 'Ban đầu: 400 ml dung dịch 20% (80 g muối nguyên chất)' },
+      { vol: 300, salt: 60, conc: '20%',   tag: 'LẦN 1a (RÚT)', delta: 'Đổ bớt 100 ml → Còn 3/4 × 80 = 60 g', pour: null,      col: '#38bdf8', desc: 'Lần 1a: Đổ bớt 100 ml → Còn 300 ml (60 g muối, giữ 20%)' },
+      { vol: 400, salt: 60, conc: '15%',   tag: 'LẦN 1b (PHA)', delta: 'Rót +100 ml nước (0%) → 60/400 = 15%', pour: '#38bdf8', col: '#0ea5e9', desc: 'Lần 1b: Pha thêm 100 ml nước 0% → 400 ml nồng độ 15%' },
+      { vol: 300, salt: 45, conc: '15%',   tag: 'LẦN 2a (RÚT)', delta: 'Đổ bớt 100 ml → Còn 3/4 × 60 = 45 g', pour: null,      col: '#f59e0b', desc: 'Lần 2a: Đổ bớt 100 ml loại 15% → Còn 300 ml (45 g muối)' },
+      { vol: 400, salt: 80, conc: '20% ★', tag: 'LẦN 2b (CHỐT)',delta: 'Rót +100 ml 35% (+35 g) → 45+35 = 80 g!', pour: '#10b981', col: '#10b981', desc: 'Lần 2b: Thêm 100 ml loại 35% (+35 g) → 80 g / 400 ml = 20% ★' }
     ];
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
       const s = states[st];
+      const saltBarW = Math.round((s.salt / 100) * 196);
       el.querySelector('#vmx-svg').innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bình Thí Nghiệm 400 ml — Theo Dõi Lượng Chất Tan (Muối)</text>
-        ${window.SVG_SPRITES.beaker(145, 44, 150, 146, s.vol / 425, { color: '#3b82f6', fillOpacity: 0.30, subRatio: s.salt / 115, subColor: '#10b981' })}
-        <text x="220" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="var(--fg)">${s.conc}</text>
-        <text x="220" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">${s.salt} g muối / ${s.vol} ml</text>
-        <text x="220" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#10b981">${s.desc}</text>
+        <text x="245" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bình Thí Nghiệm 400 ml — Bảo Toàn Lượng Chất Tan (Muối)</text>
+        ${window.SVG_SPRITES.beaker(36, 48, 138, 146, s.vol / 425, { color: s.col, fillOpacity: 0.30, subRatio: s.salt / 115, subColor: '#10b981', pourColor: s.pour })}
+        <text x="105" y="114" text-anchor="middle" font-size="18.5" font-weight="900" fill="var(--fg)">${s.conc}</text>
+        <text x="105" y="137" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--fg)">${s.salt} g / ${s.vol} ml</text>
+
+        <rect x="200" y="48" width="268" height="146" rx="11" fill="var(--card)" stroke="${st === 4 ? '#10b981' : 'var(--border-bright)'}" stroke-width="${st === 4 ? 2.2 : 1.4}" class="${st === 4 ? 'fx-target-pulse' : ''}" />
+        <rect x="214" y="60" width="96" height="22" rx="6" fill="${st === 4 ? 'rgba(16,185,129,0.22)' : 'rgba(56,189,248,0.18)'}" stroke="${st === 4 ? '#10b981' : '#38bdf8'}" stroke-width="1.1" />
+        <text x="262" y="75" text-anchor="middle" font-size="10.8" font-weight="900" fill="${st === 4 ? '#10b981' : '#38bdf8'}">${s.tag}</text>
+        <text x="454" y="75" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--muted)">Bước ${st}/4</text>
+
+        <text x="214" y="103" font-size="11.1" font-weight="800" fill="var(--fg)">${s.delta}</text>
+        <text x="214" y="126" font-size="11.2" font-weight="750" fill="var(--muted)">Thanh đo lượng muối nguyên chất (g):</text>
+        <rect x="214" y="134" width="240" height="14" rx="7" fill="rgba(148,163,184,0.16)" stroke="var(--border)" />
+        <rect x="214" y="134" width="${saltBarW}" height="14" rx="7" fill="${st === 4 ? '#10b981' : '#38bdf8'}" />
+        <text x="450" y="145" text-anchor="end" font-size="10.5" font-weight="900" fill="var(--fg)">${s.salt} g</text>
+
+        <text x="214" y="176" font-size="12.6" font-weight="900" fill="${st === 4 ? '#10b981' : '#fbbf24'}">Nồng độ = ${s.salt} ÷ ${s.vol} × 100% = ${s.conc}</text>
+        <text x="245" y="222" text-anchor="middle" font-size="12.2" font-weight="850" fill="#10b981">${s.desc}</text>
       `;
       el.querySelector('#vmx-info').innerHTML = `<div>${s.desc}</div>`;
     };
@@ -36920,18 +37233,31 @@ window.VARIANT_STAGE_CAPTIONS = {};
     draw: (svg, vl, info, uPct) => {
       vl.textContent = `${uPct}%`;
       const u = uPct / 100;
-      const cylW = 68, flatW = 288, curW = cylW * (1 - u) + flatW * u, ox = 220 - curW / 2;
+      const cylW = 74, flatW = 292, curW = cylW * (1 - u) + flatW * u, ox = 220 - curW / 2;
+      const capRy = Math.max(0, (1 - u) * 11);
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Biến Đổi Mặt Trụ Quấn 2 Vòng Thành Hình Chữ Nhật (2 × 12) × 7</text>
-        <rect x="${ox.toFixed(1)}" y="56" width="${curW.toFixed(1)}" height="120" rx="${((1-u)*18).toFixed(1)}" fill="rgba(59,130,246,0.20)" stroke="#3b82f6" stroke-width="2.2" />
-        <line x1="220" y1="56" x2="220" y2="176" stroke="#3b82f6" stroke-dasharray="4,3" />
+        <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Biến Đổi Mặt Trụ Quấn 2 Vòng Thành Hình Chữ Nhật (2 × 12) × 7</text>
+        <rect x="${ox.toFixed(1)}" y="56" width="${curW.toFixed(1)}" height="120" rx="${((1-u)*10).toFixed(1)}" fill="url(#sg-water)" fill-opacity="0.42" stroke="#38bdf8" stroke-width="2.2" />
+        ${capRy > 1.2 ? `
+          <ellipse cx="220" cy="56" rx="${(curW/2).toFixed(1)}" ry="${capRy.toFixed(1)}" fill="rgba(186,230,253,0.34)" stroke="#7dd3fc" stroke-width="1.6" />
+          <ellipse cx="220" cy="176" rx="${(curW/2).toFixed(1)}" ry="${capRy.toFixed(1)}" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4,3" />
+        ` : ''}
+        <line x1="220" y1="56" x2="220" y2="176" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5,4" />
         ${u > 0.6 ? `
-          <line x1="${ox.toFixed(1)}" y1="176" x2="${(ox+curW).toFixed(1)}" y2="56" stroke="#10b981" stroke-width="3.5" />
-          <text x="220" y="198" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Ngang = 12 + 12 = 24 m  |  Cao = 7 m</text>
+          <line x1="${ox.toFixed(1)}" y1="176" x2="${(ox+curW).toFixed(1)}" y2="56" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+          <line x1="${ox.toFixed(1)}" y1="176" x2="${(ox+curW).toFixed(1)}" y2="56" stroke="#a7f3d0" stroke-width="1.8" class="fx-laser-beam" />
+          <circle cx="${ox.toFixed(1)}" cy="176" r="4.8" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4" />
+          <circle cx="${(ox+curW).toFixed(1)}" cy="56" r="4.8" fill="#10b981" stroke="#ffffff" stroke-width="1.4" />
+          <text x="${(ox - 12).toFixed(1)}" y="180" font-size="11.5" font-weight="900" fill="#fbbf24">A</text>
+          <text x="${(ox + curW + 8).toFixed(1)}" y="60" font-size="11.5" font-weight="900" fill="#10b981">B'</text>
+          <text x="220" y="199" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">Ngang = 12 + 12 = 24 m  |  Cao = 7 m</text>
         ` : `
-          <path d="M ${ox.toFixed(1)} 176 Q 220 146 ${(ox+curW).toFixed(1)} 116 M ${ox.toFixed(1)} 116 Q 220 86 ${(ox+curW).toFixed(1)} 56" fill="none" stroke="#f59e0b" stroke-width="3" />
+          <path d="M ${ox.toFixed(1)} 176 Q 220 146 ${(ox+curW).toFixed(1)} 116 M ${ox.toFixed(1)} 116 Q 220 86 ${(ox+curW).toFixed(1)} 56" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M ${ox.toFixed(1)} 176 Q 220 146 ${(ox+curW).toFixed(1)} 116 M ${ox.toFixed(1)} 116 Q 220 86 ${(ox+curW).toFixed(1)} 56" fill="none" stroke="#fef08a" stroke-width="1.5" class="fx-laser-beam" />
+          <circle cx="${ox.toFixed(1)}" cy="176" r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.3" />
+          <circle cx="${(ox+curW).toFixed(1)}" cy="56" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.3" />
         `}
-        <text x="220" y="226" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">${u > 0.85 ? 'Đường chéo = √(24² + 7²) = √625 = 25 m ★' : 'Kéo thanh trượt để duỗi thẳng dây xoắn ốc!'}</text>
+        <text x="220" y="226" text-anchor="middle" font-size="13.2" font-weight="900" fill="#10b981">${u > 0.85 ? 'Đường chéo = √(24² + 7²) = √625 = 25 m ★' : 'Kéo thanh trượt để duỗi thẳng dây xoắn ốc!'}</text>
       `;
       info.innerHTML = `<div>Độ mở phẳng: <b>${uPct}%</b> ${u > 0.85 ? '⟹ <b style="color:var(--primary)">Dây thẳng dài 25.00 m!</b>' : ''}</div>`;
     }
@@ -40035,6 +40361,17 @@ window.VARIANT_STAGE_CAPTIONS = {};
     return quads;
   }
 
+  function pointInQuad2D(pt, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+      const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+        (pt.x < ((xj - xi) * (pt.y - yi)) / ((yj - yi) || 1e-6) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
   function renderFoldedQuadsSVG(quads, cam) {
     const items = quads.map(q => {
       const p2 = q.corners.map(pt => cam.proj(pt[0], pt[1], pt[2]));
@@ -40043,12 +40380,25 @@ window.VARIANT_STAGE_CAPTIONS = {};
       return { q, p2, c2, d: avgD };
     });
     items.sort((a, b) => a.d - b.d);
-    return items.map(it => `
+    return items.map((it, idx) => {
+      // Hide occluded back-face labels when a nearer face covers or sits directly over this face's label center
+      let occluded = false;
+      for (let j = idx + 1; j < items.length; j++) {
+        const front = items[j];
+        if (pointInQuad2D(it.c2, front.p2) ||
+            (Math.abs(front.c2.x - it.c2.x) < 34 && Math.abs(front.c2.y - it.c2.y) < 17)) {
+          occluded = true;
+          break;
+        }
+      }
+      const fs = String(it.q.nd.label || '').length >= 4 ? '12.2' : '14';
+      return `
       <g>
         <polygon points="${polyPts(it.p2)}" fill="${it.q.nd.color}" stroke="${it.q.nd.stroke || '#f8fafc'}" stroke-width="1.8" stroke-linejoin="round" />
-        <text x="${it.c2.x.toFixed(1)}" y="${(it.c2.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">${it.q.nd.label}</text>
+        ${occluded ? '' : `<text x="${it.c2.x.toFixed(1)}" y="${(it.c2.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#ffffff">${it.q.nd.label}</text>`}
       </g>
-    `).join('');
+    `;
+    }).join('');
   }
 
   // ==========================================================================
@@ -41475,14 +41825,14 @@ window.VARIANT_STAGE_CAPTIONS = {};
         const w = Math.max(m, 25 - 2 * m);
         const valid = w <= 9;
         const x = 278 + (m - 4) * 25.5;
-        const bh = w * 10.5;
+        const bh = w * 8.6;
         const sel = (m === k);
         bars += `
-          <rect x="${x}" y="${214 - bh}" width="20" height="${bh}" rx="4"
+          <rect x="${x}" y="${(214 - bh).toFixed(1)}" width="20" height="${bh.toFixed(1)}" rx="4"
             fill="${valid ? 'rgba(16,185,129,0.55)' : 'rgba(244,63,94,0.38)'}"
             stroke="${sel ? '#fde047' : (valid ? '#10b981' : '#f43f5e')}" stroke-width="${sel ? 2.5 : 1.3}" />
           <text x="${x + 10}" y="230" text-anchor="middle" font-size="11.5" font-weight="800" fill="${valid ? '#10b981' : 'var(--muted)'}">${m}</text>
-          <text x="${x + 10}" y="${210 - bh}" text-anchor="middle" font-size="11" font-weight="850" fill="var(--fg)">${w}</text>
+          <text x="${x + 10}" y="${(208 - bh).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="850" fill="var(--fg)">${w}</text>
         `;
       }
 
@@ -41496,8 +41846,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
         </text>
 
         <text x="392" y="24" text-anchor="middle" font-size="13" font-weight="850" fill="var(--fg)">Nhánh Xấu Nhất Theo k (Trần = 9)</text>
-        <line x1="272" y1="${214 - 9 * 10.5}" x2="508" y2="${214 - 9 * 10.5}" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" />
-        <text x="506" y="${208 - 9 * 10.5}" text-anchor="end" font-size="11.5" font-weight="850" fill="#10b981">Trần 3² = 9</text>
+        <line x1="272" y1="${(214 - 9 * 8.6).toFixed(1)}" x2="508" y2="${(214 - 9 * 8.6).toFixed(1)}" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" />
+        <text x="506" y="${(208 - 9 * 8.6).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="850" fill="#10b981">Trần 3² = 9</text>
         ${bars}
         <text x="392" y="252" text-anchor="middle" font-size="12.5" font-weight="900" fill="#10b981">Chỉ k ∈ {8, 9} đạt ≤ 9 ⇒ 8 + 9 = 17 ★</text>
       `;
@@ -43073,10 +43423,10 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
     function render() {
       const cases = [
-        { y: 0, y4: 0,  rem: 64, fac: '2⁶ (Lũy thừa nguyên tố!)', ok: true,  ans: 'p = 2, x = 6 ✓' },
-        { y: 1, y4: 1,  rem: 63, fac: '3² × 7 (Dính 2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
-        { y: 2, y4: 16, rem: 48, fac: '2⁴ × 3 (Dính 2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
-        { y: 3, y4: 81, rem: -17,fac: '81 > 64 (Vượt trần!)',       ok: false, ans: 'Loại ngay ✗' }
+        { y: 0, y4: 0,  rem: 64, fac: '2⁶ (1 nguyên tố!)',   ok: true,  ans: 'p = 2, x = 6 ✓' },
+        { y: 1, y4: 1,  rem: 63, fac: '3² × 7 (2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
+        { y: 2, y4: 16, rem: 48, fac: '2⁴ × 3 (2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
+        { y: 3, y4: 81, rem: -17,fac: '81 > 64 (Vượt trần)',  ok: false, ans: 'Loại ngay ✗' }
       ];
 
       const rows = cases.map((c, i) => {
@@ -43086,10 +43436,10 @@ window.VARIANT_STAGE_CAPTIONS = {};
           <rect x="20" y="${y}" width="480" height="40" rx="8"
             fill="${rev && c.ok ? 'rgba(16,185,129,0.26)' : 'var(--card)'}"
             stroke="${rev ? (c.ok ? '#10b981' : 'rgba(244,63,94,0.5)') : 'var(--border)'}" stroke-width="${rev && c.ok ? 2.2 : 1.2}" />
-          <text x="36" y="${y + 25}" font-size="12.5" font-weight="900" fill="var(--fg)">y = ${c.y} (y⁴ = ${c.y4})</text>
-          <text x="168" y="${y + 25}" font-size="12.2" font-weight="800" fill="#38bdf8">64 − y⁴ = ${c.rem}</text>
-          <text x="285" y="${y + 25}" font-size="12" font-weight="800" fill="${c.ok ? '#10b981' : 'var(--muted)'}">${stage >= 2 || i===3 ? c.fac : '...'}</text>
-          <text x="488" y="${y + 25}" text-anchor="end" font-size="12" font-weight="900" fill="${c.ok ? '#10b981' : '#f43f5e'}">${stage >= 3 || (stage>=2 && !c.ok) ? c.ans : ''}</text>
+          <text x="30" y="${y + 25}" font-size="12" font-weight="900" fill="var(--fg)">y = ${c.y} (y⁴ = ${c.y4})</text>
+          <text x="142" y="${y + 25}" font-size="11.8" font-weight="800" fill="#38bdf8">64 − y⁴ = ${c.rem}</text>
+          <text x="246" y="${y + 25}" font-size="11.4" font-weight="800" fill="${c.ok ? '#10b981' : 'var(--muted)'}">${stage >= 2 || i===3 ? c.fac : '...'}</text>
+          <text x="490" y="${y + 25}" text-anchor="end" font-size="11.8" font-weight="900" fill="${c.ok ? '#10b981' : '#f43f5e'}">${stage >= 3 || (stage>=2 && !c.ok) ? c.ans : ''}</text>
         `;
       }).join('');
 
@@ -45547,8 +45897,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
     let st = 0;
     const svg = el.querySelector('#v15-114d-svg');
     function render() {
-      // A(170, 34), B(52, 232), C(298, 232)
-      const A=[170,34], B=[52,232], C=[298,232];
+      // A(170, 48), B(52, 246), C(298, 246) — clear gap below title at y=21
+      const A=[170,48], B=[52,246], C=[298,246];
       const lerp = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
       const D = lerp(B, C, 2/3), E = lerp(C, A, 2/3), F = lerp(A, B, 2/3);
       // Barycentric of Q = AD ∩ BE: BD=2DC -> C gets 2, B gets 1; CE=2EA -> A gets 2, C gets 1 => A:4, B:1, C:2 (/7)
@@ -45556,18 +45906,18 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const Q = bary(4, 1, 2), R = bary(2, 4, 1), P = bary(1, 2, 4), pt = p => p.join(',');
       svg.innerHTML = `
         <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Định Lý 1/7 Diện Tích (Routh–Feynman): v + 2v + 4v = 7v = 70 cm²</text>
-        <polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="rgba(148,163,184,0.1)" stroke="var(--border-bright)" stroke-width="2"/>
-        ${st >= 2 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(Q)}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>` : ''}
-        ${st >= 3 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(R)}" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="1.5"/>
-                     <polygon points="${pt(C)} ${pt(A)} ${pt(P)}" fill="rgba(168,85,247,0.26)" stroke="#a855f7" stroke-width="1.5"/>` : ''}
-        <polygon points="${pt(P)} ${pt(Q)} ${pt(R)}" fill="${st >= 4 ? 'rgba(16,185,129,0.52)' : 'rgba(250,204,21,0.32)'}" stroke="#fde047" stroke-width="2.3"/>
-        <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--fg)" stroke-width="1.3" opacity="0.7"/>
-        <line x1="${B[0]}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" stroke="var(--fg)" stroke-width="1.3" opacity="0.7"/>
-        <line x1="${C[0]}" y1="${C[1]}" x2="${F[0]}" y2="${F[1]}" stroke="var(--fg)" stroke-width="1.3" opacity="0.7"/>
-        <text x="174" y="170" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">${st >= 4 ? '10' : 'PQR'}</text>
-        <text x="166" y="28" font-size="11" font-weight="800" fill="var(--fg)">A</text>
-        <text x="38" y="238" font-size="11" font-weight="800" fill="var(--fg)">B</text>
-        <text x="304" y="238" font-size="11" font-weight="800" fill="var(--fg)">C</text>
+        <polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="rgba(148,163,184,0.12)" stroke="var(--border-bright)" stroke-width="2"/>
+        ${st >= 2 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(Q)}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.6"/>` : ''}
+        ${st >= 3 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(R)}" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="1.6"/>
+                     <polygon points="${pt(C)} ${pt(A)} ${pt(P)}" fill="rgba(168,85,247,0.26)" stroke="#a855f7" stroke-width="1.6"/>` : ''}
+        <polygon points="${pt(P)} ${pt(Q)} ${pt(R)}" class="${st >= 4 ? 'fx-target-pulse' : ''}" fill="${st >= 4 ? 'rgba(16,185,129,0.56)' : 'rgba(250,204,21,0.32)'}" stroke="${st >= 4 ? '#10b981' : '#fde047'}" stroke-width="2.4"/>
+        <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
+        <line x1="${B[0]}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
+        <line x1="${C[0]}" y1="${C[1]}" x2="${F[0]}" y2="${F[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
+        <text x="174" y="184" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">${st >= 4 ? '10' : 'PQR'}</text>
+        <text x="170" y="41" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">A</text>
+        <text x="38" y="252" font-size="11.5" font-weight="850" fill="var(--fg)">B</text>
+        <text x="304" y="252" font-size="11.5" font-weight="850" fill="var(--fg)">C</text>
         <rect x="322" y="48" width="184" height="178" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="414" y="74" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">PHÂN HOẠCH 4 MẢNH</text>
         <text x="414" y="102" text-anchor="middle" font-size="11.8" font-weight="800" fill="#38bdf8">S(△ABQ) = 20 cm²</text>
@@ -47598,18 +47948,21 @@ window.VARIANT_STAGE_CAPTIONS = {};
     function render() {
       const A = 21 * n + 4, B = 14 * n + 3, R1 = 7 * n + 1;
       svg.innerHTML = `
-        <text x="260" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bài Số 1 IMO Đầu Tiên (1959): Khử Tuyến Tính Bézout &amp; Cầu Thang Euclid</text>
-        <rect x="26" y="46" width="468" height="44" rx="9" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8"/>
-        <text x="260" y="73" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Với n = ${n}: Tử 21n + 4 = ${A} &nbsp;|&nbsp; Mẫu 14n + 3 = ${B}</text>
-        <rect x="26" y="102" width="224" height="58" rx="9" fill="${st >= 1 ? 'rgba(245,158,11,0.22)' : 'var(--card)'}" stroke="${st >= 1 ? '#f59e0b' : 'var(--border)'}" stroke-width="1.8"/>
-        <text x="138" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fbbf24">Bước 1 Euclid: A − B</text>
+        <text x="260" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bài Số 1 IMO Đầu Tiên (1959): Khử Tuyến Tính Bézout &amp; Cầu Thang Euclid</text>
+        <rect x="26" y="42" width="468" height="42" rx="10" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="260" y="68" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Với n = ${n}: Tử 21n + 4 = ${A} &nbsp;|&nbsp; Mẫu 14n + 3 = ${B}</text>
+        <line x1="138" y1="84" x2="138" y2="100" stroke="${st >= 1 ? '#f59e0b' : 'var(--border-bright)'}" stroke-width="2" stroke-dasharray="4,3" class="${st >= 1 ? 'fx-aux-flow' : ''}" />
+        <line x1="250" y1="131" x2="270" y2="131" stroke="${st >= 2 ? '#10b981' : 'var(--border-bright)'}" stroke-width="2.2" stroke-dasharray="4,3" class="${st >= 2 ? 'fx-aux-flow' : ''}" />
+        <line x1="382" y1="160" x2="382" y2="176" stroke="${st >= 3 ? '#10b981' : 'var(--border-bright)'}" stroke-width="2" stroke-dasharray="4,3" class="${st >= 3 ? 'fx-aux-flow' : ''}" />
+        <rect x="26" y="102" width="224" height="58" rx="10" fill="${st >= 1 ? 'rgba(245,158,11,0.22)' : 'var(--card)'}" stroke="${st >= 1 ? '#f59e0b' : 'var(--border)'}" stroke-width="1.8"/>
+        <text x="138" y="125" text-anchor="middle" font-size="11.5" font-weight="850" fill="#fbbf24">Bước 1 Euclid: A − B</text>
         <text x="138" y="147" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${A} − ${B} = ${R1} (= 7n + 1)</text>
-        <rect x="270" y="102" width="224" height="58" rx="9" fill="${st >= 2 ? 'rgba(16,185,129,0.24)' : 'var(--card)'}" stroke="${st >= 2 ? '#10b981' : 'var(--border)'}" stroke-width="1.8"/>
-        <text x="382" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#34d399">Bước 2 Euclid: B − 2(7n + 1)</text>
+        <rect x="270" y="102" width="224" height="58" rx="10" fill="${st >= 2 ? 'rgba(16,185,129,0.24)' : 'var(--card)'}" stroke="${st >= 2 ? '#10b981' : 'var(--border)'}" stroke-width="1.8"/>
+        <text x="382" y="125" text-anchor="middle" font-size="11.5" font-weight="850" fill="#34d399">Bước 2 Euclid: B − 2(7n + 1)</text>
         <text x="382" y="147" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${B} − 2×${R1} = 1!</text>
-        <rect x="26" y="176" width="468" height="72" rx="11" fill="var(--card)" stroke="${st >= 3 ? '#10b981' : 'var(--border)'}" stroke-width="2"/>
-        <text x="260" y="203" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">Đẳng thức Bézout: 3×(${B}) − 2×(${A}) = ${3*B} − ${2*A} = 1</text>
-        <text x="260" y="232" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">🎯 ƯCLN(21n + 4, 14n + 3) = 1 với MỌI n!</text>
+        <rect x="26" y="178" width="468" height="72" rx="11" fill="${st >= 4 ? 'rgba(16,185,129,0.14)' : 'var(--card)'}" stroke="${st >= 3 ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 4 ? 2.4 : 1.8}" class="${st >= 4 ? 'fx-target-pulse' : ''}"/>
+        <text x="260" y="205" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">Đẳng thức Bézout: 3×(${B}) − 2×(${A}) = ${3*B} − ${2*A} = 1</text>
+        <text x="260" y="234" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">🎯 ƯCLN(21n + 4, 14n + 3) = 1 với MỌI n!</text>
       `;
       el.querySelector('#v15-315a-lbl').textContent = `${n} → phân số ${A}/${B}`;
       el.querySelector('#v15-315a-info').innerHTML = `Vì <code>3(14n + 3) − 2(21n + 4) = 1</code> đúng với mọi <code>n</code> nên ước chung lớn nhất luôn bằng <b>1</b>!`;
@@ -47624,7 +47977,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     '👣 <b>Bước 1/4:</b> Gọi <code>d = ƯCLN(n² + 4, (n + 1)² + 4)</code> ⇒ <code>d</code> chia hết hiệu hai số là <b>(n + 1)² − n² = 2n + 1</b> (luôn là số lẻ)!',
     '🔎 <b>Bước 2/4:</b> Khử sạch <code>n</code> bằng tổ hợp đại số: <code>4(n² + 4) − (2n − 1)(2n + 1) = (4n² + 16) − (4n² − 1) = 17</code> ⇒ <b>d | 17</b>!',
     '📐 <b>Bước 3/4:</b> Vì <code>17</code> là số nguyên tố nên <code>d ∈ {1, 17}</code>. Điều kiện đạt <code>d = 17</code> là <code>2n + 1 ≡ 0 (mod 17) ⇔ 2n ≡ 16 ⇔ n ≡ 8 (mod 17)</code>!',
-    '🎯 <b>Đáp án cuối (Bước 4/4):</b> Kéo tới <b>n = 8</b>: <code>8² + 4 = 68 = 4 × 17</code> và <code>9² + 4 = 85 = 5 × 17</code> ⇒ Đạt giá trị lớn nhất <b>d_max = 17</b>!'
+    '🎯 <b>Đáp án cuối (Bước 4/4):</b> Kéo tới <b>n = 8</b>: <code>8² + 4 = 68 = 4 × 17</code> và <code>9² + 4 = 85 = 5 × 17</code> ⇒ Đạt giá trị lớn nhất <b>d<sub>max</sub> = 17</b>!'
   ], function (el) {
     el.innerHTML = `
       <div class="viz-svg-wrap"><svg id="v15-315b-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
@@ -49193,8 +49546,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
     ],
     g8_masspoints: [
       '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Tam giác <code>ABC</code> có diện tích 120 cm², <code>BD:DC = 1:2</code>, <code>AE:EC = 3:1</code>, hai đường cắt nhau tại <code>P</code>. Tìm <code>S(ABP)</code>.',
-      '👣 <b>Bước 1/4:</b> Đặt quả nặng <code>m_C = 3</code> ⇒ Cân bằng đòn bẩy <code>BC</code> tại điểm tựa <code>D</code> suy ra <code>m_B = 6</code> và khối lượng gộp tại D là <code>m_D = 9</code>.',
-      '🔎 <b>Bước 2/4:</b> Cân bằng cạnh <code>AC</code> tại <code>E</code> cho <code>m_A = 1</code> ⇒ Trên thanh <code>AD</code> cân bằng tại P ta thu được ngay tỉ số <b>AP : PD = 9 : 1</b>!',
+      '👣 <b>Bước 1/4:</b> Đặt quả nặng <code>m<sub>C</sub> = 3</code> ⇒ Cân bằng đòn bẩy <code>BC</code> tại điểm tựa <code>D</code> suy ra <code>m<sub>B</sub> = 6</code> và khối lượng gộp tại D là <code>m<sub>D</sub> = 9</code>.',
+      '🔎 <b>Bước 2/4:</b> Cân bằng cạnh <code>AC</code> tại <code>E</code> cho <code>m<sub>A</sub> = 1</code> ⇒ Trên thanh <code>AD</code> cân bằng tại P ta thu được ngay tỉ số <b>AP : PD = 9 : 1</b>!',
       '📐 <b>Bước 3/4:</b> Ta có <code>S(ABD) = (1/3)·120 = 40 cm²</code>; mà <code>AP/AD = 9/10</code> nên <code>S(ABP) = (9/10) × 40 = 36 cm²</code>!',
       '🎯 <b>Đáp án cuối (Bước 4/4):</b> <b>S(ABP) = 36 cm²</b> (ba mảnh quanh P có diện tích 36 cm², 72 cm², 12 cm² cộng lại đúng bằng 120 cm²)!'
     ],
@@ -49210,7 +49563,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       '👣 <b>Bước 1/4:</b> Thử đoán điểm đối xứng <code>x = y = 2.5</code> ⇒ Được <code>P = 5.200</code>, chấm cam vẫn nằm lệch bên phải đáy thấp nhất của đường cong!',
       '🚫 <b>Bước 2/4:</b> Cảnh báo bẫy Cauchy sai (<code>4.80</code>) — đường đứt đỏ 4.80 nằm lơ lửng dưới đáy vì điều kiện dấu bằng <code>4/x = 9/y</code> và <code>x = y</code> xung đột!',
       '📐 <b>Bước 3/4:</b> Dùng bất đẳng thức Cauchy–Schwarz (Titu): <code>4/x + 9/y ≥ (2+3)² / (x+y) = 25/5 = 5</code>, dấu bằng khi <code>x/2 = y/3 = 1</code>!',
-      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giá trị nhỏ nhất <b>P_min = 5</b> đạt được chính xác tại điểm rơi <b>(x = 2, y = 3)</b>!'
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Giá trị nhỏ nhất <b>P<sub>min</sub> = 5</b> đạt được chính xác tại điểm rơi <b>(x = 2, y = 3)</b>!'
     ],
     g8_nim: [
       '🖼️ <b>Hình ban đầu (Bước 0/4):</b> Mô hình thu nhỏ 21 viên sỏi (cùng chia 5 dư 1 giống 2026 viên), mỗi lượt được bốc từ 1 đến 4 viên.',
@@ -49322,7 +49675,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       '👣 <b>Bước 1/4 (Chiếu Bằng — Xanh lá):</b> Chiếu thẳng từ trên xuống được hình vuông 2D <code>3 × 3 = 9 cm²</code> (bằng luôn mặt đáy!).',
       '🔎 <b>Bước 2/4 (Chiếu Đứng — Xanh dương):</b> Chiếu thẳng từ phía trước được bậc thang 2D <code>3 + 2 + 1 = 6 cm²</code> (bằng mặt sau!).',
       '📐 <b>Bước 3/4 (Chiếu Cạnh — Vàng cam):</b> Chiếu từ bên phải cũng được bậc thang 2D <code>3 + 2 + 1 = 6 cm²</code> (bằng mặt trái!).',
-      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Khối không có hốc lõm nên <b>S_toàn_phần = 2 × (9 + 6 + 6) = 42 cm²</b>!'
+      '🎯 <b>Đáp án cuối (Bước 4/4):</b> Khối không có hốc lõm nên <b>S<sub>tp</sub> = 2 × (9 + 6 + 6) = 42 cm²</b>!'
     ],
     g6_cubenet: [
       '🖼️ <b>Hình 2D ban đầu (Bước 0/4):</b> Lưới phẳng 6 ô bậc thang chữ Z đánh số <code>1..6</code>. Kéo thanh trượt để gấp mượt lên không gian 3D!',
@@ -50104,8 +50457,91 @@ window.VARIANT_STAGE_CAPTIONS = {};
     });
   }
 
+  let v24VizMutGuard = false;
+
+  function enhanceVisualizerStageFx() {
+    const svg = document.querySelector('#viz-mount svg');
+    if (!svg || svg.querySelector('[data-v24-defs]')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    v24VizMutGuard = true;
+    try {
+      const defs = document.createElementNS(ns, 'defs');
+      defs.setAttribute('data-v24-defs', '1');
+      defs.innerHTML = `
+        <radialGradient id="v24-ambient-spot" cx="50%" cy="44%" r="62%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.09" />
+          <stop offset="68%" stop-color="#10b981" stop-opacity="0.03" />
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+        </radialGradient>
+        <filter id="v24-card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+          <feDropShadow dx="0" dy="2.2" stdDeviation="2.6" flood-color="#020617" flood-opacity="0.22" />
+        </filter>
+      `;
+      svg.insertBefore(defs, svg.firstChild);
+
+      // Soft non-interactive atmospheric spotlight behind diagram geometry
+      const bg = document.createElementNS(ns, 'rect');
+      bg.setAttribute('class', 'v24-ambient-bg');
+      bg.setAttribute('x', '0');
+      bg.setAttribute('y', '0');
+      bg.setAttribute('width', '100%');
+      bg.setAttribute('height', '100%');
+      bg.setAttribute('fill', 'url(#v24-ambient-spot)');
+      bg.setAttribute('pointer-events', 'none');
+      defs.insertAdjacentElement('afterend', bg);
+
+      // Subtle card elevation shadow on large informational summary boxes
+      let cardCount = 0;
+      svg.querySelectorAll('rect[rx]').forEach(r => {
+        if (cardCount >= 5) return;
+        const fill = (r.getAttribute('fill') || '').trim();
+        const w = parseFloat(r.getAttribute('width') || '0');
+        const h = parseFloat(r.getAttribute('height') || '0');
+        if ((fill === 'var(--card)' || fill === 'var(--card-alt)') && w >= 140 && h >= 38 && !r.getAttribute('filter')) {
+          r.setAttribute('filter', 'url(#v24-card-shadow)');
+          cardCount++;
+        }
+      });
+
+      // Gentle directional flow on dashed construction / auxiliary lines (capped for visual calm)
+      let flowCount = 0;
+      svg.querySelectorAll('line[stroke-dasharray], path[stroke-dasharray]').forEach(el => {
+        if (flowCount >= 8) return;
+        const cls = el.getAttribute('class') || '';
+        if (/\bfx-/.test(cls)) return;
+        const dash = (el.getAttribute('stroke-dasharray') || '').trim();
+        if (!dash || dash === 'none') return;
+        const sw = parseFloat(el.getAttribute('stroke-width') || '1.2');
+        if (sw >= 1.1) {
+          el.classList.add('fx-aux-flow');
+          flowCount++;
+        }
+      });
+
+      // Gentle emerald breathing halo on Stage-4 winning highlight boxes/shapes
+      if (currentStage === 4) {
+        let pulseCount = 0;
+        svg.querySelectorAll('rect, polygon, circle').forEach(el => {
+          if (pulseCount >= 3) return;
+          const cls = el.getAttribute('class') || '';
+          if (/\bfx-/.test(cls)) return;
+          const stroke = (el.getAttribute('stroke') || '').toLowerCase();
+          const sw = parseFloat(el.getAttribute('stroke-width') || '1');
+          if ((stroke === '#10b981' || stroke === '#34d399') && sw >= 2) {
+            el.classList.add('fx-target-pulse');
+            pulseCount++;
+          }
+        });
+      }
+    } catch (_) {
+    } finally {
+      v24VizMutGuard = false;
+    }
+  }
+
   function enhanceMathAndSvgLinks() {
     autoFitSvgTextOverflow();
+    enhanceVisualizerStageFx();
     // 1. Distinguish Computer Science tokens from Mathematical inline expressions
     const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption, #formula-primer-drawer, #exam-formula-callout, #formula-encyclopedia-box, #formula-atlas-body');
     containers.forEach(box => {
@@ -51195,7 +51631,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
     if (!subObj) {
       thinkEl.innerHTML = (prob.thinkingHtml
-        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${prob.thinkingHtml}`
+        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${formatThinkingBoxHtml(prob.thinkingHtml)}`
         : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`) + glossaryBoxOpen;
       trapEl.innerHTML = prob.trapHtml;
       document.getElementById('final-ans').innerHTML = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
@@ -51212,9 +51648,9 @@ window.VARIANT_STAGE_CAPTIONS = {};
         : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
       let strategyBody = '';
       if (subObj.thinkingHtml) {
-        strategyBody = subObj.thinkingHtml;
+        strategyBody = formatThinkingBoxHtml(subObj.thinkingHtml);
       } else if (Array.isArray(subObj.hints) && subObj.hints.length >= 2) {
-        strategyBody = `<ol><li><b>Định hướng:</b> ${subObj.hints[0]}</li><li><b>Chìa khóa:</b> ${subObj.hints[1]}</li></ol>`;
+        strategyBody = `<ol class="thinking-roadmap"><li><b>Định hướng:</b> ${subObj.hints[0]}</li><li><b>Chìa khóa:</b> ${subObj.hints[1]}</li></ol>`;
       } else {
         strategyBody = `<div>${subObj.hintHtml || prob.hintHtml}</div>`;
       }
@@ -51247,18 +51683,170 @@ window.VARIANT_STAGE_CAPTIONS = {};
     }
   }
 
+  // Format Concept & Symbol Primer inside #thinking-box into a dedicated visual card + numbered roadmap across all 4 grades
+  function formatThinkingBoxHtml(rawHtml) {
+    if (!rawHtml) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rawHtml;
+    const primerRe = /^\s*<(?:b|strong)>\s*(?:(?:Mục\s*)?0\s*[.—–\-:]\s*)?((?:Giải nghĩa|Khái niệm)[\s\S]*?)\s*:?\s*<\/(?:b|strong)>\s*:?\s*([\s\S]*)$/i;
+    const makePrimerCard = (titleRaw, bodyHtml) => {
+      const card = document.createElement('div');
+      card.className = 'concept-primer-card';
+      const titleClean = titleRaw.replace(/:\s*$/, '').trim();
+      card.innerHTML = `
+        <div class="concept-primer-head">
+          <span class="concept-primer-badge">📖 TỪ GỐC</span>
+          <span class="concept-primer-title">${titleClean}</span>
+        </div>
+        <div class="concept-primer-body">${bodyHtml.trim()}</div>
+      `;
+      return card;
+    };
+
+    const strategyPs = [];
+    Array.from(tmp.children).forEach(el => {
+      if (el.tagName === 'P') {
+        const html = el.innerHTML || '';
+        const m = html.match(primerRe);
+        if (m) {
+          el.replaceWith(makePrimerCard(m[1], m[2]));
+        } else if (/^\s*<b>\s*(Câu hỏi mở đường|Chìa khóa mở bài toán|Định hướng|Mở khóa)/i.test(html)) {
+          strategyPs.push(el);
+        }
+      } else if (el.tagName === 'UL') {
+        const lis = Array.from(el.children).filter(c => c.tagName === 'LI');
+        if (lis.length && primerRe.test(lis[0].innerHTML || '')) {
+          const m = (lis[0].innerHTML || '').match(primerRe);
+          const card = makePrimerCard(m[1], m[2]);
+          el.parentNode.insertBefore(card, el);
+          lis[0].remove();
+          if (el.children.length) {
+            const ol = document.createElement('ol');
+            ol.className = 'thinking-roadmap';
+            ol.innerHTML = el.innerHTML;
+            el.replaceWith(ol);
+          } else {
+            el.remove();
+          }
+        }
+      } else if (el.tagName === 'OL') {
+        el.classList.add('thinking-roadmap');
+      }
+    });
+
+    // Convert Grade 7/8 consecutive strategy <p> ("Câu hỏi mở đường" + "Chìa khóa mở bài toán") into matching numbered roadmap!
+    if (strategyPs.length >= 2) {
+      const ol = document.createElement('ol');
+      ol.className = 'thinking-roadmap';
+      strategyPs[0].parentNode.insertBefore(ol, strategyPs[0]);
+      strategyPs.forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = p.innerHTML;
+        ol.appendChild(li);
+        p.remove();
+      });
+    }
+    return tmp.innerHTML;
+  }
+
+  // Split dense inline <br>• / <br>– bullet clusters inside a <p> into airy spaced sub-items
+  function expandInlineBulletParagraph(pEl) {
+    const html = pEl.innerHTML || '';
+    const parts = html.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-✓✗★]\s+)/i);
+    if (parts.length < 3) return [pEl.outerHTML];
+    const lead = parts[0].trim();
+    const items = parts.slice(1).map(seg => {
+      const clean = seg.replace(/^(<b>\s*)?[•–—\-]\s*/i, '$1').trim();
+      return `<div class="sol-subitem">${clean}</div>`;
+    }).join('');
+    const out = [];
+    if (lead) out.push(`<p class="sol-sublead">${lead}</p>`);
+    out.push(`<div class="sol-sublist">${items}</div>`);
+    return out;
+  }
+
+  // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) with badges & verify highlight
+  function formatEditorialSolutionHtml(rawHtml) {
+    if (!rawHtml) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = rawHtml;
+    const nodes = Array.from(tmp.children);
+    if (!nodes.length) return rawHtml;
+
+    const stepHeaderRe = /^\s*<(?:b|strong)>\s*Bước\s*(\d+)(?!\d)\s*([\s\S]*?)\s*:?\s*<\/(?:b|strong)>\s*:?\s*([\s\S]*)$/i;
+    const hasSteps = nodes.some(el => el.tagName === 'P' && stepHeaderRe.test(el.innerHTML || ''));
+
+    if (!hasSteps) {
+      // Secondary / alternative methods without explicit Bước N headers: still expand dense bullet walls cleanly
+      return nodes.map(el => {
+        if (el.tagName === 'P') {
+          const expanded = expandInlineBulletParagraph(el);
+          return expanded.join('');
+        }
+        return el.outerHTML;
+      }).join('');
+    }
+
+    const groups = [];
+    let current = null;
+    nodes.forEach(el => {
+      if (el.tagName === 'P' && stepHeaderRe.test(el.innerHTML || '')) {
+        const m = (el.innerHTML || '').match(stepHeaderRe);
+        const num = m[1];
+        let subTitle = (m[2] || '').trim().replace(/^[:–—\-]\s*/, '').replace(/:\s*$/, '').trim();
+        if (subTitle.startsWith('(') && subTitle.endsWith(')')) {
+          subTitle = subTitle.slice(1, -1).trim();
+        }
+        const restHtml = (m[3] || '').trim();
+        current = { type: 'step', num, subTitle, bodyNodes: [] };
+        if (restHtml) {
+          const pRest = document.createElement('p');
+          pRest.innerHTML = restHtml;
+          current.bodyNodes.push(pRest);
+        }
+        groups.push(current);
+      } else if (current) {
+        current.bodyNodes.push(el);
+      } else {
+        groups.push({ type: 'intro', el });
+      }
+    });
+
+    const lastStepIdx = groups.map(g => g.type).lastIndexOf('step');
+    return groups.map((g, idx) => {
+      if (g.type === 'intro') {
+        return `<div class="sol-intro-lead">${g.el.outerHTML}</div>`;
+      }
+      const isVerify = idx === lastStepIdx && /thử lại|kiểm chứng|kiểm tra|kết luận|đối chiếu/i.test(g.subTitle + ' ' + (g.bodyNodes[0] ? g.bodyNodes[0].textContent : ''));
+      const bodyHtml = g.bodyNodes.map(el => {
+        if (el.tagName === 'P') return expandInlineBulletParagraph(el).join('');
+        return el.outerHTML;
+      }).join('');
+      return `
+        <div class="sol-step-card${isVerify ? ' sol-step-verify' : ''}">
+          <div class="sol-step-head">
+            <span class="sol-step-badge">${isVerify ? '✓ ' : ''}BƯỚC ${g.num}</span>
+            ${g.subTitle ? `<span class="sol-step-heading">${g.subTitle}</span>` : ''}
+          </div>
+          <div class="sol-step-body">${bodyHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
   // Format proof HTML into progressive chunks when at Stage 2 so long 200-470 word proofs reveal rhythmically
   function buildProgressiveProofHtml(rawHtml, allowChunking) {
+    const formatted = formatEditorialSolutionHtml(rawHtml);
     if (!allowChunking || currentStage >= 3 || proofChunksShown >= 50) {
-      return rawHtml;
+      return formatted;
     }
     const tmp = document.createElement('div');
-    tmp.innerHTML = rawHtml || '';
+    tmp.innerHTML = formatted || '';
     const children = Array.from(tmp.children);
-    if (children.length <= 2) return rawHtml;
+    if (children.length <= 2) return formatted;
 
     const visCount = Math.min(children.length, Math.max(1, proofChunksShown));
-    if (visCount >= children.length) return rawHtml;
+    if (visCount >= children.length) return formatted;
 
     const out = children.map((el, idx) => {
       const clone = el.outerHTML;
@@ -51356,7 +51944,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title"><span>${s0.tab} — ${s0.title}</span></h4>
-          <div>${buildProgressiveProofHtml(s0.bodyHtml, true)}</div>
+          <div class="sol-steps-timeline">${buildProgressiveProofHtml(s0.bodyHtml, true)}</div>
         </div>
       `;
       return;
@@ -51389,7 +51977,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
       <div class="sol-card">
         <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
-        <div>${s.bodyHtml}</div>
+        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml)}</div>
       </div>
     `).join('');
   }
@@ -51407,7 +51995,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title">Trình bày từng bước — ${subObj.exam}</h4>
-          <div>${buildProgressiveProofHtml(subObj.solutionHtml, firstWayOnly)}</div>
+          <div class="sol-steps-timeline">${buildProgressiveProofHtml(subObj.solutionHtml, firstWayOnly)}</div>
         </div>
       `;
       return;
@@ -51434,7 +52022,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       document.getElementById('sol-body').innerHTML = `
         <div class="sol-card">
           <h4 class="sol-card-title"><span>${vWays[0].tab} — ${vWays[0].title}</span></h4>
-          <div>${buildProgressiveProofHtml(vWays[0].bodyHtml, true)}</div>
+          <div class="sol-steps-timeline">${buildProgressiveProofHtml(vWays[0].bodyHtml, true)}</div>
         </div>
       `;
       return;
@@ -51451,7 +52039,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     document.getElementById('sol-body').innerHTML = list.map(s => `
       <div class="sol-card">
         <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
-        <div>${s.bodyHtml}</div>
+        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml)}</div>
       </div>
     `).join('');
   }
@@ -52196,7 +52784,11 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
     const vizMountEl = document.getElementById('viz-mount');
     if (vizMountEl && typeof MutationObserver !== 'undefined') {
-      const obs = new MutationObserver(() => autoFitSvgTextOverflow());
+      const obs = new MutationObserver(() => {
+        if (v24VizMutGuard) return;
+        autoFitSvgTextOverflow();
+        enhanceVisualizerStageFx();
+      });
       obs.observe(vizMountEl, { childList: true, subtree: true });
     }
 

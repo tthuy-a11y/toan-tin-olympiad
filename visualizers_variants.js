@@ -1610,24 +1610,38 @@ window.VARIANT_STAGE_CAPTIONS = {};
     '🎯 <b>Đáp án Đề 4:</b> Rót bù 100 ml dung dịch 35% (+35 g muối) ⇒ Tổng muối <code>45 + 35 = 80 g</code> trên 400 ml = <b>20%</b>!'
   ], function (el) {
     el.innerHTML = `
-      <div class="viz-svg-wrap"><svg id="vmx-svg" viewBox="0 0 440 236" class="viz-svg"></svg></div>
+      <div class="viz-svg-wrap"><svg id="vmx-svg" viewBox="0 0 490 242" class="viz-svg"></svg></div>
       <div class="viz-controls"><div class="readout-box readout-mono" id="vmx-info"></div></div>
     `;
     const states = [
-      { vol: 400, salt: 80, conc: '20%', desc: 'Ban đầu: 400 ml dung dịch 20% (80 g muối)' },
-      { vol: 300, salt: 60, conc: '20%', desc: 'Lần 1a: Đổ bớt 100 ml → Còn 300 ml (60 g muối)' },
-      { vol: 400, salt: 60, conc: '15%', desc: 'Lần 1b: Pha thêm 100 ml nước 0% → 400 ml nồng độ 15%' },
-      { vol: 300, salt: 45, conc: '15%', desc: 'Lần 2a: Đổ bớt 100 ml loại 15% → Còn 300 ml (45 g muối)' },
-      { vol: 400, salt: 80, conc: '20% ★', desc: 'Lần 2b: Thêm 100 ml loại 35% (+35 g) → 80 g / 400 ml = 20% ★' }
+      { vol: 400, salt: 80, conc: '20%',   tag: 'BAN ĐẦU',      delta: 'Khởi điểm: 400 ml × 20% = 80 g muối', pour: null,      col: '#3b82f6', desc: 'Ban đầu: 400 ml dung dịch 20% (80 g muối nguyên chất)' },
+      { vol: 300, salt: 60, conc: '20%',   tag: 'LẦN 1a (RÚT)', delta: 'Đổ bớt 100 ml → Còn 3/4 × 80 = 60 g', pour: null,      col: '#38bdf8', desc: 'Lần 1a: Đổ bớt 100 ml → Còn 300 ml (60 g muối, giữ 20%)' },
+      { vol: 400, salt: 60, conc: '15%',   tag: 'LẦN 1b (PHA)', delta: 'Rót +100 ml nước (0%) → 60/400 = 15%', pour: '#38bdf8', col: '#0ea5e9', desc: 'Lần 1b: Pha thêm 100 ml nước 0% → 400 ml nồng độ 15%' },
+      { vol: 300, salt: 45, conc: '15%',   tag: 'LẦN 2a (RÚT)', delta: 'Đổ bớt 100 ml → Còn 3/4 × 60 = 45 g', pour: null,      col: '#f59e0b', desc: 'Lần 2a: Đổ bớt 100 ml loại 15% → Còn 300 ml (45 g muối)' },
+      { vol: 400, salt: 80, conc: '20% ★', tag: 'LẦN 2b (CHỐT)',delta: 'Rót +100 ml 35% (+35 g) → 45+35 = 80 g!', pour: '#10b981', col: '#10b981', desc: 'Lần 2b: Thêm 100 ml loại 35% (+35 g) → 80 g / 400 ml = 20% ★' }
     ];
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
       const s = states[st];
+      const saltBarW = Math.round((s.salt / 100) * 196);
       el.querySelector('#vmx-svg').innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bình Thí Nghiệm 400 ml — Theo Dõi Lượng Chất Tan (Muối)</text>
-        ${window.SVG_SPRITES.beaker(145, 44, 150, 146, s.vol / 425, { color: '#3b82f6', fillOpacity: 0.30, subRatio: s.salt / 115, subColor: '#10b981' })}
-        <text x="220" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="var(--fg)">${s.conc}</text>
-        <text x="220" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">${s.salt} g muối / ${s.vol} ml</text>
-        <text x="220" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#10b981">${s.desc}</text>
+        <text x="245" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bình Thí Nghiệm 400 ml — Bảo Toàn Lượng Chất Tan (Muối)</text>
+        ${window.SVG_SPRITES.beaker(36, 48, 138, 146, s.vol / 425, { color: s.col, fillOpacity: 0.30, subRatio: s.salt / 115, subColor: '#10b981', pourColor: s.pour })}
+        <text x="105" y="114" text-anchor="middle" font-size="18.5" font-weight="900" fill="var(--fg)">${s.conc}</text>
+        <text x="105" y="137" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--fg)">${s.salt} g / ${s.vol} ml</text>
+
+        <rect x="200" y="48" width="268" height="146" rx="11" fill="var(--card)" stroke="${st === 4 ? '#10b981' : 'var(--border-bright)'}" stroke-width="${st === 4 ? 2.2 : 1.4}" class="${st === 4 ? 'fx-target-pulse' : ''}" />
+        <rect x="214" y="60" width="96" height="22" rx="6" fill="${st === 4 ? 'rgba(16,185,129,0.22)' : 'rgba(56,189,248,0.18)'}" stroke="${st === 4 ? '#10b981' : '#38bdf8'}" stroke-width="1.1" />
+        <text x="262" y="75" text-anchor="middle" font-size="10.8" font-weight="900" fill="${st === 4 ? '#10b981' : '#38bdf8'}">${s.tag}</text>
+        <text x="454" y="75" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--muted)">Bước ${st}/4</text>
+
+        <text x="214" y="103" font-size="11.1" font-weight="800" fill="var(--fg)">${s.delta}</text>
+        <text x="214" y="126" font-size="11.2" font-weight="750" fill="var(--muted)">Thanh đo lượng muối nguyên chất (g):</text>
+        <rect x="214" y="134" width="240" height="14" rx="7" fill="rgba(148,163,184,0.16)" stroke="var(--border)" />
+        <rect x="214" y="134" width="${saltBarW}" height="14" rx="7" fill="${st === 4 ? '#10b981' : '#38bdf8'}" />
+        <text x="450" y="145" text-anchor="end" font-size="10.5" font-weight="900" fill="var(--fg)">${s.salt} g</text>
+
+        <text x="214" y="176" font-size="12.6" font-weight="900" fill="${st === 4 ? '#10b981' : '#fbbf24'}">Nồng độ = ${s.salt} ÷ ${s.vol} × 100% = ${s.conc}</text>
+        <text x="245" y="222" text-anchor="middle" font-size="12.2" font-weight="850" fill="#10b981">${s.desc}</text>
       `;
       el.querySelector('#vmx-info').innerHTML = `<div>${s.desc}</div>`;
     };
@@ -1648,18 +1662,31 @@ window.VARIANT_STAGE_CAPTIONS = {};
     draw: (svg, vl, info, uPct) => {
       vl.textContent = `${uPct}%`;
       const u = uPct / 100;
-      const cylW = 68, flatW = 288, curW = cylW * (1 - u) + flatW * u, ox = 220 - curW / 2;
+      const cylW = 74, flatW = 292, curW = cylW * (1 - u) + flatW * u, ox = 220 - curW / 2;
+      const capRy = Math.max(0, (1 - u) * 11);
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Biến Đổi Mặt Trụ Quấn 2 Vòng Thành Hình Chữ Nhật (2 × 12) × 7</text>
-        <rect x="${ox.toFixed(1)}" y="56" width="${curW.toFixed(1)}" height="120" rx="${((1-u)*18).toFixed(1)}" fill="rgba(59,130,246,0.20)" stroke="#3b82f6" stroke-width="2.2" />
-        <line x1="220" y1="56" x2="220" y2="176" stroke="#3b82f6" stroke-dasharray="4,3" />
+        <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Biến Đổi Mặt Trụ Quấn 2 Vòng Thành Hình Chữ Nhật (2 × 12) × 7</text>
+        <rect x="${ox.toFixed(1)}" y="56" width="${curW.toFixed(1)}" height="120" rx="${((1-u)*10).toFixed(1)}" fill="url(#sg-water)" fill-opacity="0.42" stroke="#38bdf8" stroke-width="2.2" />
+        ${capRy > 1.2 ? `
+          <ellipse cx="220" cy="56" rx="${(curW/2).toFixed(1)}" ry="${capRy.toFixed(1)}" fill="rgba(186,230,253,0.34)" stroke="#7dd3fc" stroke-width="1.6" />
+          <ellipse cx="220" cy="176" rx="${(curW/2).toFixed(1)}" ry="${capRy.toFixed(1)}" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4,3" />
+        ` : ''}
+        <line x1="220" y1="56" x2="220" y2="176" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5,4" />
         ${u > 0.6 ? `
-          <line x1="${ox.toFixed(1)}" y1="176" x2="${(ox+curW).toFixed(1)}" y2="56" stroke="#10b981" stroke-width="3.5" />
-          <text x="220" y="198" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Ngang = 12 + 12 = 24 m  |  Cao = 7 m</text>
+          <line x1="${ox.toFixed(1)}" y1="176" x2="${(ox+curW).toFixed(1)}" y2="56" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+          <line x1="${ox.toFixed(1)}" y1="176" x2="${(ox+curW).toFixed(1)}" y2="56" stroke="#a7f3d0" stroke-width="1.8" class="fx-laser-beam" />
+          <circle cx="${ox.toFixed(1)}" cy="176" r="4.8" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4" />
+          <circle cx="${(ox+curW).toFixed(1)}" cy="56" r="4.8" fill="#10b981" stroke="#ffffff" stroke-width="1.4" />
+          <text x="${(ox - 12).toFixed(1)}" y="180" font-size="11.5" font-weight="900" fill="#fbbf24">A</text>
+          <text x="${(ox + curW + 8).toFixed(1)}" y="60" font-size="11.5" font-weight="900" fill="#10b981">B'</text>
+          <text x="220" y="199" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">Ngang = 12 + 12 = 24 m  |  Cao = 7 m</text>
         ` : `
-          <path d="M ${ox.toFixed(1)} 176 Q 220 146 ${(ox+curW).toFixed(1)} 116 M ${ox.toFixed(1)} 116 Q 220 86 ${(ox+curW).toFixed(1)} 56" fill="none" stroke="#f59e0b" stroke-width="3" />
+          <path d="M ${ox.toFixed(1)} 176 Q 220 146 ${(ox+curW).toFixed(1)} 116 M ${ox.toFixed(1)} 116 Q 220 86 ${(ox+curW).toFixed(1)} 56" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M ${ox.toFixed(1)} 176 Q 220 146 ${(ox+curW).toFixed(1)} 116 M ${ox.toFixed(1)} 116 Q 220 86 ${(ox+curW).toFixed(1)} 56" fill="none" stroke="#fef08a" stroke-width="1.5" class="fx-laser-beam" />
+          <circle cx="${ox.toFixed(1)}" cy="176" r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.3" />
+          <circle cx="${(ox+curW).toFixed(1)}" cy="56" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.3" />
         `}
-        <text x="220" y="226" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">${u > 0.85 ? 'Đường chéo = √(24² + 7²) = √625 = 25 m ★' : 'Kéo thanh trượt để duỗi thẳng dây xoắn ốc!'}</text>
+        <text x="220" y="226" text-anchor="middle" font-size="13.2" font-weight="900" fill="#10b981">${u > 0.85 ? 'Đường chéo = √(24² + 7²) = √625 = 25 m ★' : 'Kéo thanh trượt để duỗi thẳng dây xoắn ốc!'}</text>
       `;
       info.innerHTML = `<div>Độ mở phẳng: <b>${uPct}%</b> ${u > 0.85 ? '⟹ <b style="color:var(--primary)">Dây thẳng dài 25.00 m!</b>' : ''}</div>`;
     }

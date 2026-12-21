@@ -654,6 +654,17 @@
     return quads;
   }
 
+  function pointInQuad2D(pt, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+      const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+        (pt.x < ((xj - xi) * (pt.y - yi)) / ((yj - yi) || 1e-6) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
   function renderFoldedQuadsSVG(quads, cam) {
     const items = quads.map(q => {
       const p2 = q.corners.map(pt => cam.proj(pt[0], pt[1], pt[2]));
@@ -662,12 +673,25 @@
       return { q, p2, c2, d: avgD };
     });
     items.sort((a, b) => a.d - b.d);
-    return items.map(it => `
+    return items.map((it, idx) => {
+      // Hide occluded back-face labels when a nearer face covers or sits directly over this face's label center
+      let occluded = false;
+      for (let j = idx + 1; j < items.length; j++) {
+        const front = items[j];
+        if (pointInQuad2D(it.c2, front.p2) ||
+            (Math.abs(front.c2.x - it.c2.x) < 34 && Math.abs(front.c2.y - it.c2.y) < 17)) {
+          occluded = true;
+          break;
+        }
+      }
+      const fs = String(it.q.nd.label || '').length >= 4 ? '12.2' : '14';
+      return `
       <g>
         <polygon points="${polyPts(it.p2)}" fill="${it.q.nd.color}" stroke="${it.q.nd.stroke || '#f8fafc'}" stroke-width="1.8" stroke-linejoin="round" />
-        <text x="${it.c2.x.toFixed(1)}" y="${(it.c2.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">${it.q.nd.label}</text>
+        ${occluded ? '' : `<text x="${it.c2.x.toFixed(1)}" y="${(it.c2.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#ffffff">${it.q.nd.label}</text>`}
       </g>
-    `).join('');
+    `;
+    }).join('');
   }
 
   // ==========================================================================

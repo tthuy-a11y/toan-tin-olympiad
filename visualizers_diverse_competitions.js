@@ -141,14 +141,14 @@
         const w = Math.max(m, 25 - 2 * m);
         const valid = w <= 9;
         const x = 278 + (m - 4) * 25.5;
-        const bh = w * 10.5;
+        const bh = w * 8.6;
         const sel = (m === k);
         bars += `
-          <rect x="${x}" y="${214 - bh}" width="20" height="${bh}" rx="4"
+          <rect x="${x}" y="${(214 - bh).toFixed(1)}" width="20" height="${bh.toFixed(1)}" rx="4"
             fill="${valid ? 'rgba(16,185,129,0.55)' : 'rgba(244,63,94,0.38)'}"
             stroke="${sel ? '#fde047' : (valid ? '#10b981' : '#f43f5e')}" stroke-width="${sel ? 2.5 : 1.3}" />
           <text x="${x + 10}" y="230" text-anchor="middle" font-size="11.5" font-weight="800" fill="${valid ? '#10b981' : 'var(--muted)'}">${m}</text>
-          <text x="${x + 10}" y="${210 - bh}" text-anchor="middle" font-size="11" font-weight="850" fill="var(--fg)">${w}</text>
+          <text x="${x + 10}" y="${(208 - bh).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="850" fill="var(--fg)">${w}</text>
         `;
       }
 
@@ -162,8 +162,8 @@
         </text>
 
         <text x="392" y="24" text-anchor="middle" font-size="13" font-weight="850" fill="var(--fg)">Nhánh Xấu Nhất Theo k (Trần = 9)</text>
-        <line x1="272" y1="${214 - 9 * 10.5}" x2="508" y2="${214 - 9 * 10.5}" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" />
-        <text x="506" y="${208 - 9 * 10.5}" text-anchor="end" font-size="11.5" font-weight="850" fill="#10b981">Trần 3² = 9</text>
+        <line x1="272" y1="${(214 - 9 * 8.6).toFixed(1)}" x2="508" y2="${(214 - 9 * 8.6).toFixed(1)}" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" />
+        <text x="506" y="${(208 - 9 * 8.6).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="850" fill="#10b981">Trần 3² = 9</text>
         ${bars}
         <text x="392" y="252" text-anchor="middle" font-size="12.5" font-weight="900" fill="#10b981">Chỉ k ∈ {8, 9} đạt ≤ 9 ⇒ 8 + 9 = 17 ★</text>
       `;
@@ -1739,10 +1739,10 @@
 
     function render() {
       const cases = [
-        { y: 0, y4: 0,  rem: 64, fac: '2⁶ (Lũy thừa nguyên tố!)', ok: true,  ans: 'p = 2, x = 6 ✓' },
-        { y: 1, y4: 1,  rem: 63, fac: '3² × 7 (Dính 2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
-        { y: 2, y4: 16, rem: 48, fac: '2⁴ × 3 (Dính 2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
-        { y: 3, y4: 81, rem: -17,fac: '81 > 64 (Vượt trần!)',       ok: false, ans: 'Loại ngay ✗' }
+        { y: 0, y4: 0,  rem: 64, fac: '2⁶ (1 nguyên tố!)',   ok: true,  ans: 'p = 2, x = 6 ✓' },
+        { y: 1, y4: 1,  rem: 63, fac: '3² × 7 (2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
+        { y: 2, y4: 16, rem: 48, fac: '2⁴ × 3 (2 nguyên tố)', ok: false, ans: 'Vô nghiệm ✗' },
+        { y: 3, y4: 81, rem: -17,fac: '81 > 64 (Vượt trần)',  ok: false, ans: 'Loại ngay ✗' }
       ];
 
       const rows = cases.map((c, i) => {
@@ -1752,10 +1752,10 @@
           <rect x="20" y="${y}" width="480" height="40" rx="8"
             fill="${rev && c.ok ? 'rgba(16,185,129,0.26)' : 'var(--card)'}"
             stroke="${rev ? (c.ok ? '#10b981' : 'rgba(244,63,94,0.5)') : 'var(--border)'}" stroke-width="${rev && c.ok ? 2.2 : 1.2}" />
-          <text x="36" y="${y + 25}" font-size="12.5" font-weight="900" fill="var(--fg)">y = ${c.y} (y⁴ = ${c.y4})</text>
-          <text x="168" y="${y + 25}" font-size="12.2" font-weight="800" fill="#38bdf8">64 − y⁴ = ${c.rem}</text>
-          <text x="285" y="${y + 25}" font-size="12" font-weight="800" fill="${c.ok ? '#10b981' : 'var(--muted)'}">${stage >= 2 || i===3 ? c.fac : '...'}</text>
-          <text x="488" y="${y + 25}" text-anchor="end" font-size="12" font-weight="900" fill="${c.ok ? '#10b981' : '#f43f5e'}">${stage >= 3 || (stage>=2 && !c.ok) ? c.ans : ''}</text>
+          <text x="30" y="${y + 25}" font-size="12" font-weight="900" fill="var(--fg)">y = ${c.y} (y⁴ = ${c.y4})</text>
+          <text x="142" y="${y + 25}" font-size="11.8" font-weight="800" fill="#38bdf8">64 − y⁴ = ${c.rem}</text>
+          <text x="246" y="${y + 25}" font-size="11.4" font-weight="800" fill="${c.ok ? '#10b981' : 'var(--muted)'}">${stage >= 2 || i===3 ? c.fac : '...'}</text>
+          <text x="490" y="${y + 25}" text-anchor="end" font-size="11.8" font-weight="900" fill="${c.ok ? '#10b981' : '#f43f5e'}">${stage >= 3 || (stage>=2 && !c.ok) ? c.ans : ''}</text>
         `;
       }).join('');
 

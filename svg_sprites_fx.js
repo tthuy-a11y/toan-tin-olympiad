@@ -1237,19 +1237,28 @@
       <g class="svg-beaker">
         <!-- Translucent Glass Tint -->
         <rect x="${(x + 1).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(h - 3).toFixed(1)}" rx="7" fill="rgba(186,230,253,0.08)" />
+        ${o.pourColor ? `
+          <line x1="${(x + w * 0.5).toFixed(1)}" y1="${(y - 10).toFixed(1)}" x2="${(x + w * 0.5).toFixed(1)}" y2="${liqY.toFixed(1)}"
+            stroke="${o.pourColor}" stroke-width="4.2" stroke-linecap="round" class="fx-water-stream" />
+          <ellipse cx="${(x + w * 0.5).toFixed(1)}" cy="${liqY.toFixed(1)}" rx="10" ry="2.8"
+            fill="none" stroke="${o.pourColor}" stroke-width="1.4" class="fx-ripple-ring" />
+        ` : ''}
         ${liqH > 1 ? `
           <rect x="${(x + 3).toFixed(1)}" y="${liqY.toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${liqH.toFixed(1)}" rx="5"
             fill="${col}" fill-opacity="${o.fillOpacity || 0.38}" />
           <ellipse cx="${(x + w / 2).toFixed(1)}" cy="${liqY.toFixed(1)}" rx="${((w - 6) / 2).toFixed(1)}" ry="3.5"
-            fill="${col}" fill-opacity="0.58" stroke="#e0f2fe" stroke-opacity="0.8" stroke-width="1" />
+            fill="${col}" fill-opacity="0.58" stroke="#e0f2fe" stroke-opacity="0.82" stroke-width="1" />
+          <path d="M ${(x + 12).toFixed(1)} ${liqY.toFixed(1)} Q ${(x + w * 0.35).toFixed(1)} ${(liqY - 2.2).toFixed(1)} ${(x + w * 0.5).toFixed(1)} ${liqY.toFixed(1)} T ${(x + w - 12).toFixed(1)} ${liqY.toFixed(1)}"
+            fill="none" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.2" class="fx-wave-drift" />
         ` : ''}
         ${subH > 1 ? `
           <rect x="${(x + 3).toFixed(1)}" y="${subY.toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${subH.toFixed(1)}" rx="5"
-            fill="${o.subColor || '#10b981'}" fill-opacity="0.55" />
+            fill="${o.subColor || '#10b981'}" fill-opacity="0.52" />
         ` : ''}
         ${liqH > 14 ? `
-          <circle cx="${(x + w * 0.32).toFixed(1)}" cy="${(y + h - 9).toFixed(1)}" r="1.9" fill="#e0f2fe" class="fx-bubble-rise" />
-          <circle cx="${(x + w * 0.65).toFixed(1)}" cy="${(y + h - 7).toFixed(1)}" r="1.5" fill="#e0f2fe" class="fx-bubble-rise-d2" />
+          <circle cx="${(x + w * 0.30).toFixed(1)}" cy="${(y + h - 9).toFixed(1)}" r="2.1" fill="#e0f2fe" class="fx-bubble-rise" />
+          <circle cx="${(x + w * 0.54).toFixed(1)}" cy="${(y + h - 13).toFixed(1)}" r="1.4" fill="#bae6fd" class="fx-bubble-rise-d2" />
+          <circle cx="${(x + w * 0.72).toFixed(1)}" cy="${(y + h - 7).toFixed(1)}" r="1.8" fill="#e0f2fe" class="fx-bubble-rise-d2" />
         ` : ''}
         <!-- Borosilicate Glass Spout, Thick Base & Dual Specular Highlights -->
         <path d="M ${(x - 4.5).toFixed(1)} ${y.toFixed(1)} L ${x.toFixed(1)} ${(y + 4).toFixed(1)} L ${x.toFixed(1)} ${(y + h - 7).toFixed(1)}

@@ -737,18 +737,21 @@
     function render() {
       const A = 21 * n + 4, B = 14 * n + 3, R1 = 7 * n + 1;
       svg.innerHTML = `
-        <text x="260" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bài Số 1 IMO Đầu Tiên (1959): Khử Tuyến Tính Bézout &amp; Cầu Thang Euclid</text>
-        <rect x="26" y="46" width="468" height="44" rx="9" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8"/>
-        <text x="260" y="73" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Với n = ${n}: Tử 21n + 4 = ${A} &nbsp;|&nbsp; Mẫu 14n + 3 = ${B}</text>
-        <rect x="26" y="102" width="224" height="58" rx="9" fill="${st >= 1 ? 'rgba(245,158,11,0.22)' : 'var(--card)'}" stroke="${st >= 1 ? '#f59e0b' : 'var(--border)'}" stroke-width="1.8"/>
-        <text x="138" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fbbf24">Bước 1 Euclid: A − B</text>
+        <text x="260" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bài Số 1 IMO Đầu Tiên (1959): Khử Tuyến Tính Bézout &amp; Cầu Thang Euclid</text>
+        <rect x="26" y="42" width="468" height="42" rx="10" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="260" y="68" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Với n = ${n}: Tử 21n + 4 = ${A} &nbsp;|&nbsp; Mẫu 14n + 3 = ${B}</text>
+        <line x1="138" y1="84" x2="138" y2="100" stroke="${st >= 1 ? '#f59e0b' : 'var(--border-bright)'}" stroke-width="2" stroke-dasharray="4,3" class="${st >= 1 ? 'fx-aux-flow' : ''}" />
+        <line x1="250" y1="131" x2="270" y2="131" stroke="${st >= 2 ? '#10b981' : 'var(--border-bright)'}" stroke-width="2.2" stroke-dasharray="4,3" class="${st >= 2 ? 'fx-aux-flow' : ''}" />
+        <line x1="382" y1="160" x2="382" y2="176" stroke="${st >= 3 ? '#10b981' : 'var(--border-bright)'}" stroke-width="2" stroke-dasharray="4,3" class="${st >= 3 ? 'fx-aux-flow' : ''}" />
+        <rect x="26" y="102" width="224" height="58" rx="10" fill="${st >= 1 ? 'rgba(245,158,11,0.22)' : 'var(--card)'}" stroke="${st >= 1 ? '#f59e0b' : 'var(--border)'}" stroke-width="1.8"/>
+        <text x="138" y="125" text-anchor="middle" font-size="11.5" font-weight="850" fill="#fbbf24">Bước 1 Euclid: A − B</text>
         <text x="138" y="147" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${A} − ${B} = ${R1} (= 7n + 1)</text>
-        <rect x="270" y="102" width="224" height="58" rx="9" fill="${st >= 2 ? 'rgba(16,185,129,0.24)' : 'var(--card)'}" stroke="${st >= 2 ? '#10b981' : 'var(--border)'}" stroke-width="1.8"/>
-        <text x="382" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#34d399">Bước 2 Euclid: B − 2(7n + 1)</text>
+        <rect x="270" y="102" width="224" height="58" rx="10" fill="${st >= 2 ? 'rgba(16,185,129,0.24)' : 'var(--card)'}" stroke="${st >= 2 ? '#10b981' : 'var(--border)'}" stroke-width="1.8"/>
+        <text x="382" y="125" text-anchor="middle" font-size="11.5" font-weight="850" fill="#34d399">Bước 2 Euclid: B − 2(7n + 1)</text>
         <text x="382" y="147" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${B} − 2×${R1} = 1!</text>
-        <rect x="26" y="176" width="468" height="72" rx="11" fill="var(--card)" stroke="${st >= 3 ? '#10b981' : 'var(--border)'}" stroke-width="2"/>
-        <text x="260" y="203" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">Đẳng thức Bézout: 3×(${B}) − 2×(${A}) = ${3*B} − ${2*A} = 1</text>
-        <text x="260" y="232" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">🎯 ƯCLN(21n + 4, 14n + 3) = 1 với MỌI n!</text>
+        <rect x="26" y="178" width="468" height="72" rx="11" fill="${st >= 4 ? 'rgba(16,185,129,0.14)' : 'var(--card)'}" stroke="${st >= 3 ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 4 ? 2.4 : 1.8}" class="${st >= 4 ? 'fx-target-pulse' : ''}"/>
+        <text x="260" y="205" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">Đẳng thức Bézout: 3×(${B}) − 2×(${A}) = ${3*B} − ${2*A} = 1</text>
+        <text x="260" y="234" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">🎯 ƯCLN(21n + 4, 14n + 3) = 1 với MỌI n!</text>
       `;
       el.querySelector('#v15-315a-lbl').textContent = `${n} → phân số ${A}/${B}`;
       el.querySelector('#v15-315a-info').innerHTML = `Vì <code>3(14n + 3) − 2(21n + 4) = 1</code> đúng với mọi <code>n</code> nên ước chung lớn nhất luôn bằng <b>1</b>!`;
@@ -763,7 +766,7 @@
     '👣 <b>Bước 1/4:</b> Gọi <code>d = ƯCLN(n² + 4, (n + 1)² + 4)</code> ⇒ <code>d</code> chia hết hiệu hai số là <b>(n + 1)² − n² = 2n + 1</b> (luôn là số lẻ)!',
     '🔎 <b>Bước 2/4:</b> Khử sạch <code>n</code> bằng tổ hợp đại số: <code>4(n² + 4) − (2n − 1)(2n + 1) = (4n² + 16) − (4n² − 1) = 17</code> ⇒ <b>d | 17</b>!',
     '📐 <b>Bước 3/4:</b> Vì <code>17</code> là số nguyên tố nên <code>d ∈ {1, 17}</code>. Điều kiện đạt <code>d = 17</code> là <code>2n + 1 ≡ 0 (mod 17) ⇔ 2n ≡ 16 ⇔ n ≡ 8 (mod 17)</code>!',
-    '🎯 <b>Đáp án cuối (Bước 4/4):</b> Kéo tới <b>n = 8</b>: <code>8² + 4 = 68 = 4 × 17</code> và <code>9² + 4 = 85 = 5 × 17</code> ⇒ Đạt giá trị lớn nhất <b>d_max = 17</b>!'
+    '🎯 <b>Đáp án cuối (Bước 4/4):</b> Kéo tới <b>n = 8</b>: <code>8² + 4 = 68 = 4 × 17</code> và <code>9² + 4 = 85 = 5 × 17</code> ⇒ Đạt giá trị lớn nhất <b>d<sub>max</sub> = 17</b>!'
   ], function (el) {
     el.innerHTML = `
       <div class="viz-svg-wrap"><svg id="v15-315b-svg" viewBox="0 0 520 274" class="viz-svg"></svg></div>
