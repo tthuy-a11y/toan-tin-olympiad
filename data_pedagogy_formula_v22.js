@@ -488,6 +488,83 @@
   // 4. CHỈNH SỬA SÂU TOÁN HỌC, LẬP LUẬN & SƯ PHẠM KHỐI LỚP 9 (401..416)
   // ==========================================================================
 
+  // 405-1: Viết lại từ gốc thật trực quan, dễ hiểu 100% (giải thích rõ khái niệm mod, ≡, vì sao y² chia 3 không dư 2, vì sao 2ˣ chia 3 dư 2 khi x lẻ, và giải hệ ước 57 không bỏ tắt bước nào!)
+  if (byId[405]) {
+    byId[405].thinkingHtml = `
+      <p><b>0. Giải nghĩa nhanh ký hiệu <code>mod</code> (dành cho người mới gặp lần đầu):</b><br/>
+      • Chữ <b><code>mod</code></b> chỉ là cách viết gọn quốc tế của <b>"phép chia lấy số dư"</b> ở Tiểu học! Ví dụ: <code>14</code> chia <code>3</code> được thương <code>4</code> <b>dư <code>2</code></b>, ta viết gọn là <code>14 mod 3 = 2</code>.<br/>
+      • Dấu 3 gạch <b><code>A ≡ B (mod 3)</code></b> đọc là <i>"A và B có cùng số dư khi chia cho 3"</i>; ký hiệu <b><code>∈ {0, 1}</code></b> đọc là <i>"chỉ nhận giá trị 0 hoặc 1"</i>.</p>
+      <ol>
+        <li><b>Tại sao chưa thể giải trực tiếp <code>2ˣ + 57 = y²</code>?</b> Nếu chuyển vế thành <code>y² − 2ˣ = 57</code>, vế trái có <code>y²</code> là bình phương nhưng <code>2ˣ</code> chưa chắc là bình phương (ví dụ <code>2¹ = 2, 2³ = 8</code> không phải bình phương; chỉ khi <b><code>x</code> là số chẵn</b> như <code>2² = 4 = 2², 2⁴ = 16 = 4², 2⁶ = 64 = 8²</code> thì <code>2ˣ</code> mới là số chính phương!).</li>
+        <li><b>Làm sao chứng minh <code>x</code> bắt buộc là số chẵn?</b> Hãy nhìn con số <code>57 = 3 × 19</code> <b>chia hết cho 3</b>! Nếu đem cả hai vế chia cho <code>3</code> để so sánh số dư:<br/>
+        • Mọi số bình phương <code>y²</code> khi chia cho <code>3</code> <b>chỉ có thể dư <code>0</code> hoặc dư <code>1</code></b> (thử <code>0²=0, 1²=1, 2²=4</code> chia 3 dư 1, <code>3²=9</code> dư 0, <code>4²=16</code> dư 1... không bao giờ dư <code>2</code>!).<br/>
+        • Trong khi đó, <code>2¹ = 2</code> (chia 3 <b>dư 2</b>), <code>2³ = 8</code> (chia 3 <b>dư 2</b>), <code>2⁵ = 32</code> (chia 3 <b>dư 2</b>)... Mọi số mũ <code>x</code> lẻ đều làm vế trái chia 3 dư <code>2</code> → Không thể bằng vế phải <code>y²</code>!</li>
+        <li><b>Mở khóa bài toán:</b> Khi đã ép được <code>x</code> là số chẵn (<code>x = 2k</code>), ta viết <code>2²ᵏ = (2ᵏ)²</code> rồi dùng hằng đẳng thức quen thuộc <b><code>A² − B² = (A − B)(A + B)</code></b> để tách <code>57</code> thành tích hai số nguyên!</li>
+      </ol>
+    `;
+    byId[405].hints = [
+      '<b>Hiểu đề &amp; chọn "kính lúp chia 3":</b> Chữ <code>mod 3</code> chỉ đơn giản là <b>xét số dư khi chia cho 3</b>! Nhận xét <code>57 = 3 × 19</code> chia hết cho 3 (dư 0), nên vế trái <code>2ˣ + 57</code> và <code>2ˣ</code> luôn có <b>cùng số dư</b> khi chia cho 3.',
+      '<b>So sánh số dư hai vế khi chia cho 3:</b> Thử vài số mũ đầu: <code>2¹=2</code> (chia 3 dư 2), <code>2²=4</code> (dư 1), <code>2³=8</code> (dư 2), <code>2⁴=16</code> (dư 1) ⇒ hễ <code>x</code> lẻ thì vế trái chia 3 <b>dư 2</b>. Nhưng một số bình phương <code>y²</code> chia 3 chỉ bao giờ cũng <b>dư 0 hoặc dư 1</b> (không bao giờ dư 2!). Vậy <code>x</code> bắt buộc phải là <b>số chẵn</b>: đặt <code>x = 2k</code>!',
+      '<b>Đưa về Hiệu hai bình phương:</b> Thay <code>x = 2k</code> thì <code>2²ᵏ = (2ᵏ)²</code>. Chuyển vế được <code>y² − (2ᵏ)² = 57 ⇔ (y − 2ᵏ)(y + 2ᵏ) = 57</code>. Vì <code>57</code> chỉ tách được thành <code>1 × 57</code> hoặc <code>3 × 19</code>, bạn hãy thử từng cặp để tìm <code>2ᵏ</code> và <code>y</code>!'
+    ];
+    byId[405].hintHtml = '<b>Gợi ý Socratic:</b> Chia hai vế cho <code>3</code> để xét số dư: <code>57</code> chia hết cho 3, còn <code>y²</code> chia 3 chỉ dư <code>0</code> hoặc <code>1</code> (không bao giờ dư 2), trong khi <code>2ˣ</code> với <code>x</code> lẻ luôn chia 3 dư <code>2</code> ⇒ ép <code>x = 2k</code> là số chẵn rồi dùng <code>(y − 2ᵏ)(y + 2ᵏ) = 57</code>!';
+    byId[405].solutions = [
+      {
+        tab: 'Cách 1: Xét số dư chia 3 (mod 3) ★',
+        title: 'Giải thích từ gốc không bỏ bước: Dùng số dư khi chia cho 3 ép x chẵn rồi tách nhân tử',
+        bodyHtml: `
+          <p><b>Bước 1 (Chứng minh mọi bình phương <code>y²</code> chia cho 3 không bao giờ dư 2):</b> Khi chia một số nguyên <code>y</code> bất kỳ cho <code>3</code>, chỉ có 3 khả năng về số dư:</p>
+          <ul>
+            <li>Nếu <code>y</code> chia hết cho 3 (<code>y = 3m</code>) thì <code>y² = 9m² = 3 × (3m²)</code> → chia 3 <b>dư <code>0</code></b>.</li>
+            <li>Nếu <code>y</code> chia 3 dư 1 (<code>y = 3m + 1</code>) thì <code>y² = 9m² + 6m + 1 = 3(3m² + 2m) + 1</code> → chia 3 <b>dư <code>1</code></b>.</li>
+            <li>Nếu <code>y</code> chia 3 dư 2 (<code>y = 3m + 2</code>) thì <code>y² = 9m² + 12m + 4 = 3(3m² + 4m + 1) + 1</code> → chia 3 cũng <b>dư <code>1</code></b>!</li>
+          </ul>
+          <p><i>Kết luận nhỏ:</i> Vế phải <code>y²</code> khi chia cho 3 chỉ có thể dư <b><code>0</code> hoặc <code>1</code></b> (viết theo ký hiệu đồng dư là <code>y² mod 3 ∈ {0, 1}</code>).</p>
+          <p><b>Bước 2 (Xét số dư của vế trái <code>2ˣ + 57</code> khi chia cho 3 để ép <code>x</code> là số chẵn):</b> Vì <code>57 = 3 × 19</code> chia hết cho 3, nên cộng thêm <code>57</code> không làm đổi số dư khi chia cho 3 (vế trái có cùng số dư với <code>2ˣ</code>). Mặt khác, quy luật số dư của <code>2ˣ</code> khi chia cho 3 lặp lại chu kỳ chẵn – lẻ rất rõ: <code>2⁰ = 1</code> (dư 1), <code>2¹ = 2</code> (dư 2), <code>2² = 4</code> (dư 1), <code>2³ = 8</code> (dư 2), <code>2⁴ = 16</code> (dư 1)...<br/>
+          Tổng quát: nếu <code>x</code> là <b>số lẻ</b> (<code>x = 2k + 1</code>) thì <span class="m-inline">2<sup>2k+1</sup> = 2 × 4ᵏ = 2 × (3 + 1)ᵏ</span> luôn chia 3 <b>dư <code>2</code></b>, mâu thuẫn với Bước 1! Vậy <b><code>x</code> bắt buộc phải là số tự nhiên chẵn</b>, đặt <code>x = 2k</code> (với <code>k ∈ {0, 1, 2, ...}</code>).</p>
+          <p><b>Bước 3 (Đưa về hằng đẳng thức Hiệu hai bình phương <code>A² − B² = (A − B)(A + B)</code>):</b> Thay <code>x = 2k</code> vào đề bài, chú ý lũy thừa <span class="m-inline">2<sup>2k</sup> = (2ᵏ)²</span> chính là bình phương của <span class="m-inline">2ᵏ</span>:</p>
+          <div class="math-block">(2ᵏ)² + 57 = y² &nbsp;⇔&nbsp; y² − (2ᵏ)² = 57 &nbsp;⇔&nbsp; (y − 2ᵏ)(y + 2ᵏ) = 57</div>
+          <p><b>Bước 4 (Giải từng cặp ước nguyên dương của <code>57</code>):</b> Vì <code>y ≥ 0</code> và <code>2ᵏ ≥ 1</code> nên thừa số thứ hai <code>(y + 2ᵏ) &gt; 0</code> và lớn hơn thừa số thứ nhất <code>(y − 2ᵏ)</code>; tích bằng <code>57 &gt; 0</code> nên cả hai đều nguyên dương. Số <code>57 = 3 × 19</code> chỉ có đúng <b>2 cách</b> tách thành <code>(Số nhỏ) × (Số lớn)</code> là <code>1 × 57</code> và <code>3 × 19</code>:</p>
+          <ul>
+            <li><b>Trường hợp 1:</b> <code>y − 2ᵏ = 1</code> và <code>y + 2ᵏ = 57</code>.<br/>
+            Lấy phương trình sau trừ phương trình trước để khử <code>y</code>: <code>(y + 2ᵏ) − (y − 2ᵏ) = 57 − 1 ⇒ 2 × 2ᵏ = 56 ⇒ 2ᵏ = 28</code>. Vì các lũy thừa của 2 là <code>1, 2, 4, 8, 16, 32...</code> nên không có số nguyên <code>k</code> nào thỏa <code>2ᵏ = 28</code> → <b>Loại</b>.</li>
+            <li><b>Trường hợp 2:</b> <code>y − 2ᵏ = 3</code> và <code>y + 2ᵏ = 19</code>.<br/>
+            Lấy phương trình sau trừ phương trình trước: <code>(y + 2ᵏ) − (y − 2ᵏ) = 19 − 3 ⇒ 2 × 2ᵏ = 16 ⇒ 2ᵏ = 8</code>. Vì <code>2³ = 8</code> nên tìm được <b><code>k = 3</code></b> ⇒ số mũ <b><code>x = 2k = 2 × 3 = 6</code></b>, và <b><code>y = 3 + 2³ = 3 + 8 = 11</code></b>!</li>
+          </ul>
+          <p><b>Bước 5 (Thử lại vào đề gốc &amp; chốt đáp số):</b> Kiểm tra <code>2⁶ + 57 = 64 + 57 = 121 = 11²</code> (đúng tuyệt đối!). Vậy cặp nghiệm nguyên không âm duy nhất là <code>(x, y) = (6, 11)</code> ⇒ Tổng <b><code>x + y = 6 + 11 = 17</code></b>.</p>
+        `
+      },
+      {
+        tab: 'Cách 2: Kẹp giữa 2 bình phương liên tiếp',
+        title: 'Góc nhìn trực quan độ lớn: Khi k ≥ 5 thì (2ᵏ)² + 57 nằm lọt giữa hai bình phương sát nhau!',
+        bodyHtml: `
+          <p><b>Bước 1 (Ép số mũ chẵn <code>x = 2k</code>):</b> Giống Bước 1–2 của Cách 1, xét số dư khi chia cho <code>3</code> cho thấy nếu <code>x</code> lẻ thì <code>2ˣ + 57</code> chia 3 dư <code>2</code> (không thể bằng số chính phương <code>y²</code> vốn chỉ chia 3 dư <code>0</code> hoặc <code>1</code>). Do đó <code>x = 2k</code> là số chẵn và <span class="m-inline">y² = (2ᵏ)² + 57</span>.</p>
+          <p><b>Bước 2 (Kẹp giữa hai số chính phương liên tiếp khi <code>k ≥ 5</code>):</b> Xét bình phương nguyên ngay liền sau <span class="m-inline">(2ᵏ)²</span> là <span class="m-inline">(2ᵏ + 1)² = (2ᵏ)² + 2·2ᵏ + 1</span>. Khoảng cách giữa hai số chính phương liên tiếp này là <span class="m-inline">2·2ᵏ + 1</span>. Khi <code>k ≥ 5</code> (tức <span class="m-inline">2ᵏ ≥ 32</span>), khoảng cách đó là <span class="m-inline">2 × 32 + 1 = 65 &gt; 57</span>! Khi đó:</p>
+          <div class="math-block">(2ᵏ)² &lt; (2ᵏ)² + 57 &lt; (2ᵏ)² + 2·2ᵏ + 1 = (2ᵏ + 1)² &nbsp;&nbsp;(với mọi k ≥ 5)</div>
+          <p>Vì giữa hai số chính phương liên tiếp <span class="m-inline">A²</span> và <span class="m-inline">(A + 1)²</span> không thể chứa bất kỳ số chính phương nào khác, nên mọi <code>k ≥ 5</code> đều <b>vô nghiệm</b>!</p>
+          <p><b>Bước 3 (Thử trực tiếp 5 giá trị nhỏ <code>k ∈ {0, 1, 2, 3, 4}</code>):</b><br/>
+          • <code>k = 0 (x = 0): 1 + 57 = 58</code> (không chính phương);<br/>
+          • <code>k = 1 (x = 2): 4 + 57 = 61</code> (không chính phương);<br/>
+          • <code>k = 2 (x = 4): 16 + 57 = 73</code> (không chính phương);<br/>
+          • <b><code>k = 3 (x = 6): 64 + 57 = 121 = 11²</code> ✓</b> (nhận <code>x = 6, y = 11</code>);<br/>
+          • <code>k = 4 (x = 8): 256 + 57 = 313</code> (không chính phương, vì <code>17² = 289 &lt; 313 &lt; 324 = 18²</code>).<br/>
+          Vậy phương trình có nghiệm duy nhất <code>(x, y) = (6, 11)</code> ⇒ Tổng <b><code>x + y = 17</code></b>.</p>
+        `
+      },
+      {
+        tab: 'Cách 3: Phối hợp số dư chia 3 & chia 8',
+        title: 'Mở rộng phương pháp cho mọi bài dạng 2ˣ + C = y² trong đề thi HSG & Chuyên Toán',
+        bodyHtml: `
+          <p><b>Bước 1 (Thử riêng 3 số mũ nhỏ <code>x ∈ {0, 1, 2}</code>):</b> Thay trực tiếp được <code>y² ∈ {58, 59, 61}</code> đều không phải số chính phương ⇒ suy ra <code>x ≥ 3</code>.</p>
+          <p><b>Bước 2 (Xét số dư khi chia cho 8 với <code>x ≥ 3</code>):</b> Khi <code>x ≥ 3</code> thì <span class="m-inline">2ˣ = 8 × 2<sup>x−3</sup></span> chia hết cho <code>8</code>, còn <code>57 = 8 × 7 + 1</code> chia 8 dư <code>1</code>. Vậy <code>y² = 2ˣ + 57</code> chia 8 dư <code>1</code>, khẳng định <code>y</code> bắt buộc là <b>số lẻ</b>.</p>
+          <p><b>Bước 3 (Kết hợp chia 3 để khóa mũ chẵn &amp; giải ước):</b> Chia hai vế cho <code>3</code> ép <code>x = 2k</code> chẵn (như Cách 1), đưa về:</p>
+          <div class="math-block">(y − 2ᵏ)(y + 2ᵏ) = 57 = 1 × 57 = 3 × 19 &nbsp;⇒&nbsp; 2ᵏ = 8, &nbsp;y = 11 &nbsp;⇒&nbsp; x + y = 6 + 11 = <b>17</b></div>
+          <p><i>Mẹo mở rộng:</i> Kỹ thuật xét số dư khi chia cho <code>3, 4, 8</code> giúp giải trọn vẹn cả những bài mà hằng số <code>C</code> không chia hết cho 3 (ví dụ <span class="m-inline">2ˣ + 17 = y²</span> hay <span class="m-inline">3ˣ + 55 = y²</span>).</p>
+        `
+      }
+    ];
+  }
+
   // 407-2: SỬA TRIỆT ĐỂ LỖI HÌNH HỌC "(S) đi qua tâm O, r = SO = SA" (thực tế OS = 10, SM = 10, AM = 15 ⇒ r = √325 ≠ 10!)
   if (byId[407]) {
     if (byId[407].solutions[1]) {
@@ -869,4 +946,31 @@
   addAccepted('207-1', ['5ft', 'h=5', 'h = 5']);
   addAccepted('215-4', ['108 que diêm']);
   addAccepted('304-1', ['0,4375', '43.75%', '43,75%']);
+
+  // ==========================================================================
+  // 8. KHỬ TOÀN BỘ PLACEHOLDER VÔ TÌNH LỘ ĐÁP SỐ TRONG "(ví dụ: ...)" TRÊN 256 ĐỀ
+  // ==========================================================================
+  function sanitizeAnswerPlaceholder(obj) {
+    if (!obj || !obj.answerPlaceholder || !Array.isArray(obj.acceptedAnswers) || !obj.acceptedAnswers.length) return;
+    const acc0 = String(obj.acceptedAnswers[0] || '').trim().toLowerCase();
+    if (!acc0 || acc0 === 'co' || acc0 === 'khong' || acc0 === '0' || acc0 === '1') return;
+    const ph = String(obj.answerPlaceholder);
+    if (ph.toLowerCase().includes(acc0)) {
+      // Xóa cụm "(ví dụ...)" hoặc "(8.25 hoặc 33/4)" làm lộ trực tiếp đáp số thật
+      let cleaned = ph
+        .replace(/\s*\((?:ví dụ|dạng)?[^)]*\)/gi, '')
+        .replace(/\s+dưới dạng\s+[^\s.]+(?:\s+hoặc\s+[^\s.]+)?/gi, ' (phân số tối giản hoặc số thập phân)');
+      if (!cleaned.trim() || cleaned.toLowerCase().includes(acc0)) {
+        cleaned = acc0.includes('/')
+          ? 'Nhập phân số tối giản a/b rồi bấm Chấm bài...'
+          : 'Nhập đáp số của bạn rồi bấm Chấm bài...';
+      }
+      obj.answerPlaceholder = cleaned;
+    }
+  }
+
+  probs.forEach(p => {
+    sanitizeAnswerPlaceholder(p);
+    [2, 3, 4].forEach(k => sanitizeAnswerPlaceholder(p['exam' + k]));
+  });
 })();
