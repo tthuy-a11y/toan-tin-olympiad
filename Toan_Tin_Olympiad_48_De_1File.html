@@ -817,7 +817,8 @@ html.light .stars-on {
   background: transparent;
   border: none;
   padding: 0 1px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Computer Science / Bitstring / Opcode Tokens */
@@ -869,6 +870,12 @@ code.cs-tok {
   font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
   font-size: 1.07em;
   font-weight: 650;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.m-frac,
+.m-binom {
   white-space: nowrap;
 }
 
@@ -2767,6 +2774,28 @@ html.light .viz-svg text[fill="#a78bfa"] {
   border-color: rgba(16, 185, 129, 0.32);
 }
 
+.sol-step-card.sol-alt-card {
+  border-left-color: var(--violet);
+  background: linear-gradient(135deg, var(--violet-soft), var(--card-alt) 66%);
+  border-color: rgba(139, 92, 246, 0.30);
+}
+
+.sol-step-badge.sol-alt-badge {
+  background: var(--violet-soft);
+  color: var(--violet);
+  border-color: rgba(139, 92, 246, 0.38);
+}
+
+.sol-alt-conclude {
+  margin: 8px 0 0 !important;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-left: 3.5px solid var(--primary);
+  line-height: 1.65;
+}
+
 .sol-step-head {
   display: flex;
   flex-wrap: nowrap;
@@ -2969,7 +2998,12 @@ html.light .sol-step-card.sol-step-verify {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), #f8fafc 68%);
 }
 
+html.light .sol-step-card.sol-alt-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), #f8fafc 70%);
+}
+
 html.light .sol-subitem,
+html.light .sol-alt-conclude,
 html.light .concept-primer-card,
 html.light .thinking-roadmap > li {
   background: #ffffff;
@@ -3225,6 +3259,13 @@ html.light .thinking-roadmap > li {
           <div class="popover-row">
             <span class="tool-label">Âm phản hồi khi giải đúng:</span>
             <button id="btn-sound-toggle" type="button" class="theme-btn" style="width:100%;text-align:center;" onclick="toggleSoundFeedback()">Âm báo: Đang tắt</button>
+          </div>
+          <div class="popover-row">
+            <span class="tool-label">Xuất phiếu học tập A4 / Lưu PDF:</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="theme-btn" style="flex:1;text-align:center;" onclick="printCurrentExamSheet(false)">🖨️ Phiếu Đề</button>
+              <button type="button" class="theme-btn" style="flex:1;text-align:center;" onclick="printCurrentExamSheet(true)">🖨️ Đề + Giải</button>
+            </div>
           </div>
         </div>
       </div>
@@ -21861,7 +21902,12 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
       .replace(/\bM_(min|max)\b/g, 'M<sub>$1</sub>')
       .replace(/\bE_chung\b/g, 'E<sub>chung</sub>')
       .replace(/\bd_min\b/g, 'd<sub>min</sub>')
-      .replace(/\bv_p\(n!\)/g, 'vₚ(n!)');
+      .replace(/\bv_p\(n!\)/g, 'vₚ(n!)')
+      .replace(/\bV_B\b/g, 'V<sub>B</sub>')
+      .replace(/S_giao/g, 'S<sub>giao</sub>')
+      .replace(/F_tất_cả/g, 'F<sub>tất cả</sub>')
+      .replace(/\bS_r\b/g, 'S<sub>r</sub>')
+      .replace(/\bK_m\b/g, 'Kₘ');
   }
 
   probs.forEach(p => {
@@ -21973,6 +22019,21 @@ window.FORMULA_ENCYCLOPEDIA_V22 = {};
       obj.hints[idx] = text;
       if (idx === 0) obj.hintHtml = '<b>Gợi ý Socratic:</b> ' + text;
     }
+  });
+
+  // ==========================================================================
+  // 10. V25 MỞ RỘNG CHIỀU SÂU TƯ DUY TOÁN – TIN CHO 6 CHUYÊN ĐỀ CONCISE MINDSET
+  // ==========================================================================
+  const richMindsetsV25 = {
+    109: `<p><b>• Liên hệ Đồ họa Máy tính 3D, CAD &amp; Thị giác Robot:</b> Kỹ thuật quy đổi vật thể 3D thành 3 hình chiếu vuông góc 2D chính là chuẩn bản vẽ kỹ thuật <i>Gaspard Monge</i> và phép chiếu <i>Orthographic Camera</i> trong AutoCAD, Blender, Unity. Trong game khối vuông (Voxel như Minecraft), card đồ họa cũng dùng đúng định lý <i>khử mặt khuất (Back-face &amp; Occlusion Culling)</i> này để chỉ vẽ các mặt lộ ra ngoài ánh sáng, giúp tăng tốc độ dựng hình lên gấp hàng chục lần!</p>`,
+    112: `<p><b>• Liên hệ Kiến trúc Máy tính &amp; Thao tác Bit (Bitmask / <code>popcount</code>):</b> Phép cân bằng bộ quả cân lũy thừa <code>{1, 2, 4, 8, 16, 32, 64}</code> chính là nền tảng vật lý của thanh ghi nhị phân trong mọi bộ vi xử lý hiện đại! Trong lập trình thi đấu USACO / Chuyên Tin (C++ &amp; Python), số quả cân tối thiểu để cân khối lượng <code>N</code> được CPU tính trong đúng <b>1 chu kỳ xung nhịp</b> bằng lệnh phần cứng đếm bit <code>1</code>: <code>__builtin_popcount(89) == 4</code> (hay <code>bin(89).count('1') == 4</code>), còn hệ cân tam phân đặt hai đĩa <code>{1, 3, 9, 27}</code> mở ra hệ cơ số <i>Tam phân cân bằng (Balanced Ternary)</i> cực kỳ tối ưu!</p>`,
+    206: `<p><b>• Liên hệ Lý thuyết Đồ thị &amp; Tối ưu Tổ hợp (Tin học):</b> Bài toán lát Domino trên lưới bị khoét lỗ chính là bài toán tìm <b>Cặp ghép hoàn hảo trên Đồ thị hai phía (Bipartite Perfect Matching)</b>: mỗi ô Đen là một đỉnh bên trái, mỗi ô Trắng là một đỉnh bên phải, và mỗi quân Domino là một cạnh nối hai đỉnh kề nhau! Tô màu bất biến cho ta điều kiện cần để loại nhanh cấu hình vô nghiệm trong 1 giây, còn khi số lượng màu đã cân bằng, máy tính sử dụng <i>Định lý Cưới Hall</i> và thuật toán <i>Hopcroft–Karp</i> <code>O(E√V)</code> để tự động tìm cách lát gạch tối ưu!</p>`,
+    307: `<p><b>• Liên hệ Quy hoạch động Chữ số Chuyên Tin (Digit DP) &amp; Phân hoạch Tập hợp:</b> Bí quyết chia tập chữ số <code>{1..9}</code> thành 4 rổ đôi một rời nhau nhờ phát hiện phần tử giao <code>{2}</code> (vừa chẵn vừa nguyên tố) là chuẩn mực của tư duy <i>Phân hoạch trạng thái sạch</i>. Khi độ dài mật khẩu tăng lên <code>L = 1000</code> chữ số trong đề thi HSG Tin học, ta chỉ cần chạy bảng quy hoạch động <code>dp[pos][cntEven][cntPrime]</code> trong thời gian tuyến tính <b><code>O(L)</code></b> là đếm chính xác tuyệt đối mà không bao giờ đếm trùng hay bỏ sót!</p>`,
+    309: `<p><b>• Liên hệ Khoa học Máy tính Lý thuyết (Bài toán Thỏa mãn Ràng buộc Boole — SAT):</b> Bài toán xác định danh tính Hiệp sĩ (<code>T</code>) – Kẻ nói dối (<code>F</code>) quanh bàn tròn chính là phiên bản Olympiad của bài toán <b>SAT (Boolean Satisfiability — Định lý Cook–Levin)</b>! Cách ta chuyển câu nói của mỗi người thành các <i>mẫu cấm địa phương</i> (cấm <code>TT</code> và cấm <code>FFF</code>) giống hệt kỹ thuật biến đổi mệnh đề về dạng chuẩn hội <code>CNF</code> trong các bộ giải <i>SAT Solver</i> hiện đại dùng để kiểm chứng thiết kế vi mạch tỷ bóng bán dẫn của Intel/AMD và suy luận AI hình thức!</p>`,
+    403: `<p><b>• Mở rộng Tổng quát Chuỗi k-Bậc &amp; Lý thuyết Mã hóa Kênh Truyền thông:</b> Phương pháp phân hoạch theo hậu tố kết thúc (<code>"...0"</code> và <code>"...01"</code>) mở rộng dễ dàng cho mọi bài toán đếm xâu cấm mẫu con: nếu cấm <code>"111"</code> (3 bit 1 liên tiếp), ta phân hoạch theo 3 đuôi <code>"...0"</code>, <code>"...01"</code>, <code>"...011"</code> để thu ngay dãy <b>Tribonacci</b> <span class="m-inline">T(n) = T(n−1) + T(n−2) + T(n−3)</span>! Đây chính là thuật toán cốt lõi tính dung lượng kênh truyền <i>Run-Length Limited (RLL)</i> trên đĩa từ, ổ cứng SSD và mã vạch quang học để ngăn hiện tượng trượt xung đồng hồ khi có quá nhiều bit giống nhau đi liền nhau!</p>`
+  };
+  Object.keys(richMindsetsV25).forEach(id => {
+    if (byId[id]) byId[id].mindsetHtml = richMindsetsV25[id];
   });
 })();
 </script>
@@ -33712,14 +33773,18 @@ window.mountVisualizer = function (vizId, mountEl) {
       const S = window.SVG_SPRITES;
       const mov = t > 0.005 && t < 1.995;
 
+      const closeGap = Math.abs(sx(xB) - sx(xA)) < 98;
+      const lblAx = closeGap ? Math.max(48, sx(xA) - 48) : Math.max(42, sx(xA) - 8);
+      const lblBx = closeGap ? Math.min(392, sx(xB) + 48) : Math.min(398, sx(xB) + 8);
+
       svg.innerHTML = `
         ${S.clouds([[118, 22, 0.56], [336, 20, 0.52]])}
         ${S.asphaltRoad(ox - 12, 65, ox + W + 12, 17)}
         ${S.bicycle(sx(xA), 58, { scale: 0.86, dir: 1, color: '#3b82f6', moving: mov })}
-        <text x="${Math.max(38, sx(xA) - 8).toFixed(1)}" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
+        <text x="${lblAx.toFixed(1)}" y="87" text-anchor="middle" font-size="11.4" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
 
         ${S.bicycle(sx(xB), 58, { scale: 0.86, dir: -1, color: '#8b5cf6', moving: mov })}
-        <text x="${Math.min(402, sx(xB) + 8).toFixed(1)}" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
+        <text x="${lblBx.toFixed(1)}" y="87" text-anchor="middle" font-size="11.4" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
 
         ${S.drone(sx(xD), 24, { scale: 0.84, dir: dDir, moving: t < 1.995 })}
         <text x="${sx(xD).toFixed(1)}" y="11" text-anchor="middle" font-size="11" font-weight="800" fill="#f59e0b">Drone 20 km/h</text>
@@ -33964,7 +34029,7 @@ window.mountVisualizer = function (vizId, mountEl) {
         el.querySelector('#vl-info').innerHTML = `
           <div>Mô-men Trái: 300 × (25−15) = <b>3000</b> | Mô-men Phải: ${VB} × (40−25) = <b>${VB * 15}</b></div>
           <div style="color:${bal ? 'var(--primary)' : 'var(--amber)'};font-weight:800;font-size:14.5px;margin-top:3px;">
-            Nồng độ hiện tại = ${Cmix.toFixed(2)}% ${bal ? '✓ (Thăng bằng tại V_B = 200 ml!)' : '(Chưa cân bằng)'}
+            Nồng độ hiện tại = ${Cmix.toFixed(2)}% ${bal ? '✓ (Thăng bằng tại V<sub>B</sub> = 200 ml!)' : '(Chưa cân bằng)'}
           </div>
         `;
       }
@@ -33986,8 +34051,7 @@ window.mountVisualizer = function (vizId, mountEl) {
           ` : ''}
 
           ${S.beaker(74, py - 74, 58, 70, 0.68, { color: '#3b82f6', fillOpacity: 0.40 })}
-          <text x="103" y="${py - 42}" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">A: 15%</text>
-          <text x="103" y="${py - 25}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">300 ml</text>
+          <text x="103" y="${py - 82}" text-anchor="middle" font-size="11.8" font-weight="900" fill="#3b82f6">A (15%): 300 ml</text>
 
           ${S.beaker(324, py - 74, 58, 70, Math.min(0.92, VB / 460), { color: '#8b5cf6', fillOpacity: 0.46 })}
           <text x="353" y="${py - 82}" text-anchor="middle" font-size="11.8" font-weight="900" fill="#8b5cf6">B (40%): ${stage===0 ? '? ml' : VB + ' ml'}</text>
@@ -34969,7 +35033,7 @@ window.mountVisualizer = function (vizId, mountEl) {
         ${h > 0.1 ? `
           <line x1="${sx(ix).toFixed(1)}" y1="${gy}" x2="${sx(ix).toFixed(1)}" y2="${sy(h).toFixed(1)}" stroke="#f59e0b" stroke-width="2.4" />
           <circle cx="${sx(ix).toFixed(1)}" cy="${sy(h).toFixed(1)}" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
-          <text x="${sx(ix).toFixed(1)}" y="${(sy(h) - 9).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#f59e0b">
+          <text x="${sx(ix).toFixed(1)}" y="${(h >= 3.5 ? sy(h) + 19 : sy(h) - 9).toFixed(1)}" text-anchor="middle" font-size="12.2" font-weight="900" fill="#f59e0b">
             ${stage === 0 ? 'h = ?' : `h = ${h.toFixed(1)}`}
           </text>
         ` : ''}
@@ -36353,16 +36417,28 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const cards = mods.map(([m, req], i) => {
         const rem = N % m, ok = rem === req, x = 26 + i * 134;
         return `
-          <rect x="${x}" y="54" width="120" height="86" rx="10" fill="${ok ? 'rgba(16,185,129,0.22)' : 'var(--card)'}" stroke="${ok ? '#10b981' : 'var(--border)'}" stroke-width="2" />
-          <text x="${x+60}" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Chia cho ${m}</text>
-          <text x="${x+60}" y="106" text-anchor="middle" font-size="15" font-weight="900" fill="${ok ? '#10b981' : '#f59e0b'}">Dư ${rem} ${ok ? '✓' : `(cần ${req})`}</text>
-          <text x="${x+60}" y="128" text-anchor="middle" font-size="12" fill="var(--muted)">Thiếu ${m - rem}</text>
+          <rect x="${x}" y="44" width="120" height="74" rx="10" fill="${ok ? 'rgba(16,185,129,0.22)' : 'var(--card)'}" stroke="${ok ? '#10b981' : 'var(--border)'}" stroke-width="2" />
+          <text x="${x+60}" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Chia cho ${m}</text>
+          <text x="${x+60}" y="90" text-anchor="middle" font-size="14" font-weight="900" fill="${ok ? '#10b981' : '#f59e0b'}">Dư ${rem} ${ok ? '✓' : `(cần ${req})`}</text>
+          <text x="${x+60}" y="109" text-anchor="middle" font-size="11.2" fill="var(--muted)">Thiếu ${m - rem}</text>
         `;
       }).join('');
+      const nx = (v) => 34 + ((Math.min(252, Math.max(200, v)) - 200) / 52) * 372;
+      let ticks = '';
+      for (let v = 200; v <= 252; v += 4) {
+        const tx = nx(v), is216 = (v === 216);
+        ticks += `<line x1="${tx.toFixed(1)}" y1="146" x2="${tx.toFixed(1)}" y2="${is216 ? 160 : 154}" stroke="${is216 ? '#10b981' : 'var(--muted)'}" stroke-width="${is216 ? 2.2 : 1.1}" />`;
+      }
       svg.innerHTML = `
-        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Kiểm Tra Số Dư Của N = ${N} (Với +2 Ảo: N + 2 = ${N + 2})</text>
+        <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">Kiểm Tra Số Dư Của N = ${N} (Mượn +2 Ảo: N + 2 = ${N + 2})</text>
         ${cards}
-        <text x="220" y="182" text-anchor="middle" font-size="13.5" font-weight="900" fill="${okAll ? '#10b981' : 'var(--amber)'}">
+        <line x1="34" y1="150" x2="406" y2="150" stroke="var(--border-bright)" stroke-width="2" />
+        ${ticks}
+        <circle cx="${nx(216).toFixed(1)}" cy="150" r="4.5" fill="#38bdf8" />
+        <text x="${nx(216).toFixed(1)}" y="173" text-anchor="middle" font-size="10.8" font-weight="850" fill="#38bdf8">216 (=36×6)</text>
+        <circle cx="${nx(N).toFixed(1)}" cy="150" r="5.5" fill="${okAll ? '#10b981' : '#f59e0b'}" stroke="#ffffff" stroke-width="1.4" />
+        <path d="M ${nx(N).toFixed(1)} 144 Q ${((nx(N)+nx(N+2))/2).toFixed(1)} 128 ${nx(N+2).toFixed(1)} 144" fill="none" stroke="#10b981" stroke-width="1.6" stroke-dasharray="3,2" />
+        <text x="220" y="201" text-anchor="middle" font-size="13" font-weight="900" fill="${okAll ? '#10b981' : 'var(--amber)'}">
           ${st >= 2 ? `BCNN(4, 6, 9) = 36  |  N + 2 = ${N + 2} ${okAll ? '= 36 × 6 ⟹ N = 214 ★' : '(Chưa chia hết cho 36)'}` : 'Nhận xét: 4−2 = 2, 6−4 = 2, 9−7 = 2 (cùng thiếu 2!)'}
         </text>
       `;
@@ -36469,24 +36545,34 @@ window.VARIANT_STAGE_CAPTIONS = {};
   }
 
   regVar('106-2', 'Hai Tấm Bìa Chồng Lấn (60 cm² & 38 cm²) — Hiệu Bất Biến S₁ − S₂ = 22 cm²', [
-    '🖼️ <b>Hình gốc Đề 2:</b> Hình chữ nhật 60 cm² và tam giác 38 cm² đặt chồng một phần diện tích <code>S_chung</code> chưa biết.',
-    '👣 <b>Bước 1/4:</b> Phần không bị che của HCN là <code>S₁ = 60 − S_chung</code>; của tam giác là <code>S₂ = 38 − S_chung</code>.',
-    '🔎 <b>Bước 2/4:</b> Kéo dịch hai hình chồng sâu hơn — cả <code>S₁</code> và <code>S₂</code> đều giảm đi cùng một lượng <code>S_chung</code>!',
-    '📐 <b>Bước 3/4:</b> Lấy hiệu: <code>S₁ − S₂ = (60 − S_chung) − (38 − S_chung) = 60 − 38</code>!',
+    '🖼️ <b>Hình gốc Đề 2:</b> Hình chữ nhật 60 cm² và tam giác 38 cm² đặt chồng một phần diện tích chung <code>S₀</code> chưa biết.',
+    '👣 <b>Bước 1/4:</b> Phần không bị che của HCN là <code>S₁ = 60 − S₀</code>; của tam giác là <code>S₂ = 38 − S₀</code>.',
+    '🔎 <b>Bước 2/4:</b> Kéo dịch hai hình chồng sâu hơn — cả <code>S₁</code> và <code>S₂</code> đều giảm đi cùng một lượng <code>S₀</code>!',
+    '📐 <b>Bước 3/4:</b> Lấy hiệu: <code>S₁ − S₂ = (60 − S₀) − (38 − S₀) = 60 − 38</code>!',
     '🎯 <b>Đáp án Đề 2:</b> Hiệu <code>S₁ − S₂ = <b>22 cm²</b></code> hoàn toàn bất biến!'
   ], makeAreaVar({
-    label: 'Kéo dịch độ chồng lấn', min: 0, max: 30, init: 14, btnVal: 0, btnText: '🧲 Tách rời S_chung = 0', stageVals: [14, 14, 24, 5, 16],
+    label: 'Kéo dịch độ chồng lấn', min: 0, max: 30, init: 14, btnVal: 0, btnText: '🧲 Tách rời S₀ = 0', stageVals: [14, 14, 24, 5, 16],
     draw: (svg, vl, info, ov, st) => {
       const s1 = 60 - ov, s2 = 38 - ov;
-      vl.textContent = `S_chung = ${ov} cm²`;
+      vl.textContent = `S₀ = ${ov} cm²`;
       const shift = ov * 3.2;
+      const triPts = `${(254 - shift).toFixed(1)},162 ${(324 - shift).toFixed(1)},42 ${(398 - shift).toFixed(1)},162`;
       svg.innerHTML = `
-        <rect x="64" y="56" width="170" height="110" rx="6" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="2.2" />
-        <polygon points="${(254 - shift).toFixed(1)},172 ${(324 - shift).toFixed(1)},48 ${(398 - shift).toFixed(1)},172" fill="rgba(245,158,11,0.30)" stroke="#f59e0b" stroke-width="2.2" />
-        <text x="120" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">S₁ = ${st===0?'?':s1}</text>
-        <text x="${(342 - shift).toFixed(1)}" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">S₂ = ${st===0?'?':s2}</text>
-        <text x="220" y="216" text-anchor="middle" font-size="14" font-weight="900" fill="#10b981">
-          ${st === 0 ? 'Cần tính hiệu S₁ − S₂ = ?' : `S₁ − S₂ = (${60} − ${ov}) − (${38} − ${ov}) = 22 cm² BẤT BIẾN ★`}
+        <defs>
+          <clipPath id="v25-106b-clip"><rect x="56" y="48" width="170" height="106" rx="6" /></clipPath>
+        </defs>
+        <text x="220" y="23" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">Bất Biến Hiệu Diện Tích Khi Trượt Chồng Hai Hình (60 cm² &amp; 38 cm²)</text>
+        <rect x="56" y="48" width="170" height="106" rx="6" fill="rgba(59,130,246,0.26)" stroke="#3b82f6" stroke-width="2.2" />
+        <polygon points="${triPts}" fill="rgba(245,158,11,0.28)" stroke="#f59e0b" stroke-width="2.2" />
+        <polygon points="${triPts}" clip-path="url(#v25-106b-clip)" fill="rgba(168,85,247,0.46)" stroke="#c084fc" stroke-width="2" stroke-dasharray="4,2" />
+        <text x="112" y="105" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">S₁ = ${st===0?'?':s1}</text>
+        <text x="${(344 - shift).toFixed(1)}" y="132" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">S₂ = ${st===0?'?':s2}</text>
+        <rect x="56" y="170" width="${(s1 * 2.6).toFixed(1)}" height="11" rx="5" fill="#3b82f6" />
+        <rect x="56" y="185" width="${(s2 * 2.6).toFixed(1)}" height="11" rx="5" fill="#f59e0b" />
+        <line x1="${(56 + s2 * 2.6).toFixed(1)}" y1="191" x2="${(56 + s1 * 2.6).toFixed(1)}" y2="191" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3,2" />
+        <text x="382" y="189" text-anchor="end" font-size="11.5" font-weight="850" fill="#10b981">Hiệu cố định = 22</text>
+        <text x="220" y="220" text-anchor="middle" font-size="13.2" font-weight="900" fill="#10b981">
+          ${st === 0 ? 'Cần tính hiệu S₁ − S₂ = ?' : `S₁ − S₂ = (60 − ${ov}) − (38 − ${ov}) = 22 cm² BẤT BIẾN ★`}
         </text>
       `;
       info.innerHTML = `<div>S₁ = <b>${s1}</b> | S₂ = <b>${s2}</b> ⟹ Hiệu S₁ − S₂ = <b style="color:var(--primary)">22 cm²</b></div>`;
@@ -36623,18 +36709,31 @@ window.VARIANT_STAGE_CAPTIONS = {};
     label: 'Thử số 2 chữ số ab', min: 10, max: 99, init: 25, ansVal: 45,
     draw: (svg, info, n, st) => {
       const a = Math.floor(n / 10), b = n % 10, a0b = 100 * a + b, rhs = 9 * n, ok = (a0b === rhs);
+      const wL = Math.min(180, 5 * a * 4), wR = Math.min(180, 4 * b * 4);
       svg.innerHTML = `
-        <text x="220" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">So Sánh Trực Tiếp a0b Với 9 × ab</text>
-        <rect x="46" y="64" width="144" height="64" rx="10" fill="rgba(59,130,246,0.22)" stroke="#3b82f6" stroke-width="2" />
-        <text x="118" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">Chèn 0 vào giữa:</text>
-        <text x="118" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="var(--fg)">${st===0?'a 0 b':a0b}</text>
+        <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">Cấu Tạo Thập Phân Khi Chèn Số 0 Vào Giữa: a0b = 9 × ab</text>
+        <rect x="34" y="44" width="44" height="50" rx="8" fill="rgba(59,130,246,0.22)" stroke="#3b82f6" stroke-width="2" />
+        <text x="56" y="75" text-anchor="middle" font-size="17" font-weight="900" fill="var(--fg)">${st===0?'a':a}</text>
+        <rect x="84" y="44" width="44" height="50" rx="8" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2" />
+        <text x="106" y="75" text-anchor="middle" font-size="17" font-weight="900" fill="#f59e0b">0</text>
+        <rect x="134" y="44" width="44" height="50" rx="8" fill="rgba(59,130,246,0.22)" stroke="#3b82f6" stroke-width="2" />
+        <text x="156" y="75" text-anchor="middle" font-size="17" font-weight="900" fill="var(--fg)">${st===0?'b':b}</text>
+        <text x="106" y="111" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">100a + b = ${st===0?'?':a0b}</text>
 
-        <rect x="250" y="64" width="144" height="64" rx="10" fill="${ok?'rgba(16,185,129,0.28)':'rgba(245,158,11,0.20)'}" stroke="${ok?'#10b981':'#f59e0b'}" stroke-width="2" />
-        <text x="322" y="88" text-anchor="middle" font-size="12" fill="var(--muted)">Nhân 9 lần số gốc:</text>
-        <text x="322" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="var(--fg)">${st===0?'9 × ab':`9×${n} = ${rhs}`}</text>
+        <text x="214" y="74" text-anchor="middle" font-size="18" font-weight="900" fill="${ok?'#10b981':'#ef4444'}">${ok?'=':'≠'}</text>
 
-        <text x="220" y="178" text-anchor="middle" font-size="14" font-weight="900" fill="${ok ? '#10b981' : 'var(--amber)'}">
-          ${st < 2 ? '100a + b = 90a + 9b  ⟺  5a = 4b' : (ok ? '★ KHỚP TUYỆT ĐỐI: 405 = 9 × 45 ⟹ Số ban đầu là 45!' : `Chênh lệch: ${a0b} ≠ ${rhs} (cần 5a = 4b)`)}
+        <rect x="248" y="44" width="158" height="54" rx="10" fill="${ok?'rgba(16,185,129,0.26)':'var(--card)'}" stroke="${ok?'#10b981':'#f59e0b'}" stroke-width="2" />
+        <text x="327" y="66" text-anchor="middle" font-size="11.5" font-weight="750" fill="var(--muted)">9 × (10a + b)</text>
+        <text x="327" y="88" text-anchor="middle" font-size="16" font-weight="900" fill="var(--fg)">${st===0?'90a + 9b':`9×${n} = ${rhs}`}</text>
+
+        <rect x="34" y="128" width="372" height="44" rx="9" fill="var(--card)" stroke="${ok?'#10b981':'var(--border)'}" stroke-width="1.5" />
+        <rect x="220" y="136" width="${wR}" height="11" rx="5" fill="#f59e0b" />
+        <rect x="${220 - wL}" y="136" width="${wL}" height="11" rx="5" fill="#38bdf8" />
+        <line x1="220" y1="132" x2="220" y2="152" stroke="var(--fg)" stroke-width="2" />
+        <text x="220" y="164" text-anchor="middle" font-size="11.3" font-weight="850" fill="var(--fg)">Đòn bẩy rút gọn: 5a = ${5*a}  |  4b = ${4*b}</text>
+
+        <text x="220" y="196" text-anchor="middle" font-size="13.2" font-weight="900" fill="${ok ? '#10b981' : 'var(--amber)'}">
+          ${st < 2 ? '100a + b = 90a + 9b  ⟺  5a = 4b' : (ok ? '★ KHỚP TUYỆT ĐỐI: 405 = 9 × 45 ⟹ Số ban đầu là 45!' : `Chênh lệch: 5a (${5*a}) ≠ 4b (${4*b})`)}
         </text>
       `;
       info.innerHTML = `<div>Số gốc: <b>${n}</b> → Chèn 0 được <b>${a0b}</b> | 9 × ${n} = <b>${rhs}</b> ${ok ? '<b style="color:var(--primary)">✓</b>' : ''}</div>`;
@@ -36652,23 +36751,34 @@ window.VARIANT_STAGE_CAPTIONS = {};
     draw: (svg, info, k, st) => {
       // Sum of k consecutive integers with step 2 centered at m = 60/k: first term = 60/k - (k - 1)
       const divOk = (60 % k === 0) && (k % 2 === 0);
-      const m = 60 / k, first = m - (k - 1);
+      const m = 60 / k, first = Math.round(m - (k - 1));
       const valid = divOk && (m % 2 === 0) && first >= 1;
-      let seqTxt = '';
-      if (60 % k === 0 && k % 2 === 0) {
-        const arr = Array.from({ length: k }, (_, i) => first + 2 * i);
-        seqTxt = arr.join(' + ') + ' = 60';
-      } else {
-        seqTxt = `k = ${k} không cho dãy số lẻ nguyên dương tổng bằng 60`;
-      }
+      const arr = Array.from({ length: k }, (_, i) => first + 2 * i);
+      const maxVal = Math.max(18, ...arr.map(v => Math.abs(v)));
+      const bw = Math.min(44, Math.floor(330 / k) - 5);
+      const totW = k * (bw + 5) - 5;
+      const startX = 220 - totW / 2, baseY = 156;
+      const bars = arr.map((v, idx) => {
+        const bh = Math.max(10, Math.min(92, (Math.max(2, Math.abs(v)) / maxVal) * 92));
+        const bx = startX + idx * (bw + 5), by = v >= 0 ? baseY - bh : baseY;
+        const col = valid ? '#10b981' : '#ef4444';
+        return `
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="5"
+            fill="${valid ? 'rgba(16,185,129,0.34)' : 'rgba(239,68,68,0.22)'}" stroke="${col}" stroke-width="1.6" />
+          <text x="${(bx + bw / 2).toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="850" fill="var(--fg)">${divOk ? v : '?'}</text>
+        `;
+      }).join('');
+      const meanY = baseY - Math.min(88, (m / maxVal) * 92);
       svg.innerHTML = `
-        <text x="220" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Kiểm Tra Độ Dài Dãy k = ${k} Số Hạng (Tổng = 60)</text>
-        <rect x="28" y="58" width="384" height="92" rx="10" fill="${valid ? 'rgba(16,185,129,0.22)' : 'rgba(239,68,68,0.14)'}" stroke="${valid ? '#10b981' : '#ef4444'}" stroke-width="2" />
-        <text x="220" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">${st === 0 ? 'Cần k chẵn, m = 60/k chẵn, và số đầu m − (k−1) ≥ 1' : seqTxt}</text>
-        <text x="220" y="126" text-anchor="middle" font-size="13" font-weight="900" fill="${valid ? '#10b981' : '#ef4444'}">
-          ${st === 0 ? '' : (valid ? '✓ HỢP LỆ (Toàn số nguyên dương LẺ liên tiếp!)' : '✗ LOẠI (Hoặc k lẻ, hoặc dãy toàn số chẵn / âm!)')}
+        <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">Biểu Đồ Bậc Thang k = ${k} Số Cách Đều 2 Đơn Vị (Tổng = 60)</text>
+        <line x1="34" y1="${baseY}" x2="406" y2="${baseY}" stroke="var(--border-bright)" stroke-width="1.8" />
+        ${bars}
+        <line x1="38" y1="${meanY.toFixed(1)}" x2="402" y2="${meanY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3" />
+        <text x="42" y="${(meanY - 6).toFixed(1)}" text-anchor="start" font-size="10.8" font-weight="850" fill="#38bdf8">TB = 60/${k} = ${Number.isInteger(m)?m:m.toFixed(1)}</text>
+        <text x="220" y="180" text-anchor="middle" font-size="12.2" font-weight="900" fill="${valid ? '#10b981' : '#ef4444'}">
+          ${valid ? `✓ HỢP LỆ: ${arr.join(' + ')} = 60 (Toàn số lẻ dương!)` : (divOk ? `✗ LOẠI: ${arr.join(', ')} (Dãy chẵn hoặc dính số ≤ 0!)` : `✗ LOẠI: k = ${k} không chia chẵn trung bình cho số lẻ!`)}
         </text>
-        <text x="220" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#10b981">Hai nghiệm duy nhất: k = 2 (29+31) và k = 6 (5+7+9+11+13+15) ★</text>
+        <text x="220" y="201" text-anchor="middle" font-size="12.2" font-weight="850" fill="#10b981">Đúng 2 nghiệm: k = 2 (29 + 31) và k = 6 (5 + 7 + 9 + 11 + 13 + 15) ★</text>
       `;
       info.innerHTML = `<div>Thử k = 2 và k = 6 trên thanh trượt để xem cả <b>2 cách biểu diễn</b> hợp lệ!</div>`;
     }
@@ -37739,7 +37849,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     stage0Info: 'Đừng bao giờ nhân trực tiếp 2024 hay 2025 — hãy lấy phần dư mod 7 ngay lập tức!',
     evalStep: (i) => {
       const r2 = [2, 4, 1][i - 1];
-      return { t1: '1²⁰²⁵ ≡ 1', t2: `2^k ≡ ${r2}`, rem: (1 + r2) % 7 };
+      return { t1: '1²⁰²⁵ ≡ 1', t2: `2ᵏ ≡ ${r2}`, rem: (1 + r2) % 7 };
     }
   }));
 
@@ -38080,15 +38190,34 @@ window.VARIANT_STAGE_CAPTIONS = {};
     function render() {
       const c = parseInt(cIn.value, 10), fail = 0.5 * c * c, good = 36 - fail;
       el.querySelector('#vgp2-cl').textContent = `c = ${c}`;
-      const ox = 130, oy = 22, sz = 180, sc = sz / 6;
+      const ox = 56, oy = 24, sz = 174, sc = sz / 6;
+      let grid = '';
+      for (let g = 1; g < 6; g++) {
+        grid += `<line x1="${(ox + g * sc).toFixed(1)}" y1="${oy}" x2="${(ox + g * sc).toFixed(1)}" y2="${oy + sz}" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="2,2" />`;
+        grid += `<line x1="${ox}" y1="${(oy + g * sc).toFixed(1)}" x2="${ox + sz}" y2="${(oy + g * sc).toFixed(1)}" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="2,2" />`;
+      }
       svg.innerHTML = `
         <rect x="${ox}" y="${oy}" width="${sz}" height="${sz}" fill="${stage >= 2 ? 'rgba(16,185,129,0.28)' : 'var(--card)'}" stroke="var(--fg)" stroke-width="2" />
-        ${stage >= 1 ? `<polygon points="${ox},${oy+sz} ${ox+c*sc},${oy+sz} ${ox},${oy+sz-c*sc}" fill="rgba(239,68,68,0.38)" stroke="#ef4444" stroke-width="2" />` : ''}
-        <text x="${ox-10}" y="${oy+sz+4}" text-anchor="end" font-size="12" fill="var(--muted)">(0,0)</text>
-        <text x="${ox+sz+8}" y="${oy+sz+4}" font-size="12" fill="var(--muted)">(6,0)</text>
-        <text x="${ox-10}" y="${oy+10}" text-anchor="end" font-size="12" fill="var(--muted)">(0,6)</text>
-        <text x="220" y="232" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
-          ${stage < 2 ? 'Không gian mẫu: Hình vuông 6 × 6 = 36' : `P(x + y ≥ ${c}) = (36 − ${fail}) / 36 = ${good}/36 ${c===4 ? '= 7/9 ★' : ''}`}
+        ${grid}
+        ${stage >= 1 ? `
+          <polygon points="${ox},${oy+sz} ${(ox+c*sc).toFixed(1)},${oy+sz} ${ox},${(oy+sz-c*sc).toFixed(1)}" fill="rgba(239,68,68,0.40)" stroke="#ef4444" stroke-width="2" />
+          <circle cx="${(ox+c*sc).toFixed(1)}" cy="${oy+sz}" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.2" />
+          <circle cx="${ox}" cy="${(oy+sz-c*sc).toFixed(1)}" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.2" />
+          <text x="${(ox + c*sc*0.34).toFixed(1)}" y="${(oy + sz - c*sc*0.24).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="850" fill="#ef4444">−${fail}</text>
+        ` : ''}
+        ${stage >= 2 ? `<text x="${ox + sz*0.66}" y="${oy + sz*0.38}" text-anchor="middle" font-size="12.2" font-weight="900" fill="#10b981">S = ${good}</text>` : ''}
+        <text x="${ox-8}" y="${oy+sz+4}" text-anchor="end" font-size="11" fill="var(--muted)">(0,0)</text>
+        <text x="${ox+sz+6}" y="${oy+sz+4}" font-size="11" fill="var(--muted)">(6,0)</text>
+        <text x="${ox-8}" y="${oy+10}" text-anchor="end" font-size="11" fill="var(--muted)">(0,6)</text>
+
+        <rect x="262" y="42" width="160" height="136" rx="10" fill="var(--card)" stroke="${c===4 && stage>=3 ? '#10b981' : 'var(--border)'}" stroke-width="1.6" />
+        <text x="342" y="68" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">TỶ SỐ DIỆN TÍCH</text>
+        <text x="342" y="94" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--fg)">Ω = 6 × 6 = 36</text>
+        <text x="342" y="118" text-anchor="middle" font-size="11.8" font-weight="800" fill="#ef4444">Góc loại = ½·${c}² = ${fail}</text>
+        <text x="342" y="152" text-anchor="middle" font-size="14" font-weight="900" fill="#10b981">P = ${good}/36 ${c===4 ? '= 7/9 ★' : ''}</text>
+
+        <text x="220" y="232" text-anchor="middle" font-size="12.8" font-weight="900" fill="#10b981">
+          ${stage < 2 ? 'Không gian mẫu: Hình vuông [0, 6] × [0, 6] có diện tích 36' : `P(x + y ≥ ${c}) = (36 − ${fail}) / 36 = ${good}/36 ${c===4 ? '= 7/9 ★' : ''}`}
         </text>
       `;
       el.querySelector('#vgp2-info').innerHTML = `<div>Tam giác góc thất bại = <b>${fail}</b> | Miền xanh thỏa mãn = <b style="color:var(--primary)">${good} / 36</b></div>`;
@@ -39555,17 +39684,27 @@ window.VARIANT_STAGE_CAPTIONS = {};
     function render() {
       const del = b * b - 4 * a * c;
       svg.innerHTML = `
-        <rect x="26" y="32" width="184" height="118" rx="10" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2" />
-        <text x="118" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3b82f6">Đa thức hiện tại trên bảng</text>
-        <text x="118" y="92" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">${a}x² + ${b}x + ${c}</text>
-        <text x="118" y="128" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">${stage>=2 ? `Δ = b²−4ac = ${del}` : 'Thử bấm Phép 1 & 2!'}</text>
+        <rect x="26" y="18" width="184" height="94" rx="10" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2" />
+        <text x="118" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">Đa thức hiện tại P(x)</text>
+        <text x="118" y="68" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">${a}x² + ${b}x + ${c}</text>
+        <text x="118" y="95" text-anchor="middle" font-size="12.5" font-weight="900" fill="#10b981">${stage>=2 ? `Δ = b² − 4ac = ${del}` : 'Thử bấm Phép 1 & 2!'}</text>
 
-        <rect x="230" y="32" width="184" height="118" rx="10" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2" />
-        <text x="322" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ef4444">Đa thức mục tiêu Q(x)</text>
-        <text x="322" y="92" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">x² + 10x + 9</text>
-        <text x="322" y="128" text-anchor="middle" font-size="13.5" font-weight="900" fill="#ef4444">${stage>=3 ? 'Δ(Q) = 100 − 36 = 64' : 'Liệu có chạm tới được?'}</text>
+        <rect x="230" y="18" width="184" height="94" rx="10" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2" />
+        <text x="322" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#ef4444">Đa thức mục tiêu Q(x)</text>
+        <text x="322" y="68" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">x² + 10x + 9</text>
+        <text x="322" y="95" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ef4444">${stage>=3 ? 'Δ(Q) = 100 − 36 = 64' : 'Liệu có chạm tới được?'}</text>
 
-        <text x="220" y="198" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">
+        <rect x="26" y="122" width="388" height="68" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <line x1="44" y1="162" x2="396" y2="162" stroke="var(--border-bright)" stroke-width="1.5" />
+        <path d="M 88 130 Q 118 188 148 130" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        <circle cx="101" cy="162" r="3.6" fill="#10b981" /><circle cx="135" cy="162" r="3.6" fill="#10b981" />
+        <text x="118" y="181" text-anchor="middle" font-size="10.8" font-weight="850" fill="#10b981">Độ mở √Δ = 2</text>
+
+        <path d="M 244 128 Q 318 194 392 128" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="4,2" />
+        <circle cx="268" cy="162" r="3.6" fill="#ef4444" /><circle cx="368" cy="162" r="3.6" fill="#ef4444" />
+        <text x="318" y="181" text-anchor="middle" font-size="10.8" font-weight="850" fill="#ef4444">Độ mở mục tiêu √Δ = 8</text>
+
+        <text x="220" y="216" text-anchor="middle" font-size="12.8" font-weight="900" fill="#10b981">
           ${stage >= 3 ? `★ Bất biến Δ luôn khóa cứng ở ${del} ≠ 64 ⟹ KHÔNG THỂ biến đổi thành Q(x)!` : 'Bấm thử "Phép 1" và "Phép 2" bên dưới để xem hệ số đổi nhưng Δ bất động!'}
         </text>
       `;
@@ -39829,8 +39968,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
     return `
       <defs>
         <linearGradient id="sp-panel3d" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(15,23,42,0.42)" />
-          <stop offset="100%" stop-color="rgba(30,41,59,0.18)" />
+          <stop offset="0%" stop-color="rgba(56,189,248,0.10)" />
+          <stop offset="100%" stop-color="rgba(16,185,129,0.04)" />
         </linearGradient>
         <linearGradient id="sp-water" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
@@ -43752,22 +43891,29 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
     function render() {
       svg.innerHTML = `
-        <text x="260" y="26" text-anchor="middle" font-size="13.5" font-weight="900" fill="var(--fg)">Vòng Khóa Liên Hợp Tự Nghịch Đảo x = 3 ⇄ 12/x = 4</text>
+        <text x="260" y="25" text-anchor="middle" font-size="13.4" font-weight="900" fill="var(--fg)">Vòng Khóa Liên Hợp Tự Nghịch Đảo x = 3 ⇄ 12/x = 4</text>
         <rect x="34" y="54" width="166" height="68" rx="12" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2" />
-        <text x="117" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">Tại x = 3</text>
-        <text x="117" y="106" text-anchor="middle" font-size="12.5" font-weight="850" fill="#38bdf8">${stage>=1 ? 'f(3) + 2f(4) = 9' : '12 / 3 → 4'}</text>
+        <text x="117" y="80" text-anchor="middle" font-size="13.5" font-weight="900" fill="var(--fg)">Thế x = 3 (PT 1)</text>
+        <text x="117" y="105" text-anchor="middle" font-size="12.5" font-weight="850" fill="#38bdf8">${stage>=1 ? 'f(3) + 2f(4) = 9' : '12 / 3 → 4'}</text>
 
-        <text x="260" y="94" text-anchor="middle" font-size="20" font-weight="900" fill="#fbbf24">⇄</text>
+        <path d="M 204 72 Q 260 44 316 72" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3" class="fx-aux-flow" />
+        <polygon points="318,73 310,67 311,76" fill="#38bdf8" />
+        <text x="260" y="92" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">g(x) = 12/x</text>
+        <path d="M 316 104 Q 260 132 204 104" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" class="fx-aux-flow" />
+        <polygon points="202,103 210,109 209,100" fill="#f59e0b" />
 
         <rect x="320" y="54" width="166" height="68" rx="12" fill="rgba(245,158,11,0.20)" stroke="#f59e0b" stroke-width="2" />
-        <text x="403" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">Tại x = 4</text>
-        <text x="403" y="106" text-anchor="middle" font-size="12.5" font-weight="850" fill="#f59e0b">${stage>=2 ? '2f(3) + f(4) = 12' : '12 / 4 → 3'}</text>
+        <text x="403" y="80" text-anchor="middle" font-size="13.5" font-weight="900" fill="var(--fg)">Thế x = 4 (PT 2)</text>
+        <text x="403" y="105" text-anchor="middle" font-size="12.5" font-weight="850" fill="#f59e0b">${stage>=2 ? '2f(3) + f(4) = 12' : '12 / 4 → 3'}</text>
 
-        <rect x="34" y="144" width="452" height="92" rx="11" fill="var(--card-alt)" stroke="${stage>=3?'#10b981':'var(--border)'}" stroke-width="1.8" />
-        <text x="260" y="172" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">
+        <line x1="117" y1="122" x2="170" y2="144" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,2" />
+        <line x1="403" y1="122" x2="350" y2="144" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2" />
+
+        <rect x="34" y="144" width="452" height="92" rx="11" fill="var(--card)" stroke="${stage>=3?'#10b981':'var(--border)'}" stroke-width="${stage>=4?2.2:1.8}" />
+        <text x="260" y="172" text-anchor="middle" font-size="12.6" font-weight="850" fill="var(--fg)">
           ${stage >= 2 ? 'Khử f(4):  2 × [2f(3) + f(4)] − [f(3) + 2f(4)] = 2(12) − 9 = 15' : 'Thay cặp liên hợp (3, 4) để đóng kín hệ 2 ẩn (f(3), f(4))!'}
         </text>
-        <text x="260" y="204" text-anchor="middle" font-size="15.5" font-weight="900" fill="#10b981">
+        <text x="260" y="204" text-anchor="middle" font-size="15.2" font-weight="900" fill="#10b981">
           ${stage >= 3 ? '★ 3·f(3) = 15  ⇒  f(3) = 5  (và f(4) = 2)!' : ''}
         </text>
         <text x="260" y="226" text-anchor="middle" font-size="11.8" font-weight="750" fill="var(--muted)">Hàm nghiệm tổng quát duy nhất: f(x) = 24/x − x</text>
@@ -46333,19 +46479,48 @@ window.VARIANT_STAGE_CAPTIONS = {};
     let st = 0;
     const svg = el.querySelector('#v15-116d-svg');
     function render() {
+      const cols = [
+        { w: 16, y: 0, a: 0, o: 1, x: 1 },
+        { w: 8,  y: 1, a: 0, o: 1, x: 0 },
+        { w: 4,  y: 1, a: 1, o: 1, x: 1 },
+        { w: 2,  y: 0, a: 0, o: 0, x: 0 },
+        { w: 1,  y: 1, a: 1, o: 1, x: 1 }
+      ];
+      const bitCells = cols.map((c, idx) => {
+        const bx = 296 + idx * 40;
+        return `
+          <rect x="${bx}" y="52" width="35" height="24" rx="5" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="${bx + 17.5}" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#38bdf8">${c.w}</text>
+          <rect x="${bx}" y="82" width="35" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="${bx + 17.5}" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">${c.y}</text>
+          <rect x="${bx}" y="112" width="35" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="${bx + 17.5}" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">${c.a}</text>
+          <rect x="${bx}" y="142" width="35" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="${bx + 17.5}" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">${c.o}</text>
+          <rect x="${bx}" y="174" width="35" height="26" rx="5" fill="${st >= 2 && c.x ? 'rgba(16,185,129,0.28)' : 'var(--card)'}" stroke="${st >= 2 && c.x ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 2 && c.x ? 1.8 : 1.1}"/>
+          <text x="${bx + 17.5}" y="191" text-anchor="middle" font-size="12" font-weight="900" fill="${st >= 2 ? (c.x ? '#10b981' : 'var(--muted)') : '#fbbf24'}">${st >= 2 ? c.x : '?'}</text>
+        `;
+      }).join('');
       svg.innerHTML = `
-        <text x="260" y="23" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Sơ Đồ Venn Các Trọng Số Nhị Phân {16, 8, 4, 2, 1}: X + Y = (X∩Y) + (X∪Y)</text>
-        <circle cx="195" cy="134" r="74" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="2.4"/>
-        <circle cx="295" cy="134" r="74" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2.4"/>
-        <text x="148" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#34d399">Chỉ X</text>
-        <text x="148" y="140" text-anchor="middle" font-size="17" font-weight="900" fill="#fde047">${st >= 2 ? '{16}' : '?'}</text>
-        <text x="245" y="96" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">X AND 13</text>
-        <text x="245" y="138" text-anchor="middle" font-size="16" font-weight="900" fill="var(--fg)">{4, 1} = 5</text>
-        <text x="342" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">Chỉ 13</text>
-        <text x="342" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#38bdf8">{8}</text>
-        <text x="442" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">Ngoài: {2}</text>
-        <rect x="44" y="220" width="432" height="38" rx="9" fill="var(--card)" stroke="var(--border)"/>
-        <text x="260" y="244" text-anchor="middle" font-size="13" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
+        <text x="260" y="22" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Bảo Toàn Trọng Số Nhị Phân {16, 8, 4, 2, 1}: X + Y = (X AND Y) + (X OR Y)</text>
+        <circle cx="96" cy="128" r="62" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="2.2"/>
+        <circle cx="172" cy="128" r="62" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="64" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#10b981">Chỉ X</text>
+        <text x="64" y="133" text-anchor="middle" font-size="14.5" font-weight="900" fill="#fbbf24">${st >= 2 ? '{16}' : '?'}</text>
+        <text x="134" y="98" text-anchor="middle" font-size="10.2" font-weight="850" fill="var(--fg)">AND=5</text>
+        <text x="134" y="133" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">{4,1}</text>
+        <text x="204" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#38bdf8">Chỉ 13</text>
+        <text x="204" y="133" text-anchor="middle" font-size="14.5" font-weight="900" fill="#38bdf8">{8}</text>
+
+        <text x="288" y="68" text-anchor="end" font-size="10.8" font-weight="850" fill="#38bdf8">Bit</text>
+        <text x="288" y="98" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--fg)">Y=13</text>
+        <text x="288" y="128" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--muted)">AND=5</text>
+        <text x="288" y="158" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--muted)">OR=29</text>
+        <text x="288" y="191" text-anchor="end" font-size="11.2" font-weight="900" fill="#10b981">X=?</text>
+        ${bitCells}
+
+        <rect x="34" y="218" width="452" height="38" rx="9" fill="var(--card)" stroke="${st >= 4 ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 4 ? 2 : 1.2}"/>
+        <text x="260" y="242" text-anchor="middle" font-size="12.8" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
           ${st >= 3 ? '🎯 X = 16 + 4 + 1 = 21 (= 5 + 29 − 13 = 21 = 10101₂)!' : 'Hợp X OR 13 = {16, 8, 4, 1} = 29 • Riêng Y = {8, 4, 1} = 13'}
         </text>
       `;
@@ -46388,7 +46563,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         const r = Math.floor(idx / 5), c = idx % 5;
         const x = 22 + c * 62, y = 48 + r * 44;
         return `
-          <rect x="${x}" y="${y}" width="55" height="35" rx="7" fill="${nums.length === 1 ? 'rgba(16,185,129,0.4)' : 'rgba(30,41,59,0.9)'}" stroke="${nums.length === 1 ? '#fde047' : '#38bdf8'}" stroke-width="${nums.length === 1 ? 2.4 : 1.3}"/>
+          <rect x="${x}" y="${y}" width="55" height="35" rx="7" fill="${nums.length === 1 ? 'rgba(16,185,129,0.34)' : 'var(--card)'}" stroke="${nums.length === 1 ? '#10b981' : '#38bdf8'}" stroke-width="${nums.length === 1 ? 2.4 : 1.4}"/>
           <text x="${x + 27.5}" y="${y + 23}" text-anchor="middle" font-size="${nums.length === 1 ? 15 : 12.5}" font-weight="900" fill="var(--fg)">${v}</text>
         `;
       }).join('');
@@ -49932,15 +50107,43 @@ window.VARIANT_STAGE_CAPTIONS = {};
   function candidateNormForms(s) {
     const base = normalizeAns(s);
     const forms = new Set([base, stripViDiacritics(base)]);
+    const addVariant = (v) => {
+      if (!v) return;
+      const nv = normalizeAns(v);
+      const sv = stripViDiacritics(nv);
+      forms.add(nv);
+      forms.add(sv);
+      // Normalize "32 pi" / "32pi" <-> "32π"
+      if (/pi\b/.test(sv)) {
+        const piForm = nv.replace(/\s*pi\b/g, 'π');
+        forms.add(piForm);
+        forms.add(stripViDiacritics(piForm));
+      }
+      if (nv.includes('π')) {
+        const asciiPi = nv.replace(/\s*π/g, 'pi');
+        forms.add(asciiPi);
+        forms.add(stripViDiacritics(asciiPi));
+      }
+      // Normalize natural Vietnamese "không thể" <-> "không" and "có thể" <-> "có"
+      if (sv === 'khong the' || sv === 'khong') {
+        forms.add('không');
+        forms.add('khong');
+        forms.add('không thể');
+        forms.add('khong the');
+      }
+      if (sv === 'co the' || sv === 'co') {
+        forms.add('có');
+        forms.add('co');
+        forms.add('có thể');
+        forms.add('co the');
+      }
+    };
+    addVariant(base);
     const afterColon = base.replace(/^(đáp số|dap so|đs|ds|ans|answer)\s*[:=]\s*/i, '').trim();
-    forms.add(afterColon);
-    forms.add(stripViDiacritics(afterColon));
+    addVariant(afterColon);
     if (afterColon.includes('=')) {
       const rhs = afterColon.split('=').pop().trim();
-      if (rhs) {
-        forms.add(normalizeAns(rhs));
-        forms.add(stripViDiacritics(normalizeAns(rhs)));
-      }
+      if (rhs) addVariant(rhs);
     }
     return Array.from(forms).filter(Boolean);
   }
@@ -51753,7 +51956,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
   function expandInlineBulletParagraph(pEl) {
     const html = pEl.innerHTML || '';
     const parts = html.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-✓✗★]\s+)/i);
-    if (parts.length < 3) return [pEl.outerHTML];
+    if (parts.length < 2 || (!parts[0].trim() && parts.length < 3)) return [pEl.outerHTML];
     const lead = parts[0].trim();
     const items = parts.slice(1).map(seg => {
       const clean = seg.replace(/^(<b>\s*)?[•–—\-]\s*/i, '$1').trim();
@@ -51765,7 +51968,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     return out;
   }
 
-  // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) with badges & verify highlight
+  // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) OR Alternative Method Card (.sol-alt-card)
   function formatEditorialSolutionHtml(rawHtml) {
     if (!rawHtml) return '';
     const tmp = document.createElement('div');
@@ -51777,14 +51980,55 @@ window.VARIANT_STAGE_CAPTIONS = {};
     const hasSteps = nodes.some(el => el.tagName === 'P' && stepHeaderRe.test(el.innerHTML || ''));
 
     if (!hasSteps) {
-      // Secondary / alternative methods without explicit Bước N headers: still expand dense bullet walls cleanly
-      return nodes.map(el => {
-        if (el.tagName === 'P') {
-          const expanded = expandInlineBulletParagraph(el);
-          return expanded.join('');
+      // Secondary / alternative methods without explicit Bước N headers: wrap in structured .sol-alt-card with method header & conclusion highlight!
+      let altTitle = '';
+      const altHeaderRe = /^\s*<(?:b|strong)>\s*((?:Cách\s*[23]|Phương pháp|Góc nhìn)[\s\S]*?)\s*:?\s*<\/(?:b|strong)>\s*:?\s*([\s\S]*)$/i;
+      const bodyParts = [];
+      const hasMathBlock = nodes.some(el => el.classList && el.classList.contains('math-block'));
+
+      nodes.forEach((el, idx) => {
+        if (idx === 0 && el.tagName === 'P' && altHeaderRe.test(el.innerHTML || '')) {
+          const m = (el.innerHTML || '').match(altHeaderRe);
+          altTitle = (m[1] || '').trim().replace(/:\s*$/, '');
+          const rest = (m[2] || '').replace(/^(?:<br\s*\/?>|\s)+/i, '').trim();
+          if (rest) {
+            const pRest = document.createElement('p');
+            pRest.innerHTML = rest;
+            bodyParts.push(...expandInlineBulletParagraph(pRest));
+          }
+          return;
         }
-        return el.outerHTML;
-      }).join('');
+        if (el.tagName === 'P') {
+          bodyParts.push(...expandInlineBulletParagraph(el));
+        } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+          const lis = Array.from(el.children).filter(c => c.tagName === 'LI');
+          if (lis.length) {
+            bodyParts.push(`<div class="sol-sublist">${lis.map(li => `<div class="sol-subitem">${li.innerHTML}</div>`).join('')}</div>`);
+          } else {
+            bodyParts.push(el.outerHTML);
+          }
+        } else {
+          bodyParts.push(el.outerHTML);
+        }
+      });
+
+      // Highlight final conclusive derivation paragraph when no standalone .math-block exists
+      if (!hasMathBlock && bodyParts.length >= 1) {
+        const lastIdx = bodyParts.length - 1;
+        if (/^<p\b/i.test(bodyParts[lastIdx]) && /(?:⇒|⟹|⇔|=|<b>)/.test(bodyParts[lastIdx])) {
+          bodyParts[lastIdx] = bodyParts[lastIdx].replace(/^<p(\s|>)/i, '<p class="sol-alt-conclude"$1');
+        }
+      }
+
+      return `
+        <div class="sol-step-card sol-alt-card">
+          <div class="sol-step-head">
+            <span class="sol-step-badge sol-alt-badge">✦ ĐỐI CHIẾU</span>
+            <span class="sol-step-heading">${altTitle || 'Phương pháp giải độc lập & kiểm chứng chéo'}</span>
+          </div>
+          <div class="sol-step-body">${bodyParts.join('')}</div>
+        </div>
+      `;
     }
 
     const groups = [];
@@ -51923,6 +52167,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       footerEl.innerHTML = `
         <span>Nhịp dẫn dắt đồng bộ Chữ ↔ Hình: <b>Bước ${currentStage}/4</b></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn stepper-btn" onclick="printCurrentExamSheet(true)" title="In hoặc Lưu PDF phiếu đề kèm hình minh họa, công thức & lời giải chi tiết">🖨️ Phiếu PDF</button>
           ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Lùi</button>` : ''}
           ${currentStage < 4
             ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Bước tiếp (${currentStage + 1}/4)</button>
@@ -51932,6 +52177,106 @@ window.VARIANT_STAGE_CAPTIONS = {};
       `;
     }
   }
+
+  window.printCurrentExamSheet = function (includeSolutions) {
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    const subObj = getSubExamObj(prob);
+    const activeExamLabel = subObj ? subObj.exam : prob.exam;
+    const cleanTitle = !subObj
+      ? (prob.shortTitle || prob.title)
+      : String(subObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+    const stmtHtml = subObj ? subObj.statementHtml : prob.statementHtml;
+    const fEnc = (window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id];
+    const svgEl = document.querySelector('#viz-mount svg');
+    let svgMarkup = '';
+    if (svgEl) {
+      svgMarkup = svgEl.outerHTML
+        .replace(/var\(--fg\)/g, '#0f172a')
+        .replace(/var\(--muted\)/g, '#475569')
+        .replace(/var\(--card\)/g, '#f8fafc')
+        .replace(/var\(--card-alt\)/g, '#f1f5f9')
+        .replace(/var\(--border-bright\)/g, '#cbd5e1')
+        .replace(/var\(--border\)/g, '#e2e8f0')
+        .replace(/var\(--primary\)/g, '#059669')
+        .replace(/var\(--amber\)/g, '#b45309')
+        .replace(/#fde047|#fef08a|#fbbf24/gi, '#b45309');
+    }
+
+    let solSection = '';
+    if (includeSolutions) {
+      const thinkHtml = formatThinkingBoxHtml(subObj ? subObj.thinkingHtml : prob.thinkingHtml);
+      const ways = !subObj
+        ? (prob.solutions || []).map(s => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml)}</div>`).join('')
+        : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml)}</div>` +
+          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml)}</div>` : '');
+      const trapHtml = subObj ? (subObj.altMethodAndTrapHtml || prob.trapHtml) : prob.trapHtml;
+      const ansHtml = subObj ? subObj.finalAnswerHtml : prob.finalAnswerHtml;
+      solSection = `
+        <div class="p-sec"><h3>1. Phân Tích Ý Tưởng Từ Gốc</h3>${thinkHtml}</div>
+        ${fEnc ? `<div class="p-sec"><h3>2. Công Thức Trọng Tâm &amp; Bản Chất</h3><div class="math-block">${fEnc.formulaHtml}</div><div>${(fEnc.examFormulas && fEnc.examFormulas[subExam]) || fEnc.operationHtml}</div></div>` : ''}
+        <div class="p-sec"><h3>3. Lời Giải Chi Tiết Từng Bước</h3>${ways}</div>
+        <div class="p-trap">${trapHtml}</div>
+        <div class="p-ans">🎯 ${ansHtml}</div>
+      `;
+    } else {
+      solSection = `
+        <div class="p-work-box">
+          <div style="font-weight:800;color:#334155;margin-bottom:6px;">✎ Phần trình bày lời giải &amp; nháp của học sinh:</div>
+          <div style="height:320px;border-top:1px dashed #cbd5e1;"></div>
+        </div>
+      `;
+    }
+
+    const docHtml = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/>
+      <title>Phiếu Học Tập ${prob.code} - Đề ${subExam}/4</title>
+      <style>
+        body{font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#0f172a;max-width:840px;margin:20px auto;padding:0 18px;line-height:1.62;font-size:14px;}
+        .p-head{border-bottom:2.5px solid #059669;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;}
+        .p-kicker{font-size:11.5px;font-weight:800;color:#0369a1;text-transform:uppercase;letter-spacing:0.04em;}
+        h1{font-size:19px;margin:3px 0 0;line-height:1.3;}
+        .p-stmt{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:10px;padding:12px 15px;margin-bottom:14px;}
+        .p-svg{text-align:center;border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-bottom:14px;background:#ffffff;}
+        .p-svg svg{max-width:520px;width:100%;height:auto;}
+        .p-sec{margin-top:14px;}
+        h3{font-size:14.5px;color:#0369a1;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin:12px 0 8px;text-transform:uppercase;}
+        h4{font-size:14px;color:#0f172a;margin:10px 0 6px;}
+        .sol-step-card,.concept-primer-card{border:1px solid #cbd5e1;border-left:3.5px solid #0284c7;border-radius:9px;padding:9px 12px;margin-bottom:8px;background:#f8fafc;page-break-inside:avoid;}
+        .sol-step-verify{border-left-color:#059669;background:#ecfdf5;}
+        .sol-alt-card{border-left-color:#7c3aed;}
+        .sol-step-head,.concept-primer-head{display:flex;gap:8px;align-items:baseline;margin-bottom:5px;font-weight:800;}
+        .sol-step-badge,.concept-primer-badge{font-size:10.5px;padding:1px 7px;border-radius:99px;background:#e0f2fe;color:#0369a1;}
+        .sol-sublist{padding-left:10px;border-left:2px solid #cbd5e1;margin:5px 0;}
+        .sol-subitem{padding:3px 7px;margin-bottom:4px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;}
+        .math-block,.sol-alt-conclude{background:#fff;border:1px solid #cbd5e1;border-left:3.5px solid #059669;border-radius:8px;padding:8px 12px;margin:7px 0;font-weight:700;text-align:center;}
+        .m-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;padding:0 2px;}
+        .m-frac .num{border-bottom:1px solid currentColor;padding:0 2px;}
+        .p-trap{margin-top:12px;padding:10px 13px;border-radius:9px;background:#fff1f2;border-left:3.5px solid #e11d48;page-break-inside:avoid;}
+        .trap-title{font-weight:800;color:#be123c;margin-bottom:3px;}
+        .p-ans{margin-top:12px;padding:10px 14px;border-radius:9px;background:#ecfdf5;border:1.5px solid #059669;font-weight:800;font-size:15px;}
+        .p-work-box{border:1.5px solid #cbd5e1;border-radius:10px;padding:12px 15px;margin-top:14px;}
+        code{font-family:'JetBrains Mono',Consolas,monospace;background:#f1f5f9;padding:1px 4px;border-radius:4px;font-size:0.93em;}
+      <` + `/style><` + `/head><body>
+      <div class="p-head">
+        <div>
+          <div class="p-kicker">Toán – Tin Olympiad Studio • ${prob.code} • Đề ${subExam}/4 • ${activeExamLabel}</div>
+          <h1>${cleanTitle}</h1>
+        </div>
+        <div style="font-size:12px;color:#64748b;white-space:nowrap;">${includeSolutions ? 'Phiếu Học Tập &amp; Lời Giải' : 'Phiếu Đề Tự Luyện'}</div>
+      </div>
+      <div class="p-stmt">${stmtHtml}</div>
+      ${svgMarkup ? `<div class="p-svg">${svgMarkup}</div>` : ''}
+      ${solSection}
+      <script>window.onload=function(){setTimeout(function(){window.print();},250);};<` + `/script>
+      <` + `/body><` + `/html>`;
+
+    const w = window.open('', '_blank');
+    if (w && w.document) {
+      w.document.open();
+      w.document.write(docHtml);
+      w.document.close();
+    }
+  };
 
   function renderE1Solutions(prob, firstWayOnly) {
     const heading = document.getElementById('sol-section-heading');

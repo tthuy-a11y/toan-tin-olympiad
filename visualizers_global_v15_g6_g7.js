@@ -926,19 +926,48 @@
     let st = 0;
     const svg = el.querySelector('#v15-116d-svg');
     function render() {
+      const cols = [
+        { w: 16, y: 0, a: 0, o: 1, x: 1 },
+        { w: 8,  y: 1, a: 0, o: 1, x: 0 },
+        { w: 4,  y: 1, a: 1, o: 1, x: 1 },
+        { w: 2,  y: 0, a: 0, o: 0, x: 0 },
+        { w: 1,  y: 1, a: 1, o: 1, x: 1 }
+      ];
+      const bitCells = cols.map((c, idx) => {
+        const bx = 296 + idx * 40;
+        return `
+          <rect x="${bx}" y="52" width="35" height="24" rx="5" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="${bx + 17.5}" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#38bdf8">${c.w}</text>
+          <rect x="${bx}" y="82" width="35" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="${bx + 17.5}" y="98" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">${c.y}</text>
+          <rect x="${bx}" y="112" width="35" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="${bx + 17.5}" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">${c.a}</text>
+          <rect x="${bx}" y="142" width="35" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/>
+          <text x="${bx + 17.5}" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">${c.o}</text>
+          <rect x="${bx}" y="174" width="35" height="26" rx="5" fill="${st >= 2 && c.x ? 'rgba(16,185,129,0.28)' : 'var(--card)'}" stroke="${st >= 2 && c.x ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 2 && c.x ? 1.8 : 1.1}"/>
+          <text x="${bx + 17.5}" y="191" text-anchor="middle" font-size="12" font-weight="900" fill="${st >= 2 ? (c.x ? '#10b981' : 'var(--muted)') : '#fbbf24'}">${st >= 2 ? c.x : '?'}</text>
+        `;
+      }).join('');
       svg.innerHTML = `
-        <text x="260" y="23" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Sơ Đồ Venn Các Trọng Số Nhị Phân {16, 8, 4, 2, 1}: X + Y = (X∩Y) + (X∪Y)</text>
-        <circle cx="195" cy="134" r="74" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="2.4"/>
-        <circle cx="295" cy="134" r="74" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2.4"/>
-        <text x="148" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#34d399">Chỉ X</text>
-        <text x="148" y="140" text-anchor="middle" font-size="17" font-weight="900" fill="#fde047">${st >= 2 ? '{16}' : '?'}</text>
-        <text x="245" y="96" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">X AND 13</text>
-        <text x="245" y="138" text-anchor="middle" font-size="16" font-weight="900" fill="var(--fg)">{4, 1} = 5</text>
-        <text x="342" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">Chỉ 13</text>
-        <text x="342" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#38bdf8">{8}</text>
-        <text x="442" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">Ngoài: {2}</text>
-        <rect x="44" y="220" width="432" height="38" rx="9" fill="var(--card)" stroke="var(--border)"/>
-        <text x="260" y="244" text-anchor="middle" font-size="13" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
+        <text x="260" y="22" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Bảo Toàn Trọng Số Nhị Phân {16, 8, 4, 2, 1}: X + Y = (X AND Y) + (X OR Y)</text>
+        <circle cx="96" cy="128" r="62" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="2.2"/>
+        <circle cx="172" cy="128" r="62" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="64" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#10b981">Chỉ X</text>
+        <text x="64" y="133" text-anchor="middle" font-size="14.5" font-weight="900" fill="#fbbf24">${st >= 2 ? '{16}' : '?'}</text>
+        <text x="134" y="98" text-anchor="middle" font-size="10.2" font-weight="850" fill="var(--fg)">AND=5</text>
+        <text x="134" y="133" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">{4,1}</text>
+        <text x="204" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#38bdf8">Chỉ 13</text>
+        <text x="204" y="133" text-anchor="middle" font-size="14.5" font-weight="900" fill="#38bdf8">{8}</text>
+
+        <text x="288" y="68" text-anchor="end" font-size="10.8" font-weight="850" fill="#38bdf8">Bit</text>
+        <text x="288" y="98" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--fg)">Y=13</text>
+        <text x="288" y="128" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--muted)">AND=5</text>
+        <text x="288" y="158" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--muted)">OR=29</text>
+        <text x="288" y="191" text-anchor="end" font-size="11.2" font-weight="900" fill="#10b981">X=?</text>
+        ${bitCells}
+
+        <rect x="34" y="218" width="452" height="38" rx="9" fill="var(--card)" stroke="${st >= 4 ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 4 ? 2 : 1.2}"/>
+        <text x="260" y="242" text-anchor="middle" font-size="12.8" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
           ${st >= 3 ? '🎯 X = 16 + 4 + 1 = 21 (= 5 + 29 − 13 = 21 = 10101₂)!' : 'Hợp X OR 13 = {16, 8, 4, 1} = 29 • Riêng Y = {8, 4, 1} = 13'}
         </text>
       `;
@@ -981,7 +1010,7 @@
         const r = Math.floor(idx / 5), c = idx % 5;
         const x = 22 + c * 62, y = 48 + r * 44;
         return `
-          <rect x="${x}" y="${y}" width="55" height="35" rx="7" fill="${nums.length === 1 ? 'rgba(16,185,129,0.4)' : 'rgba(30,41,59,0.9)'}" stroke="${nums.length === 1 ? '#fde047' : '#38bdf8'}" stroke-width="${nums.length === 1 ? 2.4 : 1.3}"/>
+          <rect x="${x}" y="${y}" width="55" height="35" rx="7" fill="${nums.length === 1 ? 'rgba(16,185,129,0.34)' : 'var(--card)'}" stroke="${nums.length === 1 ? '#10b981' : '#38bdf8'}" stroke-width="${nums.length === 1 ? 2.4 : 1.4}"/>
           <text x="${x + 27.5}" y="${y + 23}" text-anchor="middle" font-size="${nums.length === 1 ? 15 : 12.5}" font-weight="900" fill="var(--fg)">${v}</text>
         `;
       }).join('');

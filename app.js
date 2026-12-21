@@ -549,15 +549,43 @@
   function candidateNormForms(s) {
     const base = normalizeAns(s);
     const forms = new Set([base, stripViDiacritics(base)]);
+    const addVariant = (v) => {
+      if (!v) return;
+      const nv = normalizeAns(v);
+      const sv = stripViDiacritics(nv);
+      forms.add(nv);
+      forms.add(sv);
+      // Normalize "32 pi" / "32pi" <-> "32π"
+      if (/pi\b/.test(sv)) {
+        const piForm = nv.replace(/\s*pi\b/g, 'π');
+        forms.add(piForm);
+        forms.add(stripViDiacritics(piForm));
+      }
+      if (nv.includes('π')) {
+        const asciiPi = nv.replace(/\s*π/g, 'pi');
+        forms.add(asciiPi);
+        forms.add(stripViDiacritics(asciiPi));
+      }
+      // Normalize natural Vietnamese "không thể" <-> "không" and "có thể" <-> "có"
+      if (sv === 'khong the' || sv === 'khong') {
+        forms.add('không');
+        forms.add('khong');
+        forms.add('không thể');
+        forms.add('khong the');
+      }
+      if (sv === 'co the' || sv === 'co') {
+        forms.add('có');
+        forms.add('co');
+        forms.add('có thể');
+        forms.add('co the');
+      }
+    };
+    addVariant(base);
     const afterColon = base.replace(/^(đáp số|dap so|đs|ds|ans|answer)\s*[:=]\s*/i, '').trim();
-    forms.add(afterColon);
-    forms.add(stripViDiacritics(afterColon));
+    addVariant(afterColon);
     if (afterColon.includes('=')) {
       const rhs = afterColon.split('=').pop().trim();
-      if (rhs) {
-        forms.add(normalizeAns(rhs));
-        forms.add(stripViDiacritics(normalizeAns(rhs)));
-      }
+      if (rhs) addVariant(rhs);
     }
     return Array.from(forms).filter(Boolean);
   }
@@ -2370,7 +2398,7 @@
   function expandInlineBulletParagraph(pEl) {
     const html = pEl.innerHTML || '';
     const parts = html.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-✓✗★]\s+)/i);
-    if (parts.length < 3) return [pEl.outerHTML];
+    if (parts.length < 2 || (!parts[0].trim() && parts.length < 3)) return [pEl.outerHTML];
     const lead = parts[0].trim();
     const items = parts.slice(1).map(seg => {
       const clean = seg.replace(/^(<b>\s*)?[•–—\-]\s*/i, '$1').trim();
@@ -2382,7 +2410,7 @@
     return out;
   }
 
-  // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) with badges & verify highlight
+  // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) OR Alternative Method Card (.sol-alt-card)
   function formatEditorialSolutionHtml(rawHtml) {
     if (!rawHtml) return '';
     const tmp = document.createElement('div');
@@ -2394,14 +2422,55 @@
     const hasSteps = nodes.some(el => el.tagName === 'P' && stepHeaderRe.test(el.innerHTML || ''));
 
     if (!hasSteps) {
-      // Secondary / alternative methods without explicit Bước N headers: still expand dense bullet walls cleanly
-      return nodes.map(el => {
-        if (el.tagName === 'P') {
-          const expanded = expandInlineBulletParagraph(el);
-          return expanded.join('');
+      // Secondary / alternative methods without explicit Bước N headers: wrap in structured .sol-alt-card with method header & conclusion highlight!
+      let altTitle = '';
+      const altHeaderRe = /^\s*<(?:b|strong)>\s*((?:Cách\s*[23]|Phương pháp|Góc nhìn)[\s\S]*?)\s*:?\s*<\/(?:b|strong)>\s*:?\s*([\s\S]*)$/i;
+      const bodyParts = [];
+      const hasMathBlock = nodes.some(el => el.classList && el.classList.contains('math-block'));
+
+      nodes.forEach((el, idx) => {
+        if (idx === 0 && el.tagName === 'P' && altHeaderRe.test(el.innerHTML || '')) {
+          const m = (el.innerHTML || '').match(altHeaderRe);
+          altTitle = (m[1] || '').trim().replace(/:\s*$/, '');
+          const rest = (m[2] || '').replace(/^(?:<br\s*\/?>|\s)+/i, '').trim();
+          if (rest) {
+            const pRest = document.createElement('p');
+            pRest.innerHTML = rest;
+            bodyParts.push(...expandInlineBulletParagraph(pRest));
+          }
+          return;
         }
-        return el.outerHTML;
-      }).join('');
+        if (el.tagName === 'P') {
+          bodyParts.push(...expandInlineBulletParagraph(el));
+        } else if (el.tagName === 'UL' || el.tagName === 'OL') {
+          const lis = Array.from(el.children).filter(c => c.tagName === 'LI');
+          if (lis.length) {
+            bodyParts.push(`<div class="sol-sublist">${lis.map(li => `<div class="sol-subitem">${li.innerHTML}</div>`).join('')}</div>`);
+          } else {
+            bodyParts.push(el.outerHTML);
+          }
+        } else {
+          bodyParts.push(el.outerHTML);
+        }
+      });
+
+      // Highlight final conclusive derivation paragraph when no standalone .math-block exists
+      if (!hasMathBlock && bodyParts.length >= 1) {
+        const lastIdx = bodyParts.length - 1;
+        if (/^<p\b/i.test(bodyParts[lastIdx]) && /(?:⇒|⟹|⇔|=|<b>)/.test(bodyParts[lastIdx])) {
+          bodyParts[lastIdx] = bodyParts[lastIdx].replace(/^<p(\s|>)/i, '<p class="sol-alt-conclude"$1');
+        }
+      }
+
+      return `
+        <div class="sol-step-card sol-alt-card">
+          <div class="sol-step-head">
+            <span class="sol-step-badge sol-alt-badge">✦ ĐỐI CHIẾU</span>
+            <span class="sol-step-heading">${altTitle || 'Phương pháp giải độc lập & kiểm chứng chéo'}</span>
+          </div>
+          <div class="sol-step-body">${bodyParts.join('')}</div>
+        </div>
+      `;
     }
 
     const groups = [];
@@ -2540,6 +2609,7 @@
       footerEl.innerHTML = `
         <span>Nhịp dẫn dắt đồng bộ Chữ ↔ Hình: <b>Bước ${currentStage}/4</b></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn stepper-btn" onclick="printCurrentExamSheet(true)" title="In hoặc Lưu PDF phiếu đề kèm hình minh họa, công thức & lời giải chi tiết">🖨️ Phiếu PDF</button>
           ${currentStage > 0 ? `<button type="button" class="btn stepper-btn" onclick="stepWalkthrough(-1)">◀ Lùi</button>` : ''}
           ${currentStage < 4
             ? `<button type="button" class="btn btn-primary stepper-btn" onclick="stepWalkthrough(1)">▶ Bước tiếp (${currentStage + 1}/4)</button>
@@ -2549,6 +2619,106 @@
       `;
     }
   }
+
+  window.printCurrentExamSheet = function (includeSolutions) {
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    const subObj = getSubExamObj(prob);
+    const activeExamLabel = subObj ? subObj.exam : prob.exam;
+    const cleanTitle = !subObj
+      ? (prob.shortTitle || prob.title)
+      : String(subObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+    const stmtHtml = subObj ? subObj.statementHtml : prob.statementHtml;
+    const fEnc = (window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id];
+    const svgEl = document.querySelector('#viz-mount svg');
+    let svgMarkup = '';
+    if (svgEl) {
+      svgMarkup = svgEl.outerHTML
+        .replace(/var\(--fg\)/g, '#0f172a')
+        .replace(/var\(--muted\)/g, '#475569')
+        .replace(/var\(--card\)/g, '#f8fafc')
+        .replace(/var\(--card-alt\)/g, '#f1f5f9')
+        .replace(/var\(--border-bright\)/g, '#cbd5e1')
+        .replace(/var\(--border\)/g, '#e2e8f0')
+        .replace(/var\(--primary\)/g, '#059669')
+        .replace(/var\(--amber\)/g, '#b45309')
+        .replace(/#fde047|#fef08a|#fbbf24/gi, '#b45309');
+    }
+
+    let solSection = '';
+    if (includeSolutions) {
+      const thinkHtml = formatThinkingBoxHtml(subObj ? subObj.thinkingHtml : prob.thinkingHtml);
+      const ways = !subObj
+        ? (prob.solutions || []).map(s => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml)}</div>`).join('')
+        : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml)}</div>` +
+          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml)}</div>` : '');
+      const trapHtml = subObj ? (subObj.altMethodAndTrapHtml || prob.trapHtml) : prob.trapHtml;
+      const ansHtml = subObj ? subObj.finalAnswerHtml : prob.finalAnswerHtml;
+      solSection = `
+        <div class="p-sec"><h3>1. Phân Tích Ý Tưởng Từ Gốc</h3>${thinkHtml}</div>
+        ${fEnc ? `<div class="p-sec"><h3>2. Công Thức Trọng Tâm &amp; Bản Chất</h3><div class="math-block">${fEnc.formulaHtml}</div><div>${(fEnc.examFormulas && fEnc.examFormulas[subExam]) || fEnc.operationHtml}</div></div>` : ''}
+        <div class="p-sec"><h3>3. Lời Giải Chi Tiết Từng Bước</h3>${ways}</div>
+        <div class="p-trap">${trapHtml}</div>
+        <div class="p-ans">🎯 ${ansHtml}</div>
+      `;
+    } else {
+      solSection = `
+        <div class="p-work-box">
+          <div style="font-weight:800;color:#334155;margin-bottom:6px;">✎ Phần trình bày lời giải &amp; nháp của học sinh:</div>
+          <div style="height:320px;border-top:1px dashed #cbd5e1;"></div>
+        </div>
+      `;
+    }
+
+    const docHtml = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/>
+      <title>Phiếu Học Tập ${prob.code} - Đề ${subExam}/4</title>
+      <style>
+        body{font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#0f172a;max-width:840px;margin:20px auto;padding:0 18px;line-height:1.62;font-size:14px;}
+        .p-head{border-bottom:2.5px solid #059669;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;}
+        .p-kicker{font-size:11.5px;font-weight:800;color:#0369a1;text-transform:uppercase;letter-spacing:0.04em;}
+        h1{font-size:19px;margin:3px 0 0;line-height:1.3;}
+        .p-stmt{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:10px;padding:12px 15px;margin-bottom:14px;}
+        .p-svg{text-align:center;border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-bottom:14px;background:#ffffff;}
+        .p-svg svg{max-width:520px;width:100%;height:auto;}
+        .p-sec{margin-top:14px;}
+        h3{font-size:14.5px;color:#0369a1;border-bottom:1px solid #e2e8f0;padding-bottom:4px;margin:12px 0 8px;text-transform:uppercase;}
+        h4{font-size:14px;color:#0f172a;margin:10px 0 6px;}
+        .sol-step-card,.concept-primer-card{border:1px solid #cbd5e1;border-left:3.5px solid #0284c7;border-radius:9px;padding:9px 12px;margin-bottom:8px;background:#f8fafc;page-break-inside:avoid;}
+        .sol-step-verify{border-left-color:#059669;background:#ecfdf5;}
+        .sol-alt-card{border-left-color:#7c3aed;}
+        .sol-step-head,.concept-primer-head{display:flex;gap:8px;align-items:baseline;margin-bottom:5px;font-weight:800;}
+        .sol-step-badge,.concept-primer-badge{font-size:10.5px;padding:1px 7px;border-radius:99px;background:#e0f2fe;color:#0369a1;}
+        .sol-sublist{padding-left:10px;border-left:2px solid #cbd5e1;margin:5px 0;}
+        .sol-subitem{padding:3px 7px;margin-bottom:4px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;}
+        .math-block,.sol-alt-conclude{background:#fff;border:1px solid #cbd5e1;border-left:3.5px solid #059669;border-radius:8px;padding:8px 12px;margin:7px 0;font-weight:700;text-align:center;}
+        .m-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;padding:0 2px;}
+        .m-frac .num{border-bottom:1px solid currentColor;padding:0 2px;}
+        .p-trap{margin-top:12px;padding:10px 13px;border-radius:9px;background:#fff1f2;border-left:3.5px solid #e11d48;page-break-inside:avoid;}
+        .trap-title{font-weight:800;color:#be123c;margin-bottom:3px;}
+        .p-ans{margin-top:12px;padding:10px 14px;border-radius:9px;background:#ecfdf5;border:1.5px solid #059669;font-weight:800;font-size:15px;}
+        .p-work-box{border:1.5px solid #cbd5e1;border-radius:10px;padding:12px 15px;margin-top:14px;}
+        code{font-family:'JetBrains Mono',Consolas,monospace;background:#f1f5f9;padding:1px 4px;border-radius:4px;font-size:0.93em;}
+      <` + `/style><` + `/head><body>
+      <div class="p-head">
+        <div>
+          <div class="p-kicker">Toán – Tin Olympiad Studio • ${prob.code} • Đề ${subExam}/4 • ${activeExamLabel}</div>
+          <h1>${cleanTitle}</h1>
+        </div>
+        <div style="font-size:12px;color:#64748b;white-space:nowrap;">${includeSolutions ? 'Phiếu Học Tập &amp; Lời Giải' : 'Phiếu Đề Tự Luyện'}</div>
+      </div>
+      <div class="p-stmt">${stmtHtml}</div>
+      ${svgMarkup ? `<div class="p-svg">${svgMarkup}</div>` : ''}
+      ${solSection}
+      <script>window.onload=function(){setTimeout(function(){window.print();},250);};<` + `/script>
+      <` + `/body><` + `/html>`;
+
+    const w = window.open('', '_blank');
+    if (w && w.document) {
+      w.document.open();
+      w.document.write(docHtml);
+      w.document.close();
+    }
+  };
 
   function renderE1Solutions(prob, firstWayOnly) {
     const heading = document.getElementById('sol-section-heading');

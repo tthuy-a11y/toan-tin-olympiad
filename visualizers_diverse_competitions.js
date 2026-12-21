@@ -2068,22 +2068,29 @@
 
     function render() {
       svg.innerHTML = `
-        <text x="260" y="26" text-anchor="middle" font-size="13.5" font-weight="900" fill="var(--fg)">Vòng Khóa Liên Hợp Tự Nghịch Đảo x = 3 ⇄ 12/x = 4</text>
+        <text x="260" y="25" text-anchor="middle" font-size="13.4" font-weight="900" fill="var(--fg)">Vòng Khóa Liên Hợp Tự Nghịch Đảo x = 3 ⇄ 12/x = 4</text>
         <rect x="34" y="54" width="166" height="68" rx="12" fill="rgba(56,189,248,0.20)" stroke="#38bdf8" stroke-width="2" />
-        <text x="117" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">Tại x = 3</text>
-        <text x="117" y="106" text-anchor="middle" font-size="12.5" font-weight="850" fill="#38bdf8">${stage>=1 ? 'f(3) + 2f(4) = 9' : '12 / 3 → 4'}</text>
+        <text x="117" y="80" text-anchor="middle" font-size="13.5" font-weight="900" fill="var(--fg)">Thế x = 3 (PT 1)</text>
+        <text x="117" y="105" text-anchor="middle" font-size="12.5" font-weight="850" fill="#38bdf8">${stage>=1 ? 'f(3) + 2f(4) = 9' : '12 / 3 → 4'}</text>
 
-        <text x="260" y="94" text-anchor="middle" font-size="20" font-weight="900" fill="#fbbf24">⇄</text>
+        <path d="M 204 72 Q 260 44 316 72" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3" class="fx-aux-flow" />
+        <polygon points="318,73 310,67 311,76" fill="#38bdf8" />
+        <text x="260" y="92" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">g(x) = 12/x</text>
+        <path d="M 316 104 Q 260 132 204 104" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" class="fx-aux-flow" />
+        <polygon points="202,103 210,109 209,100" fill="#f59e0b" />
 
         <rect x="320" y="54" width="166" height="68" rx="12" fill="rgba(245,158,11,0.20)" stroke="#f59e0b" stroke-width="2" />
-        <text x="403" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">Tại x = 4</text>
-        <text x="403" y="106" text-anchor="middle" font-size="12.5" font-weight="850" fill="#f59e0b">${stage>=2 ? '2f(3) + f(4) = 12' : '12 / 4 → 3'}</text>
+        <text x="403" y="80" text-anchor="middle" font-size="13.5" font-weight="900" fill="var(--fg)">Thế x = 4 (PT 2)</text>
+        <text x="403" y="105" text-anchor="middle" font-size="12.5" font-weight="850" fill="#f59e0b">${stage>=2 ? '2f(3) + f(4) = 12' : '12 / 4 → 3'}</text>
 
-        <rect x="34" y="144" width="452" height="92" rx="11" fill="var(--card-alt)" stroke="${stage>=3?'#10b981':'var(--border)'}" stroke-width="1.8" />
-        <text x="260" y="172" text-anchor="middle" font-size="12.8" font-weight="850" fill="var(--fg)">
+        <line x1="117" y1="122" x2="170" y2="144" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,2" />
+        <line x1="403" y1="122" x2="350" y2="144" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2" />
+
+        <rect x="34" y="144" width="452" height="92" rx="11" fill="var(--card)" stroke="${stage>=3?'#10b981':'var(--border)'}" stroke-width="${stage>=4?2.2:1.8}" />
+        <text x="260" y="172" text-anchor="middle" font-size="12.6" font-weight="850" fill="var(--fg)">
           ${stage >= 2 ? 'Khử f(4):  2 × [2f(3) + f(4)] − [f(3) + 2f(4)] = 2(12) − 9 = 15' : 'Thay cặp liên hợp (3, 4) để đóng kín hệ 2 ẩn (f(3), f(4))!'}
         </text>
-        <text x="260" y="204" text-anchor="middle" font-size="15.5" font-weight="900" fill="#10b981">
+        <text x="260" y="204" text-anchor="middle" font-size="15.2" font-weight="900" fill="#10b981">
           ${stage >= 3 ? '★ 3·f(3) = 15  ⇒  f(3) = 5  (và f(4) = 2)!' : ''}
         </text>
         <text x="260" y="226" text-anchor="middle" font-size="11.8" font-weight="750" fill="var(--muted)">Hàm nghiệm tổng quát duy nhất: f(x) = 24/x − x</text>

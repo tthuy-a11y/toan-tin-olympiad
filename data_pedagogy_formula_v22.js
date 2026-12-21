@@ -902,7 +902,12 @@
       .replace(/\bM_(min|max)\b/g, 'M<sub>$1</sub>')
       .replace(/\bE_chung\b/g, 'E<sub>chung</sub>')
       .replace(/\bd_min\b/g, 'd<sub>min</sub>')
-      .replace(/\bv_p\(n!\)/g, 'vₚ(n!)');
+      .replace(/\bv_p\(n!\)/g, 'vₚ(n!)')
+      .replace(/\bV_B\b/g, 'V<sub>B</sub>')
+      .replace(/S_giao/g, 'S<sub>giao</sub>')
+      .replace(/F_tất_cả/g, 'F<sub>tất cả</sub>')
+      .replace(/\bS_r\b/g, 'S<sub>r</sub>')
+      .replace(/\bK_m\b/g, 'Kₘ');
   }
 
   probs.forEach(p => {
@@ -1014,5 +1019,20 @@
       obj.hints[idx] = text;
       if (idx === 0) obj.hintHtml = '<b>Gợi ý Socratic:</b> ' + text;
     }
+  });
+
+  // ==========================================================================
+  // 10. V25 MỞ RỘNG CHIỀU SÂU TƯ DUY TOÁN – TIN CHO 6 CHUYÊN ĐỀ CONCISE MINDSET
+  // ==========================================================================
+  const richMindsetsV25 = {
+    109: `<p><b>• Liên hệ Đồ họa Máy tính 3D, CAD &amp; Thị giác Robot:</b> Kỹ thuật quy đổi vật thể 3D thành 3 hình chiếu vuông góc 2D chính là chuẩn bản vẽ kỹ thuật <i>Gaspard Monge</i> và phép chiếu <i>Orthographic Camera</i> trong AutoCAD, Blender, Unity. Trong game khối vuông (Voxel như Minecraft), card đồ họa cũng dùng đúng định lý <i>khử mặt khuất (Back-face &amp; Occlusion Culling)</i> này để chỉ vẽ các mặt lộ ra ngoài ánh sáng, giúp tăng tốc độ dựng hình lên gấp hàng chục lần!</p>`,
+    112: `<p><b>• Liên hệ Kiến trúc Máy tính &amp; Thao tác Bit (Bitmask / <code>popcount</code>):</b> Phép cân bằng bộ quả cân lũy thừa <code>{1, 2, 4, 8, 16, 32, 64}</code> chính là nền tảng vật lý của thanh ghi nhị phân trong mọi bộ vi xử lý hiện đại! Trong lập trình thi đấu USACO / Chuyên Tin (C++ &amp; Python), số quả cân tối thiểu để cân khối lượng <code>N</code> được CPU tính trong đúng <b>1 chu kỳ xung nhịp</b> bằng lệnh phần cứng đếm bit <code>1</code>: <code>__builtin_popcount(89) == 4</code> (hay <code>bin(89).count('1') == 4</code>), còn hệ cân tam phân đặt hai đĩa <code>{1, 3, 9, 27}</code> mở ra hệ cơ số <i>Tam phân cân bằng (Balanced Ternary)</i> cực kỳ tối ưu!</p>`,
+    206: `<p><b>• Liên hệ Lý thuyết Đồ thị &amp; Tối ưu Tổ hợp (Tin học):</b> Bài toán lát Domino trên lưới bị khoét lỗ chính là bài toán tìm <b>Cặp ghép hoàn hảo trên Đồ thị hai phía (Bipartite Perfect Matching)</b>: mỗi ô Đen là một đỉnh bên trái, mỗi ô Trắng là một đỉnh bên phải, và mỗi quân Domino là một cạnh nối hai đỉnh kề nhau! Tô màu bất biến cho ta điều kiện cần để loại nhanh cấu hình vô nghiệm trong 1 giây, còn khi số lượng màu đã cân bằng, máy tính sử dụng <i>Định lý Cưới Hall</i> và thuật toán <i>Hopcroft–Karp</i> <code>O(E√V)</code> để tự động tìm cách lát gạch tối ưu!</p>`,
+    307: `<p><b>• Liên hệ Quy hoạch động Chữ số Chuyên Tin (Digit DP) &amp; Phân hoạch Tập hợp:</b> Bí quyết chia tập chữ số <code>{1..9}</code> thành 4 rổ đôi một rời nhau nhờ phát hiện phần tử giao <code>{2}</code> (vừa chẵn vừa nguyên tố) là chuẩn mực của tư duy <i>Phân hoạch trạng thái sạch</i>. Khi độ dài mật khẩu tăng lên <code>L = 1000</code> chữ số trong đề thi HSG Tin học, ta chỉ cần chạy bảng quy hoạch động <code>dp[pos][cntEven][cntPrime]</code> trong thời gian tuyến tính <b><code>O(L)</code></b> là đếm chính xác tuyệt đối mà không bao giờ đếm trùng hay bỏ sót!</p>`,
+    309: `<p><b>• Liên hệ Khoa học Máy tính Lý thuyết (Bài toán Thỏa mãn Ràng buộc Boole — SAT):</b> Bài toán xác định danh tính Hiệp sĩ (<code>T</code>) – Kẻ nói dối (<code>F</code>) quanh bàn tròn chính là phiên bản Olympiad của bài toán <b>SAT (Boolean Satisfiability — Định lý Cook–Levin)</b>! Cách ta chuyển câu nói của mỗi người thành các <i>mẫu cấm địa phương</i> (cấm <code>TT</code> và cấm <code>FFF</code>) giống hệt kỹ thuật biến đổi mệnh đề về dạng chuẩn hội <code>CNF</code> trong các bộ giải <i>SAT Solver</i> hiện đại dùng để kiểm chứng thiết kế vi mạch tỷ bóng bán dẫn của Intel/AMD và suy luận AI hình thức!</p>`,
+    403: `<p><b>• Mở rộng Tổng quát Chuỗi k-Bậc &amp; Lý thuyết Mã hóa Kênh Truyền thông:</b> Phương pháp phân hoạch theo hậu tố kết thúc (<code>"...0"</code> và <code>"...01"</code>) mở rộng dễ dàng cho mọi bài toán đếm xâu cấm mẫu con: nếu cấm <code>"111"</code> (3 bit 1 liên tiếp), ta phân hoạch theo 3 đuôi <code>"...0"</code>, <code>"...01"</code>, <code>"...011"</code> để thu ngay dãy <b>Tribonacci</b> <span class="m-inline">T(n) = T(n−1) + T(n−2) + T(n−3)</span>! Đây chính là thuật toán cốt lõi tính dung lượng kênh truyền <i>Run-Length Limited (RLL)</i> trên đĩa từ, ổ cứng SSD và mã vạch quang học để ngăn hiện tượng trượt xung đồng hồ khi có quá nhiều bit giống nhau đi liền nhau!</p>`
+  };
+  Object.keys(richMindsetsV25).forEach(id => {
+    if (byId[id]) byId[id].mindsetHtml = richMindsetsV25[id];
   });
 })();

@@ -122,8 +122,8 @@
     return `
       <defs>
         <linearGradient id="sp-panel3d" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(15,23,42,0.42)" />
-          <stop offset="100%" stop-color="rgba(30,41,59,0.18)" />
+          <stop offset="0%" stop-color="rgba(56,189,248,0.10)" />
+          <stop offset="100%" stop-color="rgba(16,185,129,0.04)" />
         </linearGradient>
         <linearGradient id="sp-water" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />

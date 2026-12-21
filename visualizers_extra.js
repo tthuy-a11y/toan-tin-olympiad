@@ -242,14 +242,18 @@
       const S = window.SVG_SPRITES;
       const mov = t > 0.005 && t < 1.995;
 
+      const closeGap = Math.abs(sx(xB) - sx(xA)) < 98;
+      const lblAx = closeGap ? Math.max(48, sx(xA) - 48) : Math.max(42, sx(xA) - 8);
+      const lblBx = closeGap ? Math.min(392, sx(xB) + 48) : Math.min(398, sx(xB) + 8);
+
       svg.innerHTML = `
         ${S.clouds([[118, 22, 0.56], [336, 20, 0.52]])}
         ${S.asphaltRoad(ox - 12, 65, ox + W + 12, 17)}
         ${S.bicycle(sx(xA), 58, { scale: 0.86, dir: 1, color: '#3b82f6', moving: mov })}
-        <text x="${Math.max(38, sx(xA) - 8).toFixed(1)}" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
+        <text x="${lblAx.toFixed(1)}" y="87" text-anchor="middle" font-size="11.4" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
 
         ${S.bicycle(sx(xB), 58, { scale: 0.86, dir: -1, color: '#8b5cf6', moving: mov })}
-        <text x="${Math.min(402, sx(xB) + 8).toFixed(1)}" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
+        <text x="${lblBx.toFixed(1)}" y="87" text-anchor="middle" font-size="11.4" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
 
         ${S.drone(sx(xD), 24, { scale: 0.84, dir: dDir, moving: t < 1.995 })}
         <text x="${sx(xD).toFixed(1)}" y="11" text-anchor="middle" font-size="11" font-weight="800" fill="#f59e0b">Drone 20 km/h</text>
@@ -494,7 +498,7 @@
         el.querySelector('#vl-info').innerHTML = `
           <div>Mô-men Trái: 300 × (25−15) = <b>3000</b> | Mô-men Phải: ${VB} × (40−25) = <b>${VB * 15}</b></div>
           <div style="color:${bal ? 'var(--primary)' : 'var(--amber)'};font-weight:800;font-size:14.5px;margin-top:3px;">
-            Nồng độ hiện tại = ${Cmix.toFixed(2)}% ${bal ? '✓ (Thăng bằng tại V_B = 200 ml!)' : '(Chưa cân bằng)'}
+            Nồng độ hiện tại = ${Cmix.toFixed(2)}% ${bal ? '✓ (Thăng bằng tại V<sub>B</sub> = 200 ml!)' : '(Chưa cân bằng)'}
           </div>
         `;
       }
@@ -516,8 +520,7 @@
           ` : ''}
 
           ${S.beaker(74, py - 74, 58, 70, 0.68, { color: '#3b82f6', fillOpacity: 0.40 })}
-          <text x="103" y="${py - 42}" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">A: 15%</text>
-          <text x="103" y="${py - 25}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">300 ml</text>
+          <text x="103" y="${py - 82}" text-anchor="middle" font-size="11.8" font-weight="900" fill="#3b82f6">A (15%): 300 ml</text>
 
           ${S.beaker(324, py - 74, 58, 70, Math.min(0.92, VB / 460), { color: '#8b5cf6', fillOpacity: 0.46 })}
           <text x="353" y="${py - 82}" text-anchor="middle" font-size="11.8" font-weight="900" fill="#8b5cf6">B (40%): ${stage===0 ? '? ml' : VB + ' ml'}</text>

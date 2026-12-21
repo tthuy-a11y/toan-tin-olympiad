@@ -811,7 +811,8 @@ html.light .stars-on {
   background: transparent;
   border: none;
   padding: 0 1px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Computer Science / Bitstring / Opcode Tokens */
@@ -863,6 +864,12 @@ code.cs-tok {
   font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
   font-size: 1.07em;
   font-weight: 650;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.m-frac,
+.m-binom {
   white-space: nowrap;
 }
 
@@ -2761,6 +2768,28 @@ html.light .viz-svg text[fill="#a78bfa"] {
   border-color: rgba(16, 185, 129, 0.32);
 }
 
+.sol-step-card.sol-alt-card {
+  border-left-color: var(--violet);
+  background: linear-gradient(135deg, var(--violet-soft), var(--card-alt) 66%);
+  border-color: rgba(139, 92, 246, 0.30);
+}
+
+.sol-step-badge.sol-alt-badge {
+  background: var(--violet-soft);
+  color: var(--violet);
+  border-color: rgba(139, 92, 246, 0.38);
+}
+
+.sol-alt-conclude {
+  margin: 8px 0 0 !important;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-left: 3.5px solid var(--primary);
+  line-height: 1.65;
+}
+
 .sol-step-head {
   display: flex;
   flex-wrap: nowrap;
@@ -2963,7 +2992,12 @@ html.light .sol-step-card.sol-step-verify {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), #f8fafc 68%);
 }
 
+html.light .sol-step-card.sol-alt-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), #f8fafc 70%);
+}
+
 html.light .sol-subitem,
+html.light .sol-alt-conclude,
 html.light .concept-primer-card,
 html.light .thinking-roadmap > li {
   background: #ffffff;

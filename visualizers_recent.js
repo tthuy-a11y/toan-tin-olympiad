@@ -307,7 +307,7 @@
         ${h > 0.1 ? `
           <line x1="${sx(ix).toFixed(1)}" y1="${gy}" x2="${sx(ix).toFixed(1)}" y2="${sy(h).toFixed(1)}" stroke="#f59e0b" stroke-width="2.4" />
           <circle cx="${sx(ix).toFixed(1)}" cy="${sy(h).toFixed(1)}" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
-          <text x="${sx(ix).toFixed(1)}" y="${(sy(h) - 9).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#f59e0b">
+          <text x="${sx(ix).toFixed(1)}" y="${(h >= 3.5 ? sy(h) + 19 : sy(h) - 9).toFixed(1)}" text-anchor="middle" font-size="12.2" font-weight="900" fill="#f59e0b">
             ${stage === 0 ? 'h = ?' : `h = ${h.toFixed(1)}`}
           </text>
         ` : ''}
