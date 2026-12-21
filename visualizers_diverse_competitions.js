@@ -22,35 +22,9 @@
     VREG[key] = fn;
   }
 
-  // Helper to draw a sleek balance scale at (cx, baseY) with tiltDeg (-12..+12)
+  // Helper to draw an ornate lifelike brass two-pan balance scale at (cx, baseY)
   function drawBalanceScaleSVG(cx, baseY, armHalf, tiltDeg, leftLabel, rightLabel, offLabel) {
-    const rad = (tiltDeg * Math.PI) / 180;
-    const pivotY = baseY - 68;
-    const lx = cx - armHalf * Math.cos(rad), ly = pivotY + armHalf * Math.sin(rad);
-    const rx = cx + armHalf * Math.cos(rad), ry = pivotY - armHalf * Math.sin(rad);
-    return `
-      <!-- Pedestal -->
-      <polygon points="${cx - 24},${baseY} ${cx + 24},${baseY} ${cx + 6},${pivotY} ${cx - 6},${pivotY}" fill="rgba(100,116,139,0.35)" stroke="var(--border-bright)" stroke-width="1.5" />
-      <rect x="${cx - 40}" y="${baseY}" width="80" height="7" rx="3.5" fill="#64748b" />
-      <!-- Beam -->
-      <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
-      <circle cx="${cx}" cy="${pivotY}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="1.6" />
-      <!-- Left Pan -->
-      <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(lx - 25).toFixed(1)}" y2="${(ly + 22).toFixed(1)}" stroke="var(--muted)" stroke-width="1.4" />
-      <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(lx + 25).toFixed(1)}" y2="${(ly + 22).toFixed(1)}" stroke="var(--muted)" stroke-width="1.4" />
-      <rect x="${(lx - 34).toFixed(1)}" y="${(ly + 22).toFixed(1)}" width="68" height="24" rx="6" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="2" />
-      <text x="${lx.toFixed(1)}" y="${(ly + 38).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${leftLabel}</text>
-      <!-- Right Pan -->
-      <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(rx - 25).toFixed(1)}" y2="${(ry + 22).toFixed(1)}" stroke="var(--muted)" stroke-width="1.4" />
-      <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(rx + 25).toFixed(1)}" y2="${(ry + 22).toFixed(1)}" stroke="var(--muted)" stroke-width="1.4" />
-      <rect x="${(rx - 34).toFixed(1)}" y="${(ry + 22).toFixed(1)}" width="68" height="24" rx="6" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="2" />
-      <text x="${rx.toFixed(1)}" y="${(ry + 38).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${rightLabel}</text>
-      <!-- Off-scale 3rd virtual tray resting cleanly below pedestal -->
-      ${offLabel ? `
-        <rect x="${cx - 60}" y="${baseY + 11}" width="120" height="25" rx="7" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3" />
-        <text x="${cx}" y="${baseY + 28}" text-anchor="middle" font-size="12" font-weight="850" fill="#f59e0b">${offLabel}</text>
-      ` : ''}
-    `;
+    return window.SVG_SPRITES.balanceScale(cx, baseY, armHalf, tiltDeg, leftLabel, rightLabel, offLabel);
   }
 
   // ==========================================================================
@@ -2302,10 +2276,11 @@
     }
 
     function drawCoins(x0, y, arr, col) {
-      return arr.map((v, i) => `
-        <circle cx="${x0 + i * 44}" cy="${y}" r="18" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="2.2" />
-        <text x="${x0 + i * 44}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">${v}</text>
-      `).join('');
+      return arr.map((v, i) => window.SVG_SPRITES.coin3D(x0 + i * 44, y, 17.5, {
+        color: col,
+        rim: col === '#10b981' ? '#a7f3d0' : '#fecdd3',
+        text: String(v)
+      })).join('');
     }
 
     function render() {
@@ -2394,13 +2369,30 @@
       const cur = STEPS[k];
       el.querySelector('#dv411d-sl').textContent = `${k} / 5 (T = ${cur.t} phút)`;
 
+      const S = window.SVG_SPRITES;
+      let planks = '';
+      for (let px = 178; px <= 336; px += 14) {
+        planks += `<rect x="${px}" y="96" width="10" height="7" rx="1.5" fill="#78350f" stroke="#b45309" stroke-width="0.9" />`;
+      }
+      const beamCone = cur.torch === 'L'
+        ? `<polygon points="168,82 282,60 282,112" fill="#fde047" fill-opacity="0.26" class="fx-beacon-glow" />
+           <rect x="158" y="79" width="11" height="6" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1" />`
+        : `<polygon points="352,82 238,60 238,112" fill="#fde047" fill-opacity="0.26" class="fx-beacon-glow" />
+           <rect x="351" y="79" width="11" height="6" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1" />`;
+
       svg.innerHTML = `
         <text x="260" y="22" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">Mô Phỏng Lịch Trình Qua Cầu Đêm Tối Ưu: t₁ + 2t₂ + t₄ = 1 + 4 + 10 + 2 = 17 Phút</text>
         ${drawBank(18, cur.L, cur.torch === 'L', 'BỜ XUẤT PHÁT')}
-        <!-- Bridge -->
-        <rect x="174" y="84" width="172" height="34" rx="6" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,3" />
-        <text x="260" y="106" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">🌉 Cầu Treo (Tối đa 2)</text>
-        <text x="260" y="146" text-anchor="middle" font-size="15" font-weight="900" fill="#fbbf24">⏱ Đồng hồ: ${cur.t} phút</text>
+        <!-- Flowing Night River & Suspension Rope Bridge + Flashlight Beam -->
+        ${S.river(172, 118, 176, 26)}
+        ${beamCone}
+        <path d="M 168 64 Q 260 94 352 64" fill="none" stroke="#94a3b8" stroke-width="1.8" />
+        <line x1="206" y1="74" x2="206" y2="96" stroke="#64748b" stroke-width="1.1" />
+        <line x1="260" y1="79" x2="260" y2="96" stroke="#64748b" stroke-width="1.1" />
+        <line x1="314" y1="74" x2="314" y2="96" stroke="#64748b" stroke-width="1.1" />
+        ${planks}
+        <text x="260" y="54" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">Cầu Treo (Tối đa 2 người)</text>
+        <text x="260" y="164" text-anchor="middle" font-size="14.5" font-weight="900" fill="#fbbf24">⏱ Đồng hồ: ${cur.t} phút</text>
         ${drawBank(356, cur.R, cur.torch === 'R', 'BỜ ĐÍCH')}
 
         <rect x="18" y="180" width="484" height="70" rx="10" fill="var(--card-alt)" stroke="${k===5?'#10b981':'var(--border)'}" stroke-width="1.8" />

@@ -162,20 +162,29 @@
       if (st >= 1) {
         arrows += `<path d="M ${xs[0]+14} 112 Q ${(xs[0]+xs[1])/2} 84 ${xs[1]-14} 112" fill="none" stroke="#fbbf24" stroke-width="2.4"/>`;
         arrows += `<path d="M ${xs[1]-14} 140 Q ${(xs[0]+xs[1])/2} 168 ${xs[0]+14} 140" fill="none" stroke="#fbbf24" stroke-width="2.4"/>`;
-        arrows += `<text x="${(xs[0]+xs[1])/2}" y="82" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fde047">Min d=1: P₁ ⇄ P₂</text>`;
+        arrows += `<ellipse cx="${(xs[0]+xs[1])/2}" cy="96" rx="5.5" ry="4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>`;
+        arrows += `<ellipse cx="${(xs[0]+xs[1])/2}" cy="156" rx="5.5" ry="4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>`;
+        arrows += `<text x="${(xs[0]+xs[1])/2}" y="80" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fde047">Min d=1: P₁ ⇄ P₂</text>`;
       }
       if (st >= 2) {
         for (let i = 2; i < 7; i++) {
           const dashed = i === 6 ? 'stroke-dasharray="4 3"' : '';
-          arrows += `<path d="M ${xs[i]-16} 114 Q ${(xs[i-1]+xs[i])/2} 90 ${xs[i-1]+16} 114" fill="none" stroke="#38bdf8" stroke-width="2" ${dashed}/>`;
+          const mx = (xs[i-1] + xs[i]) / 2;
+          arrows += `<path d="M ${xs[i]-16} 114 Q ${mx} 90 ${xs[i-1]+16} 114" fill="none" stroke="#38bdf8" stroke-width="2" ${dashed}/>`;
+          arrows += `<ellipse cx="${mx}" cy="100" rx="5" ry="3.6" fill="#38bdf8" stroke="#bae6fd" stroke-width="0.9"/>`;
         }
       }
+      const umbrellaSvg = st >= 4 ? `
+        <path d="M ${xs[6]-18} 96 A 18 14 0 0 1 ${xs[6]+18} 96 Z" fill="#10b981" stroke="#a7f3d0" stroke-width="1.2"/>
+        <line x1="${xs[6]}" y1="96" x2="${xs[6]}" y2="107" stroke="#a7f3d0" stroke-width="1.6"/>
+        <text x="${xs[6]}" y="76" text-anchor="middle" font-size="11.5" font-weight="900" fill="#10b981">KHÔ RÁO (0 bóng)!</text>
+      ` : '';
       svg.innerHTML = `
         <text x="260" y="24" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">2025 Học Sinh Ném Bóng Nước: Cặp Gần Nhất P₁ ⇄ P₂ &amp; Dây Chuyền xₖ = 2ᵏ⁻¹ − 1</text>
         <line x1="30" y1="126" x2="486" y2="126" stroke="var(--border)" stroke-width="1.5"/>
         ${arrows}
         ${nodes}
-        ${st >= 4 ? `<text x="${xs[6]}" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">☂ KHÔ RÁO (0 bóng)!</text>` : ''}
+        ${umbrellaSvg}
         <rect x="34" y="190" width="452" height="64" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="214" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--fg)">
           ${st < 2 ? 'Bước cực hạn: Cặp gần nhau nhất toàn sân luôn khóa chặt 2 mũi tên đối đầu P₁ ⇄ P₂' : (st < 4 ? 'P₃ ném thêm vào P₂ ⇒ Cặp {P₁, P₂} hứng 3 bóng, 2023 người kia chỉ nhận ≤ 2022 bóng!' : '🎯 Cận dưới ≥ 1 người khô + Cấu hình xₖ = 2ᵏ⁻¹ − 1 có đúng P₂₀₂₅ khô ⇒ Min = 1!')}
@@ -426,7 +435,13 @@
 
       svg.innerHTML = `
         <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Quả Bóng Đá C₆₀: Mỗi Miếng Đen Khâu Với 5 Trắng (Nhấp Từng Miếng Lục Giác!)</text>
-        <circle cx="${cx}" cy="${cy}" r="108" fill="rgba(56,189,248,0.09)" stroke="var(--border-bright)" stroke-width="1.8"/>
+        <!-- Spherical 3D Soccer Ball Shell & Outer Rim Pentagons -->
+        <ellipse cx="${cx}" cy="${cy + 110}" rx="74" ry="8" fill="rgba(15,23,42,0.34)"/>
+        <circle cx="${cx}" cy="${cy}" r="108" fill="rgba(241,245,249,0.16)" stroke="var(--fg)" stroke-width="2.2"/>
+        ${[0,1,2,3,4].map(i => {
+          const a = ((-54 + i * 72) * Math.PI) / 180;
+          return `<circle cx="${(cx + 98 * Math.cos(a)).toFixed(1)}" cy="${(cy + 98 * Math.sin(a)).toFixed(1)}" r="10" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>`;
+        }).join('')}
         ${hexes}
         <polygon points="${polyPts(cx, cy, 33, 5, -90)}" fill="#0f172a" stroke="#fbbf24" stroke-width="2.6"/>
         <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047">Đen (5 cạnh)</text>

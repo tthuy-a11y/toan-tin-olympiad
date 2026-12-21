@@ -62,9 +62,7 @@
           const x = 36 + c * 36 + gapX;
           const y = 44 + r * 28 + gapY;
           const done = k === 47;
-          cells += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="33" height="25" rx="4"
-            fill="${done ? 'rgba(16,185,129,0.34)' : 'rgba(180,83,9,0.45)'}"
-            stroke="${(colSplitRight || rowSplitBelow || done) ? '#fbbf24' : '#92400e'}" stroke-width="1.5"/>`;
+          cells += window.SVG_SPRITES.chocolateTile(x, y, 33, 25, done, colSplitRight || rowSplitBelow || done);
         }
       }
       const turn = k === 0 ? 'Chưa bẻ' : (k % 2 === 1 ? 'An vừa bẻ (Lượt lẻ)' : 'Bình vừa bẻ (Lượt chẵn)');
@@ -120,17 +118,7 @@
       const items = cups.map((isUp, i) => {
         const x = 24 + i * 68, y = 76;
         const picked = sel.includes(i);
-        const poly = isUp
-          ? `${x + 12},${y + 10} ${x + 46},${y + 10} ${x + 54},${y + 72} ${x + 4},${y + 72}`
-          : `${x + 4},${y + 10} ${x + 54},${y + 10} ${x + 46},${y + 72} ${x + 12},${y + 72}`;
-        return `
-          <g data-idx="${i}" style="cursor:pointer">
-            <rect x="${x}" y="${y}" width="58" height="106" rx="10" fill="${picked ? 'rgba(250,204,21,0.22)' : 'var(--card)'}" stroke="${picked ? '#fbbf24' : 'var(--border)'}" stroke-width="${picked ? 2.2 : 1.2}"/>
-            <polygon points="${poly}" fill="${isUp ? 'rgba(244,63,94,0.38)' : 'rgba(16,185,129,0.38)'}" stroke="${isUp ? '#f43f5e' : '#10b981'}" stroke-width="2.2"/>
-            <text x="${x + 29}" y="${y + 47}" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">${isUp ? 'ÚP' : 'NGỬA'}</text>
-            <text x="${x + 29}" y="${y + 94}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isUp ? '#fb7185' : '#34d399'}">#${i + 1} (${isUp ? '−1' : '+1'})</text>
-          </g>
-        `;
+        return window.SVG_SPRITES.glassCup(x, y, 58, 106, isUp === 1, i, picked);
       }).join('');
       svg.innerHTML = `
         <text x="260" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Nhấp Chọn Đúng 4 Chiếc Cốc Để Lật Đồng Loạt (${sel.length}/4 đã chọn)</text>
@@ -208,12 +196,12 @@
       });
       svg.innerHTML = `
         <text x="260" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Trục Số Nhảy Châu Chấu 9 Bước (±1 ± 2 ± ··· ± 9 Luôn Là Số Lẻ!)</text>
-        <line x1="24" y1="120" x2="496" y2="120" stroke="var(--border-bright)" stroke-width="2.2"/>
-        <line x1="260" y1="106" x2="260" y2="134" stroke="#fbbf24" stroke-width="2.5"/>
-        <text x="260" y="149" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">Gốc 0 (Chẵn)</text>
+        <line x1="24" y1="122" x2="496" y2="122" stroke="var(--border-bright)" stroke-width="2.4"/>
+        <line x1="260" y1="108" x2="260" y2="136" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="260" y="150" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">Gốc 0 (Chẵn)</text>
         ${arcs}
-        <circle cx="${mapX(pos).toFixed(1)}" cy="120" r="7.5" fill="${Math.abs(pos) === 1 ? '#10b981' : '#38bdf8'}" stroke="#fff" stroke-width="2"/>
-        <text x="${Math.max(48, Math.min(472, mapX(pos))).toFixed(1)}" y="165" text-anchor="middle" font-size="12.2" font-weight="900" fill="#fde047">Đích X = ${pos > 0 ? '+' + pos : pos} (|X| = ${Math.abs(pos)} cm)</text>
+        ${window.SVG_SPRITES.grasshopper(mapX(pos), 122, { scale: 1.05, dir: signs[8] >= 0 ? 1 : -1 })}
+        <text x="${Math.max(52, Math.min(468, mapX(pos))).toFixed(1)}" y="166" text-anchor="middle" font-size="12.2" font-weight="900" fill="#fde047">Đích X = ${pos > 0 ? '+' + pos : pos} (|X| = ${Math.abs(pos)} cm)</text>
         ${cards}
       `;
       svg.querySelectorAll('[data-step]').forEach(g => g.addEventListener('click', () => {
@@ -282,9 +270,12 @@
         lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#38bdf8" stroke-width="2" opacity="0.8"/>`;
       }
       const wUsed = Math.ceil(len / 2), bUsed = Math.floor(len / 2);
+      const curSq = PATH[len - 1];
+      const kx = ox + (curSq[1] - 0.5) * sz, ky = oy + (curSq[0] - 0.5) * sz;
       svg.innerHTML = `
         <text x="260" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bàn Cờ 5×5 (13 Đen • 12 Trắng) — Quân Mã Đi Từ Ô Trắng (1, 2)</text>
         ${board}${lines}
+        ${window.SVG_SPRITES.chessKnight(kx, ky, 1.02)}
         <rect x="282" y="42" width="214" height="198" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="389" y="68" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">THỐNG KÊ MÀU Ô ĐÃ QUA</text>
         <text x="389" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Ô Trắng: ${wUsed} / 12 ô</text>
@@ -586,15 +577,16 @@
         <!-- Scheduled deadline vertical line at 2.5h = 138 + 2.5*112 = 416 -->
         <line x1="416" y1="40" x2="416" y2="140" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
         <text x="416" y="154" text-anchor="middle" font-size="11.2" font-weight="900" fill="#38bdf8">⏰ Giờ hẹn 2.5h (−30p | +30p)</text>
-        <!-- Live Road Track AB = 120 km -->
-        <text x="22" y="198" font-size="11.5" font-weight="800" fill="var(--muted)">Đường AB (120 km):</text>
-        <line x1="${xStart}" y1="194" x2="${xStart + roadW}" y2="194" stroke="var(--border-bright)" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="${p1.toFixed(1)}" cy="194" r="7" fill="#f43f5e" stroke="#ffffff" stroke-width="1.8"/>
-        <text x="${p1.toFixed(1)}" y="180" text-anchor="middle" font-size="11" font-weight="900" fill="#fb7185">${d1.toFixed(0)} km</text>
-        <circle cx="${p2.toFixed(1)}" cy="218" r="7" fill="#10b981" stroke="#ffffff" stroke-width="1.8"/>
-        <line x1="${xStart}" y1="218" x2="${xStart + roadW}" y2="218" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
-        <text x="${p2.toFixed(1)}" y="238" text-anchor="middle" font-size="11" font-weight="900" fill="#10b981">${d2.toFixed(0)} km</text>
-        <text x="260" y="262" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
+        <!-- Live Two-Lane Highway Track AB = 120 km with Lifelike Cars -->
+        <text x="22" y="196" font-size="11.5" font-weight="800" fill="#fb7185">Làn 40 km/h:</text>
+        <text x="22" y="224" font-size="11.5" font-weight="800" fill="#34d399">Làn 60 km/h:</text>
+        ${window.SVG_SPRITES.asphaltRoad(xStart - 12, 206, xStart + roadW + 14, 42)}
+        <line x1="${xStart + roadW}" y1="184" x2="${xStart + roadW}" y2="228" stroke="#fde047" stroke-width="2.4" stroke-dasharray="3 3"/>
+        ${window.SVG_SPRITES.car(p1, 194, { scale: 0.66, dir: 1, color: '#f43f5e', moving: tHr > 0 && d1 < 120 })}
+        <text x="${Math.max(154, Math.min(460, p1)).toFixed(1)}" y="179" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fb7185">${d1.toFixed(0)} km</text>
+        ${window.SVG_SPRITES.car(p2, 217, { scale: 0.66, dir: 1, color: '#10b981', moving: tHr > 0 && d2 < 120 })}
+        <text x="${Math.max(154, Math.min(460, p2)).toFixed(1)}" y="241" text-anchor="middle" font-size="10.8" font-weight="900" fill="#10b981">${d2.toFixed(0)} km</text>
+        <text x="260" y="263" text-anchor="middle" font-size="12.4" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
           ${st >= 4 ? '🎯 Quãng đường AB = 40 × 3 = 60 × 2 = 120 km!' : 'Hiệu 3 − 2 = 1 phần = 0.5h + 0.5h = 1 giờ ⇒ t₁ = 3h, t₂ = 2h'}
         </text>
       `;
@@ -634,20 +626,29 @@
     function render() {
       const net = cows - 15;
       const days = (72 / net).toFixed(72 % net === 0 ? 0 : 1);
+      const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="260" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Mô Hình Đồng Cỏ Newton: Cỏ Gốc 72 Suất + Cỏ Mọc 15 Suất/Ngày</text>
-        <rect x="30" y="52" width="214" height="148" rx="11" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.8"/>
-        <text x="137" y="78" text-anchor="middle" font-size="12" font-weight="900" fill="#34d399">ĐỘI 1: GÁC CỎ MỚI MỌC</text>
-        <text x="137" y="114" text-anchor="middle" font-size="24" font-weight="900" fill="var(--fg)">15 con bò</text>
-        <text x="137" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">Ăn vừa khít 15 suất cỏ mới</text>
-        <text x="137" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#10b981">⇒ Khóa lượng cỏ về tĩnh!</text>
-        <rect x="274" y="52" width="216" height="148" rx="11" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.8"/>
-        <text x="382" y="78" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">ĐỘI 2: ĂN CỎ GỐC (72 SUẤT)</text>
-        <text x="382" y="114" text-anchor="middle" font-size="24" font-weight="900" fill="var(--fg)">${cows} − 15 = ${net} bò</text>
-        <text x="382" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">Thời gian = 72 ÷ ${net}</text>
-        <text x="382" y="172" text-anchor="middle" font-size="16" font-weight="900" fill="#fde047">= ${days} ngày!</text>
-        <rect x="30" y="214" width="460" height="42" rx="9" fill="var(--card)" stroke="var(--border)"/>
-        <text x="260" y="240" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">Kiểm chứng: 27 bò → 72/(27−15) = 6 ngày ✓ • 23 bò → 72/(23−15) = 9 ngày ✓ • 21 bò → 12 ngày ✓</text>
+        <text x="260" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Mô Hình Đồng Cỏ Newton: Cỏ Gốc 72 Suất + Cỏ Mọc 15 Suất/Ngày</text>
+        <rect x="26" y="42" width="222" height="162" rx="11" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.8"/>
+        <text x="137" y="64" text-anchor="middle" font-size="11.8" font-weight="900" fill="#34d399">ĐỘI 1: GÁC CỎ MỚI MỌC</text>
+        <text x="137" y="88" text-anchor="middle" font-size="20" font-weight="900" fill="var(--fg)">15 con bò</text>
+        ${S.grassPatch(40, 146, 194, { fresh: true })}
+        ${S.cow(92, 145, { scale: 0.92, dir: 1 })}
+        ${S.cow(178, 145, { scale: 0.88, dir: -1 })}
+        <text x="137" y="170" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Ăn vừa khít 15 suất cỏ mới/ngày</text>
+        <text x="137" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#10b981">⇒ Khóa đồng cỏ về tĩnh!</text>
+
+        <rect x="272" y="42" width="222" height="162" rx="11" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="383" y="64" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">ĐỘI 2: ĂN CỎ GỐC (72 SUẤT)</text>
+        <text x="383" y="88" text-anchor="middle" font-size="20" font-weight="900" fill="var(--fg)">${cows} − 15 = ${net} bò</text>
+        ${S.grassPatch(286, 146, 194, { fresh: false })}
+        ${S.cow(346, 145, { scale: 0.92, dir: 1 })}
+        ${net >= 8 ? S.cow(426, 145, { scale: 0.86, dir: -1 }) : ''}
+        <text x="383" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Thời gian = 72 ÷ ${net}</text>
+        <text x="383" y="192" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">= ${days} ngày!</text>
+
+        <rect x="12" y="216" width="496" height="40" rx="9" fill="var(--card)" stroke="var(--border)"/>
+        <text x="260" y="241" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">Kiểm chứng: 27 bò → 72/(27−15) = 6 ngày ✓ • 23 bò → 72/(23−15) = 9 ngày ✓ • 21 bò → 12 ngày ✓</text>
       `;
       el.querySelector('#v15-115b-lbl').textContent = `${cows} con bò`;
       el.querySelector('#v15-115b-info').innerHTML = `Với <b>${cows} con bò</b>: 15 bò ăn cỏ mọc + <b>${net} bò</b> ăn 72 suất cỏ gốc ⇒ Hết sạch sau <b>${days} ngày</b>.`;
@@ -672,24 +673,25 @@
     let st = 0;
     const svg = el.querySelector('#v15-115c-svg');
     function render() {
-      // A=50, B=470 (len 420 => 102 km -> 4.1176 px/km). M1 at 40 km -> 50 + 164.7 = 214.7. M2 at 102-18=84 km -> 50 + 345.9 = 395.9
+      const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="260" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Sơ Đồ Gấp Khúc Lần Gặp 1 (Tổng = 1·AB) &amp; Lần Gặp 2 (Tổng = 3·AB)</text>
-        <line x1="50" y1="78" x2="470" y2="78" stroke="var(--border-bright)" stroke-width="3"/>
-        <circle cx="50" cy="78" r="5" fill="#38bdf8"/><text x="50" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">A (0 km)</text>
-        <circle cx="470" cy="78" r="5" fill="#f59e0b"/><text x="470" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#f59e0b">B (102 km)</text>
+        <text x="260" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Sơ Đồ Gấp Khúc Lần Gặp 1 (Tổng = 1·AB) &amp; Lần Gặp 2 (Tổng = 3·AB)</text>
+        ${S.asphaltRoad(42, 76, 478, 18)}
+        <circle cx="50" cy="76" r="4.5" fill="#38bdf8"/><text x="50" y="59" text-anchor="middle" font-size="11.8" font-weight="900" fill="#38bdf8">A (0 km)</text>
+        <circle cx="470" cy="76" r="4.5" fill="#f59e0b"/><text x="470" y="59" text-anchor="middle" font-size="11.8" font-weight="900" fill="#f59e0b">B (102 km)</text>
         <!-- Meet 1 -->
-        <line x1="50" y1="108" x2="215" y2="108" stroke="#10b981" stroke-width="4"/>
-        <line x1="470" y1="108" x2="215" y2="108" stroke="#fbbf24" stroke-width="4" stroke-dasharray="5 3"/>
-        <circle cx="215" cy="108" r="6" fill="#fde047" stroke="#000"/>
-        <text x="132" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#34d399">An lần 1: 40 km</text>
-        <text x="342" y="126" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fbbf24">Tổng 2 xe = 1 × AB</text>
+        <line x1="50" y1="112" x2="215" y2="112" stroke="#10b981" stroke-width="3.5"/>
+        <line x1="470" y1="112" x2="215" y2="112" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="5 3"/>
+        ${S.car(197, 108, { scale: 0.60, dir: 1, color: '#10b981', moving: true, beam: false })}
+        ${S.car(233, 108, { scale: 0.60, dir: -1, color: '#f59e0b', moving: true, beam: false })}
+        <text x="128" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#34d399">An lần 1: 40 km</text>
+        <text x="348" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fbbf24">Tổng 2 xe = 1 × AB</text>
         <!-- Meet 2 -->
         ${st >= 2 ? `
-          <path d="M 50 158 L 470 158 L 396 184" fill="none" stroke="#10b981" stroke-width="3.5"/>
-          <circle cx="396" cy="184" r="6" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/>
-          <text x="260" y="150" text-anchor="middle" font-size="11.5" font-weight="900" fill="#34d399">Hành trình An tới Lần gặp 2 = 3 × 40 = 120 km (= AB + 18 km)</text>
-          <text x="433" y="202" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fb7185">18 km</text>
+          <path d="M 50 160 L 470 160 L 396 186" fill="none" stroke="#10b981" stroke-width="3.2"/>
+          ${S.car(396, 183, { scale: 0.62, dir: -1, color: '#10b981', moving: true })}
+          <text x="260" y="151" text-anchor="middle" font-size="11.5" font-weight="900" fill="#34d399">Hành trình An tới Lần gặp 2 = 3 × 40 = 120 km (= AB + 18 km)</text>
+          <text x="440" y="203" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fb7185">Quay lại 18 km</text>
         ` : ''}
         <rect x="50" y="216" width="420" height="42" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="242" text-anchor="middle" font-size="13.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
@@ -713,12 +715,22 @@
     let st = 0;
     const svg = el.querySelector('#v15-115d-svg');
     function render() {
-      const fillH = [0, 35, 75, 115, 148][st] || 0;
+      const fillH = [12, 38, 68, 98, 122][st] || 12;
+      const waterTop = 204 - fillH;
+      const S = window.SVG_SPRITES;
+      const pour = st >= 1 && st < 4;
       svg.innerHTML = `
-        <text x="260" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bể Nước Ảo 60 Lít: (V₁+V₂)=5 L/h • (V₂+V₃)=4 L/h • (V₁+V₃)=3 L/h</text>
-        <rect x="48" y="54" width="166" height="152" rx="10" fill="var(--card)" stroke="#38bdf8" stroke-width="2.4"/>
-        <rect x="50" y="${204 - fillH}" width="162" height="${fillH}" rx="8" fill="rgba(56,189,248,0.38)"/>
-        <text x="131" y="136" text-anchor="middle" font-size="15" font-weight="900" fill="var(--fg)">Bể V = 60 Lít</text>
+        <text x="260" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bể Nước Ảo 60 Lít: (V₁+V₂)=5 L/h • (V₂+V₃)=4 L/h • (V₁+V₃)=3 L/h</text>
+        <!-- Glass Water Tank & 3 Real Chrome Faucets -->
+        <rect x="48" y="78" width="166" height="128" rx="9" fill="var(--card)" stroke="#38bdf8" stroke-width="2.4"/>
+        <rect x="51" y="${waterTop}" width="160" height="${fillH}" rx="7" fill="rgba(56,189,248,0.40)"/>
+        <path d="M 52 ${waterTop} q 20 -4 40 0 t 40 0 t 40 0 t 38 0" fill="none" stroke="#bae6fd" stroke-width="1.8" class="fx-wave-drift"/>
+        <circle cx="92" cy="196" r="2.1" fill="#e0f2fe" class="fx-bubble-rise"/>
+        <circle cx="164" cy="198" r="1.7" fill="#e0f2fe" class="fx-bubble-rise-d2"/>
+        ${S.faucet(82, 54, { open: pour || st === 0, waterY: waterTop, color: '#38bdf8', label: 'V₁(2L)' })}
+        ${S.faucet(131, 54, { open: pour || st === 0, waterY: waterTop, color: '#10b981', label: 'V₂(3L)' })}
+        ${S.faucet(180, 54, { open: pour, waterY: waterTop, color: '#f59e0b', label: 'V₃(1L)' })}
+        <text x="131" y="152" text-anchor="middle" font-size="14.5" font-weight="900" fill="var(--fg)">Bể V = 60 Lít</text>
         <rect x="242" y="54" width="246" height="152" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="365" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">CỘNG ĐỐI XỨNG VÒNG QUANH</text>
         <text x="258" y="106" font-size="11.8" font-weight="700" fill="var(--fg)">• Vòi 1 + Vòi 2 = 60/12 = 5 L/h</text>
@@ -1099,13 +1111,13 @@
     function render() {
       const W = bits.reduce((acc, b, i) => acc + b * (8 - i), 0);
       const cells = bits.map((b, i) => {
-        const x = 20 + i * 60, y = 78, w = 8 - i;
+        const x = 20 + i * 60, y = 74, w = 8 - i;
         return `
           <g data-i="${i}" style="cursor:${b ? 'pointer' : 'default'}">
-            <rect x="${x}" y="${y}" width="52" height="78" rx="9" fill="${b ? 'rgba(245,158,11,0.32)' : 'var(--card)'}" stroke="${b ? '#fbbf24' : 'var(--border)'}" stroke-width="${b ? 2.2 : 1.2}"/>
-            <text x="${x + 26}" y="${y + 22}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--muted)">w_${i+1}=${w}</text>
-            <text x="${x + 26}" y="${y + 50}" text-anchor="middle" font-size="18" font-weight="900" fill="${b ? '#fde047' : 'var(--muted)'}">${b}</text>
-            <text x="${x + 26}" y="${y + 70}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${b ? '#34d399' : 'var(--muted)'}">${b ? '+' + w : '0'}</text>
+            <rect x="${x}" y="${y}" width="52" height="84" rx="9" fill="${b ? 'rgba(245,158,11,0.20)' : 'var(--card)'}" stroke="${b ? '#fbbf24' : 'var(--border)'}" stroke-width="${b ? 2.2 : 1.2}"/>
+            <text x="${x + 26}" y="${y + 16}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--muted)">w_${i+1}=${w}</text>
+            ${window.SVG_SPRITES.coin3D(x + 26, y + 43, 15.5, { color: b ? '#f59e0b' : '#475569', rim: b ? '#fde68a' : '#94a3b8', text: String(b) })}
+            <text x="${x + 26}" y="${y + 76}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${b ? '#34d399' : 'var(--muted)'}">${b ? '+' + w : '0'}</text>
           </g>
         `;
       }).join('');
@@ -1723,15 +1735,20 @@
         const x = 344 + (i % 3) * 52, y = 104 + Math.floor(i / 3) * 28;
         return `<rect x="${x}" y="${y}" width="46" height="22" rx="4" fill="rgba(244,63,94,0.24)" stroke="#f43f5e"/><text x="${x+23}" y="${y+15}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fb7185">${s}</text>`;
       }).join('');
+      const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="260" y="22" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Điều Phối 4 Toa Tàu Qua Ray Cụt Stack: 14 Hợp Lệ (Catalan C₄) vs 10 Bị Cấm</text>
-        <!-- Track schematic -->
-        <line x1="24" y1="56" x2="320" y2="56" stroke="var(--border-bright)" stroke-width="3"/>
-        <path d="M 172 56 L 172 106" stroke="#fbbf24" stroke-width="4"/>
-        <text x="76" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#10b981">← Bến xuất (Pop)</text>
-        <text x="266" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#38bdf8">Đầu vào 1,2,3,4 (Push)</text>
-        <text x="235" y="96" font-size="11" font-weight="800" fill="#fbbf24">Ray cụt Stack</text>
-        <text x="20" y="128" font-size="11.8" font-weight="900" fill="#10b981">✓ 14 Thứ tự HỢP LỆ (Không chứa mẫu c–a–b):</text>
+        <text x="260" y="21" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Điều Phối 4 Toa Tàu Qua Ray Cụt Stack: 14 Hợp Lệ (Catalan C₄) vs 10 Bị Cấm</text>
+        <!-- Lifelike Railway Track & 4 Coupled Train Carriages -->
+        ${S.railTrack(18, 66, 330)}
+        <path d="M 164 66 Q 172 68 172 80 L 172 110" fill="none" stroke="#fbbf24" stroke-width="3.2"/>
+        ${S.railCar(34, 66, 30, 17, '1', '#10b981')}
+        ${S.railCar(157, 107, 30, 17, '2', '#fbbf24')}
+        ${S.railCar(232, 66, 30, 17, '3', '#38bdf8')}
+        ${S.railCar(270, 66, 30, 17, '4', '#a78bfa')}
+        <text x="92" y="42" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">← Bến xuất (Pop)</text>
+        <text x="268" y="42" text-anchor="middle" font-size="10.8" font-weight="800" fill="#38bdf8">Đầu vào (Push)</text>
+        <text x="235" y="100" font-size="10.8" font-weight="800" fill="#fbbf24">Ray cụt Stack</text>
+        <text x="20" y="130" font-size="11.6" font-weight="900" fill="#10b981">✓ 14 Thứ tự HỢP LỆ (Không chứa mẫu c–a–b):</text>
         ${vTags}
         <text x="344" y="92" font-size="11.5" font-weight="900" fill="#fb7185">✕ 10 Thứ tự BỊ CẤM:</text>
         ${st >= 1 ? bTags : ''}

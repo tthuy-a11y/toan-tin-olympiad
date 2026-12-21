@@ -1890,20 +1890,27 @@
         ? `<rect x="${ox}" y="${oy - (h1+h2)*sc2}" width="${w2*sc2}" height="${h2*sc2}" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="1.8" />`
         : `<rect x="${ox + w1*sc2}" y="${oy - h2*sc2}" width="${w2*sc2}" height="${h2*sc2}" fill="rgba(245,158,11,0.20)" stroke="#f59e0b" stroke-width="1.8" />`;
 
+      const ant3Pos = stage === 0 ? A2 : { x: (A2.x + P_3d.x) * 0.55, y: (A2.y + P_3d.y) * 0.55 };
+      const ant3Ang = Math.atan2(P_3d.y - A2.y, P_3d.x - A2.x) * 180 / Math.PI;
+      const ant2Pos = { x: (px + bx) * 0.5, y: (py + by) * 0.5 };
+      const ant2Ang = Math.atan2(by - py, bx - px) * 180 / Math.PI;
+      const S = window.SVG_SPRITES;
+
       svg.innerHTML = `
-        ${dualFrameDefs('HỘP 3D (12 × 5 × 4 cm) & ĐƯỜNG BÒ', 'TRẢI PHẲNG 2 MẶT KỀ RA 2D')}
+        ${dualFrameDefs('HỘP 3D (12×5×4 cm)', 'TRẢI PHẲNG 2 MẶT KỀ RA 2D')}
         <polygon points="${polyPts(T)}" fill="rgba(52,211,153,0.42)" stroke="#a7f3d0" stroke-width="1.4" />
         <polygon points="${polyPts(F)}" fill="rgba(14,165,233,0.46)" stroke="#bae6fd" stroke-width="1.4" />
         <polygon points="${polyPts(R)}" fill="rgba(3,105,161,0.55)" stroke="#bae6fd" stroke-width="1.4" />
         ${stage >= 1 ? `
           <polyline points="${A2.x.toFixed(1)},${A2.y.toFixed(1)} ${P_3d.x.toFixed(1)},${P_3d.y.toFixed(1)} ${B2.x.toFixed(1)},${B2.y.toFixed(1)}"
-            fill="none" stroke="#fde047" stroke-width="2.8" stroke-linecap="round" />
+            fill="none" stroke="#fde047" stroke-width="2.6" stroke-dasharray="5,3" stroke-linecap="round" />
           <circle cx="${P_3d.x.toFixed(1)}" cy="${P_3d.y.toFixed(1)}" r="4.8" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
         ` : ''}
         <circle cx="${A2.x.toFixed(1)}" cy="${A2.y.toFixed(1)}" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5" />
         <text x="${(A2.x-8).toFixed(1)}" y="${(A2.y+13).toFixed(1)}" font-size="12.5" font-weight="900" fill="#10b981">A</text>
         <circle cx="${B2.x.toFixed(1)}" cy="${B2.y.toFixed(1)}" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.5" />
         <text x="${(B2.x+7).toFixed(1)}" y="${(B2.y-4).toFixed(1)}" font-size="12.5" font-weight="900" fill="#f43f5e">B</text>
+        ${S.ant(ant3Pos.x, ant3Pos.y, ant3Ang, { scale: 0.90 })}
 
         ${ stage >= 2 ? `
           ${rect1}
@@ -1912,11 +1919,12 @@
           <polyline points="${ax},${ay} ${px.toFixed(1)},${py.toFixed(1)} ${bx},${by}" fill="none" stroke="#fde047" stroke-width="2.6" />
           <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.8" fill="#f59e0b" stroke="#111827" stroke-width="1.4" />
           <text x="${(px+7).toFixed(1)}" y="${(py-5).toFixed(1)}" font-size="12" font-weight="900" fill="#fbbf24">P</text>
+          ${S.ant(ant2Pos.x, ant2Pos.y, ant2Ang, { scale: 0.85 })}
         ` : `<text x="374" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">Bấm Bước 2/4 để mở phẳng mặt hộp sang 2D →</text>`}
 
-        <rect x="266" y="206" width="216" height="66" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="374" y="227" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">Độ dài AP + PB hiện tại = ${dTotal.toFixed(2)} cm</text>
-        <text x="374" y="253" text-anchor="middle" font-size="13" font-weight="900" fill="${mode===0 ? '#10b981' : '#f59e0b'}">${optStr}</text>
+        <rect x="256" y="206" width="236" height="66" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="374" y="227" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--fg)">Độ dài AP + PB hiện tại = ${dTotal.toFixed(2)} cm</text>
+        <text x="374" y="253" text-anchor="middle" font-size="12.2" font-weight="900" fill="${mode===0 ? '#10b981' : '#f59e0b'}">${optStr}</text>
       `;
 
       el.querySelector('#sp204-info').innerHTML =

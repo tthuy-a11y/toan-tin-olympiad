@@ -66,24 +66,18 @@ window.VARIANT_STAGE_CAPTIONS = {};
         el.querySelector('#vlv-lbl').textContent = step === 0 ? 'Chưa đi (0)' : (isOddMode ? `Đã qua ${step}/50 HS lẻ (tới #${2*step-1})` : `Đã qua HS #${step}/100`);
 
         let cells = '';
+        const S = window.SVG_SPRITES;
         for (let i = 1; i <= 100; i++) {
           const r = Math.floor((i - 1) / 10), c = (i - 1) % 10;
           const x = 8 + c * 42.6, y = 7 + r * 25.1;
           const targetHit = isOddMode ? open[i] : (step === maxStep ? touches[i] === 3 : touches[i] === 3);
           const is2Sq = isOddMode && open[i] && Math.round(Math.sqrt(i)) ** 2 !== i;
-          let fill = 'var(--card)', stroke = 'var(--border)', sw = 1.2;
-          if (step > 0 && targetHit) {
-            fill = is2Sq ? 'rgba(245,158,11,0.34)' : 'rgba(16,185,129,0.32)';
-            stroke = is2Sq ? '#f59e0b' : '#10b981';
-            sw = 2.2;
-          }
-          if (i === sel) { stroke = '#8b5cf6'; sw = 3; }
-          cells += `
-            <g data-n="${i}" style="cursor:pointer" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-              <rect width="39.5" height="22" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-              <text x="19.7" y="15" text-anchor="middle" font-size="12" font-weight="${targetHit && step>0 ? '900' : '600'}" fill="${targetHit && step>0 ? 'var(--fg)' : 'var(--muted)'}">${i}</text>
-            </g>
-          `;
+          cells += S.locker(x, y, 39.2, 22, {
+            num: i,
+            open: step > 0 && targetHit,
+            amber: is2Sq,
+            selected: i === sel
+          });
         }
         svg.innerHTML = cells;
 
@@ -166,24 +160,22 @@ window.VARIANT_STAGE_CAPTIONS = {};
           if (pos <= 35) coatSet.add(pos);
         }
       }
-      let hooks = `<line x1="18" y1="78" x2="422" y2="78" stroke="var(--border)" stroke-width="5" stroke-linecap="round" />`;
+      const S = window.SVG_SPRITES;
+      let hooks = S.coatRackRail(15, 74, 425);
       for (let h = 1; h <= 35; h++) {
         const px = 21 + (h - 1) * 11.7;
         const hasCoat = coatSet.has(h);
-        hooks += `
-          <circle cx="${px.toFixed(1)}" cy="78" r="${hasCoat ? 5.2 : 3.2}" fill="${hasCoat ? (ok ? '#10b981' : '#ef4444') : 'var(--muted)'}" />
-          ${hasCoat ? `<rect x="${(px - 4.2).toFixed(1)}" y="84" width="8.4" height="24" rx="3" fill="${ok ? '#10b981' : '#ef4444'}" />` : ''}
-        `;
+        hooks += S.coatHook(px, 74, { hasCoat, ok });
       }
       svg.innerHTML = `
         <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Thanh Móc Treo Áo Lớp Học (35 Móc + 1 Móc Ảo = 36)</text>
         ${hooks}
-        ${stage >= 3 ? `<circle cx="431" cy="78" r="4.5" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,2" /><text x="412" y="58" font-size="12" font-weight="800" fill="#f59e0b">+1 ảo</text>` : ''}
-        <rect x="28" y="136" width="384" height="86" rx="10" fill="var(--card)" stroke="${stage===0?'var(--border)':(ok?'#10b981':'#ef4444')}" stroke-width="1.8" />
-        <text x="220" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">
+        ${stage >= 3 ? `<circle cx="431" cy="78" r="4.5" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,2" /><text x="434" y="58" text-anchor="end" font-size="11.5" font-weight="800" fill="#f59e0b">+1 ảo</text>` : ''}
+        <rect x="14" y="136" width="412" height="86" rx="10" fill="var(--card)" stroke="${stage===0?'var(--border)':(ok?'#10b981':'#ef4444')}" stroke-width="1.8" />
+        <text x="220" y="164" text-anchor="middle" font-size="12.6" font-weight="800" fill="var(--fg)">
           ${stage === 0 ? 'Yêu cầu: (c + 1) khoảng trống đều bằng x móc (c ≥ 1, x ≥ 1)' : (ok ? `✓ CÁCH ĐỀU HOÀN HẢO: ${c} áo chia thành ${c+1} khoảng × ${x} móc trống!` : `✗ KHÔNG CHIA ĐỀU ĐƯỢC: 36 không chia hết cho c + 1 = ${c + 1}`)}
         </text>
-        <text x="220" y="192" text-anchor="middle" font-size="12.5" fill="var(--primary)" font-weight="700">
+        <text x="220" y="192" text-anchor="middle" font-size="11.8" fill="var(--primary)" font-weight="700">
           ${stage >= 3 ? `Phương trình ước số: (${c} + 1)(${ok ? x : '?'} + 1) = 36  |  7 nghiệm: 1, 2, 3, 5, 8, 11, 17` : 'Hãy bấm "▶ Bước tiếp theo" hoặc chọn các nút số áo ở dưới!'}
         </text>
       `;
@@ -226,17 +218,20 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const tot = 4 * x + 10, ok = (tot === 90);
       el.querySelector('#vgt-xl').textContent = stage < 3 ? 'x = ?' : `x = ${x} con`;
       let bars = '';
+      const S = window.SVG_SPRITES;
+      const guppyPal = [['#f97316','#ec4899'], ['#10b981','#38bdf8'], ['#f59e0b','#a855f7'], ['#ef4444','#10b981']];
       for (let i = 0; i < 4; i++) {
-        const y = 44 + i * 42, wBase = (stage < 3 ? 18 : x) * 7.2, wEx = extras[i] * 11;
+        const y = 42 + i * 43, wBase = (stage < 3 ? 18 : x) * 6.2, wEx = extras[i] > 0 ? Math.max(20, extras[i] * 10.8) : 0;
         bars += `
-          <text x="58" y="${y + 20}" text-anchor="end" font-size="12.5" font-weight="800" fill="var(--fg)">Bể ${i + 1}:</text>
-          <rect x="68" y="${y}" width="${wBase.toFixed(1)}" height="28" rx="5" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="1.8" />
-          <text x="${(68 + wBase / 2).toFixed(1)}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${stage >= 3 ? x : 'x'}</text>
+          ${S.miniAquarium(12, y - 2, 48, 32, guppyPal[i])}
+          <text x="98" y="${y + 19}" text-anchor="end" font-size="12" font-weight="800" fill="var(--fg)">Bể ${i + 1}:</text>
+          <rect x="105" y="${y}" width="${wBase.toFixed(1)}" height="28" rx="5" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="1.8" />
+          <text x="${(105 + wBase / 2).toFixed(1)}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${stage >= 3 ? x : 'x'}</text>
           ${extras[i] > 0 && stage >= 1 ? `
-            <rect x="${(70 + wBase).toFixed(1)}" y="${y}" width="${wEx}" height="28" rx="5" fill="rgba(245,158,11,0.38)" stroke="#f59e0b" stroke-width="1.8" />
-            <text x="${(70 + wBase + wEx / 2).toFixed(1)}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="900" fill="#f59e0b">+${extras[i]}</text>
+            <rect x="${(107 + wBase).toFixed(1)}" y="${y}" width="${wEx}" height="28" rx="5" fill="rgba(245,158,11,0.38)" stroke="#f59e0b" stroke-width="1.8" />
+            <text x="${(107 + wBase + wEx / 2).toFixed(1)}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="900" fill="#f59e0b">+${extras[i]}</text>
           ` : ''}
-          ${stage >= 4 ? `<text x="${(78 + wBase + wEx).toFixed(1)}" y="${y + 19}" font-size="13" font-weight="900" fill="${i===3?'#10b981':'var(--muted)'}">= ${x + extras[i]} ${i===3?'★':''}</text>` : ''}
+          ${stage >= 4 ? `<text x="${(114 + wBase + wEx).toFixed(1)}" y="${y + 19}" font-size="12.5" font-weight="900" fill="${i===3?'#10b981':'var(--muted)'}">= ${x + extras[i]} ${i===3?'★':''}</text>` : ''}
         `;
       }
       svg.innerHTML = `
@@ -609,21 +604,25 @@ window.VARIANT_STAGE_CAPTIONS = {};
   ], makeMotionVar({
     draw: (svg, tl, info, p) => {
       const t = p * 2.0, x1 = 16.5 * t, x2 = 50 - 8.5 * t;
-      const xBird = x1 + (x2 - x1) * (0.5 - 0.5 * Math.cos(p * Math.PI * 5));
+      const phase = p * Math.PI * 5;
+      const xBird = x1 + (x2 - x1) * (0.5 - 0.5 * Math.cos(phase));
+      const birdDir = Math.sin(phase) >= 0 ? 1 : -1;
       tl.textContent = `t = ${t.toFixed(2)} / 2.00 giờ`;
-      const sx = (v) => 36 + (v / 50) * 368;
+      const sx = (v) => 38 + (v / 50) * 364;
+      const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Sông Dài 50 km (Dòng Nước +2.5 km/h Tự Triệt Tiêu Trong Tổng Vận Tốc!)</text>
-        <rect x="36" y="76" width="368" height="28" rx="12" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" />
-        <circle cx="${sx(x1).toFixed(1)}" cy="90" r="9" fill="#3b82f6" />
-        <text x="${sx(x1).toFixed(1)}" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">Ca-nô 1 (16.5)</text>
-        <circle cx="${sx(x2).toFixed(1)}" cy="90" r="9" fill="#8b5cf6" />
-        <text x="${sx(x2).toFixed(1)}" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#8b5cf6">Ca-nô 2 (8.5)</text>
-        <circle cx="${sx(xBird).toFixed(1)}" cy="52" r="5.5" fill="#f59e0b" />
-        <text x="220" y="182" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Hải âu đã bay: 28 × ${t.toFixed(2)}h = ${(28 * t).toFixed(1)} km ${p>=0.99?'★':''}</text>
-        <text x="220" y="210" text-anchor="middle" font-size="12" fill="var(--muted)">v₁ + v₂ = (14 + 2.5) + (11 − 2.5) = 25 km/h ⟹ t_gặp = 50/25 = 2 giờ</text>
+        <text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Sông Dài 50 km (Dòng Nước +2.5 km/h Tự Triệt Tiêu Trong Tổng Vận Tốc!)</text>
+        ${S.river(24, 80, 392, 42)}
+        <text x="220" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">» Dòng nước chảy xuôi A → B (2.5 km/h) »</text>
+        ${S.speedboat(sx(x1), 96, { scale: 0.86, dir: 1, color: '#2563eb' })}
+        <text x="${Math.max(52, sx(x1)).toFixed(1)}" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Ca-nô 1 (16.5)</text>
+        ${S.speedboat(sx(x2), 107, { scale: 0.86, dir: -1, color: '#7c3aed' })}
+        <text x="${Math.min(388, sx(x2)).toFixed(1)}" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Ca-nô 2 (8.5)</text>
+        ${S.seagull(sx(xBird), 50, { scale: 1.0, dir: birdDir })}
+        <text x="220" y="186" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Hải âu đã bay: 28 × ${t.toFixed(2)}h = ${(28 * t).toFixed(1)} km ${p>=0.99?'★':''}</text>
+        <text x="220" y="213" text-anchor="middle" font-size="12" fill="var(--muted)">v₁ + v₂ = (14 + 2.5) + (11 − 2.5) = 25 km/h ⟹ t_gặp = 50/25 = 2 giờ</text>
       `;
-      info.innerHTML = `<div>Khoảng cách hai mũi ca-nô: <b>${(x2 - x1).toFixed(1)} km</b> | Quãng đường hải âu: <b style="color:var(--primary)">${(28 * t).toFixed(1)} km</b></div>`;
+      info.innerHTML = `<div>Khoảng cách hai mũi ca-nô: <b>${Math.max(0, x2 - x1).toFixed(1)} km</b> | Quãng đường hải âu: <b style="color:var(--primary)">${(28 * t).toFixed(1)} km</b></div>`;
     }
   }));
 
@@ -638,16 +637,17 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const t = p * 9.0, runnerX = 180 + 5 * t, trainFront = 180 + 25 * t, trainBack = trainFront - 180;
       tl.textContent = `t = ${t.toFixed(2)} / 9.00 giây`;
       const sx = (m) => 28 + (m / 420) * 384;
+      const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Tàu Cao Tốc Dài 180 m Vượt Vận Động Viên Chạy Cùng Chiều</text>
-        <line x1="20" y1="118" x2="420" y2="118" stroke="var(--border)" stroke-width="3" />
-        <rect x="${sx(trainBack).toFixed(1)}" y="86" width="${(sx(trainFront) - sx(trainBack)).toFixed(1)}" height="26" rx="6" fill="rgba(59,130,246,0.34)" stroke="#3b82f6" stroke-width="2" />
-        <text x="${((sx(trainBack)+sx(trainFront))/2).toFixed(1)}" y="103" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Tàu 180m (25 m/s)</text>
-        <circle cx="${sx(runnerX).toFixed(1)}" cy="64" r="7" fill="#10b981" />
-        <line x1="${sx(runnerX).toFixed(1)}" y1="50" x2="${sx(runnerX).toFixed(1)}" y2="125" stroke="#10b981" stroke-dasharray="3,3" stroke-width="2" />
-        <text x="${sx(runnerX).toFixed(1)}" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#10b981">Người (5 m/s)</text>
-        <text x="220" y="176" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Phần thân tàu đã vượt qua người: ${(20 * t).toFixed(1)} / 180 m ${p>=0.99?'(VƯỢT XONG TẠI 9s ★)':''}</text>
-        <text x="220" y="206" text-anchor="middle" font-size="12" fill="var(--muted)">Vận tốc tương đối cùng chiều: 25 − 5 = 20 m/s ⟹ t = 180 / 20 = 9 giây</text>
+        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Tàu Cao Tốc Dài 180 m Vượt Vận Động Viên Chạy Cùng Chiều</text>
+        ${S.railTrack(18, 130, 422)}
+        ${S.bulletTrain(sx(trainBack), 130, sx(trainFront) - sx(trainBack))}
+        <text x="${((sx(trainBack)+sx(trainFront))/2).toFixed(1)}" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Tàu cao tốc 180m (25 m/s)</text>
+        ${S.runner(sx(runnerX), 76, { scale: 0.92, color: '#10b981' })}
+        <line x1="${sx(runnerX).toFixed(1)}" y1="78" x2="${sx(runnerX).toFixed(1)}" y2="136" stroke="#10b981" stroke-dasharray="3,3" stroke-width="2" />
+        <text x="${sx(runnerX).toFixed(1)}" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#10b981">VĐV (5 m/s)</text>
+        <text x="220" y="182" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Phần thân tàu đã vượt qua người: ${(20 * t).toFixed(1)} / 180 m ${p>=0.99?'(VƯỢT XONG TẠI 9s ★)':''}</text>
+        <text x="220" y="208" text-anchor="middle" font-size="12" fill="var(--muted)">Vận tốc tương đối cùng chiều: 25 − 5 = 20 m/s ⟹ t = 180 / 20 = 9 giây</text>
       `;
       info.innerHTML = `<div>Thân tàu đã qua: <b>${(20 * t).toFixed(1)} m</b> | Thời gian: <b style="color:var(--primary)">${t.toFixed(2)} giây</b></div>`;
     }
@@ -665,18 +665,28 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const pos1 = Math.min(36, 3 * t), pos2 = Math.min(36, 2 * t);
       tl.textContent = `t = ${t.toFixed(1)} / 18.0 giây`;
       const sx = (b) => 48 + (b / 36) * 344;
+      const S = window.SVG_SPRITES;
+      let treads1 = '', treads2 = '';
+      for (let bx = 48; bx < 384; bx += 19.1) {
+        treads1 += `<polyline points="${bx.toFixed(1)},90 ${(bx+10).toFixed(1)},90 ${(bx+10).toFixed(1)},82" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.2"/>`;
+        treads2 += `<polyline points="${bx.toFixed(1)},160 ${(bx+10).toFixed(1)},160 ${(bx+10).toFixed(1)},152" fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.2"/>`;
+      }
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đối Chiếu Hai Lần Leo Thang Cuốn (Vận tốc thang v = 1 bậc/s)</text>
-        <rect x="48" y="64" width="344" height="22" rx="5" fill="var(--card)" stroke="var(--border)" />
-        <rect x="48" y="64" width="${((pos1/36)*344).toFixed(1)}" height="22" rx="5" fill="rgba(59,130,246,0.45)" />
-        <text x="48" y="56" font-size="12" font-weight="800" fill="#3b82f6">Lần 1 (An 2 + Thang 1 = 3 bậc/s): ${pos1.toFixed(0)}/36 bậc ${t>=12?'(Tới đỉnh lúc 12s ✓)':''}</text>
+        <text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đối Chiếu Hai Lần Leo Thang Cuốn (Vận tốc thang v = 1 bậc/s)</text>
+        <rect x="48" y="72" width="344" height="22" rx="6" fill="var(--card)" stroke="var(--border-bright)" />
+        <rect x="48" y="72" width="${((pos1/36)*344).toFixed(1)}" height="22" rx="6" fill="rgba(59,130,246,0.38)" />
+        ${treads1}
+        ${S.runner(sx(pos1), 73, { scale: 0.72, color: '#3b82f6' })}
+        <text x="48" y="50" font-size="11.8" font-weight="800" fill="#3b82f6">Lần 1 (An 2 + Thang 1 = 3 bậc/s): ${pos1.toFixed(0)}/36 bậc ${t>=12?'(Tới đỉnh lúc 12s ✓)':''}</text>
 
-        <rect x="48" y="128" width="344" height="22" rx="5" fill="var(--card)" stroke="var(--border)" />
-        <rect x="48" y="128" width="${((pos2/36)*344).toFixed(1)}" height="22" rx="5" fill="rgba(16,185,129,0.45)" />
-        <text x="48" y="120" font-size="12" font-weight="800" fill="#10b981">Lần 2 (An 1 + Thang 1 = 2 bậc/s): ${pos2.toFixed(0)}/36 bậc ${t>=18?'(Tới đỉnh lúc 18s ✓)':''}</text>
+        <rect x="48" y="142" width="344" height="22" rx="6" fill="var(--card)" stroke="var(--border-bright)" />
+        <rect x="48" y="142" width="${((pos2/36)*344).toFixed(1)}" height="22" rx="6" fill="rgba(16,185,129,0.38)" />
+        ${treads2}
+        ${S.runner(sx(pos2), 143, { scale: 0.72, color: '#10b981' })}
+        <text x="48" y="120" font-size="11.8" font-weight="800" fill="#10b981">Lần 2 (An 1 + Thang 1 = 2 bậc/s): ${pos2.toFixed(0)}/36 bậc ${t>=18?'(Tới đỉnh lúc 18s ✓)':''}</text>
 
-        <line x1="${sx(36)}" y1="50" x2="${sx(36)}" y2="164" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3" />
-        <text x="220" y="198" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Tổng số bậc lộ ra cố định: L = (2 + 1)×12 = (1 + 1)×18 = 36 bậc ★</text>
+        <line x1="${sx(36)}" y1="54" x2="${sx(36)}" y2="172" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3" />
+        <text x="220" y="204" text-anchor="middle" font-size="13.2" font-weight="900" fill="#10b981">Tổng số bậc lộ ra cố định: L = (2 + 1)×12 = (1 + 1)×18 = 36 bậc ★</text>
       `;
       info.innerHTML = `<div>Lần 1 đã lên: <b>${pos1.toFixed(1)} bậc</b> | Lần 2 đã lên: <b>${pos2.toFixed(1)} bậc</b></div>`;
     }
@@ -690,27 +700,29 @@ window.VARIANT_STAGE_CAPTIONS = {};
     '🎯 <b>Đáp án Đề 3:</b> Hai xe gặp nhau tại chính trung điểm <code>(7 + 10) / 2 = <b>8.5 dặm</b></code> cách A!'
   ], makeMotionVar({
     draw: (svg, tl, info, p) => {
-      // Meet time = 15 min + (1.5 / 40)*60 min = 15 + 2.25 = 17.25 minutes!
       const tMin = p * 17.25;
       const x1 = tMin <= 12 ? (25 * tMin / 60) : (5 + 40 * (tMin - 12) / 60);
       const x2 = tMin <= 15 ? (15 - 20 * tMin / 60) : (10 - 40 * (tMin - 15) / 60);
       tl.textContent = `t = ${tMin.toFixed(2)} / 17.25 phút`;
       const sx = (m) => 34 + (m / 15) * 372;
+      const S = window.SVG_SPRITES;
+      const mov = p > 0.005 && p < 0.995;
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Đường 15 Dặm: [0..5: 25 mph] • [5..10: 40 mph] • [10..15: 20 mph]</text>
-        <rect x="${sx(0)}" y="82" width="${372/3}" height="22" fill="rgba(59,130,246,0.20)" stroke="#3b82f6" />
-        <rect x="${sx(5)}" y="82" width="${372/3}" height="22" fill="rgba(16,185,129,0.24)" stroke="#10b981" />
-        <rect x="${sx(10)}" y="82" width="${372/3}" height="22" fill="rgba(245,158,11,0.20)" stroke="#f59e0b" />
-        ${[0, 5, 7, 8.5, 10, 15].map(m => `<text x="${sx(m).toFixed(1)}" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="${m===8.5?'#10b981':'var(--muted)'}">${m}</text>`).join('')}
-        <circle cx="${sx(x1).toFixed(1)}" cy="93" r="8" fill="#3b82f6" />
-        <text x="${sx(x1).toFixed(1)}" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">Xe A (${x1.toFixed(2)})</text>
-        <circle cx="${sx(x2).toFixed(1)}" cy="93" r="8" fill="#ef4444" />
-        <text x="${sx(x2).toFixed(1)}" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#ef4444">Xe B (${x2.toFixed(2)})</text>
-        <text x="220" y="192" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">
-          ${tMin >= 15 ? 'Phút 15: Xe A ở dặm 7, Xe B ở dặm 10 (cùng 40 mph) ⟹ Trung điểm = 8.5 dặm ★' : 'Đang tiến vào khu vực tốc độ cao 40 mph ở giữa...'}
+        <text x="220" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Đường Cao Tốc 15 Dặm: [0..5: 25 mph] • [5..10: 40 mph] • [10..15: 20 mph]</text>
+        ${S.asphaltRoad(24, 98, 416, 32)}
+        <rect x="${sx(0)}" y="82" width="${372/3}" height="32" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="1.3" />
+        <rect x="${sx(5)}" y="82" width="${372/3}" height="32" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="1.3" />
+        <rect x="${sx(10)}" y="82" width="${372/3}" height="32" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.3" />
+        ${[0, 5, 7, 8.5, 10, 15].map(m => `<text x="${sx(m).toFixed(1)}" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="${m===8.5?'#10b981':'var(--muted)'}">${m}</text>`).join('')}
+        ${S.car(sx(x1), 90, { scale: 0.68, dir: 1, color: '#3b82f6', moving: mov })}
+        <text x="${Math.max(52, sx(x1)).toFixed(1)}" y="71" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Ô tô A (${x1.toFixed(2)})</text>
+        ${S.car(sx(x2), 104, { scale: 0.68, dir: -1, color: '#ef4444', moving: mov })}
+        <text x="${Math.min(388, sx(x2)).toFixed(1)}" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ef4444">Ô tô B (${x2.toFixed(2)})</text>
+        <text x="220" y="192" text-anchor="middle" font-size="13.2" font-weight="900" fill="#10b981">
+          ${tMin >= 15 ? 'Phút 15: Xe A ở dặm 7, Xe B ở dặm 10 (cùng 40 mph) ⟹ Trung điểm = 8.5 dặm ★' : 'Hai ô tô đang tiến vào chặng tốc độ cao 40 mph ở giữa...'}
         </text>
       `;
-      info.innerHTML = `<div>Vị trí Xe A: <b>${x1.toFixed(2)} dặm</b> | Vị trí Xe B: <b>${x2.toFixed(2)} dặm</b></div>`;
+      info.innerHTML = `<div>Vị trí Ô tô A: <b>${x1.toFixed(2)} dặm</b> | Vị trí Ô tô B: <b>${x2.toFixed(2)} dặm</b></div>`;
     }
   }));
 
@@ -789,19 +801,24 @@ window.VARIANT_STAGE_CAPTIONS = {};
     label: 'Phút thứ t', min: 1, max: 60, init: 9, ansVal: 60,
     draw: (svg, info, tMin) => {
       const cnt = Math.floor(tMin / 3);
-      let ticks = `<line x1="24" y1="108" x2="416" y2="108" stroke="var(--border)" stroke-width="3" />`;
+      const sync = (tMin % 3 === 0);
+      const S = window.SVG_SPRITES;
+      let ticks = `<line x1="24" y1="146" x2="416" y2="146" stroke="var(--border-bright)" stroke-width="3" />`;
       for (let m = 3; m <= 60; m += 3) {
         const x = 24 + (m / 60) * 392, lit = (m <= tMin);
-        ticks += `<circle cx="${x.toFixed(1)}" cy="108" r="${lit ? 5.5 : 3}" fill="${lit ? '#10b981' : 'var(--muted)'}" />`;
-        if (m % 9 === 0 || m === 60) ticks += `<text x="${x.toFixed(1)}" y="132" text-anchor="middle" font-size="12" fill="var(--fg)">${m}p</text>`;
+        ticks += `<circle cx="${x.toFixed(1)}" cy="146" r="${lit ? 5.5 : 3}" fill="${lit ? '#10b981' : 'var(--muted)'}" />`;
+        if (m % 9 === 0 || m === 60) ticks += `<text x="${x.toFixed(1)}" y="168" text-anchor="middle" font-size="11.5" fill="var(--fg)">${m}p</text>`;
       }
       svg.innerHTML = `
-        <text x="220" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Trục 60 Phút — BCNN(12s, 18s, 30s) = 180s = 3 Phút / Lần</text>
-        <text x="220" y="68" text-anchor="middle" font-size="14" font-weight="900" fill="#10b981">Tính tới phút ${tMin}: Đã trùng pha thêm ${cnt} lần ${tMin===60?'★':''}</text>
+        <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Trục 60 Phút — BCNN(12s, 18s, 30s) = 180s = 3 Phút / Lần</text>
+        ${S.beaconTower(112, 86, sync, '#38bdf8', 'Đèn 12s')}
+        ${S.beaconTower(220, 86, sync, '#f59e0b', 'Đèn 18s')}
+        ${S.beaconTower(328, 86, sync, '#10b981', 'Đèn 30s')}
+        <text x="220" y="122" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Tính tới phút ${tMin}: Đã trùng pha thêm ${cnt} lần ${tMin===60?'★':''}</text>
         ${ticks}
-        <text x="220" y="186" text-anchor="middle" font-size="12.5" fill="var(--muted)">20:03 (#1) • 20:06 (#2) • ··· • 21:00 (#20)</text>
+        <text x="220" y="206" text-anchor="middle" font-size="12" fill="var(--muted)">20:03 (#1) • 20:06 (#2) • ··· • 21:00 (#20)</text>
       `;
-      info.innerHTML = `<div>Tới phút thứ <b>${tMin}</b> (${tMin*60} giây): Có <b style="color:var(--primary)">${cnt} lần</b> cả 3 đèn cùng phát sáng!</div>`;
+      info.innerHTML = `<div>Tới phút thứ <b>${tMin}</b> (${tMin*60} giây): Có <b style="color:var(--primary)">${cnt} lần</b> cả 3 tháp hải đăng cùng phát sáng!</div>`;
     }
   }));
 
@@ -1166,7 +1183,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         const x = x0 + i * (colW + 4);
         st.forEach(c => {
           cy -= c * 14;
-          towers += `<rect x="${x.toFixed(1)}" y="${cy}" width="${colW}" height="${c * 14 - 1.5}" rx="3" fill="${c === 3 ? '#8b5cf6' : '#f59e0b'}" />`;
+          towers += window.SVG_SPRITES.coinDisc3D(x, cy, colW, c * 14 - 1.5, c === 3);
         });
       });
       svg.innerHTML = `
@@ -1214,14 +1231,16 @@ window.VARIANT_STAGE_CAPTIONS = {};
       for (let i = 0; i < 4; i++) {
         const x = 28 + i * 100;
         bins += `
-          <rect x="${x}" y="46" width="80" height="142" rx="8" fill="var(--card)" stroke="${cnt[i]>=6?'#10b981':'var(--border)'}" stroke-width="2" />
+          <rect x="${x}" y="46" width="80" height="142" rx="10" fill="var(--card)" stroke="${cnt[i]>=6?'#10b981':'var(--border-bright)'}" stroke-width="2" />
+          <line x1="${x+8}" y1="46" x2="${x+72}" y2="46" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
           <line x1="${x-4}" y1="68" x2="${x+84}" y2="68" stroke="#10b981" stroke-dasharray="3,3" />
           <text x="${x+40}" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">${nms[i]}</text>
         `;
         for (let k = 0; k < Math.min(6, cnt[i]); k++) {
-          bins += `<rect x="${x+12}" y="${166 - k*20}" width="56" height="15" rx="4" fill="${cols[i]}" />`;
+          const mc = k % 2, mr = Math.floor(k / 2);
+          bins += window.SVG_SPRITES.marble(x + 25 + mc * 30, 168 - mr * 36, 12, cols[i]);
         }
-        if (i === 0 && cnt[0] === 3) bins += `<text x="${x+40}" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#ef4444">CẠN!</text>`;
+        if (i === 0 && cnt[0] === 3) bins += `<text x="${x+56}" y="132" text-anchor="middle" font-size="11" font-weight="900" fill="#ef4444">CẠN!</text>`;
       }
       svg.innerHTML = `<text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đã rút: ${tot} viên — Mục tiêu 6 viên cùng màu</text>${bins}`;
       el.querySelector('#vp2-info').innerHTML = `<div>Trạng thái: <code>[${cnt.join(', ')}]</code> (Tổng <b>${tot}</b> viên) ${won ? '<b style="color:var(--primary)">★ CHẠM 6 VIÊN TẠI LƯỢT 19!</b>' : ''}</div>`;
@@ -1506,19 +1525,26 @@ window.VARIANT_STAGE_CAPTIONS = {};
     '🎯 <b>Đáp án Đề 2:</b> Vận tốc trung bình điều hòa = <code>60 ÷ 3 = <b>20 km/h</b></code>!'
   ], makeMotionVar({
     draw: (svg, tl, info, p) => {
-      const t = p * 3.0; // 3 hours total for 30km mountain
+      const t = p * 3.0;
       const posReal = t <= 2 ? (15 * t) : (30 - 30 * (t - 2));
       const distReal = t <= 2 ? (15 * t) : (30 + 30 * (t - 2));
       const dist20 = 20 * t;
       tl.textContent = `t = ${t.toFixed(2)} / 3.00 giờ`;
+      const S = window.SVG_SPRITES;
+      const bx = 50 + (distReal / 60) * 340, by = 142 - (posReal / 30) * 86;
+      const slopeTilt = t <= 2 ? -27 : 27;
+      const mov = p > 0.005 && p < 0.995;
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Chọn Đèo Mẫu D = 30 km (Khứ Hồi = 60 km)</text>
-        <polyline points="50,145 220,55 390,145" fill="none" stroke="var(--border)" stroke-width="4" />
-        <circle cx="${(50 + (distReal/60)*340).toFixed(1)}" cy="${(145 - (posReal/30)*90).toFixed(1)}" r="8" fill="#10b981" />
-        <text x="220" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">Đỉnh đèo (t = 2.0h)</text>
-        <rect x="50" y="176" width="340" height="16" rx="4" fill="var(--card)" stroke="var(--border)" />
-        <rect x="50" y="176" width="${((dist20/60)*340).toFixed(1)}" height="16" rx="4" fill="rgba(59,130,246,0.45)" />
-        <text x="220" y="216" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">Xe thật (15 &amp; 30): ${distReal.toFixed(1)} km  |  Xe đều 20 km/h: ${dist20.toFixed(1)} km (Về đích cùng lúc 3h ★)</text>
+        <text x="220" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Chọn Đèo Mẫu D = 30 km (Khứ Hồi = 60 km)</text>
+        <!-- Shaded Mountain Peak & Snow Cap -->
+        <polygon points="50,145 220,54 390,145" fill="rgba(100,116,139,0.20)" stroke="#64748b" stroke-width="3" stroke-linejoin="round" />
+        <polygon points="184,73 220,54 256,73 242,78 228,70 214,79 198,71" fill="rgba(248,250,252,0.72)" />
+        ${S.bicycle(bx, by - 4, { scale: 0.80, dir: 1, color: '#10b981', tiltDeg: slopeTilt, moving: mov })}
+        <text x="220" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">Đỉnh đèo 30 km (t = 2.0h)</text>
+        ${S.asphaltRoad(42, 184, 398, 18)}
+        <rect x="50" y="177" width="${((dist20/60)*340).toFixed(1)}" height="14" rx="4" fill="rgba(59,130,246,0.34)" />
+        ${S.car(50 + (dist20 / 60) * 340, 181, { scale: 0.64, dir: 1, color: '#3b82f6', moving: mov })}
+        <text x="220" y="218" text-anchor="middle" font-size="12.6" font-weight="900" fill="#10b981">Xe đạp đèo (15 &amp; 30): ${distReal.toFixed(1)} km  |  Ô tô đều 20 km/h: ${dist20.toFixed(1)} km ${p>=0.99?'★':''}</text>
       `;
       info.innerHTML = `<div>Trung bình điều hòa: <code>2×15×30 / (15+30) = <b style="color:var(--primary)">20 km/h</b></code> (Lên đèo mất 2/3 tổng thời gian!).</div>`;
     }
@@ -1573,12 +1599,9 @@ window.VARIANT_STAGE_CAPTIONS = {};
     ];
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
       const s = states[st];
-      const hLiq = (s.vol / 400) * 130, hSalt = (s.salt / 100) * 130;
       el.querySelector('#vmx-svg').innerHTML = `
         <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bình Thí Nghiệm 400 ml — Theo Dõi Lượng Chất Tan (Muối)</text>
-        <rect x="145" y="46" width="150" height="142" rx="10" fill="none" stroke="var(--fg)" stroke-width="2.5" />
-        <rect x="148" y="${(186 - hLiq).toFixed(1)}" width="144" height="${hLiq.toFixed(1)}" rx="7" fill="rgba(59,130,246,0.25)" />
-        <rect x="148" y="${(186 - hSalt).toFixed(1)}" width="144" height="${hSalt.toFixed(1)}" rx="7" fill="rgba(16,185,129,0.52)" />
+        ${window.SVG_SPRITES.beaker(145, 44, 150, 146, s.vol / 425, { color: '#3b82f6', fillOpacity: 0.30, subRatio: s.salt / 115, subColor: '#10b981' })}
         <text x="220" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="var(--fg)">${s.conc}</text>
         <text x="220" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">${s.salt} g muối / ${s.vol} ml</text>
         <text x="220" y="216" text-anchor="middle" font-size="12.5" font-weight="800" fill="#10b981">${s.desc}</text>
@@ -1721,27 +1744,31 @@ window.VARIANT_STAGE_CAPTIONS = {};
       function render() {
         const uMax = segs === 0 ? 0.12 : stops[Math.min(stops.length - 1, segs - 1)];
         let h = '';
+        const S = window.SVG_SPRITES;
+        const launchDeg = -Math.atan2(dy, dx) * 180 / Math.PI;
         if (mode === 'real') {
-          const sc = Math.min(310 / p, 185 / q), ox = (440 - p * sc) / 2, oy = (232 + q * sc) / 2;
+          const sc = Math.min(306 / p, 180 / q), ox = (440 - p * sc) / 2, oy = (232 + q * sc) / 2;
           const sx = (x) => ox + x * sc, sy = (y) => oy - y * sc;
-          h += `<rect x="${sx(0)}" y="${sy(q)}" width="${p*sc}" height="${q*sc}" fill="var(--card)" stroke="var(--fg)" stroke-width="2.4" />`;
-          const pts = ['0.0'];
+          h += S.mirrorFrame(sx(0), sy(q), p * sc, q * sc);
           const samples = [0].concat(stops.filter(s => s <= uMax + 1e-7));
           if (samples[samples.length - 1] < uMax) samples.push(uMax);
           const poly = samples.map(u => `${sx(fold(X * u, p)).toFixed(1)},${sy(fold(Y * u, q)).toFixed(1)}`);
-          h += `<polyline points="${poly.join(' ')}" fill="none" stroke="#10b981" stroke-width="3" />`;
+          h += S.laserBeam(poly.join(' '), '#10b981');
+          h += S.laserTurret(sx(0), sy(0), launchDeg);
           stops.slice(0, -1).filter(s => s <= uMax + 1e-7).forEach((u, idx) => {
             const bx = sx(fold(X * u, p)), by = sy(fold(Y * u, q));
-            h += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="#f59e0b" /><text x="${(bx+8).toFixed(1)}" y="${(by-5).toFixed(1)}" font-size="12" font-weight="800" fill="#f59e0b">#${idx+1}</text>`;
+            h += S.spark(bx, by, '#' + (idx + 1));
           });
         } else {
-          const sc = Math.min(310 / X, 185 / Y), ox = (440 - X * sc) / 2, oy = (232 + Y * sc) / 2;
+          const sc = Math.min(306 / X, 180 / Y), ox = (440 - X * sc) / 2, oy = (232 + Y * sc) / 2;
           const sx = (x) => ox + x * sc, sy = (y) => oy - y * sc;
-          h += `<rect x="${sx(0)}" y="${sy(q)}" width="${p*sc}" height="${q*sc}" fill="rgba(59,130,246,0.22)" />`;
-          for (let i = 0; i <= m; i++) h += `<line x1="${sx(i*p)}" y1="${sy(0)}" x2="${sx(i*p)}" y2="${sy(Y)}" stroke="var(--border)" stroke-dasharray="${i>0&&i<m?'4,3':''}" />`;
-          for (let j = 0; j <= n; j++) h += `<line x1="${sx(0)}" y1="${sy(j*q)}" x2="${sx(X)}" y2="${sy(j*q)}" stroke="var(--border)" stroke-dasharray="${j>0&&j<n?'4,3':''}" />`;
-          h += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(X)}" y2="${sy(Y)}" stroke="#10b981" stroke-width="3" />`;
-          h += `<text x="${sx(X)}" y="${sy(Y)-6}" text-anchor="middle" font-size="12" font-weight="800" fill="#10b981">(${X}, ${Y})</text>`;
+          h += S.mirrorFrame(sx(0), sy(Y), X * sc, Y * sc);
+          h += `<rect x="${sx(0)}" y="${sy(q)}" width="${p*sc}" height="${q*sc}" fill="rgba(59,130,246,0.22)" stroke="#38bdf8" stroke-width="1.4" />`;
+          for (let i = 1; i < m; i++) h += `<line x1="${sx(i*p)}" y1="${sy(0)}" x2="${sx(i*p)}" y2="${sy(Y)}" stroke="var(--border-bright)" stroke-dasharray="4,3" />`;
+          for (let j = 1; j < n; j++) h += `<line x1="${sx(0)}" y1="${sy(j*q)}" x2="${sx(X)}" y2="${sy(j*q)}" stroke="var(--border-bright)" stroke-dasharray="4,3" />`;
+          h += S.laserBeam(`${sx(0).toFixed(1)},${sy(0).toFixed(1)} ${sx(X).toFixed(1)},${sy(Y).toFixed(1)}`, '#10b981');
+          h += S.laserTurret(sx(0), sy(0), launchDeg);
+          h += `<text x="${sx(X)}" y="${sy(Y)-8}" text-anchor="middle" font-size="12" font-weight="800" fill="#10b981">(${X}, ${Y})</text>`;
         }
         svg.innerHTML = h;
         el.querySelector('#vls-info').innerHTML = segs === 0 && mode === 'real'
@@ -1877,7 +1904,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
         const x = 125 + c * 38, y = 24 + (4 - r) * 38, dark = (r + c) % 2 === 0;
         h += `<rect x="${x}" y="${y}" width="36" height="36" rx="4" fill="${dark ? 'rgba(59,130,246,0.32)' : 'var(--card)'}" stroke="var(--border)" />`;
-        if (r === 0 && c === 0) h += `<text x="${x+18}" y="${y+24}" text-anchor="middle" font-size="16">♞</text>`;
+        if (r === 0 && c === 0) h += window.SVG_SPRITES.chessKnight(x + 18, y + 19, 1.08);
       }
       if (st >= 2) {
         const jumps = [[1,2],[2,1]].map(([dr,dc]) => `<line x1="${125+18}" y1="${24+4*38+18}" x2="${125+dc*38+18}" y2="${24+(4-dr)*38+18}" stroke="#f59e0b" stroke-width="3" /><circle cx="${125+dc*38+18}" cy="${24+(4-dr)*38+18}" r="6" fill="#f59e0b" />`).join('');
@@ -2648,12 +2675,18 @@ window.VARIANT_STAGE_CAPTIONS = {};
     const svg = el.querySelector('#vn2-svg'), mIn = el.querySelector('#vn2-m');
     function render() {
       const take = parseInt(mIn.value, 10), p1 = 15 - take, p2 = 9, win = (p1 === p2);
+      const S = window.SVG_SPRITES;
       el.querySelector('#vn2-ml').textContent = take === 0 ? 'Chưa bốc (0)' : `Bốc ${take} viên → Còn (${p1}, 9)`;
+      let row1 = '', row2 = '';
+      for (let i = 0; i < p1; i++) row1 += S.pebble(62 + i * 21, 82, 8.8, 5.8, win ? '#34d399' : '#60a5fa');
+      for (let i = 0; i < p2; i++) row2 += S.pebble(62 + i * 21, 154, 8.8, 5.8, '#34d399');
       svg.innerHTML = `
         <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Hai Đống Sỏi Nim: Đống 1 (${p1} viên) vs Đống 2 (${p2} viên)</text>
-        <rect x="52" y="64" width="${p1 * 18}" height="34" rx="7" fill="${win ? 'rgba(16,185,129,0.38)' : 'rgba(59,130,246,0.32)'}" stroke="#3b82f6" stroke-width="2" />
+        <rect x="46" y="64" width="${Math.max(18, p1 * 21 + 12)}" height="36" rx="8" fill="${win ? 'rgba(16,185,129,0.22)' : 'rgba(59,130,246,0.18)'}" stroke="#3b82f6" stroke-width="1.8" />
+        ${row1}
         <text x="52" y="56" font-size="12.5" font-weight="800" fill="#3b82f6">Đống 1: ${p1} viên ${take>0?`(đã bốc ${take})`:''}</text>
-        <rect x="52" y="136" width="${p2 * 18}" height="34" rx="7" fill="rgba(16,185,129,0.38)" stroke="#10b981" stroke-width="2" />
+        <rect x="46" y="136" width="${p2 * 21 + 12}" height="36" rx="8" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="1.8" />
+        ${row2}
         <text x="52" y="128" font-size="12.5" font-weight="800" fill="#10b981">Đống 2: 9 viên</text>
         <text x="220" y="214" text-anchor="middle" font-size="13" font-weight="900" fill="${win ? '#10b981' : 'var(--amber)'}">
           ${take === 0 ? 'Trạng thái ban đầu (15, 9) lệch nhau 6 viên' : (win ? '✓ CÂN BẰNG (9, 9) — Tổng Nim XOR = 0 (Thế thắng tuyệt đối ★)' : `Còn lệch (${p1}, 9) — Đối thủ sẽ phản công cân bằng lại!`)}
@@ -2695,7 +2728,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         const separated = idx < k;
         const x = 92 + c * 31 + (separated ? (c % 2) * 2.5 : 0);
         const y = 24 + r * 27 + (separated ? (r % 2) * 2.5 : 0);
-        cells += `<rect x="${x}" y="${y}" width="27" height="23" rx="3" fill="${separated ? 'rgba(245,158,11,0.45)' : 'rgba(139,92,246,0.34)'}" stroke="var(--fg)" stroke-width="1.2" />`;
+        cells += window.SVG_SPRITES.chocolateTile(x, y, 27, 23, k === 47, separated);
       }
       svg.innerHTML = `
         ${cells}
@@ -3148,22 +3181,24 @@ window.VARIANT_STAGE_CAPTIONS = {};
         const R1 = cfg.R1 * sc, R2 = cfg.R2 * sc, r = cfg.r * sc;
         const x1 = cfg.ox, x2 = x1 + 2 * Math.sqrt(R1 * R2);
         const xm = x1 + 2 * Math.sqrt(R1 * r);
+        const S = window.SVG_SPRITES;
         let extraBall = '';
         if (cfg.r2) {
           const r2p = cfg.r2 * sc, x2b = x1 + 2 * Math.sqrt(R1 * r2p);
           if (st >= 2) {
-            extraBall = `<circle cx="${x2b.toFixed(1)}" cy="${(gy - r2p).toFixed(1)}" r="${Math.max(3.5, r2p).toFixed(1)}" fill="rgba(239,68,68,0.65)" stroke="#ef4444" stroke-width="1.8" />`;
+            extraBall = S.steelBall(x2b, gy - r2p, Math.max(3.5, r2p), '#ef4444');
           }
         }
         svg.innerHTML = `
-          <line x1="20" y1="${gy}" x2="420" y2="${gy}" stroke="var(--fg)" stroke-width="2.4" />
-          <circle cx="${x1.toFixed(1)}" cy="${(gy - R1).toFixed(1)}" r="${R1.toFixed(1)}" fill="rgba(59,130,246,0.20)" stroke="#3b82f6" stroke-width="2.2" />
-          <circle cx="${x2.toFixed(1)}" cy="${(gy - R2).toFixed(1)}" r="${R2.toFixed(1)}" fill="rgba(139,92,246,0.20)" stroke="#8b5cf6" stroke-width="2.2" />
-          <circle cx="${xm.toFixed(1)}" cy="${(gy - r).toFixed(1)}" r="${Math.max(4, r).toFixed(1)}" fill="rgba(16,185,129,0.45)" stroke="#10b981" stroke-width="2.2" />
+          <rect x="20" y="${gy}" width="400" height="5.5" rx="2.5" fill="#475569" />
+          <line x1="20" y1="${gy}" x2="420" y2="${gy}" stroke="var(--fg)" stroke-width="2.2" />
+          ${S.spokedWheel(x1, gy - R1, R1, '#3b82f6')}
+          ${S.spokedWheel(x2, gy - R2, R2, '#8b5cf6')}
+          ${S.steelBall(xm, gy - r, Math.max(4, r), '#10b981')}
           ${extraBall}
           ${st >= 1 ? `<line x1="${x1.toFixed(1)}" y1="${(gy - R1).toFixed(1)}" x2="${x2.toFixed(1)}" y2="${(gy - R2).toFixed(1)}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3" />` : ''}
-          <text x="${x1.toFixed(1)}" y="${(gy - R1 + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">R₁=${cfg.lbl1}</text>
-          <text x="${x2.toFixed(1)}" y="${(gy - R2 + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#8b5cf6">R₂=${cfg.lbl2}</text>
+          <text x="${x1.toFixed(1)}" y="${(gy - R1 - 10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">R₁=${cfg.lbl1}</text>
+          <text x="${x2.toFixed(1)}" y="${(gy - R2 - 10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#8b5cf6">R₂=${cfg.lbl2}</text>
           <text x="220" y="232" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">${st >= 3 ? cfg.ansBanner : cfg.formulaLine}</text>
         `;
         info.innerHTML = `<div>${cfg.infos[st]}</div>`;
@@ -3556,17 +3591,19 @@ window.VARIANT_STAGE_CAPTIONS = {};
     let simAvg = null, stage = 0;
     const svg = el.querySelector('#vem-svg');
     function render() {
+      const bugX = stage === 1 ? 124 : 220, bugY = stage === 1 ? 136 : 19;
       svg.innerHTML = `
-        <line x1="220" y1="46" x2="124" y2="164" stroke="var(--border)" stroke-width="2.5" />
-        <line x1="220" y1="46" x2="316" y2="164" stroke="var(--border)" stroke-width="2.5" />
-        <line x1="124" y1="164" x2="316" y2="164" stroke="#f59e0b" stroke-width="2.5" />
-        <circle cx="220" cy="46" r="24" fill="rgba(16,185,129,0.34)" stroke="#10b981" stroke-width="2.4" />
-        <circle cx="124" cy="164" r="24" fill="rgba(59,130,246,0.26)" stroke="#3b82f6" stroke-width="2" />
-        <circle cx="316" cy="164" r="24" fill="rgba(59,130,246,0.26)" stroke="#3b82f6" stroke-width="2" />
-        <text x="220" y="51" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">A (Đích)</text>
-        <text x="124" y="169" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">B ${stage>=2?'(x=2)':''}</text>
-        <text x="316" y="169" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">C ${stage>=2?'(x=2)':''}</text>
-        <text x="220" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
+        <line x1="220" y1="52" x2="124" y2="168" stroke="var(--border-bright)" stroke-width="2.5" />
+        <line x1="220" y1="52" x2="316" y2="168" stroke="var(--border-bright)" stroke-width="2.5" />
+        <line x1="124" y1="168" x2="316" y2="168" stroke="#f59e0b" stroke-width="2.5" />
+        <circle cx="220" cy="52" r="24" fill="rgba(16,185,129,0.34)" stroke="#10b981" stroke-width="2.4" />
+        <circle cx="124" cy="168" r="24" fill="rgba(59,130,246,0.26)" stroke="#3b82f6" stroke-width="2" />
+        <circle cx="316" cy="168" r="24" fill="rgba(59,130,246,0.26)" stroke="#3b82f6" stroke-width="2" />
+        <text x="220" y="57" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">A (Đích)</text>
+        <text x="124" y="173" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">B ${stage>=2?'(x=2)':''}</text>
+        <text x="316" y="173" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">C ${stage>=2?'(x=2)':''}</text>
+        ${window.SVG_SPRITES.ladybug(bugX, bugY, stage === 1 ? -55 : 90, { scale: 0.92 })}
+        <text x="220" y="220" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
           ${stage < 3 ? 'E = 1 + x  và  x = 1 + ½(0) + ½(x)' : `★ Giải hệ: ½x = 1 ⟹ x = 2s ⟹ Kỳ vọng E = 1 + 2 = 3.00 giây! ${simAvg ? `(Mô phỏng: ${simAvg}s)` : ''}`}
         </text>
       `;
@@ -3628,17 +3665,20 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const pA = n === 0 ? '1' : (n % 2 === 1 ? '0' : '1/2');
       const pBD = n % 2 === 1 ? '1/2' : '0';
       const pC = n === 0 ? '0' : (n % 2 === 1 ? '0' : '1/2');
+      const frogPt = (n % 2 === 1) ? [295, 17] : [145, 17];
       svg.innerHTML = `
-        <rect x="145" y="34" width="150" height="136" fill="none" stroke="var(--border)" stroke-width="2.5" />
-        <circle cx="145" cy="34" r="24" fill="${pA!=='0'?'rgba(16,185,129,0.40)':'var(--card)'}" stroke="#10b981" stroke-width="2.4" />
-        <circle cx="295" cy="34" r="24" fill="${pBD!=='0'?'rgba(59,130,246,0.34)':'var(--card)'}" stroke="#3b82f6" stroke-width="2" />
-        <circle cx="295" cy="170" r="24" fill="${pC!=='0'?'rgba(139,92,246,0.34)':'var(--card)'}" stroke="#8b5cf6" stroke-width="2" />
-        <circle cx="145" cy="170" r="24" fill="${pBD!=='0'?'rgba(59,130,246,0.34)':'var(--card)'}" stroke="#3b82f6" stroke-width="2" />
-        <text x="145" y="39" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">A:${pA}</text>
-        <text x="295" y="39" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">B:${pBD}</text>
-        <text x="295" y="175" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">C:${pC}</text>
-        <text x="145" y="175" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">D:${pBD}</text>
-        <text x="220" y="226" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
+        <rect x="145" y="44" width="150" height="132" fill="none" stroke="var(--border-bright)" stroke-width="2.5" />
+        ${n > 0 ? `<path d="M 168 36 Q 220 12 272 36" fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3" />` : ''}
+        <circle cx="145" cy="44" r="23" fill="${pA!=='0'?'rgba(16,185,129,0.40)':'var(--card)'}" stroke="#10b981" stroke-width="2.4" />
+        <circle cx="295" cy="44" r="23" fill="${pBD!=='0'?'rgba(59,130,246,0.34)':'var(--card)'}" stroke="#3b82f6" stroke-width="2" />
+        <circle cx="295" cy="176" r="23" fill="${pC!=='0'?'rgba(139,92,246,0.34)':'var(--card)'}" stroke="#8b5cf6" stroke-width="2" />
+        <circle cx="145" cy="176" r="23" fill="${pBD!=='0'?'rgba(59,130,246,0.34)':'var(--card)'}" stroke="#3b82f6" stroke-width="2" />
+        <text x="145" y="49" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">A:${pA}</text>
+        <text x="295" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">B:${pBD}</text>
+        <text x="295" y="181" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">C:${pC}</text>
+        <text x="145" y="181" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">D:${pBD}</text>
+        ${window.SVG_SPRITES.frog(frogPt[0], frogPt[1], { scale: 0.92 })}
+        <text x="220" y="228" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
           Sau n = ${n} bước: P(A) = ${pA} ${n === 6 ? '(Chốt đáp án n=6: P = 1/2 ★)' : ''}
         </text>
       `;
@@ -3655,20 +3695,20 @@ window.VARIANT_STAGE_CAPTIONS = {};
   ], makeWalkProbVar({
     targetN: 4, stageN: [0, 1, 2, 3, 4],
     draw: (svg, info, n) => {
-      // Exact rational p_n for K_4
       let num = 1, den = 1;
       for (let i = 1; i <= n; i++) { num = den - num; den = den * 3; }
       const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
       const g = gcd(num, den), pStr = `${num/g}/${den/g}`;
-      const A = [220, 32], B = [115, 168], C = [325, 168], D = [220, 118];
+      const A = [220, 42], B = [115, 172], C = [325, 172], D = [220, 122];
+      const bugPt = n === 1 ? [B[0] - 18, B[1] - 20] : [A[0], A[1] - 26];
       svg.innerHTML = `
-        <line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--border)" stroke-width="2" />
+        <line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--border-bright)" stroke-width="2" />
         <line x1="${B[0]}" y1="${B[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--muted)" stroke-dasharray="4,3" />
         <line x1="${C[0]}" y1="${C[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--muted)" stroke-dasharray="4,3" />
         <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#3b82f6" stroke-width="2" />
         <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#3b82f6" stroke-width="2" />
         <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3" />
-        <circle cx="${A[0]}" cy="${A[1]}" r="22" fill="rgba(16,185,129,0.42)" stroke="#10b981" stroke-width="2.4" />
+        <circle cx="${A[0]}" cy="${A[1]}" r="21" fill="rgba(16,185,129,0.42)" stroke="#10b981" stroke-width="2.4" />
         <circle cx="${B[0]}" cy="${B[1]}" r="18" fill="var(--card)" stroke="#3b82f6" stroke-width="1.8" />
         <circle cx="${C[0]}" cy="${C[1]}" r="18" fill="var(--card)" stroke="#3b82f6" stroke-width="1.8" />
         <circle cx="${D[0]}" cy="${D[1]}" r="17" fill="var(--card)" stroke="#3b82f6" stroke-width="1.8" />
@@ -3676,7 +3716,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <text x="${B[0]}" y="${B[1]+5}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">B</text>
         <text x="${C[0]}" y="${C[1]+5}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">C</text>
         <text x="${D[0]}" y="${D[1]+5}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">D</text>
-        <text x="220" y="222" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">
+        ${window.SVG_SPRITES.ladybug(bugPt[0], bugPt[1], n === 1 ? -45 : 90, { scale: 0.88 })}
+        <text x="220" y="224" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">
           Bước n = ${n}: Pₙ(A) = ${pStr} (≈ ${(num/den*100).toFixed(2)}%) ${n === 4 ? '★' : ''}
         </text>
       `;

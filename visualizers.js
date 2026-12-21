@@ -75,26 +75,19 @@ function mountLockers(el) {
     el.querySelector('#v1-open-total').textContent = `Đang mở: ${cnt} tủ`;
 
     let html = '';
+    const S = window.SVG_SPRITES;
     for (let i = 1; i <= 100; i++) {
       const idx = i - 1, r = Math.floor(idx / 10), c = idx % 10;
       const x = 8 + c * 42.6, y = 7 + r * 25.2;
       const isOpen = open[i];
       const touched = curK > 0 && (i % curK === 0) && curK < 100;
       const isSel = (i === selN);
-
-      let fill = isOpen ? 'rgba(16, 185, 129, 0.28)' : 'var(--card)';
-      let stroke = isOpen ? '#10b981' : 'var(--border)';
-      let sw = isOpen ? 2 : 1.3;
-      if (touched) { stroke = '#f59e0b'; sw = 2.6; }
-      if (isSel) { stroke = '#8b5cf6'; sw = 3; }
-
-      html += `
-        <g data-n="${i}" style="cursor:pointer" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
-          <rect width="39.5" height="22" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-          <text x="19.7" y="15" text-anchor="middle" font-size="12" font-weight="${isOpen ? '800' : '600'}"
-            fill="${isOpen ? 'var(--fg)' : 'var(--muted)'}">${i}</text>
-        </g>
-      `;
+      html += S.locker(x, y, 39.2, 22, {
+        num: i,
+        open: isOpen,
+        selected: isSel,
+        justTouched: touched
+      });
     }
     svg.innerHTML = html;
 
@@ -578,11 +571,14 @@ function mountAntBox(el) {
       `;
     }
 
+    const antPos = (stage === 0 && u < 0.05) ? A2 : { x: (A2.x + P2.x) * 0.5, y: (A2.y + P2.y) * 0.5 };
+    const antAng = Math.atan2(P2.y - A2.y, P2.x - A2.x) * 180 / Math.PI;
     html += `
-      <circle cx="${A2.x.toFixed(1)}" cy="${A2.y.toFixed(1)}" r="6.5" fill="#10b981" stroke="#fff" stroke-width="1.5" />
+      <circle cx="${A2.x.toFixed(1)}" cy="${A2.y.toFixed(1)}" r="5.5" fill="#10b981" stroke="#fff" stroke-width="1.5" />
       <text x="${A2.x - 14}" y="${A2.y + 15}" font-size="13" font-weight="800" fill="var(--fg)">A</text>
       <circle cx="${B2.x.toFixed(1)}" cy="${B2.y.toFixed(1)}" r="6.5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
       <text x="${B2.x + 9}" y="${B2.y - 6}" font-size="13" font-weight="800" fill="var(--fg)">B</text>
+      ${window.SVG_SPRITES.ant(antPos.x, antPos.y, antAng, { scale: 0.92 })}
     `;
     svg.innerHTML = html;
   }
@@ -678,13 +674,15 @@ function mountLaserMirror(el) {
     }
 
     let html = '';
+    const S = window.SVG_SPRITES;
     if (mode === 'bounce') {
-      const sc = Math.min(320 / p, 196 / q), rw = p * sc, rh = q * sc;
+      const sc = Math.min(312 / p, 190 / q), rw = p * sc, rh = q * sc;
       const ox = (440 - rw) / 2, oy = (264 + rh) / 2;
       const sx = (x) => ox + x * sc, sy = (y) => oy - y * sc;
 
-      for (let i = 0; i <= p; i++) html += `<line x1="${sx(i)}" y1="${sy(0)}" x2="${sx(i)}" y2="${sy(q)}" stroke="var(--border)" stroke-width="${(i===0||i===p)?2.5:1}" />`;
-      for (let j = 0; j <= q; j++) html += `<line x1="${sx(0)}" y1="${sy(j)}" x2="${sx(p)}" y2="${sy(j)}" stroke="var(--border)" stroke-width="${(j===0||j===q)?2.5:1}" />`;
+      html += S.mirrorFrame(sx(0), sy(q), rw, rh);
+      for (let i = 1; i < p; i++) html += `<line x1="${sx(i)}" y1="${sy(0)}" x2="${sx(i)}" y2="${sy(q)}" stroke="var(--border)" stroke-width="0.9" stroke-opacity="0.55" />`;
+      for (let j = 1; j < q; j++) html += `<line x1="${sx(0)}" y1="${sy(j)}" x2="${sx(p)}" y2="${sy(j)}" stroke="var(--border)" stroke-width="0.9" stroke-opacity="0.55" />`;
 
       const pts = [], bps = [];
       for (let t = 0; t <= curT; t++) {
@@ -692,35 +690,38 @@ function mountLaserMirror(el) {
         pts.push(`${sx(rx).toFixed(1)},${sy(ry).toFixed(1)}`);
         if (t > 0 && t < L && (t % p === 0 || t % q === 0)) bps.push({ x: sx(rx), y: sy(ry), k: bps.length + 1 });
       }
-      html += `<polyline points="${pts.join(' ')}" fill="none" stroke="#10b981" stroke-width="3" />`;
-      // Laser head dot
+      html += S.laserBeam(pts.join(' '), '#10b981');
+      html += S.laserTurret(sx(0), sy(0), -45);
+
       const hx = sx(fold(curT, p)), hy = sy(fold(curT, q));
-      html += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="5" fill="${curT===L?'#ef4444':'#10b981'}" />`;
+      html += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="5.2" fill="${curT===L?'#ef4444':'#fef08a'}" stroke="#10b981" stroke-width="1.4" />`;
 
       bps.forEach(b => {
-        html += `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="5.2" fill="#f59e0b" />`;
-        if (bps.length <= 12) html += `<text x="${b.x+8}" y="${b.y-6}" font-size="12" font-weight="800" fill="#f59e0b">#${b.k}</text>`;
+        html += S.spark(b.x, b.y, bps.length <= 12 ? '#' + b.k : '');
       });
 
       const ex = fold(L, p), ey = fold(L, q);
-      [{l:'A',x:0,y:0,dx:-14,dy:14},{l:'B',x:p,y:0,dx:14,dy:14},{l:'C',x:p,y:q,dx:14,dy:-8},{l:'D',x:0,y:q,dx:-14,dy:-8}].forEach(c => {
+      [{l:'A',x:0,y:0,dx:-16,dy:15},{l:'B',x:p,y:0,dx:14,dy:15},{l:'C',x:p,y:q,dx:14,dy:-8},{l:'D',x:0,y:q,dx:-14,dy:-8}].forEach(c => {
         const hit = (curT === L && c.x === ex && c.y === ey);
-        html += `<circle cx="${sx(c.x)}" cy="${sy(c.y)}" r="${hit?6.5:4.5}" fill="${hit?'#ef4444':(c.l==='A'?'#10b981':'var(--muted)')}" />`;
+        if (c.l !== 'A') {
+          html += `<circle cx="${sx(c.x)}" cy="${sy(c.y)}" r="${hit?6.8:4.5}" fill="${hit?'#ef4444':'var(--muted)'}" stroke="#ffffff" stroke-width="1" />`;
+        }
         html += `<text x="${sx(c.x)+c.dx}" y="${sy(c.y)+c.dy}" text-anchor="middle" font-size="12" font-weight="800" fill="${hit?'#ef4444':'var(--fg)'}">${c.l}</text>`;
       });
     } else {
-      const sz = 200, sc = sz / L, ox = (440 - sz) / 2, oy = (264 + sz) / 2;
+      const sz = 198, sc = sz / L, ox = (440 - sz) / 2, oy = (264 + sz) / 2;
       const sx = (x) => ox + x * sc, sy = (y) => oy - y * sc;
-      html += `<rect x="${sx(0)}" y="${sy(q)}" width="${p*sc}" height="${q*sc}" fill="rgba(59,130,246,0.18)" />`;
-      for (let i = 0; i <= m; i++) html += `<line x1="${sx(i*p)}" y1="${sy(0)}" x2="${sx(i*p)}" y2="${sy(L)}" stroke="var(--border)" stroke-width="${(i===0||i===m)?2.4:1.5}" stroke-dasharray="${(i>0&&i<m)?'4,3':''}" />`;
-      for (let j = 0; j <= n; j++) html += `<line x1="${sx(0)}" y1="${sy(j*q)}" x2="${sx(L)}" y2="${sy(j*q)}" stroke="var(--border)" stroke-width="${(j===0||j===n)?2.4:1.5}" stroke-dasharray="${(j>0&&j<n)?'4,3':''}" />`;
-      html += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(L)}" y2="${sy(L)}" stroke="#10b981" stroke-width="3" />`;
-      for (let i = 1; i < m; i++) html += `<circle cx="${sx(i*p)}" cy="${sy(i*p)}" r="4.8" fill="#f59e0b" />`;
-      for (let j = 1; j < n; j++) html += `<circle cx="${sx(j*q)}" cy="${sy(j*q)}" r="4.8" fill="#f59e0b" />`;
+      html += S.mirrorFrame(sx(0), sy(L), sz, sz);
+      html += `<rect x="${sx(0)}" y="${sy(q)}" width="${p*sc}" height="${q*sc}" fill="rgba(59,130,246,0.20)" stroke="#38bdf8" stroke-width="1.6" />`;
+      for (let i = 1; i < m; i++) html += `<line x1="${sx(i*p)}" y1="${sy(0)}" x2="${sx(i*p)}" y2="${sy(L)}" stroke="var(--border-bright)" stroke-width="1.4" stroke-dasharray="4,3" />`;
+      for (let j = 1; j < n; j++) html += `<line x1="${sx(0)}" y1="${sy(j*q)}" x2="${sx(L)}" y2="${sy(j*q)}" stroke="var(--border-bright)" stroke-width="1.4" stroke-dasharray="4,3" />`;
+      html += S.laserBeam(`${sx(0).toFixed(1)},${sy(0).toFixed(1)} ${sx(L).toFixed(1)},${sy(L).toFixed(1)}`, '#10b981');
+      html += S.laserTurret(sx(0), sy(0), -45);
+      for (let i = 1; i < m; i++) html += S.spark(sx(i * p), sy(i * p), '');
+      for (let j = 1; j < n; j++) html += S.spark(sx(j * q), sy(j * q), '');
       html += `
-        <circle cx="${sx(0)}" cy="${sy(0)}" r="5.5" fill="#10b981" />
-        <text x="${sx(0)-22}" y="${sy(0)+14}" font-size="12" font-weight="800" fill="var(--fg)">A(0,0)</text>
-        <circle cx="${sx(L)}" cy="${sy(L)}" r="6" fill="#ef4444" />
+        <text x="${sx(0)-22}" y="${sy(0)+15}" font-size="12" font-weight="800" fill="var(--fg)">A(0,0)</text>
+        <circle cx="${sx(L)}" cy="${sy(L)}" r="6.2" fill="#ef4444" stroke="#ffffff" stroke-width="1.2" />
         <text x="${sx(L)+28}" y="${sy(L)-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#ef4444">(${L},${L}) → ${corner.split(' ')[0]}</text>
       `;
     }
@@ -833,11 +834,10 @@ function mountDominoGomory(el) {
     }
 
     if (stage >= 2 && !(stage === 3 && ok)) {
-      doms.forEach(([p1, p2], idx) => {
+      const S = window.SVG_SPRITES;
+      doms.forEach(([p1, p2]) => {
         const mr = Math.min(p1.r, p2.r), Mr = Math.max(p1.r, p2.r), mc = Math.min(p1.c, p2.c), Mc = Math.max(p1.c, p2.c);
-        html += `<rect x="${ox + mc*sz + 3}" y="${oy + mr*sz + 3}" width="${(Mc-mc+1)*sz - 6}" height="${(Mr-mr+1)*sz - 6}" rx="5"
-          fill="${ok ? (idx%2===0?'rgba(16,185,129,0.34)':'rgba(59,130,246,0.32)') : 'rgba(148,163,184,0.28)'}"
-          stroke="${ok ? (idx%2===0?'#10b981':'#3b82f6') : 'var(--muted)'}" stroke-width="1.7" pointer-events="none" />`;
+        html += `<g pointer-events="none">${S.dominoTile(ox + mc*sz + 2.5, oy + mr*sz + 2.5, (Mc-mc+1)*sz - 5, (Mr-mr+1)*sz - 5, Mc > mc)}</g>`;
       });
       strand.forEach(p => {
         html += `<rect x="${ox + p.c*sz + 2.5}" y="${oy + p.r*sz + 2.5}" width="${sz-5}" height="${sz-5}" rx="5"
@@ -1264,11 +1264,14 @@ function mountMarkov(el) {
     }
 
     const pA = wA / tot, pBC = (1 - pA) / 2;
-    const A = { x: 92, y: 58 }, B = { x: 38, y: 178 }, C = { x: 146, y: 178 };
+    const A = { x: 92, y: 66 }, B = { x: 38, y: 180 }, C = { x: 146, y: 180 };
+    const bugHost = (n === 1) ? B : A;
+    const bugAng = (n === 1) ? -62 : 118;
     let html = `
-      <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--border)" stroke-width="2.5" />
-      <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="var(--border)" stroke-width="2.5" />
-      <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="var(--border)" stroke-width="2.5" />
+      <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--border-bright)" stroke-width="2.5" />
+      <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="var(--border-bright)" stroke-width="2.5" />
+      <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="var(--border-bright)" stroke-width="2.5" />
+      ${n > 0 ? `<path d="M ${A.x - 16} ${A.y + 12} Q 42 112 ${B.x + 2} ${B.y - 22}" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3" />` : ''}
       <text x="92" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Phân bố tại n = ${n}</text>
     `;
     const node = (pt, nm, p, hi) => `
@@ -1276,7 +1279,8 @@ function mountMarkov(el) {
       <text x="${pt.x}" y="${pt.y-3}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">${nm}</text>
       <text x="${pt.x}" y="${pt.y+12}" text-anchor="middle" font-size="12" fill="var(--muted)">${(p*100).toFixed(0)}%</text>
     `;
-    html += node(A, 'A', pA, pA > 0) + node(B, 'B', pBC, false) + node(C, 'C', pBC, false);
+    html += node(A, 'A', pA, pA > 0) + node(B, 'B', pBC, n === 1) + node(C, 'C', pBC, n === 1);
+    html += window.SVG_SPRITES.ladybug(bugHost.x, bugHost.y - 28, bugAng, { scale: 0.92 });
     html += `<line x1="180" y1="20" x2="180" y2="244" stroke="var(--border)" />`;
 
     const ox = 216, oy = 210, pw = 202, ph = 172;

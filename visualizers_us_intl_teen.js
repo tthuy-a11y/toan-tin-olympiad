@@ -53,22 +53,13 @@
       const cnt = WEIGHTS.filter((_, i) => (mask >> (6 - i)) & 1).length;
       const diff = curSum - targetW;
       const tilt = diff === 0 ? 0 : (diff < 0 ? -8 : 8);
-      const rad = (tilt * Math.PI) / 180;
-      const cx = 148, baseY = 142, pivotY = 78, arm = 76;
-      const lx = cx - arm * Math.cos(rad), ly = pivotY + arm * Math.sin(rad);
-      const rx = cx + arm * Math.cos(rad), ry = pivotY - arm * Math.sin(rad);
-
+      const S = window.SVG_SPRITES;
       const cards = WEIGHTS.map((w, i) => {
         const bit = (mask >> (6 - i)) & 1;
-        const x = 14 + i * 71, y = 188;
+        const x = 14 + i * 71, y = 184;
         return `
           <g data-bit="${6 - i}" style="cursor:pointer">
-            <rect x="${x}" y="${y}" width="64" height="68" rx="9"
-              fill="${bit ? 'rgba(16,185,129,0.28)' : 'var(--card)'}"
-              stroke="${bit ? '#10b981' : 'var(--border)'}" stroke-width="${bit ? 2.3 : 1.2}" />
-            <text x="${x + 32}" y="${y + 20}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">2^${6 - i}</text>
-            <text x="${x + 32}" y="${y + 41}" text-anchor="middle" font-size="13.5" font-weight="900" fill="${bit ? '#10b981' : 'var(--fg)'}">${w}g</text>
-            <text x="${x + 32}" y="${y + 60}" text-anchor="middle" font-size="12" font-weight="900" fill="${bit ? '#fde047' : 'var(--muted)'}">Bit: ${bit}</text>
+            ${S.brassWeight(x, y, 64, 74, '2^' + (6 - i), w + 'g', 'Bit: ' + bit, { active: !!bit })}
           </g>
         `;
       }).join('');
@@ -76,18 +67,15 @@
       const bitStr = WEIGHTS.map((_, i) => (mask >> (6 - i)) & 1).join('');
 
       svg.innerHTML = `
-        <text x="260" y="21" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">Bộ 7 Quả Cân Nhị Phân (Nhấp Từng Quả Để Đặt Lên Đĩa Phải)</text>
-        <!-- Balance Scale -->
-        <polygon points="${cx - 22},${baseY} ${cx + 22},${baseY} ${cx + 5},${pivotY} ${cx - 5},${pivotY}" fill="rgba(100,116,139,0.35)" stroke="var(--border-bright)" stroke-width="1.4" />
-        <rect x="${cx - 38}" y="${baseY}" width="76" height="7" rx="3.5" fill="#64748b" />
-        <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
-        <circle cx="${cx}" cy="${pivotY}" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
-        <!-- Left Pan (Target W) -->
-        <rect x="${(lx - 38).toFixed(1)}" y="${(ly + 16).toFixed(1)}" width="76" height="26" rx="7" fill="rgba(245,158,11,0.28)" stroke="#f59e0b" stroke-width="2" />
-        <text x="${lx.toFixed(1)}" y="${(ly + 33).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">Vật: ${targetW}g</text>
-        <!-- Right Pan (Binary Sum) -->
-        <rect x="${(rx - 38).toFixed(1)}" y="${(ry + 16).toFixed(1)}" width="76" height="26" rx="7" fill="${diff === 0 ? 'rgba(16,185,129,0.32)' : 'rgba(56,189,248,0.24)'}" stroke="${diff === 0 ? '#10b981' : '#38bdf8'}" stroke-width="2" />
-        <text x="${rx.toFixed(1)}" y="${(ry + 33).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">Cân: ${curSum}g</text>
+        <text x="260" y="21" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">Bộ 7 Quả Cân Đồng Nhị Phân (Nhấp Từng Quả Để Đặt Lên Đĩa Phải)</text>
+        ${S.balanceScale(148, 138, 76, tilt, 'Vật: ' + targetW + 'g', 'Cân: ' + curSum + 'g', '', {
+          pillarH: 62,
+          panW: 78,
+          leftFill: 'rgba(245,158,11,0.28)',
+          leftStroke: '#f59e0b',
+          rightFill: diff === 0 ? 'rgba(16,185,129,0.32)' : 'rgba(56,189,248,0.24)',
+          rightStroke: diff === 0 ? '#10b981' : '#38bdf8'
+        })}
 
         <!-- Right Binary Register Card -->
         <rect x="292" y="36" width="214" height="126" rx="10" fill="var(--card-alt)" stroke="${diff === 0 ? '#10b981' : 'var(--border)'}" stroke-width="1.8" />
@@ -309,38 +297,30 @@
       const used = pos.filter(x => x !== 0).length;
       const diff = rightSum - leftSum;
       const tilt = diff === 0 ? 0 : (diff < 0 ? -7 : 7);
-      const rad = (tilt * Math.PI) / 180;
-      const cx = 260, baseY = 144, pivotY = 78, arm = 120;
-      const lx = cx - arm * Math.cos(rad), ly = pivotY + arm * Math.sin(rad);
-      const rx = cx + arm * Math.cos(rad), ry = pivotY - arm * Math.sin(rad);
-
+      const S = window.SVG_SPRITES;
       const cards = W3.map((w, i) => {
         const p = pos[i];
-        const x = 22 + i * 97, y = 186;
-        const col = p === 1 ? '#10b981' : (p === -1 ? '#f59e0b' : 'var(--border)');
+        const x = 22 + i * 97, y = 182;
+        const col = p === 1 ? '#10b981' : (p === -1 ? '#f59e0b' : '#64748b');
         const bg = p === 1 ? 'rgba(16,185,129,0.26)' : (p === -1 ? 'rgba(245,158,11,0.26)' : 'var(--card)');
         const tag = p === 1 ? 'Đĩa Phải (+1)' : (p === -1 ? 'Đĩa Trái (−1)' : 'Ngoài (0)');
         return `
           <g data-idx="${i}" style="cursor:pointer">
-            <rect x="${x}" y="${y}" width="88" height="68" rx="9" fill="${bg}" stroke="${col}" stroke-width="${p !== 0 ? 2.2 : 1.2}" />
-            <text x="${x + 44}" y="${y + 24}" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">${w} g</text>
-            <text x="${x + 44}" y="${y + 48}" text-anchor="middle" font-size="11.2" font-weight="850" fill="${p === 0 ? 'var(--muted)' : col}">${tag}</text>
+            ${S.brassWeight(x, y, 88, 72, '', w + ' g', tag, { active: p !== 0, color: col, bg })}
           </g>
         `;
       }).join('');
 
       svg.innerHTML = `
-        <text x="260" y="21" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">Nhấp Từng Quả Cân Để Đổi Vị Trí: Ngoài (0) → Phải (+1) → Trái (−1)</text>
-        <polygon points="${cx - 24},${baseY} ${cx + 24},${baseY} ${cx + 6},${pivotY} ${cx - 6},${pivotY}" fill="rgba(100,116,139,0.35)" stroke="var(--border-bright)" />
-        <rect x="${cx - 42}" y="${baseY}" width="84" height="7" rx="3.5" fill="#64748b" />
-        <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
-        <circle cx="${cx}" cy="${pivotY}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
-
-        <rect x="${(lx - 66).toFixed(1)}" y="${(ly + 16).toFixed(1)}" width="132" height="30" rx="8" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="2" />
-        <text x="${lx.toFixed(1)}" y="${(ly + 36).toFixed(1)}" text-anchor="middle" font-size="12.2" font-weight="900" fill="var(--fg)">Trái: ${leftSum}g (Vật 50g)</text>
-
-        <rect x="${(rx - 62).toFixed(1)}" y="${(ry + 16).toFixed(1)}" width="124" height="30" rx="8" fill="rgba(16,185,129,0.26)" stroke="#10b981" stroke-width="2" />
-        <text x="${rx.toFixed(1)}" y="${(ry + 36).toFixed(1)}" text-anchor="middle" font-size="12.2" font-weight="900" fill="var(--fg)">Phải: ${rightSum}g</text>
+        <text x="260" y="21" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">Nhấp Từng Quả Cân Đồng Để Đổi Vị Trí: Ngoài (0) → Phải (+1) → Trái (−1)</text>
+        ${S.balanceScale(260, 140, 118, tilt, 'Trái: ' + leftSum + 'g (Vật 50g)', 'Phải: ' + rightSum + 'g', '', {
+          pillarH: 64,
+          panW: 132,
+          leftFill: 'rgba(245,158,11,0.26)',
+          leftStroke: '#f59e0b',
+          rightFill: 'rgba(16,185,129,0.26)',
+          rightStroke: '#10b981'
+        })}
 
         <text x="260" y="172" text-anchor="middle" font-size="12.5" font-weight="900" fill="${diff === 0 ? '#10b981' : '#38bdf8'}">
           ${diff === 0 ? `★ THĂNG BẰNG ${leftSum}g = ${rightSum}g — ĐÃ DÙNG ĐÚNG ${used} QUẢ CÂN!` : `Chênh lệch hiện tại: Trái ${leftSum}g vs Phải ${rightSum}g (Đang dùng ${used} quả)`}
@@ -747,11 +727,11 @@
         const hit = samplePerm[i] === i + 1;
         if (hit) curMatches++;
         slots += `
-          <rect x="${x}" y="${y}" width="39" height="56" rx="7"
-            fill="${stage >= 1 && hit ? 'rgba(16,185,129,0.32)' : 'var(--card)'}"
+          <rect x="${x}" y="${y}" width="39" height="58" rx="7"
+            fill="${stage >= 1 && hit ? 'rgba(16,185,129,0.28)' : 'var(--card)'}"
             stroke="${stage >= 1 && hit ? '#10b981' : 'var(--border)'}" stroke-width="${hit ? 2.1 : 1.1}" />
-          <text x="${x + 19.5}" y="${y + 18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--muted)">HS#${i + 1}</text>
-          <text x="${x + 19.5}" y="${y + 39}" text-anchor="middle" font-size="12" font-weight="900" fill="${hit ? '#10b981' : 'var(--fg)'}">🎩${samplePerm[i]}</text>
+          <text x="${x + 19.5}" y="${y + 15}" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--muted)">HS#${i + 1}</text>
+          ${window.SVG_SPRITES.hat(x + 19.5, y + 36, 1.05, stage >= 1 && hit, samplePerm[i])}
         `;
       }
 

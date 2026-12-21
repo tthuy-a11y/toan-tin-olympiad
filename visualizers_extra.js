@@ -228,35 +228,41 @@
            <div style="color:var(--primary);font-weight:800;font-size:14.5px;margin-top:3px;">Quãng đường Drone đã bay = 20 × ${t.toFixed(2)}h = ${(20 * t).toFixed(2)} km ${t>=1.99?'★':''}</div>`;
 
       const ox = 42, W = 366;
-      const sx = (x) => ox + (x / 30) * W, syT = (tv) => 228 - (tv / 2.0) * 142;
+      const sx = (x) => ox + (x / 30) * W, syT = (tv) => 232 - (tv / 2.0) * 124;
+      let dDir = 1;
+      for (let i = 0; i < turns.length - 1; i++) {
+        if (t >= turns[i].t && t <= turns[i + 1].t) { dDir = turns[i + 1].x >= turns[i].x ? 1 : -1; break; }
+      }
 
       const zz = [];
       for (let i = 0; i < turns.length; i++) {
         if (turns[i].t <= t) zz.push(`${sx(turns[i].x).toFixed(1)},${syT(turns[i].t).toFixed(1)}`);
         else { zz.push(`${sx(xD).toFixed(1)},${syT(t).toFixed(1)}`); break; }
       }
+      const S = window.SVG_SPRITES;
+      const mov = t > 0.005 && t < 1.995;
 
       svg.innerHTML = `
-        <line x1="${ox}" y1="42" x2="${ox + W}" y2="42" stroke="var(--border)" stroke-width="5" stroke-linecap="round" />
-        <circle cx="${sx(xA).toFixed(1)}" cy="42" r="8" fill="#3b82f6" />
-        <text x="${sx(xA).toFixed(1)}" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)})</text>
+        ${S.asphaltRoad(ox - 12, 62, ox + W + 12, 16)}
+        ${S.bicycle(sx(xA), 57, { scale: 0.78, dir: 1, color: '#3b82f6', moving: mov })}
+        <text x="${Math.max(38, sx(xA) - 8).toFixed(1)}" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
 
-        <circle cx="${sx(xB).toFixed(1)}" cy="42" r="8" fill="#8b5cf6" />
-        <text x="${sx(xB).toFixed(1)}" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)})</text>
+        ${S.bicycle(sx(xB), 57, { scale: 0.78, dir: -1, color: '#8b5cf6', moving: mov })}
+        <text x="${Math.min(402, sx(xB) + 8).toFixed(1)}" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
 
-        <circle cx="${sx(xD).toFixed(1)}" cy="42" r="5.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8" />
-        <text x="${sx(xD).toFixed(1)}" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#f59e0b">Drone</text>
+        ${S.drone(sx(xD), 24, { scale: 0.80, dir: dDir, moving: t < 1.995 })}
+        <text x="${sx(xD).toFixed(1)}" y="11" text-anchor="middle" font-size="11" font-weight="800" fill="#f59e0b">Drone 20 km/h</text>
 
-        <line x1="${ox}" y1="228" x2="${ox + W}" y2="228" stroke="var(--muted)" stroke-width="1.4" />
-        <line x1="${ox}" y1="84" x2="${ox}" y2="228" stroke="var(--muted)" stroke-width="1.4" />
-        <text x="${ox - 8}" y="232" text-anchor="end" font-size="12" fill="var(--muted)">0h</text>
-        <text x="${ox - 8}" y="90" text-anchor="end" font-size="12" fill="var(--muted)">2h</text>
-        <text x="${ox + W / 2}" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Đồ thị Không – Thời gian x(t)</text>
+        <line x1="${ox}" y1="232" x2="${ox + W}" y2="232" stroke="var(--muted)" stroke-width="1.4" />
+        <line x1="${ox}" y1="106" x2="${ox}" y2="232" stroke="var(--muted)" stroke-width="1.4" />
+        <text x="${ox - 8}" y="235" text-anchor="end" font-size="11.5" fill="var(--muted)">0h</text>
+        <text x="${ox - 8}" y="112" text-anchor="end" font-size="11.5" fill="var(--muted)">2h</text>
+        <text x="${ox + W / 2}" y="249" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--muted)">Đồ thị Không – Thời gian x(t)</text>
 
         <line x1="${sx(0)}" y1="${syT(0)}" x2="${sx(16)}" y2="${syT(2)}" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="4,3" />
         <line x1="${sx(30)}" y1="${syT(0)}" x2="${sx(16)}" y2="${syT(2)}" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="4,3" />
         ${zz.length > 1 ? `<polyline points="${zz.join(' ')}" fill="none" stroke="#10b981" stroke-width="2.4" />` : ''}
-        <circle cx="${sx(xD).toFixed(1)}" cy="${syT(t).toFixed(1)}" r="5" fill="#f59e0b" />
+        <circle cx="${sx(xD).toFixed(1)}" cy="${syT(t).toFixed(1)}" r="4.8" fill="#f59e0b" stroke="#fff" stroke-width="1.2" />
       `;
     }
 
@@ -403,20 +409,26 @@
              ${won ? `★ ĐẠT ĐÁP ÁN TẠI CHIẾC THỨ ${tot}: Chắc chắn có 6 chiếc cùng màu (3 đôi)!` : `Vẫn chưa cột nào chạm 6! Kẻ đối kháng luôn chia đều sang cột thấp nhất.`}
            </div>`;
 
-      let html = `<text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Mục tiêu: Đạt 6 chiếc cùng 1 cột (Vạch đứt xanh)</text>`;
+      const S = window.SVG_SPRITES;
+      let html = `<text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Mục tiêu: Đạt 6 chiếc tất cùng 1 ngăn (3 đôi cùng màu)</text>`;
       for (let b = 0; b < 3; b++) {
-        const bx = 42 + b * 130, by = 48, bw = 96, bh = 156;
+        const bx = 42 + b * 130, by = 46, bw = 96, bh = 158;
         const winBin = counts[b] >= 6;
         html += `
           <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"
-            fill="var(--card)" stroke="${winBin ? '#10b981' : 'var(--border)'}" stroke-width="${winBin ? 2.8 : 1.8}" />
-          <line x1="${bx - 6}" y1="${by + 26}" x2="${bx + bw + 6}" y2="${by + 26}" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4,3" />
+            fill="var(--card)" stroke="${winBin ? '#10b981' : 'var(--border-bright)'}" stroke-width="${winBin ? 2.8 : 1.8}" />
+          <rect x="${bx + 28}" y="${by + 5}" width="40" height="5" rx="2.5" fill="var(--border-bright)" />
+          <line x1="${bx - 6}" y1="${by + 24}" x2="${bx + bw + 6}" y2="${by + 24}" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4,3" />
           <text x="${bx + bw / 2}" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">${names[b]}</text>
         `;
         for (let i = 0; i < Math.min(counts[b], 6); i++) {
-          const sy = by + bh - 22 - i * 23;
-          html += `<rect x="${bx + 14}" y="${sy}" width="${bw - 28}" height="17" rx="5"
-            fill="${cols[b]}" fill-opacity="${i === 5 ? '0.95' : '0.55'}" stroke="${i === 5 ? '#10b981' : cols[b]}" stroke-width="1.6" />`;
+          const colSlot = i % 2, rowSlot = Math.floor(i / 2);
+          const sxPos = bx + 26 + colSlot * 38;
+          const syPos = by + bh - 26 - rowSlot * 46;
+          html += S.sock(sxPos, syPos, cols[b], 1.15);
+          if (i === 5) {
+            html += `<circle cx="${bx + bw - 13}" cy="${by + 15}" r="7" fill="#10b981" /><text x="${bx + bw - 13}" y="${by + 19}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">★</text>`;
+          }
         }
       }
       svg.innerHTML = html;
@@ -481,27 +493,27 @@
       }
 
       const deg = Math.max(-14, Math.min(14, ((VB * 15 - 3000) / 3000) * 12));
-      const px = 204, py = 152;
+      const px = 204, py = 160;
+      const S = window.SVG_SPRITES;
 
       svg.innerHTML = `
         <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đòn Bẩy Nồng Độ: Điểm Tựa Đặt Tại Mục Tiêu 25%</text>
-        <polygon points="${px},${py} ${px - 18},${py + 38} ${px + 18},${py + 38}" fill="${bal ? '#10b981' : '#f59e0b'}" />
+        <polygon points="${px},${py} ${px - 18},${py + 38} ${px + 18},${py + 38}" fill="${bal ? '#10b981' : '#f59e0b'}" stroke="#ffffff" stroke-width="1.2" />
         <text x="${px}" y="${py + 56}" text-anchor="middle" font-size="12" font-weight="800" fill="${bal ? '#10b981' : 'var(--fg)'}">Điểm tựa 25%</text>
 
         <g transform="rotate(${deg.toFixed(2)}, ${px}, ${py})">
-          <line x1="84" y1="${py}" x2="374" y2="${py}" stroke="var(--fg)" stroke-width="5" stroke-linecap="round" />
+          <line x1="68" y1="${py}" x2="386" y2="${py}" stroke="var(--fg)" stroke-width="5" stroke-linecap="round" />
           ${stage >= 1 ? `
-            <text x="154" y="${py - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#3b82f6">Tay đòn = 25−15 = 10</text>
-            <text x="279" y="${py - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#8b5cf6">Tay đòn = 40−25 = 15</text>
+            <text x="154" y="${py + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Tay đòn = 10</text>
+            <text x="279" y="${py + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Tay đòn = 15</text>
           ` : ''}
 
-          <rect x="74" y="${py - 64}" width="60" height="58" rx="7" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="2.2" />
-          <text x="104" y="${py - 38}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">A: 15%</text>
-          <text x="104" y="${py - 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#3b82f6">300 ml</text>
+          ${S.beaker(74, py - 74, 58, 70, 0.68, { color: '#3b82f6', fillOpacity: 0.40 })}
+          <text x="103" y="${py - 42}" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">A: 15%</text>
+          <text x="103" y="${py - 25}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">300 ml</text>
 
-          <rect x="324" y="${py - 26 - Math.round(VB / 10)}" width="60" height="${20 + Math.round(VB / 10)}" rx="7"
-            fill="rgba(139,92,246,0.28)" stroke="#8b5cf6" stroke-width="2.2" />
-          <text x="354" y="${py + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="#8b5cf6">B (40%): ${stage===0 ? '? ml' : VB + ' ml'}</text>
+          ${S.beaker(324, py - 74, 58, 70, Math.min(0.92, VB / 460), { color: '#8b5cf6', fillOpacity: 0.46 })}
+          <text x="353" y="${py - 82}" text-anchor="middle" font-size="11.8" font-weight="900" fill="#8b5cf6">B (40%): ${stage===0 ? '? ml' : VB + ' ml'}</text>
         </g>
       `;
     }
@@ -803,21 +815,23 @@
         <div>Số sỏi trên bàn: <b style="font-size:15.5px;color:var(--primary)">${stones} viên</b> (cùng dư 1 khi chia 5 giống 2026)</div>
         <div style="color:var(--muted);margin-top:4px;">${logMsg}</div>
       `;
-      let html = `<text x="220" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Quy nạp ngược từ 0 lên 21: Tìm các mốc Tử Huyệt (L)</text>`;
+      let html = `<text x="220" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Quy nạp ngược từ 0 lên 21: Tìm các mốc Tử Huyệt (L)</text>`;
+      const S = window.SVG_SPRITES;
       for (let i = 0; i <= 21; i++) {
         const col = i % 11, row = Math.floor(i / 11);
-        const x = 22 + col * 37.5, y = 52 + row * 72;
+        const x = 22 + col * 37.5, y = 44 + row * 82;
         const revealed = i <= labelLimit;
         const isL = (i % 5 === 0);
         const active = (i <= stones && i > 0);
         const isCur = (i === stones);
 
         html += `
-          <rect x="${x}" y="${y}" width="32" height="44" rx="7"
+          <rect x="${x}" y="${y}" width="32" height="54" rx="7"
             fill="${isCur ? 'rgba(245,158,11,0.34)' : (revealed && active ? (isL ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.20)') : 'var(--card)')}"
             stroke="${isCur ? '#f59e0b' : (revealed && isL ? '#ef4444' : 'var(--border)')}" stroke-width="${isCur ? 2.8 : (revealed && isL ? 2 : 1.2)}" />
-          <text x="${x + 16}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${i}</text>
-          <text x="${x + 16}" y="${y + 36}" text-anchor="middle" font-size="12" font-weight="800" fill="${!revealed ? 'var(--muted)' : (isL ? '#ef4444' : '#10b981')}">${!revealed ? '?' : (isL ? 'L' : 'W')}</text>
+          ${active ? S.pebble(x + 16, y + 11, 7.5, 4.4, isCur ? '#fbbf24' : (isL && revealed ? '#f87171' : '#94a3b8')) : ''}
+          <text x="${x + 16}" y="${y + 30}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">${i}</text>
+          <text x="${x + 16}" y="${y + 47}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${!revealed ? 'var(--muted)' : (isL ? '#ef4444' : '#10b981')}">${!revealed ? '?' : (isL ? 'L' : 'W')}</text>
         `;
       }
       svg.innerHTML = html;
@@ -969,9 +983,15 @@
       const totW = R1 + d12 + R2, maxH = Math.max(R1, R2) * 2;
       const sc = Math.min(390 / totW, 194 / maxH), groundY = 220;
       const x1 = (440 - totW * sc) / 2 + R1 * sc, xr = x1 + d1r * sc, x2 = x1 + d12 * sc;
+      const S = window.SVG_SPRITES;
 
       svg.innerHTML = `
-        <line x1="16" y1="${groundY}" x2="424" y2="${groundY}" stroke="var(--fg)" stroke-width="2.5" />
+        <rect x="16" y="${groundY}" width="408" height="6" rx="3" fill="#475569" />
+        <line x1="16" y1="${groundY}" x2="424" y2="${groundY}" stroke="var(--fg)" stroke-width="2.2" />
+
+        ${S.spokedWheel(x1, groundY - R1 * sc, R1 * sc, '#3b82f6')}
+        ${S.spokedWheel(x2, groundY - R2 * sc, R2 * sc, '#8b5cf6')}
+        ${S.steelBall(xr, groundY - r * sc, Math.max(3.5, r * sc), '#10b981')}
 
         ${stage >= 1 ? `
           <polygon points="${x1.toFixed(1)},${groundY} ${x1.toFixed(1)},${(groundY - R1*sc).toFixed(1)} ${x2.toFixed(1)},${(groundY - R2*sc).toFixed(1)} ${x2.toFixed(1)},${groundY}"
@@ -982,16 +1002,9 @@
           <line x1="${x2.toFixed(1)}" y1="${(groundY - R2*sc).toFixed(1)}" x2="${xr.toFixed(1)}" y2="${(groundY - r*sc).toFixed(1)}" stroke="#10b981" stroke-width="1.8" />
         ` : ''}
 
-        <circle cx="${x1.toFixed(1)}" cy="${(groundY - R1*sc).toFixed(1)}" r="${(R1*sc).toFixed(1)}" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2.4" />
-        <circle cx="${x1.toFixed(1)}" cy="${(groundY - R1*sc).toFixed(1)}" r="3.5" fill="#3b82f6" />
-        <text x="${x1.toFixed(1)}" y="${(groundY - R1*sc - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">R₁=${R1}</text>
-
-        <circle cx="${x2.toFixed(1)}" cy="${(groundY - R2*sc).toFixed(1)}" r="${(R2*sc).toFixed(1)}" fill="rgba(139,92,246,0.16)" stroke="#8b5cf6" stroke-width="2.4" />
-        <circle cx="${x2.toFixed(1)}" cy="${(groundY - R2*sc).toFixed(1)}" r="3.5" fill="#8b5cf6" />
-        <text x="${x2.toFixed(1)}" y="${(groundY - R2*sc - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">R₂=${R2}</text>
-
-        <circle cx="${xr.toFixed(1)}" cy="${(groundY - r*sc).toFixed(1)}" r="${Math.max(3, r*sc).toFixed(1)}" fill="rgba(16,185,129,0.45)" stroke="#10b981" stroke-width="2.4" />
-        <text x="${xr.toFixed(1)}" y="${groundY + 18}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">${stage >= 4 ? `r = ${r.toFixed(2)}` : 'r = ?'}</text>
+        <text x="${x1.toFixed(1)}" y="${(groundY - R1*sc - 10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">R₁=${R1}</text>
+        <text x="${x2.toFixed(1)}" y="${(groundY - R2*sc - 10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">R₂=${R2}</text>
+        <text x="${xr.toFixed(1)}" y="${groundY + 20}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">${stage >= 4 ? `r = ${r.toFixed(2)}` : 'r = ?'}</text>
       `;
     }
 

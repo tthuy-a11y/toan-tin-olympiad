@@ -173,12 +173,15 @@
 
       let html = `<text x="220" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Các Cột Xu Hợp Lệ Cao H = ${H} mm (Vàng = 1 mm • Bạc = 3 mm)</text>`;
 
+      const S = window.SVG_SPRITES;
       if (stage === 0) {
         html += `
-          <rect x="75" y="78" width="90" height="16" rx="4" fill="#f59e0b" stroke="#fff" stroke-width="1.2" />
-          <text x="120" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#f59e0b">Xu Vàng (1 mm)</text>
-          <rect x="255" y="54" width="90" height="42" rx="5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.6" />
-          <text x="300" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Xu Bạc (3 mm)</text>
+          ${S.coin3D(120, 62, 16, { color: '#f59e0b', rim: '#fde68a', text: '1' })}
+          ${S.coinDisc3D(78, 86, 84, 14, false)}
+          <text x="120" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#f59e0b">Xu Vàng (dày 1 mm)</text>
+          ${S.coin3D(300, 48, 17, { color: '#64748b', rim: '#e2e8f0', text: '3' })}
+          ${S.coinDisc3D(258, 72, 84, 28, true)}
+          <text x="300" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Xu Bạc (dày 3 mm)</text>
           <text x="220" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">Bấm "▶ Bước tiếp theo" để dựng từng nhóm cột xu cao 8 mm!</text>
         `;
       } else {
@@ -195,8 +198,7 @@
           st.forEach(c => {
             const hPx = c * unitH - 1.5;
             curY -= c * unitH;
-            html += `<rect x="${x.toFixed(1)}" y="${(curY + 1).toFixed(1)}" width="${colW}" height="${Math.max(3, hPx).toFixed(1)}" rx="3"
-              fill="${c === 3 ? '#94a3b8' : '#f59e0b'}" stroke="${c === 3 ? '#f8fafc' : '#fde68a'}" stroke-width="1" />`;
+            html += S.coinDisc3D(x, curY + 1, colW, Math.max(3, hPx), c === 3);
           });
           html += `<text x="${(x + colW / 2).toFixed(1)}" y="${baseY + 14}" text-anchor="middle" font-size="12" fill="var(--muted)">#${idx + 1}</text>`;
         }
@@ -387,7 +389,15 @@
         `;
       }
 
-      let rects = `<rect x="24" y="34" width="168" height="168" rx="6" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2" />`;
+      let rects = `
+        <rect x="24" y="34" width="168" height="168" rx="8" fill="rgba(250,204,21,0.30)" stroke="#f59e0b" stroke-width="2.2" />
+        <!-- Swiss Emmental Cheese Holes -->
+        <circle cx="58" cy="68" r="10" fill="rgba(180,83,9,0.24)" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2" />
+        <circle cx="146" cy="64" r="12" fill="rgba(180,83,9,0.24)" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2" />
+        <circle cx="104" cy="116" r="8.5" fill="rgba(180,83,9,0.24)" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2" />
+        <circle cx="62" cy="158" r="11" fill="rgba(180,83,9,0.24)" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2" />
+        <circle cx="154" cy="152" r="9" fill="rgba(180,83,9,0.24)" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2" />
+      `;
       pieces.forEach(p => {
         rects += `
           <rect x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" width="${p.w.toFixed(1)}" height="${p.h.toFixed(1)}"
