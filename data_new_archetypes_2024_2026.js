@@ -370,7 +370,7 @@
       statementHtml: `
         <p><b>[Đề chính thức 2025 AMC 8 – Câu 20]:</b></p>
         <p>Sarika, Dev và Rajiv cùng chia nhau một tảng phô mai lớn theo lượt xoay vòng: đầu tiên <b>Sarika</b> cắt ăn một nửa tảng phô mai; tiếp theo <b>Dev</b> cắt ăn một nửa của phần còn lại; rồi <b>Rajiv</b> cắt ăn một nửa của phần còn lại; sau đó lại đến lượt <b>Sarika</b> cắt ăn một nửa phần còn lại, và cứ lặp lại mãi cho tới khi phần thừa nhỏ đến mức không còn gì.</p>
-        <p><b>Câu hỏi:</b> Tổng cộng Sarika đã ăn <b>bao nhiêu phần</b> của tảng phô mai ban đầu? *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Tổng cộng Sarika đã ăn <b>bao nhiêu phần</b> của tảng phô mai ban đầu? <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập phân số tối giản (ví dụ: 4/7)...',
       acceptedAnswers: ['4/7'],
@@ -475,7 +475,7 @@
       vizTitle: 'Sơ Đồ Phân Hoạch 9 Chữ Số Qua Bản Lề "2" & Cây Lắp Ghép 464 Mật Khẩu',
       statementHtml: `
         <p><b>[Đề chính thức 2025 AMC 10A – Câu 12]:</b></p>
-        <p>Carlos sử dụng mật khẩu gồm <code>4 chữ số</code> để mở khóa máy tính, trong đó <b>không có chữ số <code>0</code></b>. Mật khẩu của anh thỏa mãn đồng thời hai tính chất: có <b>đúng một chữ số là số chẵn</b>, và có <b>đúng một chữ số là số nguyên tố</b> *(chữ số chẵn và chữ số nguyên tố này có thể trùng nhau hoặc khác nhau)*.</p>
+        <p>Carlos sử dụng mật khẩu gồm <code>4 chữ số</code> để mở khóa máy tính, trong đó <b>không có chữ số <code>0</code></b>. Mật khẩu của anh thỏa mãn đồng thời hai tính chất: có <b>đúng một chữ số là số chẵn</b>, và có <b>đúng một chữ số là số nguyên tố</b> <i>(chữ số chẵn và chữ số nguyên tố này có thể trùng nhau hoặc khác nhau)</i>.</p>
         <p><b>Câu hỏi:</b> Hỏi có tất cả bao nhiêu mật khẩu gồm 4 chữ số thỏa mãn điều kiện trên?</p>
       `,
       answerPlaceholder: 'Nhập tổng số mật khẩu hợp lệ...',
@@ -560,7 +560,7 @@
         contestYear: 2025,
         statementHtml: `
           <p><b>[Đề chính thức 2025 AMC 10A – Câu 3]:</b></p>
-          <p>Có bao nhiêu tam giác cân (có diện tích dương) mà độ dài ba cạnh đều là các số nguyên dương, và cạnh dài nhất có độ dài đúng bằng <b><code>2025</code></b>? *(Hai tam giác có cùng bộ ba độ dài cạnh được tính là một)*</p>
+          <p>Có bao nhiêu tam giác cân (có diện tích dương) mà độ dài ba cạnh đều là các số nguyên dương, và cạnh dài nhất có độ dài đúng bằng <b><code>2025</code></b>? <i>(Hai tam giác có cùng bộ ba độ dài cạnh được tính là một)</i></p>
         `,
         answerPlaceholder: 'Nhập số lượng tam giác cân thỏa mãn...',
         acceptedAnswers: ['3037'],
@@ -878,7 +878,7 @@
         solutionHtml: `
           <p><b>Bước 1 (Đếm bằng hai cách số cặp quen nhau giữa A và B):</b> Gọi số học sinh trường A là <code>a</code>, trường B là <code>b</code> (<span class="m-inline">a, b ≥ 1</span>). Số cặp quen khác trường đếm từ phía A là <code>4a</code>, đếm từ phía B là <code>3b</code> ⇒ <span class="m-inline">4a = 3b</span>. Vì <span class="m-inline">ƯCLN(3, 4) = 1</span> nên tồn tại số nguyên dương <code>t</code> sao cho <span class="m-inline">a = 3t, b = 4t</span>.</p>
           <p><b>Bước 2 (Bẫy Bổ đề Bắt tay — Handshaking Lemma bên trong trường A!):</b> Trong nội bộ trường A, mỗi học sinh quen đúng <code>5</code> bạn khác nên tổng bậc trong đồ thị nội bộ A bằng <code>5a</code>. Tổng bậc của mọi đồ thị vô hướng luôn bằng 2 lần số cạnh (là <b>số CHẴN</b>)! Do đó <code>5a</code> chẵn ⇒ <code>a = 3t</code> chẵn ⇒ <b><code>t</code> bắt buộc phải là số CHẴN</b> (<span class="m-inline">t = 2m</span>)!</p>
-          <p>*(Nếu quên điều kiện này và lấy <code>t = 11 ⇒ a+b = 77 ≤ 80</code> là dính bẫy mất điểm vì 33 người không thể mỗi người quen đúng 5 người!)*</p>
+          <p><i>(Nếu quên điều kiện này và lấy <code>t = 11 ⇒ a+b = 77 ≤ 80</code> là dính bẫy mất điểm vì 33 người không thể mỗi người quen đúng 5 người!)</i></p>
           <p><b>Bước 3 (Tìm cực đại &amp; Chỉ ra cấu hình đồ thị tồn tại thật):</b> Ta có <span class="m-inline">a + b = 7t = 14m ≤ 80 ⇒ m ≤ 5</span>. Với <code>m = 5</code> (<span class="m-inline">a = 30, b = 40</span>, tổng = <b>70</b>): chia 30 học sinh A thành 5 nhóm 6 người đôi một quen hết nhau trong nhóm (5 đồ thị đầy đủ <span class="m-inline">K₆</span>, mỗi người quen đúng 5 bạn trường A); và chia A thành 10 cụm 3 người, B thành 10 cụm 4 người nối tương ứng từng đôi cụm <span class="m-inline">K₃,₄</span> (mỗi bạn A quen 4 bạn B, mỗi bạn B quen 3 bạn A). Hoàn toàn thỏa mãn!</p>
         `
       },
@@ -892,7 +892,7 @@
           <p>Trên bảng viết đa thức bậc hai <span class="m-inline">f(x) = ax² + bx + c</span>. Mỗi bước, ta được phép thay đa thức hiện tại trên bảng bởi một trong hai đa thức mới sau:</p>
           <p>• Phép 1: <span class="m-inline">cx² + bx + a</span><br/>
              • Phép 2: <span class="m-inline">(a + b + c)x² + (2a + b)x + a</span></p>
-          <p><b>Câu hỏi:</b> Xuất phát từ <span class="m-inline">f₀(x) = x² + 4x + 3</span>, sau hữu hạn bước có thể thu được đa thức <span class="m-inline">g(x) = x² + 10x + 9</span> hay không? *(Nhập <code>co</code> hoặc <code>khong</code>)*</p>
+          <p><b>Câu hỏi:</b> Xuất phát từ <span class="m-inline">f₀(x) = x² + 4x + 3</span>, sau hữu hạn bước có thể thu được đa thức <span class="m-inline">g(x) = x² + 10x + 9</span> hay không? <i>(Nhập <code>co</code> hoặc <code>khong</code>)</i></p>
         `,
         answerPlaceholder: 'Nhập "co" hoặc "khong"...',
         acceptedAnswers: ['khong', 'không', 'no'],

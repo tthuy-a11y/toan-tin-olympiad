@@ -176,7 +176,7 @@
           tab: 'Cách 1: Cauchy-Schwarz (Titu) ★',
           title: 'Áp dụng Bổ đề Titu (Engel) xử lý trọn gói phân thức lệch hệ số',
           bodyHtml: `
-            <p><b>Bước 1 (Phát biểu bổ đề):</b> Với mọi số thực <code>a, b</code> và các mẫu số dương <code>x, y &gt; 0</code>, ta luôn có <span class="m-inline">${frac('a²','x')} + ${frac('b²','y')} ≥ ${frac('(a + b)²','x + y')}</span> *(chứng minh dễ dàng bằng nhân chéo tương đương <span class="m-inline">(ay − bx)² ≥ 0</span>)*.</p>
+            <p><b>Bước 1 (Phát biểu bổ đề):</b> Với mọi số thực <code>a, b</code> và các mẫu số dương <code>x, y &gt; 0</code>, ta luôn có <span class="m-inline">${frac('a²','x')} + ${frac('b²','y')} ≥ ${frac('(a + b)²','x + y')}</span> <i>(chứng minh dễ dàng bằng nhân chéo tương đương <span class="m-inline">(ay − bx)² ≥ 0</span>)</i>.</p>
             <p><b>Bước 2 (Áp dụng với a = 2, b = 3):</b></p>
             <div class="math-block">P = ${frac('2²', 'x')} + ${frac('3²', 'y')} ≥ ${frac('(2 + 3)²', 'x + y')} = ${frac('25', '5')} = 5</div>
             <p><b>Bước 3 (Kiểm tra điều kiện dấu bằng):</b> Đẳng thức xảy ra khi và chỉ khi <span class="m-inline">${frac('2','x')} = ${frac('3','y')}</span> và <code>x + y = 5</code> ⇔ <b>x = 2, y = 3</b> (thỏa mãn <code>x, y &gt; 0</code>). Kết luận: <code>min P = 5</code>.</p>
@@ -530,7 +530,7 @@
             <li>Nhảy sang <code>C</code> (xác suất <code>1/2</code>): tốn <code>1</code> giây để sang <code>C</code>, rồi từ <code>C</code> lại cần trung bình thêm <code>E</code> giây nữa để về <code>A</code> (tổng tốn <code>1 + E</code> giây).</li>
           </ul>
           <div class="math-block">E = ${frac('1','2')}(1) + ${frac('1','2')}(1 + E) = 1 + ${frac('1','2')}E &nbsp;⇒&nbsp; ${frac('1','2')}E = 1 &nbsp;⇒&nbsp; E = 2 giây</div>
-          <p><b>Bước 3 (Kết luận):</b> Tổng thời gian trung bình tính từ lúc rời <code>A</code> đến lúc quay lại <code>A</code> lần đầu là <code>1 + E = 1 + 2 =</code> <b>3 giây</b>! *(Khớp với Định lý Kac: thời gian kỳ vọng quay lại bằng nghịch đảo xác suất dừng <span class="m-inline">1 / (1/3) = 3</span>)*.</p>
+          <p><b>Bước 3 (Kết luận):</b> Tổng thời gian trung bình tính từ lúc rời <code>A</code> đến lúc quay lại <code>A</code> lần đầu là <code>1 + E = 1 + 2 =</code> <b>3 giây</b>! <i>(Khớp với Định lý Kac: thời gian kỳ vọng quay lại bằng nghịch đảo xác suất dừng <span class="m-inline">1 / (1/3) = 3</span>)</i>.</p>
         `
       }
     }

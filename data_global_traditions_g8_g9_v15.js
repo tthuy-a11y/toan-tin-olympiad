@@ -143,7 +143,7 @@
         ],
         solutionHtml: `
           <p><b>Bước 1 (Chứng minh Đơn biến Tổng Độ Dài <code>L</code> giảm nghiêm ngặt sau mỗi bước):</b> Gọi <code>L</code> là tổng độ dài của cả 6 đoạn thẳng hiện tại. Giả sử ở một bước, hai đoạn <span class="m-inline">R₁B₁</span> và <span class="m-inline">R₂B₂</span> cắt nhau tại điểm <code>X</code> (vì không có 3 điểm nào thẳng hàng nên <code>X</code> không trùng với các đầu mút và ba điểm trong mỗi tam giác con không thẳng hàng). Áp dụng Bất đẳng thức Tam giác nghiêm ngặt cho <code>△XR₁B₂</code> và <code>△XR₂B₁</code>:</p>
-          <div class="math-block">R₁B₂ &lt; R₁X + XB₂ &nbsp;&nbsp; \text{và} &nbsp;&nbsp; R₂B₁ &lt; R₂X + XB₁</div>
+          <div class="math-block">R₁B₂ &lt; R₁X + XB₂ &nbsp;&nbsp; và &nbsp;&nbsp; R₂B₁ &lt; R₂X + XB₁</div>
           <p>Cộng vế theo vế hai bất đẳng thức trên (chú ý <span class="m-inline">R₁X + XB₁ = R₁B₁</span> và <span class="m-inline">R₂X + XB₂ = R₂B₂</span>):</p>
           <div class="math-block">R₁B₂ + R₂B₁ &lt; (R₁X + XB₁) + (R₂X + XB₂) = R₁B₁ + R₂B₂</div>
           <p>Bốn đoạn thẳng kia giữ nguyên, nên tổng độ dài toàn hệ <span class="m-inline">L<sub>mới</sub> &lt; L<sub>cũ</sub></span> (<b>giảm nghiêm ngặt</b> sau mỗi bước gỡ chéo!).</p>
@@ -336,7 +336,7 @@
         ],
         solutionHtml: `
           <p><b>Bước 1 (Đếm tổng số đỉnh <code>V</code> của đồ thị phẳng):</b> Mỗi giao điểm nằm bên trong đường tròn là giao của 2 dây cung có 4 đầu mút phân biệt trên đường tròn; ngược lại, cứ mỗi tập <code>4</code> điểm bất kỳ chọn từ <code>6</code> điểm trên đường tròn tạo thành một tứ giác lồi có duy nhất <code>1</code> giao điểm của hai đường chéo ở bên trong (do không có 3 dây đồng quy nên các giao điểm này đôi một phân biệt). Vậy số đỉnh nội bộ là <span class="m-inline">${binom(6,4)} = 15</span>, cộng <code>6</code> đỉnh trên đường tròn được:</p>
-          <div class="math-block">V = 6 + 15 = 21 \text{ đỉnh}</div>
+          <div class="math-block">V = 6 + 15 = 21  đỉnh</div>
           <p><b>Bước 2 (Đếm tổng số cạnh <code>E</code> bằng Tổng bậc các đỉnh):</b> Các cạnh của đồ thị phẳng gồm các đoạn thẳng nhỏ trên các dây cung và <code>6</code> cung tròn nhỏ nối tiếp trên biên:<br/>
           • Mỗi đỉnh trong <code>15</code> đỉnh nội bộ là giao của 2 đoạn dây cung xuyên qua nhau nên có bậc bằng <b><code>4</code></b>.<br/>
           • Mỗi đỉnh trong <code>6</code> đỉnh trên đường tròn có <code>5</code> dây cung tỏa sang 5 đỉnh kia cộng với <code>2</code> cung tròn biên hai bên nên có bậc bằng <b><code>5 + 2 = 7</code></b>.<br/>
@@ -508,7 +508,7 @@
         isRecent2026: true,
         contestRegion: 'ru_eu',
         contestYear: 2025,
-        twistSummary: 'Thuật toán Euclid diễn ra ngay trên SỐ MŨ: ƯCLN(2ᵃ − 1, 2ᵇ − 1) = 2^{ƯCLN(a, b)} − 1 — nhìn dưới hệ nhị phân chính là ƯCLN của hai chuỗi gồm toàn chữ số 1!',
+        twistSummary: 'Thuật toán Euclid diễn ra ngay trên SỐ MŨ: ƯCLN(2ᵃ − 1, 2ᵇ − 1) = 2<sup>ƯCLN(a, b)</sup> − 1 — nhìn dưới hệ nhị phân chính là ƯCLN của hai chuỗi gồm toàn chữ số 1!',
         statementHtml: `
           <p>Xét hai số nguyên dương rất lớn có dạng lũy thừa của 2 trừ 1: <span class="m-inline">A = 2³⁰ − 1</span> (bằng <code>1,073,741,823</code>) và <span class="m-inline">B = 2¹⁸ − 1</span> (bằng <code>262,143</code>).</p>
           <p><b>Câu hỏi:</b> Không phân tích thủ công hai số lớn trên, hãy dùng Thuật toán Euclid để tìm chính xác <b><code>ƯCLN(2³⁰ − 1, 2¹⁸ − 1)</code></b>!</p>
@@ -541,8 +541,8 @@
           &nbsp;&nbsp;– <span class="m-inline">B = u³ − 1 = (u − 1)(u² + u + 1) = 63 · N</span>.<br/>
           • Ta chỉ cần kiểm tra <code>M</code> và <code>N</code> nguyên tố cùng nhau: lấy <span class="m-inline">M − u²·N = (u⁴+u³+u²+u+1) − (u⁴+u³+u²) = u + 1</span>, rồi lấy <span class="m-inline">N − u(u + 1) = (u² + u + 1) − (u² + u) = 1</span> ⇒ <span class="m-inline">ƯCLN(M, N) = 1</span>! Vậy <span class="m-inline">ƯCLN(A, B) = 63 × 1 = <b>63</b></span>!</p>
         `,
-        altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy áp dụng nhầm công thức 2^{ƯCLN} + 1 cho dấu cộng (2ᵃ + 1, 2ᵇ + 1)!</div>Định lý <span class="m-inline">ƯCLN(2ᵃ − 1, 2ᵇ − 1) = 2^{ƯCLN(a,b)} − 1</span> <b>luôn đúng 100% cho dấu trừ</b> với mọi <code>a, b ≥ 1</code>! Nhưng với dấu cộng <span class="m-inline">(2ᵃ + 1, 2ᵇ + 1)</span>: ví dụ <code>a = 4, b = 2</code> thì <code>ƯCLN(17, 5) = 1</code> chứ không phải <code>2² + 1 = 5</code> (vì <code>u² + 1</code> không chia hết cho <code>u + 1</code> khi thương số mũ là số chẵn!).`,
-        finalAnswerHtml: `Đáp số Đề 3: <b>63</b> (<span class="m-inline">2^{ƯCLN(30, 18)} − 1 = 2⁶ − 1 = 63</span>).`
+        altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy áp dụng nhầm công thức 2<sup>ƯCLN</sup> + 1 cho dấu cộng (2ᵃ + 1, 2ᵇ + 1)!</div>Định lý <span class="m-inline">ƯCLN(2ᵃ − 1, 2ᵇ − 1) = 2<sup>ƯCLN(a,b)</sup> − 1</span> <b>luôn đúng 100% cho dấu trừ</b> với mọi <code>a, b ≥ 1</code>! Nhưng với dấu cộng <span class="m-inline">(2ᵃ + 1, 2ᵇ + 1)</span>: ví dụ <code>a = 4, b = 2</code> thì <code>ƯCLN(17, 5) = 1</code> chứ không phải <code>2² + 1 = 5</code> (vì <code>u² + 1</code> không chia hết cho <code>u + 1</code> khi thương số mũ là số chẵn!).`,
+        finalAnswerHtml: `Đáp số Đề 3: <b>63</b> (<span class="m-inline">2<sup>ƯCLN(30, 18)</sup> − 1 = 2⁶ − 1 = 63</span>).`
       },
       exam4: {
         title: 'Đề 4 (Thử Thách Khó Hơn — Toán Học Tuổi Trẻ & ZIO): Cắt Lát Tham Lam Hình Chữ Nhật Vàng Fibonacci 89 × 55 Thành Bao Nhiêu Hình Vuông?',
@@ -643,7 +643,7 @@
               <li>Chèn <b><code>10</code></b> (<code>40 →L 20 →L 10</code>) và <b><code>30</code></b> (<code>40 →L 20 →R 30</code>) → hai nút ở độ sâu <b><code>2</code></b>.</li>
               <li>Chèn <b><code>25</code></b> (<code>40 →L 20 →R 30 →L 25</code>) và <b><code>35</code></b> (<code>40 →L 20 →R 30 →R 35</code>) → hai nút ở độ sâu <b><code>3</code></b>.</li>
             </ul>
-            <div class="math-block">\text{Tổng độ sâu} = 0 + (1 + 1) + (2 + 2) + (3 + 3) = 0 + 2 + 4 + 6 = <b>12</b></div>
+            <div class="math-block">Tổng độ sâu = 0 + (1 + 1) + (2 + 2) + (3 + 3) = 0 + 2 + 4 + 6 = <b>12</b></div>
           `
         },
         {
@@ -731,7 +731,7 @@
           </ol>
         `,
         hints: [
-          'Cách 1 (Vết chuyển trạng thái trực tiếp): Xuất phát ở <code>S₀</code> → đọc <code>1</code> sang <code>S₁</code> → đọc <code>1</code> sang <code>S_{(2×1+1) mod 3} = S₀</code> → đọc <code>0</code> ở lại <code>S₀</code>! Hãy đi nốt 4 bit cuối <code>1, 0, 0, 1</code>!',
+          'Cách 1 (Vết chuyển trạng thái trực tiếp): Xuất phát ở <code>S₀</code> → đọc <code>1</code> sang <code>S₁</code> → đọc <code>1</code> sang <code>S<sub>(2×1+1) mod 3</sub> = S₀</code> → đọc <code>0</code> ở lại <code>S₀</code>! Hãy đi nốt 4 bit cuối <code>1, 0, 0, 1</code>!',
           'Cách 2 (Bản chất Số học kiểm chứng độc lập): Ghép thêm bit <code>b</code> vào đuôi số nhị phân <code>N</code> biến giá trị thành <code>2N + b</code>, nên trạng thái <code>S_r</code> chính là số dư của cả số nhị phân đó khi chia cho <code>3</code>!',
           'Đổi <code>1101001₂</code> sang thập phân (<code>64 + 32 + 8 + 1 = 105</code>) hoặc dùng dấu hiệu chia hết cho 3 trong hệ nhị phân (tổng đan dấu các bit do <code>2 ≡ −1 mod 3</code>) để kiểm tra chéo!'
         ],
@@ -771,7 +771,7 @@
           </ol>
         `,
         hints: [
-          'Cách 1 (Quy hoạch động trực tiếp trên 3 trạng thái của máy DFA): Gọi <code>(aₖ, bₖ, cₖ)</code> là số xâu độ dài <code>k</code> dừng ở <code>A, B, C</code>. Tại <code>k = 0</code>: <code>(1, 0, 0)</code>; nhìn mũi tên đi vào từng trạng thái: <code>aₖ = a_{k−1} + b_{k−1}</code>, <code>bₖ = a_{k−1}</code>, và <code>cₖ = b_{k−1} + 2·c_{k−1}</code>!',
+          'Cách 1 (Quy hoạch động trực tiếp trên 3 trạng thái của máy DFA): Gọi <code>(aₖ, bₖ, cₖ)</code> là số xâu độ dài <code>k</code> dừng ở <code>A, B, C</code>. Tại <code>k = 0</code>: <code>(1, 0, 0)</code>; nhìn mũi tên đi vào từng trạng thái: <code>aₖ = a<sub>k−1</sub> + b<sub>k−1</sub></code>, <code>bₖ = a<sub>k−1</sub></code>, và <code>cₖ = b<sub>k−1</sub> + 2·c<sub>k−1</sub></code>!',
           'Tính bảng <code>(aₖ, bₖ, cₖ)</code> từ <code>k = 1</code> đến <code>6</code>: <code>k=1:(1,1,0) → k=2:(2,1,1) → k=3:(3,2,3) → k=4:(5,3,8) → k=5:(8,5,19) → k=6:?</code> (nhớ kiểm tra tổng mỗi dòng luôn bằng <code>2ᵏ</code>!).',
           'Cách 2 (Giải mã ý nghĩa máy DFA): Máy chỉ nhảy vào bẫy <code>C</code> khi gặp hai bit <code>1</code> đứng sát nhau (<code>"11"</code>)! Vậy số xâu KHÔNG vào <code>C</code> là dãy Fibonacci <code>2, 3, 5, 8, 13, 21</code> — lấy tổng <code>64</code> trừ đi <code>21</code>!'
         ],
@@ -1094,7 +1094,7 @@
         },
         {
           tab: 'Cách 3: Đổi sang Chuỗi Mã Nhị Phân Zeckendorf',
-          title: 'Viết 100 ở hệ cơ số Fibonacci 10 бит không chứa "11"',
+          title: 'Viết 100 ở hệ cơ số Fibonacci 10 bit không chứa "11"',
           bodyHtml: `
             <p>Đặt bảng trọng số 10 cột từ <span class="m-inline">F₁₀</span> xuống <span class="m-inline">F₁</span>: <code>[89, 55, 34, 21, 13, 8, 5, 3, 2, 1]</code>. Bật bit <code>1</code> tại các trọng số được chọn: <span class="m-inline">100 = (1000010100)<sub>Fib</sub></span> — các bit <code>1</code> nằm ở vị trí thứ <code>10, 5, 3</code> (đếm từ phải qua trái), không có cặp <code>11</code> nào, cho tổng vị trí <span class="m-inline">10 + 5 + 3 = <b>18</b></span>!</p>
           `
@@ -1142,11 +1142,11 @@
         isRecent2026: true,
         contestRegion: 'us',
         contestYear: 2025,
-        twistSummary: 'Dãy Sylvester u_{k+1} = uₖ(uₖ − 1) + 1 cho phép khử dây chuyền 1/uₖ = 1/(uₖ − 1) − 1/(u_{k+1} − 1), tạo ra tổng 4 phân số đơn vị tiệm cận sát số 1 nhất có thể (1805/1806)!',
+        twistSummary: 'Dãy Sylvester u<sub>k+1</sub> = uₖ(uₖ − 1) + 1 cho phép khử dây chuyền 1/uₖ = 1/(uₖ − 1) − 1/(u<sub>k+1</sub> − 1), tạo ra tổng 4 phân số đơn vị tiệm cận sát số 1 nhất có thể (1805/1806)!',
         statementHtml: `
           <p><b>[Dãy Sylvester nổi tiếng trong USAMTS, Putnam-for-Teens &amp; Waterloo Fryer]:</b><br/>
           Xét dãy số nguyên dương tăng cực nhanh của James Joseph Sylvester xác định bởi <span class="m-inline">u₁ = 2</span> và với mọi <span class="m-inline">k ≥ 1</span>:</p>
-          <div class="math-block">u<sub>k+1</sub> = uₖ² − uₖ + 1 &nbsp;&nbsp; (\text{cho } u₁ = 2, &nbsp; u₂ = 3, &nbsp; u₃ = 7, &nbsp; u₄ = 43, &nbsp; u₅ = 1807, ...)</div>
+          <div class="math-block">u<sub>k+1</sub> = uₖ² − uₖ + 1 &nbsp;&nbsp; (cho  u₁ = 2, &nbsp; u₂ = 3, &nbsp; u₃ = 7, &nbsp; u₄ = 43, &nbsp; u₅ = 1807, ...)</div>
           <p>Biết rằng tổng nghịch đảo của 4 số hạng đầu tiên viết dưới dạng phân số tối giản có tử số kém mẫu số đúng <code>1</code> đơn vị: <span class="m-inline">${frac('1','2')} + ${frac('1','3')} + ${frac('1','7')} + ${frac('1','43')} = ${frac('M − 1','M')}</span>.</p>
           <p><b>Câu hỏi:</b> Tìm giá trị của mẫu số <b><code>M</code></b>!</p>
         `,
@@ -1160,7 +1160,7 @@
         `,
         hints: [
           'Nhìn công thức <span class="m-inline">u<sub>k+1</sub> − 1 = uₖ(uₖ − 1)</span> (kiểm tra: <code>3 − 1 = 2×1</code>; <code>7 − 1 = 3×2 = 6</code>; <code>43 − 1 = 7×6 = 42</code>; <code>u₅ − 1 = 43×42 = 1806</code>)!',
-          'Từ <code>1 / [uₖ(uₖ − 1)] = 1 / (uₖ − 1) − 1 / uₖ</code>, chuyển vế ta thu được công thức khử dây chuyền thần kỳ cho từng phân số <code>1 / uₖ</code>: <span class="m-inline">1 / uₖ = 1 / (uₖ − 1) − 1 / (u_{k+1} − 1)</span>!',
+          'Từ <code>1 / [uₖ(uₖ − 1)] = 1 / (uₖ − 1) − 1 / uₖ</code>, chuyển vế ta thu được công thức khử dây chuyền thần kỳ cho từng phân số <code>1 / uₖ</code>: <span class="m-inline">1 / uₖ = 1 / (uₖ − 1) − 1 / (u<sub>k+1</sub> − 1)</span>!',
           'Cộng công thức đó từ <code>k = 1</code> đến <code>k = 4</code>: mọi số hạng giữa tự triệt tiêu, chỉ còn lại <code>1 / (u₁ − 1) − 1 / (u₅ − 1)</code>!'
         ],
         solutionHtml: `
@@ -1481,12 +1481,12 @@
           bodyHtml: `
             <p><b>Bước 1 (Tính 3 bit kiểm tra Syndrome trên chuỗi nhận được <code>b₁..b₇ = 1 0 1 0 0 0 1</code>):</b></p>
             <ul>
-              <li><span class="m-inline">s₁ = (b₁ + b₃ + b₅ + b₇) \bmod 2 = (1 + 1 + 0 + 1) \bmod 2 = 1</span> (Nhóm 1 bị lẻ → báo lỗi!).</li>
-              <li><span class="m-inline">s₂ = (b₂ + b₃ + b₆ + b₇) \bmod 2 = (0 + 1 + 0 + 1) \bmod 2 = 0</span> (Nhóm 2 vẫn chẵn → sạch!).</li>
-              <li><span class="m-inline">s₄ = (b₄ + b₅ + b₆ + b₇) \bmod 2 = (0 + 0 + 0 + 1) \bmod 2 = 1</span> (Nhóm 4 bị lẻ → báo lỗi!).</li>
+              <li><span class="m-inline">s₁ = (b₁ + b₃ + b₅ + b₇) mod 2 = (1 + 1 + 0 + 1) mod 2 = 1</span> (Nhóm 1 bị lẻ → báo lỗi!).</li>
+              <li><span class="m-inline">s₂ = (b₂ + b₃ + b₆ + b₇) mod 2 = (0 + 1 + 0 + 1) mod 2 = 0</span> (Nhóm 2 vẫn chẵn → sạch!).</li>
+              <li><span class="m-inline">s₄ = (b₄ + b₅ + b₆ + b₇) mod 2 = (0 + 0 + 0 + 1) mod 2 = 1</span> (Nhóm 4 bị lẻ → báo lỗi!).</li>
             </ul>
             <p><b>Bước 2 (Xác định vị trí bit lỗi &amp; sửa lỗi):</b> Vì có ít nhất một nhóm lẻ nên chắc chắn có đúng 1 bit bị lật tại vị trí <code>j</code>. Do <code>j</code> thuộc Nhóm 4 (<span class="m-inline">s₄ = 1</span>), không thuộc Nhóm 2 (<span class="m-inline">s₂ = 0</span>) và thuộc Nhóm 1 (<span class="m-inline">s₁ = 1</span>), biểu diễn nhị phân của <code>j</code> là <span class="m-inline">(101)₂</span>:</p>
-            <div class="math-block">j = 4·s₄ + 2·s₂ + 1·s₁ = 4(1) + 2(0) + 1(1) = 5 &nbsp;⇒&nbsp; \text{Bit } b₅ \text{ bị đảo!}</div>
+            <div class="math-block">j = 4·s₄ + 2·s₂ + 1·s₁ = 4(1) + 2(0) + 1(1) = 5 &nbsp;⇒&nbsp; Bit  b₅  bị đảo!</div>
             <p>Đảo ngược <span class="m-inline">b₅</span> từ <code>0 → 1</code>, ta khôi phục từ mã gốc sạch 100% là <code>1 0 1 0 1 0 1</code> (kiểm tra lại cả 3 nhóm đều có tổng bằng 2 chẵn ✓).</p>
             <p><b>Bước 3 (Trích xuất 4 bit dữ liệu):</b> <span class="m-inline">D = (b₃b₅b₆b₇)₂ = 1101₂ = 8 + 4 + 0 + 1 = <b>13</b></span>.</p>
           `
@@ -1528,7 +1528,7 @@
         hints: [
           'Tổng số chuỗi nhị phân độ dài 15 bit có thể thu được ở trạm nhận là <span class="m-inline">2¹⁵</span> chuỗi.',
           'Với mỗi từ mã hợp lệ đã gửi đi, có bao nhiêu kết quả thu được phải được giải mã về chính từ mã đó? Gồm <code>1</code> trường hợp không lỗi + <code>15</code> trường hợp lỗi đúng 1 bit ở vị trí <code>1..15</code> = <b><code>16</code> chuỗi</b>!',
-          'Để sửa lỗi không nhập nhằng, các cụm <code>16</code> chuỗi của <span class="m-inline">2ᵏ</span> từ mã phải hoàn toàn rời nhau: <span class="m-inline">16 × 2ᵏ ≤ 2¹⁵ ⇔ 2^{k+4} ≤ 2¹⁵ ⇒ k ≤ 11</span>! Kiểm tra xem đặt <code>4</code> bit chẵn lẻ ở các vị trí <code>1, 2, 4, 8</code> (mã <code>Hamming(15, 11)</code>) có đạt đúng <code>k = 11</code> không!'
+          'Để sửa lỗi không nhập nhằng, các cụm <code>16</code> chuỗi của <span class="m-inline">2ᵏ</span> từ mã phải hoàn toàn rời nhau: <span class="m-inline">16 × 2ᵏ ≤ 2¹⁵ ⇔ 2<sup>k+4</sup> ≤ 2¹⁵ ⇒ k ≤ 11</span>! Kiểm tra xem đặt <code>4</code> bit chẵn lẻ ở các vị trí <code>1, 2, 4, 8</code> (mã <code>Hamming(15, 11)</code>) có đạt đúng <code>k = 11</code> không!'
         ],
         solutionHtml: `
           <p><b>Bước 1 (Chứng minh chặn trên <code>k ≤ 11</code> bằng Bất đẳng thức Đóng gói Cầu Hamming):</b> Không gian tất cả các chuỗi nhị phân độ dài <code>15</code> có <span class="m-inline">2¹⁵</span> phần tử. Với mỗi từ mã <span class="m-inline">c</span> trong <span class="m-inline">2ᵏ</span> từ mã của bộ mã, xét "quả cầu đơn vị" <span class="m-inline">B(c, 1)</span> gồm chính <span class="m-inline">c</span> (0 lỗi) và <code>15</code> chuỗi khác <span class="m-inline">c</span> ở đúng 1 vị trí bit (1 lỗi) ⇒ Mỗi quả cầu chứa đúng <span class="m-inline">1 + 15 = 16 = 2⁴</span> chuỗi.</p>
@@ -1586,7 +1586,7 @@
           • Khi đó mọi xâu còn lại trong <code>C</code> phải cách <code>00000</code> ít nhất 3 bit, tức có <b>trọng số (số bit 1) từ <code>3</code> trở lên</b>:<br/>
           &nbsp;&nbsp;– <i>Có tối đa 1 xâu có ≥ 4 bit 1:</i> vì hai xâu bất kỳ thuộc nhóm <code>{4 bit 1, 5 bit 1}</code> trên 5 vị trí chỉ khác nhau tối đa <code>2</code> vị trí (cùng lắm là hai xâu 4 bit 1 có số 0 ở hai chỗ khác nhau như <code>11110</code> và <code>11101</code> chỉ cách nhau <code>2 &lt; 3</code>!).<br/>
           &nbsp;&nbsp;– <i>Có tối đa 2 xâu có đúng 3 bit 1:</i> một xâu 3 bit 1 có đúng <code>2</code> bit 0; muốn hai xâu 3 bit 1 cách nhau <code>≥ 3</code> (tức cách nhau <code>4</code> bit, vì cùng chẵn lẻ trọng số!), hai cặp vị trí số 0 của chúng phải <b>hoàn toàn rời nhau</b>! Trên 5 cột chỉ nhét được tối đa <span class="m-inline">⌊5 / 2⌋ = 2</span> cặp vị trí số 0 rời nhau (ví dụ <code>{1,2}</code> và <code>{3,4}</code>)!<br/>
-          • Cộng lại: <span class="m-inline">|C| ≤ 1 (\text{xâu } 00000) + 2 (\text{xâu ba bit 1}) + 1 (\text{xâu ≥ bốn bit 1}) = <b>4 xâu</b></span> (chứng minh ngắn kỷ lục và chỉ thẳng ra cấu hình <code>00000, 00111, 11001, 11110</code>)!</p>
+          • Cộng lại: <span class="m-inline">|C| ≤ 1 (xâu  00000) + 2 (xâu ba bit 1) + 1 (xâu ≥ bốn bit 1) = <b>4 xâu</b></span> (chứng minh ngắn kỷ lục và chỉ thẳng ra cấu hình <code>00000, 00111, 11001, 11110</code>)!</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Vì sao bài này là "Thuốc thử vàng" phân biệt Học thuộc công thức với Tư duy Toán học sâu?</div>Ở Đề 2 (<code>n = 15 = 2⁴ − 1</code>), cận đóng gói cầu đạt dấu bằng hoàn hảo (Mã hoàn hảo rất hiếm!). Sang Đề 3 (<code>n = 5</code> không có dạng <code>2ʳ − 1</code>), các quả cầu bán kính 1 (kích thước 6) không thể lát khít không gian 32 đỉnh mà để lại các khe hở bắt buộc, khiến số quả cầu nhét được chỉ là <b><code>4</code></b> (<code>4 × 6 = 24 &lt; 32</code>) chứ không phải <code>⌊32/6⌋ = 5</code>!`,
         finalAnswerHtml: `Đáp số Đề 3: <b>4 xâu</b> (Đạt tại <code>{00000, 00111, 11001, 11110}</code>; chứng minh <code>5</code> xâu bất khả thi).`

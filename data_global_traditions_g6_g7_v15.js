@@ -582,7 +582,7 @@
           <p><b>Bước 1 (Biểu diễn năng suất theo đơn vị phần bể/giờ):</b> Gọi <span class="m-inline">x, y, z</span> (phần bể/giờ) lần lượt là lượng nước Vòi 1, Vòi 2, Vòi 3 chảy riêng trong <code>1</code> giờ. Theo đề bài:</p>
           <div class="math-block">x + y = ${frac('1','12')}, &nbsp;&nbsp; y + z = ${frac('1','15')}, &nbsp;&nbsp; z + x = ${frac('1','20')}</div>
           <p><b>Bước 2 (Cộng đối xứng 3 vế và chia đôi):</b> Cộng cả ba đẳng thức lại, mỗi vòi xuất hiện đúng 2 lần:</p>
-          <div class="math-block">2(x + y + z) = ${frac('1','12')} + ${frac('1','15')} + ${frac('1','20')} = ${frac('5 + 4 + 3','60')} = ${frac('12','60')} = ${frac('1','5')} &nbsp;⇒&nbsp; x + y + z = ${frac('1','10')} \text{ (bể/giờ)}</div>
+          <div class="math-block">2(x + y + z) = ${frac('1','12')} + ${frac('1','15')} + ${frac('1','20')} = ${frac('5 + 4 + 3','60')} = ${frac('12','60')} = ${frac('1','5')} &nbsp;⇒&nbsp; x + y + z = ${frac('1','10')}  (bể/giờ)</div>
           <p><b>Bước 3 (Kiểm tra tính khả thi thực tế <code>x, y, z &gt; 0</code> &amp; kết luận):</b> Trừ từng cặp ta có <span class="m-inline">z = ${frac('1','10')} − ${frac('1','12')} = ${frac('1','60')} &gt; 0</span>, <span class="m-inline">x = ${frac('1','10')} − ${frac('1','15')} = ${frac('1','30')} &gt; 0</span>, <span class="m-inline">y = ${frac('1','10')} − ${frac('1','20')} = ${frac('1','20')} &gt; 0</span> (cả 3 vòi đều là vòi chảy vào hợp lệ ✓). Vậy mở cả 3 vòi cùng lúc sẽ đầy bể sau <span class="m-inline">1 ÷ ${frac('1','10')} = <b>10 giờ</b></span>.</p>
         `,
         secondWayHtml: `
@@ -643,10 +643,10 @@
           tab: 'Cách 1: Phân nhánh từ Cổng AND cuối ★',
           title: 'Khóa A XOR B = 1 thành 2 nhánh rời nhau — Giải trong 15 giây không cần lập bảng 8 dòng',
           bodyHtml: `
-            <p><b>Bước 1 (Điều kiện cần và đủ ở cổng <code>AND</code> cuối):</b> Để <span class="m-inline">Y = 1</span>, ta phải có đồng thời <span class="m-inline">(A \text{ XOR } B) = 1</span> <b>và</b> <span class="m-inline">(B \text{ OR } (\text{NOT } C)) = 1</span>. Điều kiện <span class="m-inline">A \text{ XOR } B = 1</span> xảy ra khi và chỉ khi <code>A ≠ B</code>, chia thành 2 trường hợp rời nhau:</p>
+            <p><b>Bước 1 (Điều kiện cần và đủ ở cổng <code>AND</code> cuối):</b> Để <span class="m-inline">Y = 1</span>, ta phải có đồng thời <span class="m-inline">(A  XOR  B) = 1</span> <b>và</b> <span class="m-inline">(B  OR  (NOT  C)) = 1</span>. Điều kiện <span class="m-inline">A  XOR  B = 1</span> xảy ra khi và chỉ khi <code>A ≠ B</code>, chia thành 2 trường hợp rời nhau:</p>
             <ul>
-              <li><b>Trường hợp 1 (<code>A = 0, B = 1</code>):</b> Thay <code>B = 1</code> vào vế sau được <span class="m-inline">1 \text{ OR } (\text{NOT } C) = 1</span> — luôn đúng với <b>cả 2 giá trị</b> <span class="m-inline">C ∈ {0, 1}</span>! Thu được <b><code>2</code> bộ</b>: <code>(0, 1, 0)</code> và <code>(0, 1, 1)</code>.</li>
-              <li><b>Trường hợp 2 (<code>A = 1, B = 0</code>):</b> Thay <code>B = 0</code> vào vế sau được <span class="m-inline">0 \text{ OR } (\text{NOT } C) = \text{NOT } C = 1 ⇔ C = 0</span>! Thu được <b><code>1</code> bộ</b>: <code>(1, 0, 0)</code>.</li>
+              <li><b>Trường hợp 1 (<code>A = 0, B = 1</code>):</b> Thay <code>B = 1</code> vào vế sau được <span class="m-inline">1  OR  (NOT  C) = 1</span> — luôn đúng với <b>cả 2 giá trị</b> <span class="m-inline">C ∈ {0, 1}</span>! Thu được <b><code>2</code> bộ</b>: <code>(0, 1, 0)</code> và <code>(0, 1, 1)</code>.</li>
+              <li><b>Trường hợp 2 (<code>A = 1, B = 0</code>):</b> Thay <code>B = 0</code> vào vế sau được <span class="m-inline">0  OR  (NOT  C) = NOT  C = 1 ⇔ C = 0</span>! Thu được <b><code>1</code> bộ</b>: <code>(1, 0, 0)</code>.</li>
             </ul>
             <p>Tổng cộng có <span class="m-inline">2 + 1 = <b>3 bộ</b></span> làm đèn LED sáng.</p>
           `
@@ -684,7 +684,7 @@
         acceptedAnswers: ['3', '3 bo', '3 bộ'],
         thinkingHtml: `
           <ol>
-            <li><b>Phá dấu <code>NOT</code> bao ngoài bằng Định luật De Morgan:</b> Một cổng <code>OR</code> chỉ bằng <code>0</code> khi <b>cả hai chân của nó cùng bằng <code>0</code></b>! Do đó <span class="m-inline">\text{NOT}(X \text{ OR } Y) = (\text{NOT } X) \text{ AND } (\text{NOT } Y)</span>.</li>
+            <li><b>Phá dấu <code>NOT</code> bao ngoài bằng Định luật De Morgan:</b> Một cổng <code>OR</code> chỉ bằng <code>0</code> khi <b>cả hai chân của nó cùng bằng <code>0</code></b>! Do đó <span class="m-inline">NOT(X  OR  Y) = (NOT  X)  AND  (NOT  Y)</span>.</li>
             <li><b>Tách độc lập hai cặp biến <code>(A, B)</code> và <code>(C, D)</code>:</b> Vì hai ngoặc không dùng chung biến nào, số bộ nghiệm bằng <i>(Số cặp <code>(A, B)</code> thỏa ngoặc trái) × (Số cặp <code>(C, D)</code> thỏa ngoặc phải)</i>!</li>
           </ol>
         `,
@@ -694,17 +694,17 @@
           'Ngoặc thứ hai yêu cầu <code>C OR D = 1</code>: trong <code>2 × 2 = 4</code> cặp <code>(C, D)</code>, chỉ trừ cặp <code>(0, 0)</code> là tắt, còn mấy cặp bật? Nhân số cách của <code>(A, B)</code> với <code>(C, D)</code>!'
         ],
         solutionHtml: `
-          <p><b>Bước 1 (Áp dụng Định luật De Morgan thu gọn ngoặc đầu):</b> Theo định luật De Morgan <span class="m-inline">\text{NOT}(X \text{ OR } Y) = (\text{NOT } X) \text{ AND } (\text{NOT } Y)</span> (với <span class="m-inline">X = \text{NOT } A</span> thì <span class="m-inline">\text{NOT } X = A</span>):</p>
-          <div class="math-block">\text{NOT}((\text{NOT } A) \text{ OR } B) = A \text{ AND } (\text{NOT } B)</div>
-          <p>Biểu thức trở thành <span class="m-inline">F = A \text{ AND } (\text{NOT } B) \text{ AND } (C \text{ OR } D)</span>.</p>
+          <p><b>Bước 1 (Áp dụng Định luật De Morgan thu gọn ngoặc đầu):</b> Theo định luật De Morgan <span class="m-inline">NOT(X  OR  Y) = (NOT  X)  AND  (NOT  Y)</span> (với <span class="m-inline">X = NOT  A</span> thì <span class="m-inline">NOT  X = A</span>):</p>
+          <div class="math-block">NOT((NOT  A)  OR  B) = A  AND  (NOT  B)</div>
+          <p>Biểu thức trở thành <span class="m-inline">F = A  AND  (NOT  B)  AND  (C  OR  D)</span>.</p>
           <p><b>Bước 2 (Đếm bằng Quy tắc Nhân trên hai nhóm biến độc lập):</b><br/>
-          • Điều kiện <span class="m-inline">A \text{ AND } (\text{NOT } B) = 1</span> ép duy nhất <b><code>A = 1, B = 0</code></b> → có <code>1</code> cách.<br/>
-          • Điều kiện <span class="m-inline">C \text{ OR } D = 1</span> đúng với mọi cặp <code>(C, D)</code> khác <code>(0, 0)</code> → có <span class="m-inline">4 − 1 = 3</span> cách: <code>(0,1), (1,0), (1,1)</code>.<br/>
+          • Điều kiện <span class="m-inline">A  AND  (NOT  B) = 1</span> ép duy nhất <b><code>A = 1, B = 0</code></b> → có <code>1</code> cách.<br/>
+          • Điều kiện <span class="m-inline">C  OR  D = 1</span> đúng với mọi cặp <code>(C, D)</code> khác <code>(0, 0)</code> → có <span class="m-inline">4 − 1 = 3</span> cách: <code>(0,1), (1,0), (1,1)</code>.<br/>
           Theo quy tắc nhân, có tất cả <span class="m-inline">1 × 3 = <b>3 bộ</b></span> thỏa mãn: <code>(1,0,0,1), (1,0,1,0), (1,0,1,1)</code>.</p>
         `,
         secondWayHtml: `
           <p><b>Cách 2 (Dùng Tính Đối Ngẫu Với Phép Kéo Theo Logic <span class="m-inline">A → B</span>):</b><br/>
-          • Trong logic Toán – Tin, biểu thức <span class="m-inline">(\text{NOT } A) \text{ OR } B</span> chính là mệnh đề kéo theo <b>"Nếu A thì B" (<span class="m-inline">A ⇒ B</span>)</b>! Phủ định của mệnh đề kéo theo <span class="m-inline">\text{NOT}(A ⇒ B)</span> chỉ đúng trong trường hợp phản ví dụ duy nhất là <b>giả thiết <code>A = 1</code> đúng mà kết luận <code>B = 0</code> sai</b>!<br/>
+          • Trong logic Toán – Tin, biểu thức <span class="m-inline">(NOT  A)  OR  B</span> chính là mệnh đề kéo theo <b>"Nếu A thì B" (<span class="m-inline">A ⇒ B</span>)</b>! Phủ định của mệnh đề kéo theo <span class="m-inline">NOT(A ⇒ B)</span> chỉ đúng trong trường hợp phản ví dụ duy nhất là <b>giả thiết <code>A = 1</code> đúng mà kết luận <code>B = 0</code> sai</b>!<br/>
           • Kết hợp <code>(A, B) = (1, 0)</code> với <code>3</code> cặp <code>(C, D) ∈ {(0,1), (1,0), (1,1)}</code> thu được ngay <b>3 bộ</b> mà không cần biến đổi ký hiệu!</p>
         `,
         altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy phá ngoặc NOT sai: Tưởng NOT((NOT A) OR B) = A OR (NOT B)!</div>Sai lầm phổ biến nhất của học sinh mới thi ACSL là đưa <code>NOT</code> vào từng hạng tử nhưng <b>quên lật cổng <code>OR</code> thành cổng <code>AND</code></b>! Nếu giữ nhầm cổng <code>OR</code> sẽ đếm vọt lên <code>3 × 3 = 9</code> bộ (sai gấp 3 lần!).`,
@@ -739,20 +739,20 @@
         solutionHtml: `
           <p><b>Bước 1 (Tính từng phép toán bit trên 5 cột tương ứng):</b> Đặt thẳng hàng các trọng số <span class="m-inline">(16, 8, 4, 2, 1)</span> của <span class="m-inline">X = 11010₂</span> và <span class="m-inline">Y = 01110₂</span>:</p>
           <ul>
-            <li><b>Phép <code>XOR</code></b> (hai bit khác nhau cho <code>1</code>, giống nhau cho <code>0</code>): <span class="m-inline">11010₂ \text{ XOR } 01110₂ = 10100₂ = 16 + 4 = 20</span>.</li>
-            <li><b>Phép <code>AND</code></b> (cả hai bit cùng bằng <code>1</code> mới cho <code>1</code>): <span class="m-inline">11010₂ \text{ AND } 01110₂ = 01010₂ = 8 + 2 = 10</span>.</li>
+            <li><b>Phép <code>XOR</code></b> (hai bit khác nhau cho <code>1</code>, giống nhau cho <code>0</code>): <span class="m-inline">11010₂  XOR  01110₂ = 10100₂ = 16 + 4 = 20</span>.</li>
+            <li><b>Phép <code>AND</code></b> (cả hai bit cùng bằng <code>1</code> mới cho <code>1</code>): <span class="m-inline">11010₂  AND  01110₂ = 01010₂ = 8 + 2 = 10</span>.</li>
           </ul>
           <p><b>Bước 2 (Cộng tổng thập phân):</b> <span class="m-inline">S = 20 + 10 = <b>30</b></span>.</p>
         `,
         secondWayHtml: `
-          <p><b>Cách 2 (Chứng minh Hằng Đẳng Thức Vi Xử Lý <span class="m-inline">(X \text{ XOR } Y) + (X \text{ AND } Y) = X \text{ OR } Y</span> — Nhẩm 3 giây!):</b><br/>
+          <p><b>Cách 2 (Chứng minh Hằng Đẳng Thức Vi Xử Lý <span class="m-inline">(X  XOR  Y) + (X  AND  Y) = X  OR  Y</span> — Nhẩm 3 giây!):</b><br/>
           • Xét tại mỗi cột bit thứ <code>k</code> (ứng với <span class="m-inline">2ᵏ</span>):<br/>
           &nbsp;&nbsp;– Nếu cặp bit là <code>(0, 0)</code>: <code>XOR = 0, AND = 0 ⇒ 0 + 0 = 0</code> (= <code>0 OR 0</code>).<br/>
           &nbsp;&nbsp;– Nếu cặp bit là <code>(1, 0)</code> hoặc <code>(0, 1)</code>: <code>XOR = 1, AND = 0 ⇒ 1 + 0 = 1</code> (= <code>1 OR 0</code>).<br/>
           &nbsp;&nbsp;– Nếu cặp bit là <code>(1, 1)</code>: <code>XOR = 0, AND = 1 ⇒ 0 + 1 = 1</code> (= <code>1 OR 1</code>).<br/>
-          • Vì ở mọi cột, hai số <code>(X XOR Y)</code> và <code>(X AND Y)</code> không bao giờ cùng có bit <code>1</code> nên phép cộng nhị phân không sinh bất kỳ số nhớ nào sang cột bên trái ⇒ Tổng luôn bằng đúng <b><code>X OR Y</code></b>! Ta có ngay <span class="m-inline">11010₂ \text{ OR } 01110₂ = 11110₂ = 16 + 8 + 4 + 2 + 0 = <b>30</b></span>!</p>
+          • Vì ở mọi cột, hai số <code>(X XOR Y)</code> và <code>(X AND Y)</code> không bao giờ cùng có bit <code>1</code> nên phép cộng nhị phân không sinh bất kỳ số nhớ nào sang cột bên trái ⇒ Tổng luôn bằng đúng <b><code>X OR Y</code></b>! Ta có ngay <span class="m-inline">11010₂  OR  01110₂ = 11110₂ = 16 + 8 + 4 + 2 + 0 = <b>30</b></span>!</p>
         `,
-        altMethodAndTrapHtml: `<div class="trap-title">⚠ Phân biệt hai hằng đẳng thức vàng của Lập trình Thi đấu (USACO / Chuyên Tin)!</div>• Tổng không nhân đôi: <span class="m-inline">(X \text{ XOR } Y) + (X \text{ AND } Y) = X \text{ OR } Y</span> (= <code>30</code>).<br/>• Tổng số học thông thường (nhân đôi phần nhớ <code>AND</code>): <span class="m-inline">X + Y = (X \text{ XOR } Y) + 2·(X \text{ AND } Y) = (X \text{ OR } Y) + (X \text{ AND } Y)</span> (kiểm tra: <code>26 + 14 = 20 + 2×10 = 30 + 10 = 40</code> ✓!).`,
+        altMethodAndTrapHtml: `<div class="trap-title">⚠ Phân biệt hai hằng đẳng thức vàng của Lập trình Thi đấu (USACO / Chuyên Tin)!</div>• Tổng không nhân đôi: <span class="m-inline">(X  XOR  Y) + (X  AND  Y) = X  OR  Y</span> (= <code>30</code>).<br/>• Tổng số học thông thường (nhân đôi phần nhớ <code>AND</code>): <span class="m-inline">X + Y = (X  XOR  Y) + 2·(X  AND  Y) = (X  OR  Y) + (X  AND  Y)</span> (kiểm tra: <code>26 + 14 = 20 + 2×10 = 30 + 10 = 40</code> ✓!).`,
         finalAnswerHtml: `Đáp số Đề 3: <b>30</b> (<span class="m-inline">20 + 10 = 30 = 11110₂</span>).`
       },
       exam4: {
@@ -768,7 +768,7 @@
         acceptedAnswers: ['21'],
         thinkingHtml: `
           <ol>
-            <li><b>Định luật Bảo toàn Bit tại từng cột <span class="m-inline">2ᵏ</span>:</b> So sánh tổng số bit <code>1</code> của cặp <code>(xₖ, yₖ)</code> với cặp <code>(xₖ AND yₖ, xₖ OR yₖ)</code>: khi <code>(0,0) → 0+0=0+0</code>; khi <code>(1,0)</code> hay <code>(0,1) → 1 = 0 + 1</code>; khi <code>(1,1) → 2 = 1 + 1</code>! Nhân với <span class="m-inline">2ᵏ</span> cộng lại cho <span class="m-inline">X + Y = (X \text{ AND } Y) + (X \text{ OR } Y)</span>!</li>
+            <li><b>Định luật Bảo toàn Bit tại từng cột <span class="m-inline">2ᵏ</span>:</b> So sánh tổng số bit <code>1</code> của cặp <code>(xₖ, yₖ)</code> với cặp <code>(xₖ AND yₖ, xₖ OR yₖ)</code>: khi <code>(0,0) → 0+0=0+0</code>; khi <code>(1,0)</code> hay <code>(0,1) → 1 = 0 + 1</code>; khi <code>(1,1) → 2 = 1 + 1</code>! Nhân với <span class="m-inline">2ᵏ</span> cộng lại cho <span class="m-inline">X + Y = (X  AND  Y) + (X  OR  Y)</span>!</li>
             <li><b>Kiểm chứng ngược từng cột bit (Điều kiện đủ <code>⇔</code>):</b> Trong tự luận Toán – Tin, sau khi tính <span class="m-inline">X = 5 + 29 − 13 = 21</span>, luôn phải thử lại nhị phân vì nếu đề cho số mâu thuẫn (ví dụ <code>X AND 13 = 6</code> trong khi <code>13</code> không có bit <code>2</code>!) thì phương trình thực ra vô nghiệm!</li>
           </ol>
         `,
@@ -778,23 +778,23 @@
           'Cách siêu tốc thứ hai: chứng minh với mọi số nguyên không âm <code>X, Y</code> luôn có <code>X + Y = (X AND Y) + (X OR Y)</code> ⇒ <code>X + 13 = 5 + 29 = 34</code>!'
         ],
         solutionHtml: `
-          <p><b>Bước 1 (Chứng minh Định luật Bảo toàn Tổng Bit <span class="m-inline">X + Y = (X \text{ AND } Y) + (X \text{ OR } Y)</span>):</b> Viết <span class="m-inline">X = ∑ xₖ 2ᵏ</span> và <span class="m-inline">Y = ∑ yₖ 2ᵏ</span> với <span class="m-inline">xₖ, yₖ ∈ {0, 1}</span>. Tại mỗi hàng vị trí thứ <code>k</code>:<br/>
-          • Nếu <span class="m-inline">xₖ = yₖ = 0</span> thì <span class="m-inline">xₖ + yₖ = 0 = (0 \text{ AND } 0) + (0 \text{ OR } 0)</span>.<br/>
-          • Nếu một bit bằng <code>1</code>, một bit bằng <code>0</code> thì <span class="m-inline">xₖ + yₖ = 1 = 0 + 1 = (xₖ \text{ AND } yₖ) + (xₖ \text{ OR } yₖ)</span>.<br/>
-          • Nếu <span class="m-inline">xₖ = yₖ = 1</span> thì <span class="m-inline">xₖ + yₖ = 2 = 1 + 1 = (1 \text{ AND } 1) + (1 \text{ OR } 1)</span>.<br/>
-          Nhân đẳng thức ở từng hàng với <span class="m-inline">2ᵏ</span> rồi cộng lại trên mọi hàng <code>k ≥ 0</code>, ta thu được hằng đẳng thức <span class="m-inline">X + Y = (X \text{ AND } Y) + (X \text{ OR } Y)</span>.</p>
+          <p><b>Bước 1 (Chứng minh Định luật Bảo toàn Tổng Bit <span class="m-inline">X + Y = (X  AND  Y) + (X  OR  Y)</span>):</b> Viết <span class="m-inline">X = ∑ xₖ 2ᵏ</span> và <span class="m-inline">Y = ∑ yₖ 2ᵏ</span> với <span class="m-inline">xₖ, yₖ ∈ {0, 1}</span>. Tại mỗi hàng vị trí thứ <code>k</code>:<br/>
+          • Nếu <span class="m-inline">xₖ = yₖ = 0</span> thì <span class="m-inline">xₖ + yₖ = 0 = (0  AND  0) + (0  OR  0)</span>.<br/>
+          • Nếu một bit bằng <code>1</code>, một bit bằng <code>0</code> thì <span class="m-inline">xₖ + yₖ = 1 = 0 + 1 = (xₖ  AND  yₖ) + (xₖ  OR  yₖ)</span>.<br/>
+          • Nếu <span class="m-inline">xₖ = yₖ = 1</span> thì <span class="m-inline">xₖ + yₖ = 2 = 1 + 1 = (1  AND  1) + (1  OR  1)</span>.<br/>
+          Nhân đẳng thức ở từng hàng với <span class="m-inline">2ᵏ</span> rồi cộng lại trên mọi hàng <code>k ≥ 0</code>, ta thu được hằng đẳng thức <span class="m-inline">X + Y = (X  AND  Y) + (X  OR  Y)</span>.</p>
           <p><b>Bước 2 (Tính <code>X</code> và thử lại điều kiện đủ trên 5 bit):</b> Thay <code>Y = 13</code>:</p>
           <div class="math-block">X + 13 = 5 + 29 = 34 &nbsp;⇒&nbsp; X = 34 − 13 = <b>21</b></div>
-          <p><b>Thử lại từng bit:</b> <span class="m-inline">X = 21 = 10101₂</span> và <span class="m-inline">13 = 01101₂</span> cho <span class="m-inline">21 \text{ AND } 13 = 00101₂ = 5</span> ✓ và <span class="m-inline">21 \text{ OR } 13 = 11101₂ = 29</span> ✓! Nghiệm duy nhất là <b><code>X = 21</code></b>.</p>
+          <p><b>Thử lại từng bit:</b> <span class="m-inline">X = 21 = 10101₂</span> và <span class="m-inline">13 = 01101₂</span> cho <span class="m-inline">21  AND  13 = 00101₂ = 5</span> ✓ và <span class="m-inline">21  OR  13 = 11101₂ = 29</span> ✓! Nghiệm duy nhất là <b><code>X = 21</code></b>.</p>
         `,
         secondWayHtml: `
           <p><b>Cách 2 (Khôi Phục Trực Tiếp Từng Cột Bit Nhị Phân — Tương Tự Sơ Đồ Venn Hai Tập Hợp!):</b><br/>
           Xem số nhị phân như tập hợp các vị trí bit <code>1</code>: <code>13 = 8 + 4 + 1 = {8, 4, 1}</code>; phần giao <code>X ∩ 13 = 5 = {4, 1}</code>; phần hợp <code>X ∪ 13 = 29 = 16 + 8 + 4 + 1 = {16, 8, 4, 1}</code>.<br/>
           • Những bit thuộc <code>X</code> nằm <i>trong</i> <code>13</code> chính là phần giao <code>{4, 1}</code> (bit <code>8</code> không thuộc giao nên <code>8 ∉ X</code>).<br/>
-          • Những bit thuộc <code>X</code> nằm <i>ngoài</i> <code>13</code> chính là hiệu tập hợp <code>(X ∪ 13) \ 13 = {16, 8, 4, 1} \ {8, 4, 1} = {16}</code>.<br/>
+          • Những bit thuộc <code>X</code> nằm <i>ngoài</i> <code>13</code> chính là hiệu tập hợp <code>(X ∪ 13) ∖ 13 = {16, 8, 4, 1} ∖ {8, 4, 1} = {16}</code>.<br/>
           Ghép hai phần rời nhau được <span class="m-inline">X = {16, 4, 1} = 16 + 4 + 1 = <b>21</b></span> (song ánh 100% với công thức Bao hàm – Loại trừ <span class="m-inline">|X| + |Y| = |X ∩ Y| + |X ∪ Y|</span>!)!</p>
         `,
-        altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy áp dụng máy móc X = A + B − Y mà không thử lại tính tồn tại!</div>Công thức <span class="m-inline">X = (X \text{ AND } Y) + (X \text{ OR } Y) − Y</span> chỉ là <b>điều kiện cần</b>! Muốn hệ có nghiệm thực sự, mọi bit <code>1</code> của <code>A = (X AND Y)</code> phải nằm trong <code>Y</code> và mọi bit <code>1</code> của <code>Y</code> phải nằm trong <code>B = (X OR Y)</code> (tức <span class="m-inline">A ⊆ Y ⊆ B</span>). Luôn viết 1 dòng thử lại nhị phân như cuối Bước 2 để đạt điểm tuyệt đối!`,
+        altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy áp dụng máy móc X = A + B − Y mà không thử lại tính tồn tại!</div>Công thức <span class="m-inline">X = (X  AND  Y) + (X  OR  Y) − Y</span> chỉ là <b>điều kiện cần</b>! Muốn hệ có nghiệm thực sự, mọi bit <code>1</code> của <code>A = (X AND Y)</code> phải nằm trong <code>Y</code> và mọi bit <code>1</code> của <code>Y</code> phải nằm trong <code>B = (X OR Y)</code> (tức <span class="m-inline">A ⊆ Y ⊆ B</span>). Luôn viết 1 dòng thử lại nhị phân như cuối Bước 2 để đạt điểm tuyệt đối!`,
         finalAnswerHtml: `Đáp số Đề 4: <b>X = 21</b> (<code>10101₂</code>: thỏa mãn <code>21 AND 13 = 5</code> và <code>21 OR 13 = 29</code>).`
       }
     },
@@ -965,7 +965,7 @@
         hints: [
           'Hãy nhìn mỗi chữ số <code>1</code> như một "quân tốt" trên hàng 8 ô: khi lật <code>1 → 0</code> ở ô <code>i</code> và lật <code>0 → 1</code> ở ô <code>i + 1</code>, quân tốt đã bước sang phải 1 ô (từ <code>i</code> sang <code>i + 1</code>); còn khi ở ô <code>8</code> lật <code>1 → 0</code> thì quân tốt bước ra khỏi bàn!',
           'Gán cho mỗi ô thứ <code>i</code> (<code>i = 1..8</code>) trọng số bằng số bước cần để ra khỏi mép phải: <code>w₁ = 8, w₂ = 7, w₃ = 6, w₄ = 5, w₅ = 4, w₆ = 3, w₇ = 2, w₈ = 1</code>! Hãy kiểm tra xem trong MỌI nước đi hợp lệ (dù ô <code>i + 1</code> đang là 0 hay 1, có lật hay không), tổng trọng số <code>W</code> của các đồng Sấp giảm đi ít nhất bao nhiêu!',
-          'Lật ô <code>i</code> từ <code>1 → 0</code> làm mất <code>−wᵢ</code>, còn ô <code>i + 1</code> tăng tối đa <code>+w_{i+1} = +(wᵢ − 1)</code> ⇒ Mỗi nước đi luôn có <code>ΔW ≤ −1</code>! Tính tổng trọng số ban đầu của <code>1 0 1 0 1 0 1 0</code> (tại các ô <code>1, 3, 5, 7</code>) và chỉ ra cách đi từng quân từ phải qua trái không va chạm nhau!'
+          'Lật ô <code>i</code> từ <code>1 → 0</code> làm mất <code>−wᵢ</code>, còn ô <code>i + 1</code> tăng tối đa <code>+w<sub>i+1</sub> = +(wᵢ − 1)</code> ⇒ Mỗi nước đi luôn có <code>ΔW ≤ −1</code>! Tính tổng trọng số ban đầu của <code>1 0 1 0 1 0 1 0</code> (tại các ô <code>1, 3, 5, 7</code>) và chỉ ra cách đi từng quân từ phải qua trái không va chạm nhau!'
         ],
         solutionHtml: `
           <p><b>Bước 1 (Thiết lập Đơn biến Trọng số Tuyến tính chứng minh chặn trên <code>≤ 20</code> bước):</b> Gán cho vị trí thứ <code>i</code> (từ trái sang phải, <code>i = 1, 2, ..., 8</code>) trọng số <span class="m-inline">wᵢ = 9 − i</span> (lần lượt là <code>8, 7, 6, 5, 4, 3, 2, 1</code>), và gọi <code>W</code> là tổng trọng số của tất cả các đồng xu đang Sấp (<code>1</code>). Xét một nước đi bất kỳ chọn đồng xu Sấp tại vị trí <code>i</code>:</p>
@@ -1092,7 +1092,7 @@
         solutionHtml: `
           <p><b>Bước 1 (Tính góc <code>∠HCD</code> và đường chéo <code>CH</code>):</b> Tam giác <code>△HDC</code> vuông cân tại <code>D</code> (<code>HD = CD = 1 cm</code>) nên <span class="m-inline">∠HCD = 45°</span> và <span class="m-inline">CH = √(1² + 1²) = √2 cm</span>.</p>
           <p><b>Bước 2 (Chứng minh <code>△HCB ~ △ACH</code> để gộp hai góc nhọn):</b> Trên tia <code>DC</code> kéo dài sang trái có <code>CB = 1 cm</code> và <code>CA = 2 cm</code>. Xét hai tam giác <code>△HCB</code> và <code>△ACH</code>:</p>
-          <div class="math-block">${frac('CB','CH')} = ${frac('1','√2')} &nbsp;&nbsp; và &nbsp;&nbsp; ${frac('CH','CA')} = ${frac('√2','2')} = ${frac('1','√2')} &nbsp;&nbsp; (kèm \text{ góc chung } ∠HCB = ∠ACH = 135°)</div>
+          <div class="math-block">${frac('CB','CH')} = ${frac('1','√2')} &nbsp;&nbsp; và &nbsp;&nbsp; ${frac('CH','CA')} = ${frac('√2','2')} = ${frac('1','√2')} &nbsp;&nbsp; (kèm  góc chung  ∠HCB = ∠ACH = 135°)</div>
           <p>Vậy <b><code>△HCB ~ △ACH (c.g.c)</code></b>, suy ra hai góc tương ứng bằng nhau: <span class="m-inline">∠CHB = ∠CAH = ∠HAD</span>.</p>
           <p><b>Bước 3 (Áp dụng Định lý Góc ngoài tại đỉnh <code>C</code> của <code>△HBC</code>):</b> Vì <code>D</code> nằm trên tia đối của tia <code>CB</code> nên <code>∠HCD</code> là góc ngoài tại đỉnh <code>C</code> của <code>△HBC</code>:</p>
           <div class="math-block">∠HAD + ∠HBD = ∠CHB + ∠HBC = ∠HCD = 45°</div>
@@ -1365,7 +1365,7 @@
         solutionHtml: `
           <p><b>Bước 1 (Phân hoạch toàn bộ que diêm thành 3 họ theo hướng song song với 3 cạnh tam giác lớn):</b> Mỗi que diêm đơn vị trong tháp thuộc duy nhất một trong 3 họ rời nhau: <i>(1) Họ nằm ngang</i> (song song đáy dưới), <i>(2) Họ xiên trái</i> (song song cạnh bên trái), và <i>(3) Họ xiên phải</i> (song song cạnh bên phải).</p>
           <p><b>Bước 2 (Đếm họ que diêm nằm ngang &amp; nhân 3 theo tính đối xứng quay <code>120°</code>):</b> Trong tháp <code>8</code> tầng có 8 đường thẳng ngang từ đáy Tầng 1 xuống đáy Tầng 8, độ dài lần lượt là <code>1, 2, 3, ..., 8</code> que diêm:</p>
-          <div class="math-block">Q<sub>ngang</sub> = 1 + 2 + 3 + ··· + 8 = ${frac('8 × 9','2')} = 36 \text{ que diêm}</div>
+          <div class="math-block">Q<sub>ngang</sub> = 1 + 2 + 3 + ··· + 8 = ${frac('8 × 9','2')} = 36  que diêm</div>
           <p>Phép quay <code>120°</code> quanh trọng tâm bảo toàn trọn vẹn tháp tam giác đều và hoán vị vòng quanh 3 họ que diêm, nên <span class="m-inline">Q<sub>xiên trái</sub> = Q<sub>xiên phải</sub> = Q<sub>ngang</sub> = 36</span>. Vậy tổng số que diêm cần dùng là: <span class="m-inline">3 × 36 = <b>108 que diêm</b></span>!</p>
         `,
         secondWayHtml: `

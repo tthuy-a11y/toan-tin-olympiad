@@ -723,6 +723,28 @@ body {
   opacity: 0.4;
 }
 
+.formula-pill-trigger {
+  margin-left: auto;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 2.5px 9.5px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.formula-pill-trigger:hover,
+.formula-pill-trigger.active {
+  background: var(--blue-strong);
+  border-color: var(--blue-strong);
+  color: #ffffff;
+}
+
 .meta-stars,
 .prob-chip-stars {
   white-space: nowrap;
@@ -777,7 +799,11 @@ html.light .stars-on {
 .mindset-box code,
 .hint-box code,
 .stage-caption code,
-.cat-ans-line code {
+.cat-ans-line code,
+.formula-primer-drawer code,
+.exam-formula-callout code,
+.formula-encyclopedia-box code,
+.formula-atlas-card code {
   font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
   font-size: 1.06em;
   font-weight: 700;
@@ -838,6 +864,17 @@ code.cs-tok {
   font-size: 1.07em;
   font-weight: 650;
   white-space: nowrap;
+}
+
+.m-bar {
+  text-decoration: overline;
+  text-decoration-thickness: 1.3px;
+}
+
+.m-vec {
+  text-decoration: overline;
+  text-decoration-thickness: 1.3px;
+  font-style: italic;
 }
 
 .m-frac {
@@ -1212,23 +1249,23 @@ code.cs-tok {
 .sol-panel-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
   padding: 4px;
   background: var(--card-alt);
   border: 1px solid var(--border);
   border-radius: 11px;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
 }
 
 .sol-section-tab {
-  flex: 1;
-  min-width: 105px;
+  flex: 1 1 auto;
+  min-width: 0;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 12.6px;
+  font-size: 11.7px;
   font-weight: 800;
-  padding: 7px 10px;
+  padding: 6px 5px;
   border-radius: 8px;
   cursor: pointer;
   text-align: center;
@@ -1400,6 +1437,179 @@ code.cs-tok {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   5B. V22 FORMULA, OPERATION & REAL-WORLD APPLICATION ENCYCLOPEDIA UI
+   ========================================================================== */
+.formula-primer-drawer {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: var(--card-alt);
+  border: 1px solid var(--border-bright);
+  border-left: 3.5px solid var(--blue);
+  font-size: calc(14.3px * var(--font-scale));
+  line-height: 1.65;
+}
+
+.exam-formula-callout {
+  margin: 0 0 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--primary);
+  font-size: calc(14.2px * var(--font-scale));
+  line-height: 1.62;
+}
+
+.exam-formula-callout-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.exam-formula-tag {
+  font-size: 11.6px;
+  font-weight: 850;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.formula-enc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.formula-enc-kicker {
+  font-size: 11.4px;
+  font-weight: 850;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.formula-enc-title {
+  margin: 2px 0 0;
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 850;
+  color: var(--fg);
+  line-height: 1.35;
+}
+
+.formula-symbols-note {
+  font-size: calc(13.8px * var(--font-scale));
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin: 8px 0 11px;
+  line-height: 1.62;
+}
+
+.formula-enc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.formula-enc-sec {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: calc(14px * var(--font-scale));
+  line-height: 1.65;
+}
+
+.formula-enc-sec-title {
+  font-size: 12px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  margin-bottom: 5px;
+}
+
+.formula-enc-sec-op .formula-enc-sec-title {
+  color: var(--amber);
+}
+
+.formula-enc-sec-app .formula-enc-sec-title {
+  color: var(--primary);
+}
+
+.formula-tier-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+
+.formula-tier-box-title {
+  font-size: 12px;
+  font-weight: 850;
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  margin-bottom: 7px;
+}
+
+.formula-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formula-tier-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  font-size: calc(13.6px * var(--font-scale));
+  line-height: 1.56;
+}
+
+.formula-tier-item.active-tier {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.formula-atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 13px;
+}
+
+.formula-atlas-card {
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.formula-atlas-card .math-block {
+  margin: 8px 0;
+  padding: 9px 12px;
+  font-size: calc(15.6px * var(--font-scale));
 }
 
 .final-ans-banner {
@@ -2665,8 +2875,18 @@ html.light .viz-svg text[fill="#a78bfa"] {
     font-size: 11.8px;
   }
   .problem-strip,
-  .variant-ladder-grid {
+  .variant-ladder-grid,
+  .formula-enc-grid,
+  .formula-atlas-grid {
     grid-template-columns: 1fr;
+  }
+  .sol-section-tab {
+    flex: 1 1 calc(50% - 4px);
+    font-size: 11.6px;
+    padding: 6px 5px;
+  }
+  .formula-pill-trigger {
+    margin-left: 0;
   }
   .studio-ctx-left {
     width: 100%;

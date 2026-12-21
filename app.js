@@ -12,9 +12,13 @@
   let activeSolIdx = 0;          // 0 = Cách 1 focused by default
   let currentStage = 0;          // 0 = Tự giải, 1 = Ý tưởng, 2 = Nhịp chứng minh đầu, 3 = Trọn chứng minh & Đa cách, 4 = Đáp án cuối
   let activeAppView = 'studio';  // 'studio' | 'curriculum' | 'vault' | 'library'
-  let libSubTab = 'books';       // 'books' | 'atlas'
-  let activeSolPane = 'idea';    // 'idea' | 'proof' | 'trap' | 'variants'
+  let libSubTab = 'books';       // 'books' | 'atlas' | 'formulas'
+  let activeSolPane = 'idea';    // 'idea' | 'proof' | 'formula' | 'trap' | 'variants'
   let problemCollapsed = false;
+  let formulaDrawerOpen = false; // Spoiler-free formula, operation & application primer
+  let formulaAtlasGrade = 'all';
+  let formulaAtlasDomain = 'all';
+  let formulaAtlasQuery = '';
 
   // Vault (256-Problem Practice Catalog) filters & spoiler-free state
   let catalogGradeFilter = 'all';
@@ -764,17 +768,29 @@
   };
 
   window.switchLibrarySubTab = function (sub) {
-    libSubTab = sub === 'atlas' ? 'atlas' : 'books';
+    libSubTab = (sub === 'atlas' || sub === 'formulas') ? sub : 'books';
     const booksP = document.getElementById('books-library-panel');
     const atlasP = document.getElementById('recent-panel');
+    const formP = document.getElementById('formulas-atlas-panel');
     const bBooks = document.getElementById('btn-lib-tab-books');
     const bAtlas = document.getElementById('btn-lib-tab-atlas');
+    const bForm = document.getElementById('btn-lib-tab-formulas');
     if (booksP) booksP.classList.toggle('hidden', libSubTab !== 'books');
     if (atlasP) atlasP.classList.toggle('hidden', libSubTab !== 'atlas');
+    if (formP) formP.classList.toggle('hidden', libSubTab !== 'formulas');
     if (bBooks) bBooks.classList.toggle('btn-primary', libSubTab === 'books');
     if (bAtlas) bAtlas.classList.toggle('btn-primary', libSubTab === 'atlas');
+    if (bForm) bForm.classList.toggle('btn-primary', libSubTab === 'formulas');
     if (libSubTab === 'books') renderLibraryPanel();
-    else renderRecentVault();
+    else if (libSubTab === 'atlas') renderRecentVault();
+    else renderFormulaAtlasPanel();
+  };
+
+  window.openFormulaAtlasForGrade = function (g) {
+    formulaAtlasGrade = g ? String(g) : 'all';
+    libSubTab = 'formulas';
+    window.switchAppView('library');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Backward-compatible window toggles
@@ -1061,7 +1077,7 @@
   function enhanceMathAndSvgLinks() {
     autoFitSvgTextOverflow();
     // 1. Distinguish Computer Science tokens from Mathematical inline expressions
-    const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption');
+    const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption, #formula-primer-drawer, #exam-formula-callout, #formula-encyclopedia-box, #formula-atlas-body');
     containers.forEach(box => {
       box.querySelectorAll('code').forEach(c => {
         const txt = (c.textContent || '').trim();
@@ -1592,6 +1608,7 @@
     activeSolIdx = 0;
     activeSolPane = 'idea';
     problemCollapsed = false;
+    formulaDrawerOpen = false;
     proofChunksShown = 2;
     currentStage = 0;
 
@@ -1630,6 +1647,7 @@
     activeSolIdx = 0;
     activeSolPane = 'idea';
     problemCollapsed = false;
+    formulaDrawerOpen = false;
     proofChunksShown = 2;
     currentStage = 0;
     const prob = problems.find(p => p.id === currentId);
@@ -1676,7 +1694,7 @@
   window.toggleShowSolutions = window.toggleFullOrResetSolutions;
 
   function syncSolutionSubPanes() {
-    ['idea', 'proof', 'trap', 'variants'].forEach(k => {
+    ['idea', 'proof', 'formula', 'trap', 'variants'].forEach(k => {
       const pane = document.getElementById('spane-' + k);
       if (pane) pane.classList.toggle('hidden', k !== activeSolPane);
     });
@@ -1686,7 +1704,7 @@
   }
 
   window.setSolutionPane = function (paneName) {
-    const valid = ['idea', 'proof', 'trap', 'variants'];
+    const valid = ['idea', 'proof', 'formula', 'trap', 'variants'];
     const nextPane = valid.includes(paneName) ? paneName : 'proof';
     if (nextPane === 'proof' && currentStage < 2) {
       applyStage(2, 'proof');
@@ -1896,6 +1914,106 @@
     return '';
   }
 
+  function buildFormulaEncyclopediaCardHtml(prob, activeTier, mode) {
+    if (!prob) return '';
+    const enc = window.FORMULA_ENCYCLOPEDIA_V22 || {};
+    const f = enc[prob.id];
+    if (!f) return '';
+
+    const shortCode = prob.code.split('•')[1] ? prob.code.split('•')[1].trim() : prob.code;
+    let rightActionHtml = '';
+    if (mode === 'drawer') {
+      rightActionHtml = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-strip-action" onclick="openFormulaAtlasForGrade(${prob.grade})" title="Mở Bách khoa toàn bộ 64 Công thức & Ứng dụng">📚 Bách khoa 64 Công thức</button>
+          <button type="button" class="btn-strip-action" onclick="toggleFormulaDrawer(false)">✕ Thu gọn</button>
+        </div>
+      `;
+    } else if (mode === 'pane') {
+      rightActionHtml = `
+        <button type="button" class="btn-strip-action" onclick="openFormulaAtlasForGrade(${prob.grade})">📚 Bách khoa 64 Công thức →</button>
+      `;
+    } else {
+      rightActionHtml = `
+        <button type="button" class="btn btn-primary stepper-btn" onclick="openProblemInStudio(${prob.id}, 1)">Luyện ${shortCode} →</button>
+      `;
+    }
+
+    const tierRowsHtml = [1, 2, 3, 4].map(t => {
+      const desc = (f.examFormulas && f.examFormulas[t]) || '';
+      if (!desc) return '';
+      const isAct = mode !== 'atlas' && t === activeTier;
+      const btnAction = mode === 'atlas'
+        ? `<button type="button" class="btn-strip-action" onclick="openProblemInStudio(${prob.id}, ${t})">Đề ${t} →</button>`
+        : (isAct
+          ? `<span class="badge badge-topic" style="white-space:nowrap;">Đang xem Đề ${t}</span>`
+          : `<button type="button" class="btn-strip-action" onclick="switchSubExamKeepFormula(${t})">Sang Đề ${t}</button>`);
+      return `
+        <div class="formula-tier-item ${isAct ? 'active-tier' : ''}">
+          <div>${desc}</div>
+          <div style="flex-shrink:0;">${btnAction}</div>
+        </div>
+      `;
+    }).join('');
+
+    const cardCls = mode === 'atlas' ? 'formula-atlas-card' : 'formula-enc-wrap';
+    return `
+      <div class="${cardCls}">
+        <div>
+          <div class="formula-enc-head">
+            <div>
+              <div class="formula-enc-kicker">📐 ${prob.code} • ${prob.domainIcon || '①'} ${prob.domainShort || prob.topic} (${tradFlagsOf(prob)})</div>
+              <h4 class="formula-enc-title">${f.name}</h4>
+            </div>
+            ${rightActionHtml}
+          </div>
+          <div class="math-block">${f.formulaHtml}</div>
+          <div class="formula-symbols-note"><b>🔤 Giải nghĩa ký hiệu:</b> ${f.symbolsHtml}</div>
+          <div class="formula-enc-grid">
+            <div class="formula-enc-sec formula-enc-sec-op">
+              <div class="formula-enc-sec-title">⚙️ Bản chất Phép tính &amp; Quy tắc thực hành</div>
+              <div>${f.operationHtml}</div>
+            </div>
+            <div class="formula-enc-sec formula-enc-sec-app">
+              <div class="formula-enc-sec-title">🌍 Ứng dụng Toán – Tin, Khoa học &amp; Đời sống</div>
+              <div>${f.applicationsHtml}</div>
+            </div>
+          </div>
+        </div>
+        <div class="formula-tier-box">
+          <div class="formula-tier-box-title">🧭 Bản đồ Công thức &amp; Phép biến đổi qua 4 Mức Đề (Không lộ đáp số)</div>
+          <div class="formula-tier-list">${tierRowsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  window.toggleFormulaDrawer = function (force) {
+    const dr = document.getElementById('formula-primer-drawer');
+    const btn = document.getElementById('btn-formula-drawer');
+    const prob = problems.find(p => p.id === currentId);
+    if (!dr || !prob) return;
+    formulaDrawerOpen = typeof force === 'boolean' ? force : !formulaDrawerOpen;
+    dr.classList.toggle('hidden', !formulaDrawerOpen);
+    if (btn) btn.classList.toggle('active', formulaDrawerOpen);
+    if (formulaDrawerOpen) {
+      dr.innerHTML = buildFormulaEncyclopediaCardHtml(prob, subExam, 'drawer');
+      enhanceMathAndSvgLinks();
+    }
+  };
+
+  window.switchSubExamKeepFormula = function (num) {
+    const wasDrawer = formulaDrawerOpen;
+    const prevStage = currentStage;
+    const prevPane = activeSolPane;
+    window.switchSubExam(num);
+    if (wasDrawer) {
+      window.toggleFormulaDrawer(true);
+    } else if (prevStage > 0 && prevPane === 'formula') {
+      applyStage(prevStage, 'formula');
+    }
+  };
+
   function renderProblemContent(prob) {
     const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
     const labels = ['Đề 1: Mẫu', 'Đề 2: Tương tự', 'Đề 3: Mới', 'Đề 4: Khó'];
@@ -1926,6 +2044,7 @@
     const starBoost = subExam === 4 ? 2 : (subObj ? 1 : 0);
     const diffStars = Math.min(5, prob.stars + starBoost);
 
+    const hasFormula = Boolean((window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id]);
     document.getElementById('p-badges').innerHTML = `
       <span class="meta-code-tag">${prob.code} · Đề ${subExam}/4</span>
       <span class="meta-sep">•</span>
@@ -1934,6 +2053,7 @@
       <span>${activeExamLabel}</span>
       <span class="meta-sep">•</span>
       <span class="meta-stars">${starsHtml(diffStars)}</span>
+      ${hasFormula ? `<button type="button" id="btn-formula-drawer" class="formula-pill-trigger ${formulaDrawerOpen ? 'active' : ''}" onclick="toggleFormulaDrawer()" title="Xem giới thiệu công thức, bản chất phép tính & ứng dụng thực tế (không lộ đáp số)">📐 Công thức &amp; Ứng dụng</button>` : ''}
     `;
 
     const cleanTitle = !subObj
@@ -1955,6 +2075,35 @@
     const hb = document.getElementById('hint-box');
     hb.classList.toggle('hidden', !hintOpen);
     renderHintBox(prob);
+
+    const fDrawer = document.getElementById('formula-primer-drawer');
+    if (fDrawer) {
+      fDrawer.classList.toggle('hidden', !formulaDrawerOpen);
+      fDrawer.innerHTML = formulaDrawerOpen ? buildFormulaEncyclopediaCardHtml(prob, subExam, 'drawer') : '';
+    }
+
+    const fEnc = (window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id];
+    const calloutEl = document.getElementById('exam-formula-callout');
+    if (calloutEl) {
+      if (fEnc && fEnc.examFormulas && fEnc.examFormulas[subExam]) {
+        calloutEl.classList.remove('hidden');
+        calloutEl.innerHTML = `
+          <div class="exam-formula-callout-top">
+            <span class="exam-formula-tag" title="${String(fEnc.name || '').replace(/"/g, '&quot;')}">📐 Công thức trọng tâm — Đề ${subExam}/4</span>
+            <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📖 Bản chất phép tính &amp; Ứng dụng →</button>
+          </div>
+          <div>${fEnc.examFormulas[subExam]}</div>
+        `;
+      } else {
+        calloutEl.classList.add('hidden');
+        calloutEl.innerHTML = '';
+      }
+    }
+
+    const fBox = document.getElementById('formula-encyclopedia-box');
+    if (fBox) {
+      fBox.innerHTML = buildFormulaEncyclopediaCardHtml(prob, subExam, 'pane');
+    }
 
     let vizHeadingText = prob.vizTitle;
     if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
@@ -1996,7 +2145,11 @@
       thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}`;
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
       document.getElementById('final-ans').innerHTML = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
-      mindsetEl.innerHTML = `<div class="mindset-title">Liên Hệ Trong Chuyên Đề</div>${twistNote}`;
+      mindsetEl.innerHTML = `
+        <div class="mindset-title">Liên Hệ Chuyên Đề &amp; Mở Rộng Tư Duy Toán – Tin</div>
+        ${twistNote}
+        ${prob.mindsetHtml ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-bright);">${prob.mindsetHtml}</div>` : ''}
+      `;
     }
 
     renderVariantLadder(prob);
@@ -2423,6 +2576,80 @@
     window.switchAppView('studio');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  window.setFormulaAtlasGrade = function (g) {
+    formulaAtlasGrade = String(g || 'all');
+    renderFormulaAtlasPanel();
+  };
+
+  window.setFormulaAtlasDomain = function (d) {
+    formulaAtlasDomain = String(d || 'all');
+    renderFormulaAtlasPanel();
+  };
+
+  window.onFormulaAtlasSearch = function (val) {
+    formulaAtlasQuery = String(val || '').trim().toLowerCase();
+    renderFormulaAtlasPanel();
+  };
+
+  function renderFormulaAtlasPanel() {
+    const enc = window.FORMULA_ENCYCLOPEDIA_V22 || {};
+    const domains = window.DOMAIN_CATALOG_V15 || [];
+    const fEl = document.getElementById('formula-atlas-filters');
+    if (fEl) {
+      const gOpts = [
+        { k: 'all', lbl: 'Tất cả (64)' },
+        { k: '6', lbl: 'Lớp 6 (16)' },
+        { k: '7', lbl: 'Lớp 7 (16)' },
+        { k: '8', lbl: 'Lớp 8 (16)' },
+        { k: '9', lbl: 'Lớp 9 (16)' }
+      ];
+      const dOpts = [{ k: 'all', lbl: 'Mọi trục chuyên môn' }].concat(
+        domains.map(d => ({ k: d.key, lbl: (d.icon || '') + ' ' + (d.short || d.label) }))
+      );
+      fEl.innerHTML =
+        `<div class="mini-grade-pills">` +
+        gOpts.map(o => `<button type="button" class="mini-gpill ${formulaAtlasGrade === o.k ? 'active' : ''}" onclick="setFormulaAtlasGrade('${o.k}')">${o.lbl}</button>`).join('') +
+        `</div>` +
+        `<select class="tax-trad-select" aria-label="Lọc công thức theo trục chuyên môn" onchange="setFormulaAtlasDomain(this.value)">` +
+        dOpts.map(o => `<option value="${o.k}" ${formulaAtlasDomain === o.k ? 'selected' : ''}>${o.lbl}</option>`).join('') +
+        `</select>` +
+        `<input type="search" class="search-input" style="max-width:230px;padding:6px 11px;" placeholder="Tìm công thức, định lý, ứng dụng..." value="${formulaAtlasQuery.replace(/"/g, '&quot;')}" oninput="onFormulaAtlasSearch(this.value)" />`;
+    }
+
+    const list = problems.filter(p => {
+      if (!enc[p.id]) return false;
+      if (formulaAtlasGrade !== 'all' && String(p.grade) !== formulaAtlasGrade) return false;
+      if (formulaAtlasDomain !== 'all' && p.domain !== formulaAtlasDomain) return false;
+      if (!formulaAtlasQuery) return true;
+      const f = enc[p.id];
+      const hay = [
+        p.code, p.shortTitle, p.topic, p.domainLabel,
+        f.name, f.formulaHtml, f.symbolsHtml, f.operationHtml, f.applicationsHtml
+      ].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(formulaAtlasQuery);
+    });
+
+    const bodyEl = document.getElementById('formula-atlas-body');
+    if (!bodyEl) return;
+    if (list.length === 0) {
+      bodyEl.innerHTML = `
+        <div style="padding:14px 18px;border-radius:12px;background:var(--card-alt);border:1px dashed var(--border-bright);font-size:14px;color:var(--muted);">
+          Không tìm thấy công thức nào khớp bộ lọc hiện tại.
+          <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="setFormulaAtlasGrade('all');setFormulaAtlasDomain('all');onFormulaAtlasSearch('');">↺ Hiện lại toàn bộ 64 công thức</button>
+        </div>
+      `;
+      return;
+    }
+
+    bodyEl.innerHTML = `
+      <div style="font-size:12.6px;font-weight:750;color:var(--muted);margin-bottom:10px;">Đang hiển thị <b>${list.length} / 64</b> chuyên đề công thức &amp; ứng dụng thực tiễn</div>
+      <div class="formula-atlas-grid">
+        ${list.map(p => buildFormulaEncyclopediaCardHtml(p, 1, 'atlas')).join('')}
+      </div>
+    `;
+    enhanceMathAndSvgLinks();
+  }
 
   function collectRecentContestItems() {
     const items = [];

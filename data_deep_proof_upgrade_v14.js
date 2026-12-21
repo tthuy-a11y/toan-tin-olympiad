@@ -815,7 +815,7 @@
       <div class="trap-title">⚠ Bẫy phân tích nhầm đường "tự đối xứng" trên lưới 5 × 5!</div>
       Một số học sinh lo lắng: <i>"Lỡ có đường đi tự đối xứng <span class="m-inline">P' = P</span> không ghép cặp được thì sao?"</i> Hãy kiểm tra thật chặt chẽ:<br/>
       • Trên lưới ô vuông đơn vị <code>5 × 5</code>, mọi đường đi dọc cạnh lưới đều bao quanh một số nguyên ô vuông nên diện tích <span class="m-inline">R(P)</span> <b>luôn là số nguyên</b> từ <code>0</code> đến <code>25</code> (không bao giờ có đường nào diện tích lẻ <code>12.5</code>!).<br/>
-      • Hơn nữa, phép lật gương trái–phải đổi ngay bước đi đầu tiên (Đông-Bắc ↔ Tây-Bắc) nên <span class="m-inline">P' ≠ P</span> với <b>mọi</b> đường đi (252 đường chia khít 100% thành <code>126</code> cặp rời nhau, tổng mỗi cặp bằng <code>25</code>)! *(Ngay cả ở bài mở rộng lưới chẵn <code>2k × 2k</code> khi xét đối xứng tâm có đường tự đối xứng, công thức nhân đôi tổng <span class="m-inline">2S = ∑[R(P) + R(P')] = N × S<sub>lưới</sub></span> vẫn đúng tuyệt đối không cần tách trường hợp!)*
+      • Hơn nữa, phép lật gương trái–phải đổi ngay bước đi đầu tiên (Đông-Bắc ↔ Tây-Bắc) nên <span class="m-inline">P' ≠ P</span> với <b>mọi</b> đường đi (252 đường chia khít 100% thành <code>126</code> cặp rời nhau, tổng mỗi cặp bằng <code>25</code>)! <i>(Ngay cả ở bài mở rộng lưới chẵn <code>2k × 2k</code> khi xét đối xứng tâm có đường tự đối xứng, công thức nhân đôi tổng <span class="m-inline">2S = ∑[R(P) + R(P')] = N × S<sub>lưới</sub></span> vẫn đúng tuyệt đối không cần tách trường hợp!)</i>
     `
   });
 
@@ -1228,7 +1228,7 @@
     hints: [
       'Chữ số tận cùng của một tổng phụ thuộc hoàn toàn vào chữ số tận cùng của từng số hạng (<span class="m-inline">mod 10</span>). Hãy viết thử 5 lũy thừa đầu tiên (mũ 1, 2, 3, 4, 5) của <code>2</code>, của <code>3</code> và của <code>7</code>!',
       'Cả ba dãy chữ số tận cùng <code>(2,4,8,6)</code>, <code>(3,9,7,1)</code> và <code>(7,9,3,1)</code> đều lặp lại sau đúng <b>chu kỳ 4 bước</b> ngay từ số mũ <code>1</code>!',
-      'Lấy số mũ <code>2026</code> chia cho <code>4</code> được thương <code>506</code> và <b>dư <code>2</code></b> (khác 0), nên thay bằng số mũ <code>2</code>: tính <span class="m-inline">2² + 3² + 7²</span> rồi lấy chữ số tận cùng! *(Nhớ: nếu gặp số mũ chia hết cho 4 thì phải thay bằng mũ 4 chứ không thay mũ 0!)*'
+      'Lấy số mũ <code>2026</code> chia cho <code>4</code> được thương <code>506</code> và <b>dư <code>2</code></b> (khác 0), nên thay bằng số mũ <code>2</code>: tính <span class="m-inline">2² + 3² + 7²</span> rồi lấy chữ số tận cùng! <i>(Nhớ: nếu gặp số mũ chia hết cho 4 thì phải thay bằng mũ 4 chứ không thay mũ 0!)</i>'
     ],
     solPatches: {
       0: {

@@ -35,7 +35,7 @@
           <p><b>Bước 1 (Chuyển về bài toán số ước):</b> Tủ số <code>n</code> bị đổi trạng thái đúng 3 lần khi và chỉ khi <code>n</code> có <b>đúng 3 ước nguyên dương</b>.</p>
           <p><b>Bước 2 (Xác định cấu trúc số có 3 ước):</b> Vì 3 là số lẻ nên <code>n</code> phải là số chính phương (<span class="m-inline">n = d²</span>). Hơn nữa, ngoài 3 ước chắc chắn có là <code>1, d</code> và <code>d²</code>, <code>n</code> không được phép có thêm bất kỳ ước nào khác ⇒ <code>d</code> không được có ước nào ngoài 1 và chính nó, tức <b><code>d</code> phải là số nguyên tố</b>!</p>
           <p>*(Kiểm chứng bằng công thức số ước: <span class="m-inline">τ(n) = (a₁+1)(a₂+1)··· = 3</span>. Vì 3 nguyên tố nên chỉ có 1 thừa số nguyên tố với <span class="m-inline">a₁ + 1 = 3 ⇒ a₁ = 2 ⇒ n = p²</span>).*</p>
-          <p><b>Bước 3 (Liệt kê trong phạm vi 100):</b> Ta cần <span class="m-inline">p² ≤ 100 ⇔ p ≤ 10</span> với <code>p</code> nguyên tố ⇒ <code>p ∈ {2, 3, 5, 7}</code>, tương ứng với 4 tủ: <b>4, 9, 25, 49</b>. *(Lưu ý bẫy: <code>36</code> hay <code>81 = 3⁴</code> cũng mở nhưng bị chạm tới 9 lần và 5 lần!)*.</p>
+          <p><b>Bước 3 (Liệt kê trong phạm vi 100):</b> Ta cần <span class="m-inline">p² ≤ 100 ⇔ p ≤ 10</span> với <code>p</code> nguyên tố ⇒ <code>p ∈ {2, 3, 5, 7}</code>, tương ứng với 4 tủ: <b>4, 9, 25, 49</b>. <i>(Lưu ý bẫy: <code>36</code> hay <code>81 = 3⁴</code> cũng mở nhưng bị chạm tới 9 lần và 5 lần!)</i>.</p>
         `
       }
     },
@@ -102,7 +102,7 @@
             <li>Số bạn <i>không biết</i> Robotics: <code>50 − 35 = 15</code> bạn.</li>
           </ul>
           <p><b>Bước 2 (Đánh giá trường hợp xấu nhất):</b> Số bạn thiếu ít nhất 1 kỹ năng sẽ đông nhất khi 3 nhóm thiếu trên hoàn toàn không trùng ai với ai: tối đa <code>8 + 12 + 15 = 35</code> bạn thiếu ít nhất 1 môn.</p>
-          <p><b>Bước 3 (Kết luận):</b> Vậy số học sinh giỏi trọn vẹn cả 3 kỹ năng ít nhất phải là: <code>50 − 35 =</code> <b>15 học sinh</b>! *(Dấu bằng hoàn toàn xảy ra được khi phân bổ 8, 12, 15 vào đúng 3 nhóm rời nhau)*.</p>
+          <p><b>Bước 3 (Kết luận):</b> Vậy số học sinh giỏi trọn vẹn cả 3 kỹ năng ít nhất phải là: <code>50 − 35 =</code> <b>15 học sinh</b>! <i>(Dấu bằng hoàn toàn xảy ra được khi phân bổ 8, 12, 15 vào đúng 3 nhóm rời nhau)</i>.</p>
         `
       }
     },
@@ -133,7 +133,7 @@
             <li>Ca-nô 1 đi xuôi dòng: <span class="m-inline">v₁ = 14 + 2.5 = 16.5 km/h</span>.</li>
             <li>Ca-nô 2 đi ngược dòng: <span class="m-inline">v₂ = 11 − 2.5 = 8.5 km/h</span>.</li>
           </ul>
-          <p><b>Bước 2 (Tìm thời gian hai ca-nô gặp nhau):</b> Tổng vận tốc hai ca-nô tiến lại gần nhau là <code>16.5 + 8.5 = 25 km/h</code> *(chú ý <code>+2.5</code> và <code>−2.5</code> tự triệt tiêu!)*. Thời gian gặp nhau: <code>t = 50 / 25 = 2 giờ</code>.</p>
+          <p><b>Bước 2 (Tìm thời gian hai ca-nô gặp nhau):</b> Tổng vận tốc hai ca-nô tiến lại gần nhau là <code>16.5 + 8.5 = 25 km/h</code> <i>(chú ý <code>+2.5</code> và <code>−2.5</code> tự triệt tiêu!)</i>. Thời gian gặp nhau: <code>t = 50 / 25 = 2 giờ</code>.</p>
           <p><b>Bước 3:</b> Trong <code>2 giờ</code> đó hải âu bay liên tục ở tốc độ <code>28 km/h</code>, nên tổng quãng đường là <code>28 × 2 =</code> <b>56 km</b>.</p>
         `
       }
@@ -163,7 +163,7 @@
           <p><b>Bước 1 (Nhận xét độ thiếu đều):</b> Gọi số cần tìm là <code>N</code>. Ta thấy <code>4 − 2 = 2</code>, <code>6 − 4 = 2</code> và <code>9 − 7 = 2</code>. Vậy nếu cộng thêm <code>2</code> thì <b><code>N + 2</code> chia hết cho cả 4, 6 và 9</b>.</p>
           <p><b>Bước 2 (Tìm BCNN — cẩn thận không nhân thô 4×6×9!):</b> Phân tích <span class="m-inline">4 = 2², 6 = 2·3, 9 = 3² ⇒ BCNN(4, 6, 9) = 2² · 3² = 36</span>.</p>
           <p><b>Bước 3 (Chọn bội phù hợp điều kiện N &gt; 200):</b> Ta cần <code>N &gt; 200 ⇔ N + 2 &gt; 202</code>. Bội nhỏ nhất của <code>36</code> lớn hơn <code>202</code> là <code>36 × 6 = 216</code>.</p>
-          <p>Suy ra <code>N + 2 = 216 ⇒ N = 216 − 2 =</code> <b>214</b>. *(Thử lại: 214 = 4×53+2 = 6×35+4 = 9×23+7 ✓)*.</p>
+          <p>Suy ra <code>N + 2 = 216 ⇒ N = 216 − 2 =</code> <b>214</b>. <i>(Thử lại: 214 = 4×53+2 = 6×35+4 = 9×23+7 ✓)</i>.</p>
         `
       }
     },
@@ -425,7 +425,7 @@
               <li>Trên đoạn <code>x ∈ (0, 12)</code>, tia cắt qua vách dọc <code>x = 6</code>: có <code>12/6 − 1 = 1</code> lần chạm tường dọc.</li>
               <li>Trên đoạn <code>y ∈ (0, 12)</code>, tia cắt qua các vách ngang <code>y = 4, y = 8</code>: có <code>12/4 − 1 = 2</code> lần chạm tường ngang.</li>
             </ul>
-            <p>*(Không thể có chuyện tia cắt vách dọc và vách ngang tại cùng 1 điểm bên trong vì nếu thế điểm đó đã là góc phòng nhỏ hơn BCNN!)*.</p>
+            <p><i>(Không thể có chuyện tia cắt vách dọc và vách ngang tại cùng 1 điểm bên trong vì nếu thế điểm đó đã là góc phòng nhỏ hơn BCNN!)</i>.</p>
             <p><b>Bước 3:</b> Tổng số lần phản xạ = <code>1 + 2 =</code> <b>3 lần</b>; quãng đường = <span class="m-inline">√(12² + 12²) = 12√2 m</span>.</p>
           `
         },
@@ -462,7 +462,7 @@
             <li>Theo chiều ngang: <code>m = 45 / 15 = 3</code> phòng ⇒ Cắt qua <code>3 − 1 = 2</code> vách gương dọc.</li>
             <li>Theo chiều dọc: <code>n = 45 / 9 = 5</code> phòng ⇒ Cắt qua <code>5 − 1 = 4</code> vách gương ngang.</li>
           </ul>
-          <p><b>Bước 3 (Kết luận):</b> Tổng số lần phản xạ = <code>2 + 4 =</code> <b>6 lần</b>. *(Vì cả <code>m = 3</code> và <code>n = 5</code> đều lẻ nên tia dừng tại góc Trên-Phải <code>C(15, 9)</code>)*.</p>
+          <p><b>Bước 3 (Kết luận):</b> Tổng số lần phản xạ = <code>2 + 4 =</code> <b>6 lần</b>. <i>(Vì cả <code>m = 3</code> và <code>n = 5</code> đều lẻ nên tia dừng tại góc Trên-Phải <code>C(15, 9)</code>)</i>.</p>
         `
       }
     },

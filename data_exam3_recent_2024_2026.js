@@ -61,7 +61,7 @@
       statementHtml: `
         <p><b>[Đề chính thức 2024 AMC 8 – Câu 19]:</b></p>
         <p>Jordan sở hữu <code>15</code> đôi giày thể thao. Trong đó có <code>3/5</code> số đôi là màu <b>Đỏ</b> (phần còn lại màu Trắng), và <code>2/3</code> số đôi là kiểu <b>Cổ cao</b> (phần còn lại Cổ thấp).</p>
-        <p><b>Câu hỏi:</b> Các đôi giày <b>vừa màu Đỏ vừa Cổ cao</b> chiếm một phân số trong bộ sưu tập của Jordan. Giá trị <b>nhỏ nhất có thể</b> của phân số này là bao nhiêu? *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Các đôi giày <b>vừa màu Đỏ vừa Cổ cao</b> chiếm một phân số trong bộ sưu tập của Jordan. Giá trị <b>nhỏ nhất có thể</b> của phân số này là bao nhiêu? <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập phân số tối giản (ví dụ: 4/15)...',
       acceptedAnswers: ['4/15'],
@@ -333,7 +333,7 @@
       statementHtml: `
         <p><b>[Đề thi chính thức vào lớp 10 Chuyên Toán Tuyên Quang 2025 – 2026]:</b></p>
         <p>Cho hai hộp đựng thẻ kín: <b>Hộp I</b> gồm 5 tấm thẻ đánh số từ <code>1</code> đến <code>5</code>; <b>Hộp II</b> gồm 5 tấm thẻ đánh số từ <code>6</code> đến <code>10</code>. Rút ngẫu nhiên ở mỗi hộp một tấm thẻ.</p>
-        <p><b>Câu hỏi:</b> Tính xác suất để <b>tích hai số</b> ghi trên hai tấm thẻ rút được là một <b>số chẵn</b>! *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Tính xác suất để <b>tích hai số</b> ghi trên hai tấm thẻ rút được là một <b>số chẵn</b>! <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập xác suất tối giản a/b (ví dụ: 19/25)...',
       acceptedAnswers: ['19/25', '0.76', '0,76', '76%'],
@@ -507,7 +507,7 @@
       statementHtml: `
         <p><b>[Đề thi AMC 10B / AIME 2024–2025]:</b></p>
         <p>Một con ếch ban đầu ngồi tại đỉnh <code>A</code> của hình vuông <code>ABCD</code>. Cứ mỗi giây, con ếch nhảy sang một trong hai đỉnh kề cạnh với đỉnh nó đang đứng với xác suất bằng nhau là <code>1/2</code>.</p>
-        <p><b>Câu hỏi:</b> Tính xác suất để sau đúng <b><code>6 giây</code></b>, con ếch lại đứng ở đỉnh xuất phát <code>A</code>! *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Tính xác suất để sau đúng <b><code>6 giây</code></b>, con ếch lại đứng ở đỉnh xuất phát <code>A</code>! <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập xác suất tối giản (ví dụ: 1/2)...',
       acceptedAnswers: ['1/2', '0.5', '0,5', '50%'],

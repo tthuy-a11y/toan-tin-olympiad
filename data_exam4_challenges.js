@@ -204,7 +204,7 @@
         <p><b>Bước 1 (Tính lực lượng hợp 3 tập hợp):</b> Có 4 bạn ở ngoài nên số bạn học ít nhất 1 trong 3 lớp là <span class="m-inline">|A ∪ B ∪ C| = 60 − 4 = 56</span>.</p>
         <p><b>Bước 2 (Áp dụng công thức Bao hàm – Loại trừ 3 tập hợp):</b> Gọi <code>x = |A ∩ B ∩ C|</code>:</p>
         <div class="math-block">56 = (32 + 28 + 26) − (15 + 12 + 14) + x &nbsp;⇔&nbsp; 56 = 86 − 41 + x = 45 + x</div>
-        <p>Suy ra <span class="m-inline">x = 56 − 45 = <b>11 học sinh</b></span>. *(Kiểm tra 7 miền rời nhau trên hình Venn: chỉ Toán = 14, chỉ Python = 12, chỉ Robot = 11; giao đúng 2 môn = 4, 1, 3; cả 3 môn = 11; ngoài = 4 → Tổng đúng 60 ✓)*.</p>
+        <p>Suy ra <span class="m-inline">x = 56 − 45 = <b>11 học sinh</b></span>. <i>(Kiểm tra 7 miền rời nhau trên hình Venn: chỉ Toán = 14, chỉ Python = 12, chỉ Robot = 11; giao đúng 2 môn = 4, 1, 3; cả 3 môn = 11; ngoài = 4 → Tổng đúng 60 ✓)</i>.</p>
       `
     },
 
@@ -365,7 +365,7 @@
         <p>Một bình thí nghiệm chứa <code>400 ml</code> dung dịch muối có nồng độ <code>20%</code>.<br/>
         • <b>Lần 1:</b> Người ta múc ra <code>100 ml</code> dung dịch trong bình đổ đi, rồi rót bù vào <code>100 ml</code> nước tinh khiết (<code>0%</code>) và khuấy thật đều.<br/>
         • <b>Lần 2:</b> Từ bình hỗn hợp mới đó, người ta lại múc ra <code>100 ml</code> đổ đi, rồi rót bù vào <code>100 ml</code> dung dịch muối đậm đặc nồng độ <code>35%</code> và khuấy đều.</p>
-        <p><b>Câu hỏi:</b> Sau lần thứ hai, dung dịch trong bình có nồng độ muối là <b>bao nhiêu phần trăm</b>? *(Nhập số nguyên)*</p>
+        <p><b>Câu hỏi:</b> Sau lần thứ hai, dung dịch trong bình có nồng độ muối là <b>bao nhiêu phần trăm</b>? <i>(Nhập số nguyên)</i></p>
       `,
       answerPlaceholder: 'Nhập nồng độ % cuối cùng (ví dụ: 20)...',
       acceptedAnswers: ['20', '20%'],
@@ -427,7 +427,7 @@
       twistSummary: 'Đổi từ lát gạch tĩnh sang chuyển động của Quân Mã cờ vua — dùng bất biến ĐỔI MÀU sau mỗi nước nhảy chữ L!',
       statementHtml: `
         <p>Trên bàn cờ vua thu nhỏ kích thước <b><code>5 × 5</code></b> (gồm <code>25</code> ô vuông), một quân Mã xuất phát từ ô góc dưới-trái <code>(1, 1)</code>. Quân Mã di chuyển theo quy tắc chữ L chuẩn của cờ vua (2 ô theo một phương và 1 ô theo phương vuông góc).</p>
-        <p><b>Câu hỏi:</b> Hỏi có tồn tại hay không một hành trình giúp quân Mã đi qua tất cả <code>25</code> ô của bàn cờ (mỗi ô đúng 1 lần), rồi ở nước nhảy thứ <code>25</code> <b>quay trở về đúng ô xuất phát <code>(1, 1)</code></b>? *(Nhập <code>co</code> hoặc <code>khong</code>)*</p>
+        <p><b>Câu hỏi:</b> Hỏi có tồn tại hay không một hành trình giúp quân Mã đi qua tất cả <code>25</code> ô của bàn cờ (mỗi ô đúng 1 lần), rồi ở nước nhảy thứ <code>25</code> <b>quay trở về đúng ô xuất phát <code>(1, 1)</code></b>? <i>(Nhập <code>co</code> hoặc <code>khong</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập "co" hoặc "khong"...',
       acceptedAnswers: ['khong', 'không', 'no'],
@@ -466,7 +466,7 @@
       twistSummary: 'Đưa tư duy Tự đồng dạng vô hạn sang Lý thuyết Xác suất — giải trò chơi tung xu vô hạn không cần dùng cấp số nhân!',
       statementHtml: `
         <p>An và Bình chơi một trò chơi với một đồng xu cân bằng (xác suất Ngửa và Sấp đều bằng <code>1/2</code>). An tung đồng xu trước; nếu chưa ra mặt Ngửa thì đưa cho Bình tung; nếu Bình chưa ra mặt Ngửa lại đưa về cho An, và cứ luân phiên mãi như vậy. Người đầu tiên tung được <b>mặt Ngửa</b> sẽ thắng cuộc ngay lập tức.</p>
-        <p><b>Câu hỏi:</b> Tính xác suất để <b>An (người tung trước)</b> giành chiến thắng! *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Tính xác suất để <b>An (người tung trước)</b> giành chiến thắng! <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập xác suất thắng của An (ví dụ: 2/3)...',
       acceptedAnswers: ['2/3'],
@@ -554,7 +554,7 @@
       twistSummary: 'Không chỉ có 1 bất phương trình mà phải giao đồng thời 3 bất đẳng thức tam giác trên không gian mẫu 2 chiều!',
       statementHtml: `
         <p>Chọn ngẫu nhiên và độc lập <b>hai điểm</b> trên một thanh gỗ thẳng dài <code>1 mét</code>, sau đó bẻ thanh gỗ tại đúng hai vị trí vừa chọn để thu được <b>3 đoạn gỗ rời nhau</b>.</p>
-        <p><b>Câu hỏi:</b> Tính xác suất để 3 đoạn gỗ đó có thể <b>xếp khép kín thành một tam giác</b>! *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Tính xác suất để 3 đoạn gỗ đó có thể <b>xếp khép kín thành một tam giác</b>! <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập xác suất tối giản (ví dụ: 1/4)...',
       acceptedAnswers: ['1/4', '0.25', '0,25', '25%'],
@@ -774,7 +774,7 @@
       twistSummary: 'Mở rộng chuỗi Markov từ tam giác phẳng (bậc 2) lên hình khối 3D Tứ diện đều (đồ thị đầy đủ K₄ bậc 3)!',
       statementHtml: `
         <p>Một con bọ xuất phát tại đỉnh <code>A</code> của một hình <b>tứ diện đều <code>ABCD</code></b> trong không gian (4 đỉnh đôi một đều được nối cạnh với nhau). Cứ mỗi giây, con bọ bò ngẫu nhiên dọc theo một cạnh sang 1 trong <b>3 đỉnh còn lại</b> với xác suất bằng nhau là <code>1/3</code>.</p>
-        <p><b>Câu hỏi:</b> Tính xác suất để sau đúng <b><code>4 giây</code></b>, con bọ lại đứng ở đỉnh xuất phát <code>A</code>! *(Nhập phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Tính xác suất để sau đúng <b><code>4 giây</code></b>, con bọ lại đứng ở đỉnh xuất phát <code>A</code>! <i>(Nhập phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập xác suất tối giản (ví dụ: 7/27)...',
       acceptedAnswers: ['7/27'],

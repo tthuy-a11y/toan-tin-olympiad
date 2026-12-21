@@ -856,7 +856,7 @@
         • <i>Theo Stars &amp; Bars:</i> 5 trạm sáng đóng vai 5 vách ngăn chia 10 trạm tắt thành 6 khoảng <span class="m-inline">g₀ + g₁ + g₂ + g₃ + g₄ + g₅ = 10</span> với <span class="m-inline">g₀, g₅ ≥ 0</span> và 4 khoảng giữa <span class="m-inline">g₁, g₂, g₃, g₄ ≥ 1</span>. Đổi biến trừ 4 còn tổng <code>6</code> cho <code>6</code> biến không âm ⇒ <span class="m-inline">${binom('6 + 6 − 1','6 − 1')} = ${binom('11','5')} = <b>462</b></span>!<br/>
         • <i>Theo Dịch chỉ số:</i> Giả sử chọn <span class="m-inline">1 ≤ x₁ &lt; x₂ &lt; x₃ &lt; x₄ &lt; x₅ ≤ 15</span> với <span class="m-inline">xᵢ₊₁ − xᵢ ≥ 2</span>. Đặt <span class="m-inline">y₁ = x₁, y₂ = x₂ − 1, y₃ = x₃ − 2, y₄ = x₄ − 3, y₅ = x₅ − 4</span> thì <span class="m-inline">1 ≤ y₁ &lt; y₂ &lt; y₃ &lt; y₄ &lt; y₅ ≤ 11</span> ⇒ Chọn 5 số phân biệt từ <code>1..11</code> có <span class="m-inline">${binom('11','5')} = <b>462 cách</b></span>!</p>
       `,
-      altMethodAndTrapHtml: `<div class="trap-title">⚠ Công thức Vàng Bổ đề Kaplansky cho mọi bài AMC / AIME!</div>Chọn <code>k</code> phần tử không kề nhau trên hàng thẳng <code>n</code> phần tử luôn có đúng <b><span class="m-inline">C(n − k + 1, k)</span></b> cách! *(Mở rộng vòng tròn <code>n</code> trạm: công thức là <span class="m-inline">${frac('n','n − k')} C(n − k, k)</span>)*!`,
+      altMethodAndTrapHtml: `<div class="trap-title">⚠ Công thức Vàng Bổ đề Kaplansky cho mọi bài AMC / AIME!</div>Chọn <code>k</code> phần tử không kề nhau trên hàng thẳng <code>n</code> phần tử luôn có đúng <b><span class="m-inline">C(n − k + 1, k)</span></b> cách! <i>(Mở rộng vòng tròn <code>n</code> trạm: công thức là <span class="m-inline">${frac('n','n − k')} C(n − k, k)</span>)</i>!`,
       finalAnswerHtml: `Đáp số Đề 3: <b>462 cách chọn</b> (<code>C(15 − 5 + 1, 5) = C(11, 5) = 462</code>).`
     },
     exam4: {
@@ -983,7 +983,7 @@
       statementHtml: `
         <p>Xếp ngẫu nhiên <b><code>6</code> bạn Nam</b> và <b><code>4</code> bạn Nữ</b> thành một hàng ngang gồm <code>10</code> vị trí (mọi cách xếp đều đồng khả năng).</p>
         <p>Ta gọi một cặp hai vị trí đứng sát cạnh nhau là một <i>"cặp giao lưu"</i> nếu ở hai vị trí đó có <b>một bạn Nam và một bạn Nữ</b>.</p>
-        <p><b>Câu hỏi:</b> Tính giá trị kỳ vọng (trung bình) của số <i>"cặp giao lưu"</i> trên hàng ngang đó. *(Nhập phân số tối giản <code>a/b</code> hoặc số thập phân)*</p>
+        <p><b>Câu hỏi:</b> Tính giá trị kỳ vọng (trung bình) của số <i>"cặp giao lưu"</i> trên hàng ngang đó. <i>(Nhập phân số tối giản <code>a/b</code> hoặc số thập phân)</i></p>
       `,
       answerPlaceholder: 'Nhập kỳ vọng dưới dạng 24/5 hoặc 4.8...',
       acceptedAnswers: ['24/5', '4.8', '4,8'],
@@ -1009,7 +1009,7 @@
         <p><b>Cách 2 (Tính theo xác suất có điều kiện 2 chiều <code>Nam–Nữ + Nữ–Nam</code>):</b> Tại bất kỳ cặp kề <code>(i, i + 1)</code> nào:<br/>
         • Xác suất chỗ <code>i</code> là Nam VÀ chỗ <code>i + 1</code> là Nữ: <span class="m-inline">${frac('6','10')} × ${frac('4','9')} = ${frac('24','90')}</span>.<br/>
         • Xác suất chỗ <code>i</code> là Nữ VÀ chỗ <code>i + 1</code> là Nam: <span class="m-inline">${frac('4','10')} × ${frac('6','9')} = ${frac('24','90')}</span>.<br/>
-        Cộng hai chiều rời nhau được <span class="m-inline">${frac('48','90')} = ${frac('8','15')}</span> cho mỗi khe. Nhân <code>9</code> khe thu được ngay <span class="m-inline">9 × ${frac('8','15')} = <b>${frac('24','5')} = 4.8</b></span>! *(Tổng quát cho <code>a</code> Nam và <code>b</code> Nữ luôn là <span class="m-inline">${frac('2ab','a + b')}</span> — ở đây <span class="m-inline">${frac('2 × 6 × 4','6 + 4')} = ${frac('48','10')} = 4.8</span>!)*</p>
+        Cộng hai chiều rời nhau được <span class="m-inline">${frac('48','90')} = ${frac('8','15')}</span> cho mỗi khe. Nhân <code>9</code> khe thu được ngay <span class="m-inline">9 × ${frac('8','15')} = <b>${frac('24','5')} = 4.8</b></span>! <i>(Tổng quát cho <code>a</code> Nam và <code>b</code> Nữ luôn là <span class="m-inline">${frac('2ab','a + b')}</span> — ở đây <span class="m-inline">${frac('2 × 6 × 4','6 + 4')} = ${frac('48','10')} = 4.8</span>!)</i></p>
       `,
       altMethodAndTrapHtml: `<div class="trap-title">⚠ Bẫy quên nhân 2 chiều (Nam–Nữ và Nữ–Nam) hoặc nhân nhầm 10 khe!</div>Nếu chỉ tính <code>(6/10) × (4/9) = 4/15</code> là mới tính chiều <code>Nam đứng trái, Nữ đứng phải</code>, thiếu mất chiều ngược lại <code>Nữ trái, Nam phải</code>! Và hàng thẳng 10 người chỉ có <b>9 khe</b> chứ không phải 10 khe (trừ khi đứng thành vòng tròn mới là 10 khe)!`,
       finalAnswerHtml: `Đáp số Đề 2: <b>24/5</b> (hay <b>4.8</b> — công thức tổng quát <code>2ab / (a + b)</code>).`
@@ -1061,7 +1061,7 @@
       twistSummary: 'Chia quá trình ngẫu nhiên thành 6 giai đoạn chờ đợi nối tiếp nhau: Giai đoạn thứ k chờ săn huy hiệu mới khi trong tay đã có k − 1 mẫu cũ (kỳ vọng số lần thử của phân phối hình học 1/p)!',
       statementHtml: `
         <p>Ban tổ chức Olympic Toán – Tin phát hành bộ sưu tập gồm <b><code>6</code> mẫu huy hiệu khác nhau</b>. Mỗi hộp quà bí ẩn (blind box) chứa ngẫu nhiên <code>1</code> trong <code>6</code> mẫu huy hiệu với xác suất bằng nhau là <code>1/6</code> và hoàn toàn độc lập giữa các hộp.</p>
-        <p><b>Câu hỏi:</b> Theo lý thuyết kỳ vọng toán học, trung bình một học sinh cần mở <b>bao nhiêu hộp quà</b> để sưu tập được <b>đủ cả <code>6</code> mẫu huy hiệu</b> khác nhau? *(Nhập số thập phân chính xác hoặc phân số tối giản <code>a/b</code>)*</p>
+        <p><b>Câu hỏi:</b> Theo lý thuyết kỳ vọng toán học, trung bình một học sinh cần mở <b>bao nhiêu hộp quà</b> để sưu tập được <b>đủ cả <code>6</code> mẫu huy hiệu</b> khác nhau? <i>(Nhập số thập phân chính xác hoặc phân số tối giản <code>a/b</code>)</i></p>
       `,
       answerPlaceholder: 'Nhập kỳ vọng số hộp (ví dụ: 14.7 hoặc 147/10)...',
       acceptedAnswers: ['14.7', '14,7', '147/10'],

@@ -256,7 +256,7 @@
           tab: 'Cách 3: Đồng dư kép mod 3 & mod 8',
           title: 'Kiểm chứng tính chẵn lẻ bằng mod 8 và mở rộng sang 2ˣ + C = y²',
           bodyHtml: `
-            <p>Thử trực tiếp <code>x ∈ {0, 1, 2}</code> cho <code>y² ∈ {58, 59, 61}</code> đều không chính phương. Với <code>x ≥ 3</code> thì <span class="m-inline">2<sup>x</sup> ≡ 0 (mod 8) ⇒ y² ≡ 57 ≡ 1 (mod 8)</span> (khẳng định <code>y</code> lẻ, khớp 100%). Kết hợp <code>mod 3</code> ép <code>x = 2k</code> và giải ước lẻ của <code>57</code> cũng chốt duy nhất <code>(x, y) = (6, 11) ⇒ x + y =</code> <b>17</b>! *(Kỹ thuật phối hợp <code>mod 3 + mod 8</code> giải gọn cả khi hằng số không chia hết cho 3 như <span class="m-inline">2<sup>x</sup> + 17 = y²</span>)*.</p>
+            <p>Thử trực tiếp <code>x ∈ {0, 1, 2}</code> cho <code>y² ∈ {58, 59, 61}</code> đều không chính phương. Với <code>x ≥ 3</code> thì <span class="m-inline">2<sup>x</sup> ≡ 0 (mod 8) ⇒ y² ≡ 57 ≡ 1 (mod 8)</span> (khẳng định <code>y</code> lẻ, khớp 100%). Kết hợp <code>mod 3</code> ép <code>x = 2k</code> và giải ước lẻ của <code>57</code> cũng chốt duy nhất <code>(x, y) = (6, 11) ⇒ x + y =</code> <b>17</b>! <i>(Kỹ thuật phối hợp <code>mod 3 + mod 8</code> giải gọn cả khi hằng số không chia hết cho 3 như <span class="m-inline">2<sup>x</sup> + 17 = y²</span>)</i>.</p>
           `
         }
       ]
