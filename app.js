@@ -1914,32 +1914,38 @@
     return '';
   }
 
-  function buildSymbolQuickGlossaryHtml(rawSample) {
+  function buildSymbolQuickGlossaryHtml(rawSample, openByDefault) {
     const txt = String(rawSample || '');
     const items = [];
     if (/\bmod\b|≡/i.test(txt)) {
-      items.push('<li><b><code>a mod m</code> &amp; <code>A ≡ B (mod m)</code> (Đồng dư / Số dư):</b> <code>a mod m</code> là <b>số dư khi chia <code>a</code> cho <code>m</code></b> (ví dụ <code>14 mod 3 = 2</code> vì <code>14 = 3×4 + 2</code>). Viết <code>A ≡ B (mod m)</code> nghĩa là <code>A</code> và <code>B</code> có <b>cùng số dư khi chia cho <code>m</code></b> (hay hiệu <code>A − B</code> chia hết cho <code>m</code>).</li>');
+      items.push('<li><b><code>a mod m</code> &amp; <code>A ≡ B (mod m)</code> (Số dư phép chia):</b> <code>a mod m</code> là <b>số dư khi chia <code>a</code> cho <code>m</code></b> (ví dụ <code>14 mod 3 = 2</code> vì <code>14 = 3×4 + 2</code>). Dấu 3 gạch <code>A ≡ B (mod m)</code> nghĩa là <code>A</code> và <code>B</code> có <b>cùng số dư khi chia cho <code>m</code></b>.</li>');
     }
-    if (/⋮|∣/.test(txt)) {
-      items.push('<li><b><code>A ⋮ m</code> / <code>m ∣ A</code> (Chia hết):</b> <code>A ⋮ m</code> đọc là "<code>A</code> chia hết cho <code>m</code>"; ngược lại <code>m ∣ A</code> đọc là "<code>m</code> là ước của <code>A</code>".</li>');
+    if (/⋮|\s∣\s/.test(txt)) {
+      items.push('<li><b><code>A ⋮ m</code> / <code>m ∣ A</code> (Chia hết):</b> <code>A ⋮ m</code> đọc là "<code>A</code> chia hết cho <code>m</code>"; <code>m ∣ A</code> đọc là "<code>m</code> là ước của <code>A</code>".</li>');
+    }
+    if (/ƯCLN|BCNN/.test(txt)) {
+      items.push('<li><b><code>ƯCLN(a, b)</code> &amp; <code>BCNN(a, b)</code>:</b> <code>ƯCLN</code> là số lớn nhất mà cả <code>a, b</code> cùng chia hết (bằng <code>1</code> gọi là hai số <i>nguyên tố cùng nhau</i>); <code>BCNN</code> là số dương nhỏ nhất chia hết cho cả <code>a</code> và <code>b</code>.</li>');
     }
     if (/∈/.test(txt)) {
-      items.push('<li><b><code>x ∈ {a, b, ...}</code> (Thuộc tập hợp):</b> Nghĩa là <code>x</code> chỉ nhận một trong các giá trị liệt kê bên trong ngoặc nhọn <code>{...}</code>.</li>');
+      items.push('<li><b><code>x ∈ {a, b, ...}</code> (Thuộc tập hợp):</b> Đọc là "<code>x</code> nhận một trong các giá trị bên trong ngoặc nhọn <code>{...}</code>".</li>');
     }
     if (/[⌊⌋⌈⌉]/.test(txt)) {
-      items.push('<li><b><code>⌊x⌋</code> (Làm tròn xuống) &amp; <code>⌈x⌉</code> (Làm tròn lên):</b> Ví dụ <code>⌊7/3⌋ = ⌊2.33⌋ = 2</code> (lấy phần nguyên thương số); còn <code>⌈7/3⌉ = 3</code>.</li>');
+      items.push('<li><b><code>⌊x⌋</code> (Phần nguyên dưới) &amp; <code>⌈x⌉</code> (Làm tròn lên):</b> <code>⌊7/3⌋ = ⌊2.33⌋ = 2</code> (chia lấy thương nguyên, bỏ phần dư); <code>⌈7/3⌉ = 3</code>.</li>');
+    }
+    if (/\d+!|\bn!\b|\bk!\b/.test(txt)) {
+      items.push('<li><b><code>n!</code> (Giai thừa):</b> Tích tất cả các số tự nhiên từ <code>1</code> đến <code>n</code> (ví dụ <code>4! = 1 × 2 × 3 × 4 = 24</code>; quy ước <code>0! = 1</code>).</li>');
     }
     if (/⊕|\bXOR\b/i.test(txt)) {
-      items.push('<li><b><code>A ⊕ B</code> (Phép XOR bit):</b> So sánh từng cột bit nhị phân — hai bit <b>khác nhau</b> cho ra <code>1</code>, hai bit <b>giống nhau</b> cho ra <code>0</code> (tương đương cộng không nhớ hệ 2).</li>');
+      items.push('<li><b><code>A ⊕ B</code> (Phép XOR bit):</b> So sánh từng cột nhị phân — hai bit <b>khác nhau</b> cho ra <code>1</code>, hai bit <b>giống nhau</b> cho ra <code>0</code>.</li>');
     }
     if (/m-binom|\bC\(\d+,\s*\d+\)/.test(txt)) {
-      items.push('<li><b>Tổ hợp <code>C(n, k)</code>:</b> Số cách chọn ra <code>k</code> phần tử (không phân biệt thứ tự) từ <code>n</code> phần tử: <code>n(n−1)···(n−k+1) / (1·2···k)</code>.</li>');
+      items.push('<li><b>Tổ hợp <code>C(n, k)</code>:</b> Số cách chọn ra <code>k</code> phần tử (không tính thứ tự) từ <code>n</code> phần tử: <code>n(n−1)···(n−k+1) ÷ (1·2···k)</code>.</li>');
     }
     if (!items.length) return '';
     return `
-      <details style="margin-top:10px;padding:8px 12px;border-radius:9px;background:var(--card);border:1px dashed var(--border-bright);font-size:13.4px;line-height:1.6;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--blue);">💡 Chưa quen ký hiệu trong bài (mod, ≡, ∈...)? Bấm để xem giải thích dễ hiểu từ gốc</summary>
-        <ul style="margin:7px 0 2px;padding-left:19px;">${items.join('')}</ul>
+      <details ${openByDefault ? 'open' : ''} style="margin-top:9px;padding:8px 12px;border-radius:9px;background:var(--card);border:1px dashed var(--border-bright);font-size:13.3px;line-height:1.58;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--blue);">💡 Giải nghĩa nhanh ký hiệu Toán – Tin xuất hiện trong bài này</summary>
+        <ul style="margin:6px 0 2px;padding-left:19px;">${items.join('')}</ul>
       </details>
     `;
   }
@@ -2112,6 +2118,12 @@
       fDrawer.innerHTML = formulaDrawerOpen ? buildFormulaEncyclopediaCardHtml(prob, subExam, 'drawer') : '';
     }
 
+    const glossarySample = subObj
+      ? [subObj.thinkingHtml, subObj.solutionHtml, subObj.secondWayHtml].join(' ')
+      : [prob.thinkingHtml, (prob.solutions || []).map(s => s.bodyHtml).join(' ')].join(' ');
+    const glossaryBoxOpen = buildSymbolQuickGlossaryHtml(glossarySample, true);
+    const glossaryBoxCompact = buildSymbolQuickGlossaryHtml(glossarySample, false);
+
     const fEnc = (window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id];
     const calloutEl = document.getElementById('exam-formula-callout');
     if (calloutEl) {
@@ -2120,9 +2132,13 @@
         calloutEl.innerHTML = `
           <div class="exam-formula-callout-top">
             <span class="exam-formula-tag" title="${String(fEnc.name || '').replace(/"/g, '&quot;')}">📐 Công thức trọng tâm — Đề ${subExam}/4</span>
-            <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📖 Bản chất phép tính &amp; Ứng dụng →</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-strip-action" onclick="setSolutionPane('idea')">🧭 Ý tưởng từ gốc</button>
+              <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📖 Bản chất &amp; Ứng dụng →</button>
+            </div>
           </div>
           <div>${fEnc.examFormulas[subExam]}</div>
+          ${glossaryBoxCompact}
         `;
       } else {
         calloutEl.classList.add('hidden');
@@ -2147,15 +2163,10 @@
     const trapEl = document.getElementById('trap-box');
     const mindsetEl = document.getElementById('mindset-box');
 
-    const glossarySample = subObj
-      ? [subObj.thinkingHtml, subObj.solutionHtml, subObj.secondWayHtml].join(' ')
-      : [prob.thinkingHtml, (prob.solutions || []).map(s => s.bodyHtml).join(' ')].join(' ');
-    const glossaryBox = buildSymbolQuickGlossaryHtml(glossarySample);
-
     if (!subObj) {
       thinkEl.innerHTML = (prob.thinkingHtml
         ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${prob.thinkingHtml}`
-        : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`) + glossaryBox;
+        : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`) + glossaryBoxOpen;
       trapEl.innerHTML = prob.trapHtml;
       document.getElementById('final-ans').innerHTML = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
       mindsetEl.innerHTML = `
@@ -2177,7 +2188,7 @@
       } else {
         strategyBody = `<div>${subObj.hintHtml || prob.hintHtml}</div>`;
       }
-      thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}${glossaryBox}`;
+      thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}${glossaryBoxOpen}`;
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
       document.getElementById('final-ans').innerHTML = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
       mindsetEl.innerHTML = `
