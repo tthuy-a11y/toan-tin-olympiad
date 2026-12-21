@@ -243,14 +243,15 @@
       const mov = t > 0.005 && t < 1.995;
 
       svg.innerHTML = `
-        ${S.asphaltRoad(ox - 12, 62, ox + W + 12, 16)}
-        ${S.bicycle(sx(xA), 57, { scale: 0.78, dir: 1, color: '#3b82f6', moving: mov })}
-        <text x="${Math.max(38, sx(xA) - 8).toFixed(1)}" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
+        ${S.clouds([[118, 22, 0.56], [336, 20, 0.52]])}
+        ${S.asphaltRoad(ox - 12, 65, ox + W + 12, 17)}
+        ${S.bicycle(sx(xA), 58, { scale: 0.86, dir: 1, color: '#3b82f6', moving: mov })}
+        <text x="${Math.max(38, sx(xA) - 8).toFixed(1)}" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">An (${xA.toFixed(1)} km)</text>
 
-        ${S.bicycle(sx(xB), 57, { scale: 0.78, dir: -1, color: '#8b5cf6', moving: mov })}
-        <text x="${Math.min(402, sx(xB) + 8).toFixed(1)}" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
+        ${S.bicycle(sx(xB), 58, { scale: 0.86, dir: -1, color: '#8b5cf6', moving: mov })}
+        <text x="${Math.min(402, sx(xB) + 8).toFixed(1)}" y="87" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Bình (${xB.toFixed(1)} km)</text>
 
-        ${S.drone(sx(xD), 24, { scale: 0.80, dir: dDir, moving: t < 1.995 })}
+        ${S.drone(sx(xD), 24, { scale: 0.84, dir: dDir, moving: t < 1.995 })}
         <text x="${sx(xD).toFixed(1)}" y="11" text-anchor="middle" font-size="11" font-weight="800" fill="#f59e0b">Drone 20 km/h</text>
 
         <line x1="${ox}" y1="232" x2="${ox + W}" y2="232" stroke="var(--muted)" stroke-width="1.4" />
@@ -327,34 +328,40 @@
       `;
 
       const groups = [
-        { k: 3, rem: r3, x0: 28, title: 'Xếp hàng 3' },
-        { k: 4, rem: r4, x0: 158, title: 'Xếp hàng 4' },
-        { k: 5, rem: r5, x0: 300, title: 'Xếp hàng 5' }
+        { k: 3, rem: r3, x0: 26, title: 'Hàng 3' },
+        { k: 4, rem: r4, x0: 152, title: 'Hàng 4' },
+        { k: 5, rem: r5, x0: 294, title: 'Hàng 5' }
       ];
-      let html = `<text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Hàng Cuối Cùng khi xếp theo nhóm 3, 4 và 5 (với N = ${N})</text>`;
+      const S = window.SVG_SPRITES;
+      let html = `<text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Hàng Cuối Cùng khi xếp theo nhóm 3, 4 và 5 (với N = ${N})</text>`;
 
       groups.forEach(g => {
         const fullRows = Math.floor(N / g.k);
-        html += `<text x="${g.x0}" y="54" font-size="12" font-weight="800" fill="var(--fg)">${g.title} (${fullRows} hàng đủ)</text>`;
+        html += `<text x="${g.x0}" y="49" font-size="11.4" font-weight="800" fill="var(--fg)">${g.title} (${fullRows} hàng đủ)</text>`;
         for (let row = 0; row < 3; row++) {
           for (let col = 0; col < g.k; col++) {
-            const cx = g.x0 + 12 + col * 24, cy = 82 + row * 36;
+            const cx = g.x0 + 11 + col * 24, cy = 88 + row * 40;
             if (row < 2) {
-              html += `<circle cx="${cx}" cy="${cy}" r="9" fill="rgba(59,130,246,0.3)" stroke="#3b82f6" stroke-width="1.6" />`;
+              html += S.person(cx, cy, { role: 'student', scale: 0.72, color: '#3b82f6' });
             } else {
               if (col < g.rem) {
-                html += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="rgba(16,185,129,0.35)" stroke="#10b981" stroke-width="2" />`;
+                html += S.person(cx, cy, { role: 'sprinter', scale: 0.74, color: '#10b981' });
               } else if (col === g.rem && ghost) {
-                html += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="rgba(245,158,11,0.32)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,2" />`;
-                html += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#f59e0b">+1</text>`;
+                html += `<g opacity="0.92">
+                  <circle cx="${cx}" cy="${cy - 14}" r="12" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2" />
+                  ${S.person(cx, cy, { role: 'adult', scale: 0.72, color: '#f59e0b' })}
+                  <text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fbbf24">+1 ảo</text>
+                </g>`;
               } else {
-                html += `<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="var(--rose)" stroke-width="1.6" stroke-dasharray="3,3" />`;
+                html += `<ellipse cx="${cx}" cy="${cy - 1}" rx="7.5" ry="2.6" fill="none" stroke="var(--rose)" stroke-width="1.5" stroke-dasharray="2.5,2" />
+                         <circle cx="${cx}" cy="${cy - 15}" r="7.5" fill="none" stroke="var(--rose)" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="2.5,2.5" />
+                         <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="10.5" font-weight="900" fill="var(--rose)">?</text>`;
               }
             }
           }
         }
         const status = (g.rem === g.k - 1) ? 'Thiếu đúng 1 ✓' : (g.rem === 0 ? 'Không dư' : `Thiếu ${g.k - g.rem}`);
-        html += `<text x="${g.x0}" y="192" font-size="12" font-weight="700" fill="${g.rem === g.k - 1 ? '#10b981' : 'var(--muted)'}">Dư ${g.rem} (${status})</text>`;
+        html += `<text x="${g.x0}" y="198" font-size="12" font-weight="700" fill="${g.rem === g.k - 1 ? '#10b981' : 'var(--muted)'}">Dư ${g.rem} (${status})</text>`;
       });
       if (ghost) {
         html += `<text x="220" y="232" text-anchor="middle" font-size="12" fill="var(--amber)" font-weight="700">Khi mượn +1 học sinh ảo: N + 1 phải là BCNN(3,4,5) = 60 → 120!</text>`;

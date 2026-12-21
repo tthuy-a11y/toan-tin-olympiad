@@ -577,15 +577,15 @@
         <!-- Scheduled deadline vertical line at 2.5h = 138 + 2.5*112 = 416 -->
         <line x1="416" y1="40" x2="416" y2="140" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
         <text x="416" y="154" text-anchor="middle" font-size="11.2" font-weight="900" fill="#38bdf8">⏰ Giờ hẹn 2.5h (−30p | +30p)</text>
-        <!-- Live Two-Lane Highway Track AB = 120 km with Lifelike Cars -->
-        <text x="22" y="196" font-size="11.5" font-weight="800" fill="#fb7185">Làn 40 km/h:</text>
-        <text x="22" y="224" font-size="11.5" font-weight="800" fill="#34d399">Làn 60 km/h:</text>
-        ${window.SVG_SPRITES.asphaltRoad(xStart - 12, 206, xStart + roadW + 14, 42)}
+        <!-- Live Two-Lane Highway Track AB = 120 km with Lifelike Olympiad School Buses -->
+        <text x="22" y="196" font-size="11.5" font-weight="800" fill="#fb7185">Xe buýt 40 km/h:</text>
+        <text x="22" y="224" font-size="11.5" font-weight="800" fill="#34d399">Xe buýt 60 km/h:</text>
+        ${window.SVG_SPRITES.asphaltRoad(xStart - 12, 206, xStart + roadW + 14, 44)}
         <line x1="${xStart + roadW}" y1="184" x2="${xStart + roadW}" y2="228" stroke="#fde047" stroke-width="2.4" stroke-dasharray="3 3"/>
-        ${window.SVG_SPRITES.car(p1, 194, { scale: 0.66, dir: 1, color: '#f43f5e', moving: tHr > 0 && d1 < 120 })}
-        <text x="${Math.max(154, Math.min(460, p1)).toFixed(1)}" y="179" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fb7185">${d1.toFixed(0)} km</text>
-        ${window.SVG_SPRITES.car(p2, 217, { scale: 0.66, dir: 1, color: '#10b981', moving: tHr > 0 && d2 < 120 })}
-        <text x="${Math.max(154, Math.min(460, p2)).toFixed(1)}" y="241" text-anchor="middle" font-size="10.8" font-weight="900" fill="#10b981">${d2.toFixed(0)} km</text>
+        ${window.SVG_SPRITES.bus(p1, 194, { scale: 0.68, dir: 1, color: '#f43f5e', moving: tHr > 0 && d1 < 120 })}
+        <text x="${Math.max(154, Math.min(460, p1)).toFixed(1)}" y="177" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fb7185">${d1.toFixed(0)} km</text>
+        ${window.SVG_SPRITES.bus(p2, 217, { scale: 0.68, dir: 1, color: '#10b981', moving: tHr > 0 && d2 < 120 })}
+        <text x="${Math.max(154, Math.min(460, p2)).toFixed(1)}" y="242" text-anchor="middle" font-size="10.8" font-weight="900" fill="#10b981">${d2.toFixed(0)} km</text>
         <text x="260" y="263" text-anchor="middle" font-size="12.4" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">
           ${st >= 4 ? '🎯 Quãng đường AB = 40 × 3 = 60 × 2 = 120 km!' : 'Hiệu 3 − 2 = 1 phần = 0.5h + 0.5h = 1 giờ ⇒ t₁ = 3h, t₂ = 2h'}
         </text>
@@ -682,14 +682,14 @@
         <!-- Meet 1 -->
         <line x1="50" y1="112" x2="215" y2="112" stroke="#10b981" stroke-width="3.5"/>
         <line x1="470" y1="112" x2="215" y2="112" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="5 3"/>
-        ${S.car(197, 108, { scale: 0.60, dir: 1, color: '#10b981', moving: true, beam: false })}
-        ${S.car(233, 108, { scale: 0.60, dir: -1, color: '#f59e0b', moving: true, beam: false })}
+        ${S.car(195, 107, { scale: 0.68, dir: 1, color: '#10b981', moving: true, beam: false })}
+        ${S.car(235, 107, { scale: 0.68, dir: -1, color: '#f59e0b', moving: true, beam: false })}
         <text x="128" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#34d399">An lần 1: 40 km</text>
         <text x="348" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fbbf24">Tổng 2 xe = 1 × AB</text>
         <!-- Meet 2 -->
         ${st >= 2 ? `
           <path d="M 50 160 L 470 160 L 396 186" fill="none" stroke="#10b981" stroke-width="3.2"/>
-          ${S.car(396, 183, { scale: 0.62, dir: -1, color: '#10b981', moving: true })}
+          ${S.car(396, 183, { scale: 0.70, dir: -1, color: '#10b981', moving: true })}
           <text x="260" y="151" text-anchor="middle" font-size="11.5" font-weight="900" fill="#34d399">Hành trình An tới Lần gặp 2 = 3 × 40 = 120 km (= AB + 18 km)</text>
           <text x="440" y="203" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fb7185">Quay lại 18 km</text>
         ` : ''}

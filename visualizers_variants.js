@@ -464,25 +464,26 @@ window.VARIANT_STAGE_CAPTIONS = {};
   ], makeVennVar({
     hasSlider: true, sliderLabel: 'Số đôi vừa Đỏ vừa Cổ cao', min: 4, max: 9, init: 7, opt: 4,
     draw: (svg, info, st, both) => {
-      const sc = 22, ox = 55;
-      let boxes = '';
+      const sc = 25.5, ox = 32;
+      const S = window.SVG_SPRITES;
+      let boxes = `<rect x="20" y="120" width="400" height="8" rx="3" fill="url(#sg-wood)" stroke="#b45309" stroke-width="0.9" />`;
       for (let i = 0; i < 15; i++) {
         const isRed = i < 9;
         const isHigh = st >= 2 ? (i >= 9 - both && i < 19 - both) : false;
+        const cx = ox + i * sc + 10;
         boxes += `
-          <rect x="${ox + i * sc}" y="72" width="19" height="48" rx="4"
-            fill="${isRed && isHigh ? 'rgba(16,185,129,0.48)' : (isRed ? 'rgba(239,68,68,0.32)' : 'var(--card)')}"
-            stroke="${isRed && isHigh ? '#10b981' : (isHigh ? '#3b82f6' : 'var(--border)')}" stroke-width="${isHigh ? 2.4 : 1.2}" />
-          <text x="${ox + i * sc + 9.5}" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${i + 1}</text>
+          ${isHigh ? `<rect x="${(cx - 11.5).toFixed(1)}" y="74" width="23" height="45" rx="5" fill="rgba(56,189,248,0.12)" stroke="${isRed ? '#10b981' : '#38bdf8'}" stroke-width="1.5" stroke-dasharray="3 2" />` : ''}
+          ${S.sneaker(cx, 111, { isRed, isHigh, scale: 0.96 })}
+          <text x="${cx.toFixed(1)}" y="140" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isRed && isHigh ? '#10b981' : 'var(--muted)'}">${i + 1}</text>
         `;
       }
       svg.innerHTML = `
-        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Kệ 15 Đôi Giày: 9 Đỏ (1..9) &amp; 10 Cổ Cao (Viền Xanh)</text>
+        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Kệ 15 Đôi Giày Jordan: 9 Đỏ (1..9) &amp; 10 Cổ Cao (Viền Sáng)</text>
         ${boxes}
-        <text x="220" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#10b981">
+        <text x="220" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="#10b981">
           ${st < 2 ? 'Kéo thanh 10 đôi Cổ cao sang phải tối đa để giảm chồng lấn!' : `Chồng lấn hiện tại: ${both} / 15 đôi ${both === 4 ? '(CỰC TIỂU = 4/15 ★)' : ''}`}
         </text>
-        <text x="220" y="192" text-anchor="middle" font-size="12" fill="var(--muted)">|Đỏ ∩ Cao| ≥ 9 + 10 − 15 = 4 đôi</text>
+        <text x="220" y="198" text-anchor="middle" font-size="12" fill="var(--muted)">|Đỏ ∩ Cao| ≥ 9 + 10 − 15 = 4 đôi</text>
       `;
       info.innerHTML = `<div>Tỉ lệ giày Đỏ Cổ cao = <b style="color:var(--primary)">${st < 2 ? '? / 15' : both + '/15'}</b> ${both === 4 && st >= 3 ? '★ (Nhỏ nhất!)' : ''}</div>`;
     }
@@ -611,16 +612,20 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const sx = (v) => 38 + (v / 50) * 364;
       const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Sông Dài 50 km (Dòng Nước +2.5 km/h Tự Triệt Tiêu Trong Tổng Vận Tốc!)</text>
-        ${S.river(24, 80, 392, 42)}
-        <text x="220" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">» Dòng nước chảy xuôi A → B (2.5 km/h) »</text>
-        ${S.speedboat(sx(x1), 96, { scale: 0.86, dir: 1, color: '#2563eb' })}
-        <text x="${Math.max(52, sx(x1)).toFixed(1)}" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Ca-nô 1 (16.5)</text>
-        ${S.speedboat(sx(x2), 107, { scale: 0.86, dir: -1, color: '#7c3aed' })}
-        <text x="${Math.min(388, sx(x2)).toFixed(1)}" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Ca-nô 2 (8.5)</text>
-        ${S.seagull(sx(xBird), 50, { scale: 1.0, dir: birdDir })}
-        <text x="220" y="186" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Hải âu đã bay: 28 × ${t.toFixed(2)}h = ${(28 * t).toFixed(1)} km ${p>=0.99?'★':''}</text>
-        <text x="220" y="213" text-anchor="middle" font-size="12" fill="var(--muted)">v₁ + v₂ = (14 + 2.5) + (11 − 2.5) = 25 km/h ⟹ t_gặp = 50/25 = 2 giờ</text>
+        <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Sông Dài 50 km (Dòng Nước +2.5 km/h Tự Triệt Tiêu Trong Tổng Vận Tốc!)</text>
+        ${S.clouds([[86, 42, 0.62], [352, 44, 0.56]])}
+        ${S.river(22, 84, 396, 44)}
+        <!-- Wooden River Docks A & B -->
+        <rect x="18" y="88" width="9" height="36" rx="2" fill="url(#sg-wood)" stroke="#d97706" stroke-width="0.9" />
+        <rect x="413" y="88" width="9" height="36" rx="2" fill="url(#sg-wood)" stroke="#d97706" stroke-width="0.9" />
+        <text x="220" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8">» Dòng nước chảy xuôi A → B (2.5 km/h) »</text>
+        ${S.speedboat(sx(x1), 100, { scale: 0.96, dir: 1, color: '#2563eb' })}
+        <text x="${Math.max(54, sx(x1)).toFixed(1)}" y="77" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Ca-nô 1 (16.5)</text>
+        ${S.speedboat(sx(x2), 112, { scale: 0.96, dir: -1, color: '#7c3aed' })}
+        <text x="${Math.min(386, sx(x2)).toFixed(1)}" y="162" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8b5cf6">Ca-nô 2 (8.5)</text>
+        ${S.seagull(sx(xBird), 52, { scale: 1.24, dir: birdDir })}
+        <text x="220" y="191" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Hải âu đã bay: 28 × ${t.toFixed(2)}h = ${(28 * t).toFixed(1)} km ${p>=0.99?'★':''}</text>
+        <text x="220" y="216" text-anchor="middle" font-size="12" fill="var(--muted)">v₁ + v₂ = (14 + 2.5) + (11 − 2.5) = 25 km/h ⟹ t_gặp = 50/25 = 2 giờ</text>
       `;
       info.innerHTML = `<div>Khoảng cách hai mũi ca-nô: <b>${Math.max(0, x2 - x1).toFixed(1)} km</b> | Quãng đường hải âu: <b style="color:var(--primary)">${(28 * t).toFixed(1)} km</b></div>`;
     }
@@ -639,15 +644,18 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const sx = (m) => 28 + (m / 420) * 384;
       const S = window.SVG_SPRITES;
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Tàu Cao Tốc Dài 180 m Vượt Vận Động Viên Chạy Cùng Chiều</text>
-        ${S.railTrack(18, 130, 422)}
-        ${S.bulletTrain(sx(trainBack), 130, sx(trainFront) - sx(trainBack))}
-        <text x="${((sx(trainBack)+sx(trainFront))/2).toFixed(1)}" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Tàu cao tốc 180m (25 m/s)</text>
-        ${S.runner(sx(runnerX), 76, { scale: 0.92, color: '#10b981' })}
-        <line x1="${sx(runnerX).toFixed(1)}" y1="78" x2="${sx(runnerX).toFixed(1)}" y2="136" stroke="#10b981" stroke-dasharray="3,3" stroke-width="2" />
+        <text x="220" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Tàu Cao Tốc Dài 180 m Vượt Vận Động Viên Chạy Cùng Chiều</text>
+        ${S.clouds([[82, 46, 0.56], [358, 44, 0.52]])}
+        <!-- Running Jogging Path & Railway Ballast -->
+        <line x1="18" y1="84" x2="422" y2="84" stroke="var(--border-bright)" stroke-width="2" stroke-dasharray="6 4" />
+        ${S.railTrack(18, 134, 422)}
+        ${S.bulletTrain(sx(trainBack), 134, sx(trainFront) - sx(trainBack))}
+        <text x="${((sx(trainBack)+sx(trainFront))/2).toFixed(1)}" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Tàu cao tốc 180m (25 m/s)</text>
+        ${S.runner(sx(runnerX), 84, { scale: 0.98, color: '#10b981' })}
+        <line x1="${sx(runnerX).toFixed(1)}" y1="86" x2="${sx(runnerX).toFixed(1)}" y2="140" stroke="#10b981" stroke-dasharray="3,3" stroke-width="2" />
         <text x="${sx(runnerX).toFixed(1)}" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#10b981">VĐV (5 m/s)</text>
-        <text x="220" y="182" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Phần thân tàu đã vượt qua người: ${(20 * t).toFixed(1)} / 180 m ${p>=0.99?'(VƯỢT XONG TẠI 9s ★)':''}</text>
-        <text x="220" y="208" text-anchor="middle" font-size="12" fill="var(--muted)">Vận tốc tương đối cùng chiều: 25 − 5 = 20 m/s ⟹ t = 180 / 20 = 9 giây</text>
+        <text x="220" y="186" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">Phần thân tàu đã vượt qua người: ${(20 * t).toFixed(1)} / 180 m ${p>=0.99?'(VƯỢT XONG TẠI 9s ★)':''}</text>
+        <text x="220" y="211" text-anchor="middle" font-size="12" fill="var(--muted)">Vận tốc tương đối cùng chiều: 25 − 5 = 20 m/s ⟹ t = 180 / 20 = 9 giây</text>
       `;
       info.innerHTML = `<div>Thân tàu đã qua: <b>${(20 * t).toFixed(1)} m</b> | Thời gian: <b style="color:var(--primary)">${t.toFixed(2)} giây</b></div>`;
     }
@@ -714,10 +722,10 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <rect x="${sx(5)}" y="82" width="${372/3}" height="32" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="1.3" />
         <rect x="${sx(10)}" y="82" width="${372/3}" height="32" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.3" />
         ${[0, 5, 7, 8.5, 10, 15].map(m => `<text x="${sx(m).toFixed(1)}" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="${m===8.5?'#10b981':'var(--muted)'}">${m}</text>`).join('')}
-        ${S.car(sx(x1), 90, { scale: 0.68, dir: 1, color: '#3b82f6', moving: mov })}
-        <text x="${Math.max(52, sx(x1)).toFixed(1)}" y="71" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Ô tô A (${x1.toFixed(2)})</text>
-        ${S.car(sx(x2), 104, { scale: 0.68, dir: -1, color: '#ef4444', moving: mov })}
-        <text x="${Math.min(388, sx(x2)).toFixed(1)}" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ef4444">Ô tô B (${x2.toFixed(2)})</text>
+        ${S.car(sx(x1), 90, { scale: 0.78, dir: 1, color: '#3b82f6', moving: mov })}
+        <text x="${Math.max(54, sx(x1)).toFixed(1)}" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b82f6">Ô tô A (${x1.toFixed(2)})</text>
+        ${S.car(sx(x2), 104, { scale: 0.78, dir: -1, color: '#ef4444', moving: mov })}
+        <text x="${Math.min(386, sx(x2)).toFixed(1)}" y="154" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ef4444">Ô tô B (${x2.toFixed(2)})</text>
         <text x="220" y="192" text-anchor="middle" font-size="13.2" font-weight="900" fill="#10b981">
           ${tMin >= 15 ? 'Phút 15: Xe A ở dặm 7, Xe B ở dặm 10 (cùng 40 mph) ⟹ Trung điểm = 8.5 dặm ★' : 'Hai ô tô đang tiến vào chặng tốc độ cao 40 mph ở giữa...'}
         </text>
@@ -1535,15 +1543,23 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const slopeTilt = t <= 2 ? -27 : 27;
       const mov = p > 0.005 && p < 0.995;
       svg.innerHTML = `
-        <text x="220" y="24" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Chọn Đèo Mẫu D = 30 km (Khứ Hồi = 60 km)</text>
-        <!-- Shaded Mountain Peak & Snow Cap -->
-        <polygon points="50,145 220,54 390,145" fill="rgba(100,116,139,0.20)" stroke="#64748b" stroke-width="3" stroke-linejoin="round" />
-        <polygon points="184,73 220,54 256,73 242,78 228,70 214,79 198,71" fill="rgba(248,250,252,0.72)" />
-        ${S.bicycle(bx, by - 4, { scale: 0.80, dir: 1, color: '#10b981', tiltDeg: slopeTilt, moving: mov })}
+        <text x="220" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">Chọn Đèo Mẫu D = 30 km (Khứ Hồi = 60 km)</text>
+        ${S.clouds([[86, 46, 0.56], [354, 48, 0.54]])}
+        <!-- Layered Scenic Alpine Mountain, Pine Trees & Snow Peak -->
+        <polygon points="24,146 112,86 196,146" fill="url(#sg-mountain)" />
+        <polygon points="244,146 334,88 416,146" fill="url(#sg-mountain)" />
+        <polygon points="50,145 220,54 390,145" fill="rgba(100,116,139,0.22)" stroke="#64748b" stroke-width="3" stroke-linejoin="round" />
+        <polygon points="184,73 220,54 256,73 242,78 228,70 214,79 198,71" fill="rgba(248,250,252,0.78)" />
+        <!-- Mini Pine Trees at Mountain Foot -->
+        <polygon points="62,144 68,128 74,144" fill="#059669" fill-opacity="0.72" />
+        <polygon points="75,144 80,132 85,144" fill="#10b981" fill-opacity="0.65" />
+        <polygon points="356,144 362,129 368,144" fill="#059669" fill-opacity="0.72" />
+        <polygon points="369,144 374,133 379,144" fill="#10b981" fill-opacity="0.65" />
+        ${S.bicycle(bx, by - 5, { scale: 0.88, dir: 1, color: '#10b981', tiltDeg: slopeTilt, moving: mov })}
         <text x="220" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">Đỉnh đèo 30 km (t = 2.0h)</text>
-        ${S.asphaltRoad(42, 184, 398, 18)}
+        ${S.asphaltRoad(42, 184, 398, 20)}
         <rect x="50" y="177" width="${((dist20/60)*340).toFixed(1)}" height="14" rx="4" fill="rgba(59,130,246,0.34)" />
-        ${S.car(50 + (dist20 / 60) * 340, 181, { scale: 0.64, dir: 1, color: '#3b82f6', moving: mov })}
+        ${S.car(50 + (dist20 / 60) * 340, 181, { scale: 0.74, dir: 1, color: '#3b82f6', moving: mov })}
         <text x="220" y="218" text-anchor="middle" font-size="12.6" font-weight="900" fill="#10b981">Xe đạp đèo (15 &amp; 30): ${distReal.toFixed(1)} km  |  Ô tô đều 20 km/h: ${dist20.toFixed(1)} km ${p>=0.99?'★':''}</text>
       `;
       info.innerHTML = `<div>Trung bình điều hòa: <code>2×15×30 / (15+30) = <b style="color:var(--primary)">20 km/h</b></code> (Lên đèo mất 2/3 tổng thời gian!).</div>`;

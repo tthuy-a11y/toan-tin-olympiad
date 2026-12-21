@@ -2350,17 +2350,23 @@
     ];
     const svg = el.querySelector('#dv411d-svg'), sIn = el.querySelector('#dv411d-s');
 
-    function drawBank(x, arr, hasTorch, title) {
-      const badges = arr.map((v, i) => `
-        <rect x="${x + 12 + (i % 2) * 62}" y="${66 + Math.floor(i / 2) * 44}" width="54" height="34" rx="8"
-          fill="${v >= 5 ? 'rgba(245,158,11,0.30)' : 'rgba(16,185,129,0.30)'}"
-          stroke="${v >= 5 ? '#f59e0b' : '#10b981'}" stroke-width="1.8" />
-        <text x="${x + 39 + (i % 2) * 62}" y="${88 + Math.floor(i / 2) * 44}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${v}p</text>
-      `).join('');
+    function drawBank(x, arr, hasTorch, title, isRight) {
+      const S = window.SVG_SPRITES;
+      const roleMap = { 1: 'sprinter', 2: 'student', 5: 'adult', 10: 'elder' };
+      const colMap = { 1: '#10b981', 2: '#38bdf8', 5: '#f59e0b', 10: '#a855f7' };
+      const people = arr.map((v, i) => {
+        const px = x + 36 + (i % 2) * 72;
+        const py = 104 + Math.floor(i / 2) * 52;
+        return `
+          ${S.person(px, py, { role: roleMap[v] || 'student', scale: 0.96, dir: isRight ? -1 : 1, color: colMap[v] })}
+          <rect x="${px - 15}" y="${py + 3}" width="30" height="14" rx="5" fill="${v >= 5 ? 'rgba(245,158,11,0.28)' : 'rgba(16,185,129,0.28)'}" stroke="${colMap[v]}" stroke-width="1" />
+          <text x="${px}" y="${py + 13.5}" text-anchor="middle" font-size="10.2" font-weight="900" fill="var(--fg)">${v}p</text>
+        `;
+      }).join('');
       return `
-        <rect x="${x}" y="38" width="146" height="126" rx="11" fill="var(--card-alt)" stroke="var(--border-bright)" />
-        <text x="${x + 73}" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">${title} ${hasTorch ? '🔦' : ''}</text>
-        ${badges}
+        <rect x="${x}" y="36" width="146" height="140" rx="11" fill="var(--card-alt)" stroke="var(--border-bright)" />
+        <text x="${x + 73}" y="53" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">${title} ${hasTorch ? '🔦' : ''}</text>
+        ${people}
       `;
     }
 
@@ -2372,32 +2378,39 @@
       const S = window.SVG_SPRITES;
       let planks = '';
       for (let px = 178; px <= 336; px += 14) {
-        planks += `<rect x="${px}" y="96" width="10" height="7" rx="1.5" fill="#78350f" stroke="#b45309" stroke-width="0.9" />`;
+        planks += `<rect x="${px}" y="102" width="10" height="7" rx="1.5" fill="url(#sg-wood)" stroke="#d97706" stroke-width="0.8" />`;
       }
       const beamCone = cur.torch === 'L'
-        ? `<polygon points="168,82 282,60 282,112" fill="#fde047" fill-opacity="0.26" class="fx-beacon-glow" />
-           <rect x="158" y="79" width="11" height="6" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1" />`
-        : `<polygon points="352,82 238,60 238,112" fill="#fde047" fill-opacity="0.26" class="fx-beacon-glow" />
-           <rect x="351" y="79" width="11" height="6" rx="2" fill="#f59e0b" stroke="#fef08a" stroke-width="1" />`;
+        ? `<polygon points="169,86 300,58 300,118" fill="url(#sg-headlight)" class="fx-beacon-glow" />
+           <rect x="158" y="83" width="12" height="6.5" rx="2" fill="url(#sg-brass)" stroke="#fef08a" stroke-width="0.9" />`
+        : `<polygon points="351,86 220,58 220,118" fill="url(#sg-headlight-l)" class="fx-beacon-glow" />
+           <rect x="350" y="83" width="12" height="6.5" rx="2" fill="url(#sg-brass)" stroke="#fef08a" stroke-width="0.9" />`;
 
       svg.innerHTML = `
-        <text x="260" y="22" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">Mô Phỏng Lịch Trình Qua Cầu Đêm Tối Ưu: t₁ + 2t₂ + t₄ = 1 + 4 + 10 + 2 = 17 Phút</text>
-        ${drawBank(18, cur.L, cur.torch === 'L', 'BỜ XUẤT PHÁT')}
-        <!-- Flowing Night River & Suspension Rope Bridge + Flashlight Beam -->
-        ${S.river(172, 118, 176, 26)}
+        <text x="260" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Mô Phỏng Lịch Trình Qua Cầu Đêm Tối Ưu: t₁ + 2t₂ + t₄ = 1 + 4 + 10 + 2 = 17 Phút</text>
+        <!-- Crescent Moon & Starry Night Backdrop over River -->
+        <path d="M 294 42 A 8 8 0 1 0 306 52 A 6.5 6.5 0 1 1 294 42 Z" fill="#fef08a" opacity="0.85" />
+        <circle cx="212" cy="45" r="1.2" fill="#e2e8f0" opacity="0.8" />
+        <circle cx="242" cy="39" r="1.0" fill="#fef08a" opacity="0.7" />
+        <circle cx="324" cy="46" r="1.1" fill="#e2e8f0" opacity="0.7" />
+        ${drawBank(18, cur.L, cur.torch === 'L', 'BỜ XUẤT PHÁT', false)}
+        <!-- Flowing Night River & Wooden Suspension Bridge + Flashlight Beam -->
+        ${S.river(172, 122, 176, 26)}
         ${beamCone}
-        <path d="M 168 64 Q 260 94 352 64" fill="none" stroke="#94a3b8" stroke-width="1.8" />
-        <line x1="206" y1="74" x2="206" y2="96" stroke="#64748b" stroke-width="1.1" />
-        <line x1="260" y1="79" x2="260" y2="96" stroke="#64748b" stroke-width="1.1" />
-        <line x1="314" y1="74" x2="314" y2="96" stroke="#64748b" stroke-width="1.1" />
+        <line x1="170" y1="68" x2="170" y2="108" stroke="#64748b" stroke-width="3" />
+        <line x1="350" y1="68" x2="350" y2="108" stroke="#64748b" stroke-width="3" />
+        <path d="M 170 70 Q 260 98 350 70" fill="none" stroke="#94a3b8" stroke-width="1.9" />
+        <line x1="206" y1="79" x2="206" y2="102" stroke="#64748b" stroke-width="1.1" />
+        <line x1="260" y1="84" x2="260" y2="102" stroke="#64748b" stroke-width="1.1" />
+        <line x1="314" y1="79" x2="314" y2="102" stroke="#64748b" stroke-width="1.1" />
         ${planks}
-        <text x="260" y="54" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">Cầu Treo (Tối đa 2 người)</text>
-        <text x="260" y="164" text-anchor="middle" font-size="14.5" font-weight="900" fill="#fbbf24">⏱ Đồng hồ: ${cur.t} phút</text>
-        ${drawBank(356, cur.R, cur.torch === 'R', 'BỜ ĐÍCH')}
+        <text x="260" y="61" text-anchor="middle" font-size="11.2" font-weight="900" fill="#38bdf8">Cầu Treo (Tối đa 2 người)</text>
+        <text x="260" y="169" text-anchor="middle" font-size="14" font-weight="900" fill="#fbbf24">⏱ Đồng hồ: ${cur.t} phút</text>
+        ${drawBank(356, cur.R, cur.torch === 'R', 'BỜ ĐÍCH', true)}
 
-        <rect x="18" y="180" width="484" height="70" rx="10" fill="var(--card-alt)" stroke="${k===5?'#10b981':'var(--border)'}" stroke-width="1.8" />
-        <text x="260" y="205" text-anchor="middle" font-size="13" font-weight="900" fill="${k===5?'#10b981':'#fbbf24'}">${cur.desc}</text>
-        <text x="260" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">
+        <rect x="18" y="186" width="484" height="68" rx="10" fill="var(--card-alt)" stroke="${k===5?'#10b981':'var(--border)'}" stroke-width="1.8" />
+        <text x="260" y="210" text-anchor="middle" font-size="12.8" font-weight="900" fill="${k===5?'#10b981':'#fbbf24'}">${cur.desc}</text>
+        <text x="260" y="236" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--muted)">
           So sánh công thức DP: min(2t₁+t₃+t₄ = 19p,  2t₂+t₁+t₄+t₂ = 2+1+10+2+2 = 17p ★)
         </text>
       `;

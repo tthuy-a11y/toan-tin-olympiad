@@ -2372,6 +2372,21 @@ html.light .viz-svg text[fill="#a78bfa"] {
   100% { stroke-dashoffset: 0; opacity: 0.92; }
 }
 
+@keyframes fxRunnerBob {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-2.2px); }
+}
+
+@keyframes fxCloudDrift {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(9px); }
+}
+
+@keyframes fxTailSwish {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(9deg); }
+}
+
 .fx-wing-flap {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -2456,6 +2471,20 @@ html.light .viz-svg text[fill="#a78bfa"] {
 .fx-speed-streak {
   stroke-dasharray: 9 9;
   animation: fxSpeedStreak 0.55s linear infinite;
+}
+
+.fx-runner-bob {
+  animation: fxRunnerBob 0.38s ease-in-out infinite alternate;
+}
+
+.fx-cloud-drift {
+  animation: fxCloudDrift 4.8s ease-in-out infinite alternate;
+}
+
+.fx-tail-swish {
+  transform-box: fill-box;
+  transform-origin: top right;
+  animation: fxTailSwish 1.4s ease-in-out infinite alternate;
 }
 
 /* ==========================================================================
