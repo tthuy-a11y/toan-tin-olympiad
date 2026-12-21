@@ -850,8 +850,13 @@ window.VARIANT_STAGE_CAPTIONS = {};
           <text x="${x+60}" y="126" text-anchor="middle" font-size="12" fill="${ok?'#10b981':'var(--muted)'}">${ok ? 'Thiếu 1 ở 2N ✓' : 'Chưa khớp'}</text>
         `;
       }).join('');
+      const S = window.SVG_SPRITES || null;
+      const booksLeft = S ? S.bookStack(36, 24, 0.85) : '';
+      const booksRight = S ? S.bookStack(404, 24, 0.85) : '';
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đang Thử N = ${N} ⟹ 2N + 1 = ${2 * N + 1}</text>
+        ${booksLeft}
+        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đang Thử N = ${N} quyển ⟹ 2N + 1 = ${2 * N + 1}</text>
+        ${booksRight}
         ${cards}
         <text x="220" y="186" text-anchor="middle" font-size="13.5" font-weight="900" fill="${okAll ? '#10b981' : 'var(--amber)'}">
           ${okAll ? '★ 2(157) + 1 = 315 = 3 × BCNN(3,5,7) ⟹ N = 157!' : 'Cần 2N + 1 chia hết cho BCNN(3,5,7) = 105'}
@@ -1406,7 +1411,9 @@ window.VARIANT_STAGE_CAPTIONS = {};
         let fill = isY ? 'rgba(239,68,68,0.28)' : (isM ? 'rgba(245,158,11,0.38)' : (vis && !pruned ? 'rgba(16,185,129,0.26)' : 'var(--card)'));
         let stroke = isY ? '#ef4444' : (isM ? '#f59e0b' : (vis && !pruned ? '#10b981' : 'var(--border)'));
         const txt = isY ? '✕' : (wave === 0 ? (isM ? 'M★' : (x===0&&y===0?'A':(x===6&&y===4?'B':''))) : (vis ? dp[x][y] : ''));
-        h += `<g transform="translate(${gx(x)},${gy(y)})"><circle r="14.5" fill="var(--card)"/><circle r="14.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${txt}</text></g>`;
+        const icon = isY ? window.SVG_SPRITES.trafficCone(0, -1, 0.85) : (isM && wave === 0 ? window.SVG_SPRITES.bookShop(0, -1, 0.86) : `<text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${txt}</text>`);
+        const shopTag = isM && wave > 0 ? window.SVG_SPRITES.bookShop(0, -24, 0.62) : '';
+        h += `<g transform="translate(${gx(x)},${gy(y)})"><circle r="14.5" fill="var(--card)"/><circle r="14.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${icon}${shopTag}</g>`;
       }
       svg.innerHTML = h;
       el.querySelector('#vg2-info').innerHTML = `<div>${wave === 0 ? 'Bắt buộc hội tụ qua nút vàng M(2,2) rồi tỏa đi vòng tránh nút đỏ Y(4,3).' : `Tại M(2,2) có <b>6</b> đường; nhân với <b>6</b> đường từ M→B = <b style="color:var(--primary)">36 lộ trình ★</b>!`}</div>`;
@@ -1712,6 +1719,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <polygon points="250,86 ${(250 + 56*(1-u) + 95*u).toFixed(1)},${(86 - 32*(1-u)).toFixed(1)} ${(250 + 56*(1-u) + 95*u).toFixed(1)},${(178 - 32*(1-u)).toFixed(1)} 250,178"
           fill="rgba(16,185,129,0.24)" stroke="#10b981" stroke-width="2" />
         ${u > 0.75 ? `<line x1="70" y1="178" x2="345" y2="86" stroke="#10b981" stroke-width="3.5" />` : ''}
+        ${window.SVG_SPRITES.ant(70 + 165 * u, 178 - 55 * u, -18.5, { scale: 0.96 })}
         <text x="220" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="${st===1?'#ef4444':'#10b981'}">
           ${st === 1 ? '⚠ Cấm đi qua mặt trần 16×8!' : `Đường thẳng qua 2 tường đứng: √((16 + 8)² + 7²) = √(24² + 7²) = 25 dm ★`}
         </text>
@@ -2769,23 +2777,41 @@ window.VARIANT_STAGE_CAPTIONS = {};
   ], function (el) {
     el.innerHTML = `<div class="viz-svg-wrap"><svg id="vp2-svg" viewBox="0 0 440 242" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="vp2-info"></div></div>`;
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
+      const S = window.SVG_SPRITES || null;
       let nodes = '';
       for (let i = 0; i <= 12; i++) {
         const x = 18 + i * 31.8, isL = (i % 3 === 0);
         const show = st >= 2 || (st === 1 && i <= 3);
         nodes += `
-          <rect x="${x.toFixed(1)}" y="74" width="28" height="44" rx="6"
+          <rect x="${x.toFixed(1)}" y="50" width="28" height="44" rx="6"
             fill="${!show ? 'var(--card)' : (isL ? 'rgba(239,68,68,0.32)' : 'rgba(16,185,129,0.28)')}"
             stroke="${!show ? 'var(--border)' : (isL ? '#ef4444' : '#10b981')}" stroke-width="1.8" />
-          <text x="${(x+14).toFixed(1)}" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${i}</text>
-          <text x="${(x+14).toFixed(1)}" y="111" text-anchor="middle" font-size="12" font-weight="900" fill="${isL ? '#ef4444' : '#10b981'}">${show ? (isL ? 'L' : 'W') : '?'}</text>
+          <text x="${(x+14).toFixed(1)}" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${i}</text>
+          <text x="${(x+14).toFixed(1)}" y="87" text-anchor="middle" font-size="12" font-weight="900" fill="${isL ? '#ef4444' : '#10b981'}">${show ? (isL ? 'L' : 'W') : '?'}</text>
         `;
       }
+      const pebbleGroup = S ? `
+        <rect x="44" y="106" width="96" height="34" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--border)" stroke-dasharray="4 3" />
+        ${S.pebble(64, 123, 9.5, 7, '#64748b')}
+        ${S.pebble(92, 123, 9.5, 7, '#94a3b8')}
+        ${S.pebble(120, 123, 9.5, 7, '#64748b')}
+        <text x="155" y="127" text-anchor="middle" font-size="13" font-weight="900" fill="var(--muted)">···</text>
+        <rect x="170" y="106" width="96" height="34" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--border)" stroke-dasharray="4 3" />
+        ${S.pebble(190, 123, 9.5, 7, '#94a3b8')}
+        ${S.pebble(218, 123, 9.5, 7, '#64748b')}
+        ${S.pebble(246, 123, 9.5, 7, '#94a3b8')}
+        <text x="282" y="128" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">+</text>
+        <rect x="298" y="106" width="98" height="34" rx="8" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.6" />
+        ${S.pebble(322, 123, 10, 7.5, '#10b981')}
+        ${S.pebble(352, 123, 10, 7.5, '#10b981')}
+        <text x="380" y="127" text-anchor="middle" font-size="11.2" font-weight="900" fill="#10b981">dư 2</text>
+      ` : '';
       el.querySelector('#vp2-svg').innerHTML = `
-        <text x="220" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bảng Trạng Thái Bốc 2ᵏ Viên Sỏi — Chu Kỳ Tử Huyệt Mod 3</text>
+        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bảng Trạng Thái Bốc 2ᵏ Viên Sỏi — Chu Kỳ Tử Huyệt Mod 3</text>
         ${nodes}
-        <text x="220" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#3b82f6">Mọi lũy thừa 2ᵏ ≡ 1 hoặc 2 (mod 3) — Không bao giờ chia hết cho 3!</text>
-        <text x="220" y="206" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">
+        ${pebbleGroup}
+        <text x="220" y="172" text-anchor="middle" font-size="12.6" font-weight="800" fill="#3b82f6">Mọi lũy thừa 2ᵏ ≡ 1 hoặc 2 (mod 3) — Không bao giờ chia hết cho 3!</text>
+        <text x="220" y="208" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
           ${st >= 3 ? '★ 2027 = 3×675 + 2 ⟹ Bốc nhỏ nhất 2¹ = 2 viên để khóa Bình vào 2025 (L)!' : 'Quan sát quy luật các ô L màu đỏ xuất hiện cách đều 3 bước!'}
         </text>
       `;
@@ -2877,12 +2903,17 @@ window.VARIANT_STAGE_CAPTIONS = {};
       '3124','3142','3214','3241','3412','3421',
       '4123','4132','4213','4231','4312','4321'
     ];
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="vdr-svg" viewBox="0 0 440 246" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="vdr-info"></div></div>`;
+    el.innerHTML = `<div class="viz-svg-wrap"><svg id="vdr-svg" viewBox="0 0 440 262" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="vdr-info"></div></div>`;
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
+      const S = window.SVG_SPRITES || null;
+      const hatsShelf = S ? [1, 2, 3, 4].map((hNum, idx) => {
+        const hx = 82 + idx * 92;
+        return S.hat(hx, 39, 0.92, st >= 2, '#' + hNum);
+      }).join('') : '';
       let cells = '';
       perms.forEach((p, idx) => {
         const r = Math.floor(idx / 6), c = idx % 6;
-        const x = 22 + c * 67, y = 34 + r * 40;
+        const x = 22 + c * 67, y = 58 + r * 38;
         const der = p[0]!=='1' && p[1]!=='2' && p[2]!=='3' && p[3]!=='4';
         let fill = 'var(--card)', stroke = 'var(--border)';
         if (st >= 2) {
@@ -2890,14 +2921,15 @@ window.VARIANT_STAGE_CAPTIONS = {};
           stroke = der ? '#10b981' : '#ef4444';
         }
         cells += `
-          <rect x="${x}" y="${y}" width="61" height="32" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${der && st>=2 ? 2.2 : 1.1}" />
-          <text x="${x + 30.5}" y="${y + 21}" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">${p}</text>
+          <rect x="${x}" y="${y}" width="61" height="31" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${der && st>=2 ? 2.2 : 1.1}" />
+          <text x="${x + 30.5}" y="${y + 20.5}" text-anchor="middle" font-size="12.4" font-weight="800" fill="var(--fg)">${p}</text>
         `;
       });
       el.querySelector('#vdr-svg').innerHTML = `
-        <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Toàn Bộ 4! = 24 Hoán Vị — Lọc 9 Hoán Vị Không Có pᵢ = i (Xanh Lá)</text>
+        <text x="220" y="19" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--fg)">Toàn Bộ 4! = 24 Hoán Vị 4 Chiếc Mũ — Lọc 9 Cấu Hình Mất Thứ Tự (Xanh Lá)</text>
+        ${hatsShelf}
         ${cells}
-        <text x="220" y="222" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
+        <text x="220" y="238" text-anchor="middle" font-size="11.5" font-weight="900" fill="#10b981">
           ${st < 2 ? 'Mỗi ô là thứ tự mũ phát cho (Người 1, 2, 3, 4)' : '★ Đúng 9 ô xanh lá hợp lệ: 2143, 2341, 2413, 3142, 3412, 3421, 4123, 4312, 4321!'}
         </text>
       `;
@@ -3298,28 +3330,39 @@ window.VARIANT_STAGE_CAPTIONS = {};
       `;
       const svg = el.querySelector('#vdp-svg'), nIn = el.querySelector('#vdp-n');
       function render() {
+        const S = window.SVG_SPRITES || null;
         const k = parseInt(nIn.value, 10), tot = cfg.arr.length;
+        const hasBroken = cfg.arr.some(o => o.broken);
+        const maxBarH = hasBroken ? 96 : 124;
         el.querySelector('#vdp-nl').textContent = `${k} / ${tot}`;
         const maxV = Math.max(...cfg.arr.map(o => o.v), 1);
         const cw = (392 - (tot - 1) * 5) / tot;
         let bars = '';
         cfg.arr.forEach((o, i) => {
           const show = i < k;
-          const h = show ? Math.max(4, (o.v / maxV) * 124) : 4;
+          const h = show ? Math.max(4, (o.v / maxV) * maxBarH) : 4;
           const x = 24 + i * (cw + 5), y = 178 - h;
+          const cx = x + cw / 2;
           const broken = o.broken;
+          const isRunnerHere = hasBroken && !broken && i === k - 1;
+          const lblY = broken ? 139 : (isRunnerHere ? y - 27 : y - 6);
           bars += `
             <rect x="${x.toFixed(1)}" y="${broken ? 154 : y.toFixed(1)}" width="${cw.toFixed(1)}" height="${broken ? 24 : h.toFixed(1)}" rx="5"
               fill="${broken ? 'rgba(239,68,68,0.34)' : (i === tot - 1 && show ? 'rgba(16,185,129,0.48)' : (show ? 'rgba(59,130,246,0.30)' : 'var(--card)'))}"
               stroke="${broken ? '#ef4444' : (i === tot - 1 && show ? '#10b981' : 'var(--border)')}" stroke-width="1.6" />
-            <text x="${(x + cw / 2).toFixed(1)}" y="${(broken ? 148 : y - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${broken ? '#ef4444' : 'var(--fg)'}">${show ? (broken ? '✕0' : o.v) : '?'}</text>
-            <text x="${(x + cw / 2).toFixed(1)}" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${o.lbl}</text>
+            ${broken ? `
+              <path d="M ${(x + 4).toFixed(1)} 160 L ${(cx - 3).toFixed(1)} 168 L ${(cx + 4).toFixed(1)} 163 L ${(x + cw - 4).toFixed(1)} 173" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              ${S ? S.trafficCone(cx, 152, 0.72) : ''}
+            ` : ''}
+            ${isRunnerHere && S ? S.runner(cx, y - 1, { scale: 0.70, color: '#10b981' }) : ''}
+            <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${broken ? '#ef4444' : 'var(--fg)'}">${show ? (broken ? '✕0' : o.v) : '?'}</text>
+            <text x="${cx.toFixed(1)}" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${o.lbl}</text>
           `;
         });
         svg.innerHTML = `
-          <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--fg)">${cfg.title}</text>
+          <text x="220" y="23" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--fg)">${cfg.title}</text>
           ${bars}
-          <text x="220" y="228" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
+          <text x="220" y="228" text-anchor="middle" font-size="12.8" font-weight="900" fill="#10b981">
             ${k === tot ? cfg.finalLine : cfg.ruleLine}
           </text>
         `;

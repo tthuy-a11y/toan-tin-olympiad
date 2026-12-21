@@ -132,66 +132,69 @@ body {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
-  padding: 8px 22px;
+  padding: 6px 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
+  flex-shrink: 0;
 }
 
 .brand-text-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: linear-gradient(135deg, #10b981 0%, #0ea5e9 54%, #6366f1 100%);
   color: #ffffff;
   font-weight: 900;
-  font-size: 19px;
+  font-size: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 15px rgba(14, 165, 233, 0.30);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
   flex-shrink: 0;
 }
 
 .brand-title {
-  font-size: 18px;
+  font-size: clamp(14.8px, 1.15vw, 17px);
   font-weight: 850;
   margin: 0;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .hero-pill {
-  font-size: 11.5px;
+  font-size: 10.8px;
   font-weight: 800;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--primary-soft);
   color: var(--primary);
   border: 1px solid rgba(16, 185, 129, 0.34);
+  white-space: nowrap;
 }
 
 .window-nav {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background: var(--card-alt);
-  padding: 4px;
-  border-radius: 12px;
+  padding: 3px;
+  border-radius: 11px;
   border: 1px solid var(--border);
 }
 
@@ -199,14 +202,15 @@ body {
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: clamp(11.6px, 0.92vw, 12.6px);
   font-weight: 800;
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: 6px clamp(7.5px, 0.78vw, 11.5px);
+  border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
   transition: color 0.14s ease, background 0.14s ease;
 }
 
@@ -222,9 +226,9 @@ body {
 }
 
 .win-tab-count {
-  font-size: 10.8px;
+  font-size: 10.4px;
   font-weight: 850;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.22);
   color: inherit;
@@ -238,19 +242,21 @@ body {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .progress-pill {
   font-family: inherit;
-  font-size: 12.8px;
+  font-size: 12.3px;
   font-weight: 800;
-  padding: 6px 13px;
+  padding: 5.5px 11px;
   border-radius: 999px;
   background: var(--primary-soft);
   color: var(--primary);
   border: 1.5px solid rgba(16, 185, 129, 0.42);
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
@@ -263,12 +269,13 @@ body {
   border: 1px solid var(--border-bright);
   background: var(--card-alt);
   color: var(--fg);
-  font-size: 12.8px;
+  font-size: 12.3px;
   font-weight: 750;
-  padding: 6px 12px;
+  padding: 5.5px 11px;
   border-radius: 9px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: border-color 0.14s ease;
 }
 
@@ -364,9 +371,9 @@ body {
    2. CONTAINER, STUDIO CONTEXT BAR, SPRINT BAR & RESIZABLE 2-COLUMN GRID
    ========================================================================== */
 .container {
-  max-width: 1720px;
+  max-width: 1700px;
   margin: 0 auto;
-  padding: 14px 22px 58px;
+  padding: 8px 18px 46px;
 }
 
 .sprint-bar {
@@ -419,12 +426,12 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 7px 12px;
-  margin-bottom: 14px;
+  border-radius: 12px;
+  padding: 5px 11px;
+  margin-bottom: 8px;
 }
 
 .studio-ctx-left,
@@ -432,7 +439,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .mini-grade-pills {
@@ -440,7 +447,7 @@ body {
   background: var(--card-alt);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 3px;
+  padding: 2.5px;
   gap: 2px;
 }
 
@@ -448,12 +455,13 @@ body {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 12.3px;
+  font-size: 12px;
   font-weight: 800;
-  padding: 5px 10px;
+  padding: 4.5px 9.5px;
   border-radius: 7px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
 }
 
 .mini-gpill:hover {
@@ -470,12 +478,12 @@ body {
   color: var(--fg);
   border: 1px solid var(--border-bright);
   border-radius: 9px;
-  padding: 6px 11px;
-  font-size: 13px;
+  padding: 5px 10px;
+  font-size: 12.6px;
   font-weight: 750;
   font-family: inherit;
-  min-width: 245px;
-  max-width: 420px;
+  min-width: 230px;
+  max-width: 410px;
   cursor: pointer;
 }
 
@@ -484,24 +492,24 @@ body {
   border-color: var(--primary);
 }
 
-/* 2-Column Workspace with Subtle Resizer Handle */
+/* 2-Column Workspace with Balanced 45% Text : 55% Interactive Model Ratio */
 .workspace-grid {
-  --left-col: 1.02fr;
-  --right-col: 0.98fr;
+  --left-col: 0.90fr;
+  --right-col: 1.10fr;
   display: grid;
-  grid-template-columns: minmax(340px, var(--left-col)) 14px minmax(360px, var(--right-col));
+  grid-template-columns: minmax(325px, var(--left-col)) 12px minmax(365px, var(--right-col));
   gap: 0;
   align-items: start;
 }
 
 .workspace-grid.layout-viz-lg {
-  --left-col: 0.82fr;
-  --right-col: 1.18fr;
+  --left-col: 0.76fr;
+  --right-col: 1.24fr;
 }
 
 .workspace-grid.layout-stack-xl {
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
 .workspace-grid.layout-stack-xl .split-resizer {
@@ -514,12 +522,13 @@ body {
 
 .workspace-grid.layout-stack-xl .viz-svg {
   max-width: 1040px;
+  max-height: clamp(260px, 52vh, 460px);
   margin: 0 auto;
 }
 
 .split-resizer {
   align-self: stretch;
-  min-height: 280px;
+  min-height: 260px;
   cursor: col-resize;
   display: flex;
   align-items: center;
@@ -542,18 +551,22 @@ body {
   height: 92px;
 }
 
+.workspace-grid > * {
+  min-width: 0;
+}
+
 .left-studio-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 13px;
   min-width: 0;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px 24px;
+  border-radius: 15px;
+  padding: 15px 18px;
   box-shadow: var(--shadow);
 }
 
@@ -566,16 +579,16 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin: -20px -24px 15px;
-  padding: 8px 15px;
+  gap: 4px;
+  margin: -15px -18px 10px;
+  padding: 5px 11px;
   background: var(--card-alt);
   border-bottom: 1px solid var(--border);
 }
 
 .window-strip-tabs {
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: 4.5px;
+  padding-bottom: 4.5px;
 }
 
 .window-strip-left,
@@ -583,12 +596,12 @@ body {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 3.5px;
 }
 
 .window-dot {
-  width: 8.5px;
-  height: 8.5px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -599,36 +612,39 @@ body {
 .dot-violet  { background: #a78bfa; }
 
 .window-strip-title {
-  font-size: 11.4px;
+  font-size: 11.2px;
   font-weight: 850;
   letter-spacing: 0.04em;
   color: var(--fg);
+  white-space: nowrap;
 }
 
 .window-strip-meta {
-  font-size: 11.6px;
+  font-size: 11.3px;
   font-weight: 700;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 /* High-Contrast Exam Tabs in BOTH Dark and Light Themes */
 .header-exam-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 3px;
-  margin-left: 4px;
+  gap: 2px;
+  margin-left: 2px;
 }
 
 .hexam-tab {
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 11.8px;
+  font-size: 11.1px;
   font-weight: 800;
-  padding: 4px 8.5px;
-  border-radius: 7px;
+  padding: 3px 5.8px;
+  border-radius: 6.5px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
 
@@ -648,12 +664,13 @@ body {
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--muted);
-  font-size: 11.8px;
+  font-size: 11.1px;
   font-weight: 750;
-  padding: 4px 10px;
-  border-radius: 7px;
+  padding: 3px 7px;
+  border-radius: 6.5px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: color 0.12s ease, border-color 0.12s ease;
 }
 
@@ -727,19 +744,19 @@ html.light .stars-on {
 }
 
 .prob-heading {
-  font-size: calc(20.5px * var(--font-scale));
+  font-size: calc(19.5px * var(--font-scale));
   font-weight: 850;
-  margin: 2px 0 13px;
-  line-height: 1.34;
+  margin: 2px 0 10px;
+  line-height: 1.32;
   letter-spacing: -0.015em;
 }
 
 /* Flat Editorial Statement (No nested box inside card!) */
 .statement-flat {
-  font-size: calc(16px * var(--font-scale));
-  line-height: 1.74;
+  font-size: calc(15.5px * var(--font-scale));
+  line-height: 1.68;
   color: var(--fg);
-  padding: 2px 0 14px;
+  padding: 2px 0 11px;
   border-bottom: 1px solid var(--border);
   max-width: 72ch;
 }
@@ -864,19 +881,19 @@ code.cs-tok {
    4. PRACTICE BAR, CONTEXT MATH KEYPAD, PROGRESSIVE HINTS & SCRATCHPAD
    ========================================================================== */
 .practice-area-wrap {
-  margin-top: 14px;
+  margin-top: 11px;
 }
 
 .practice-bar-clean {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .ans-input-wrap {
-  flex: 1 1 200px;
-  min-width: 185px;
+  flex: 1 1 132px;
+  min-width: 126px;
   position: relative;
 }
 
@@ -886,11 +903,17 @@ code.cs-tok {
   color: var(--fg);
   border: 1.5px solid var(--border-bright);
   border-radius: 10px;
-  padding: 9px 13px;
-  font-size: calc(14.5px * var(--font-scale));
+  padding: 7.5px 11px;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 650;
   font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.practice-bar-clean .btn {
+  padding: 7.5px 10px;
+  font-size: 12.3px;
+  white-space: nowrap;
 }
 
 .ans-input:focus {
@@ -1425,7 +1448,7 @@ code.cs-tok {
    ========================================================================== */
 .sticky-lab {
   position: sticky;
-  top: 70px;
+  top: var(--sticky-top, 58px);
 }
 
 .viz-pane {
@@ -1434,15 +1457,15 @@ code.cs-tok {
 
 .viz-zoom-tools {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 
 .viz-title {
-  font-size: calc(15.2px * var(--font-scale));
+  font-size: calc(14.5px * var(--font-scale));
   font-weight: 850;
-  margin: 0 0 10px;
-  line-height: 1.35;
+  margin: 0 0 7px;
+  line-height: 1.32;
 }
 
 .viz-stage-container {
@@ -1454,14 +1477,15 @@ code.cs-tok {
   background-image: radial-gradient(var(--canvas-dot) 1.15px, transparent 1.15px);
   background-size: 18px 18px;
   border: 1px solid var(--border-bright);
-  border-radius: 13px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin-bottom: 5px;
 }
 
 .viz-svg {
   width: 100%;
-  min-height: 274px;
+  min-height: 176px;
+  max-height: clamp(192px, 31vh, 348px);
   height: auto;
   display: block;
   user-select: none;
@@ -1505,8 +1529,8 @@ code.cs-tok {
 .viz-controls {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: 4px;
+  margin-bottom: 5px;
 }
 
 /* Hide empty static readout boxes when a visualizer has no interactive widgets */
@@ -1523,8 +1547,8 @@ code.cs-tok {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 7px;
-  font-size: 12.8px;
+  gap: 6px;
+  font-size: 12.3px;
   font-weight: 650;
 }
 
@@ -1532,7 +1556,7 @@ code.cs-tok {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 7px;
+  height: 6.5px;
   border-radius: 999px;
   background: var(--border);
   outline: none;
@@ -1542,8 +1566,8 @@ code.cs-tok {
 .ctrl-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--primary);
   border: 2.5px solid #ffffff;
@@ -1552,8 +1576,8 @@ code.cs-tok {
 }
 
 .ctrl-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--primary);
   border: 2.5px solid #ffffff;
@@ -1563,10 +1587,10 @@ code.cs-tok {
 .readout-box {
   background: var(--card-alt);
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 7px 11px;
-  font-size: calc(12.5px * var(--font-scale));
-  line-height: 1.48;
+  border-radius: 8px;
+  padding: 5.5px 10px;
+  font-size: calc(12.1px * var(--font-scale));
+  line-height: 1.43;
 }
 
 .readout-mono {
@@ -1641,17 +1665,17 @@ code.cs-tok {
 .viz-unified-dock {
   background: var(--card-alt);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 12px;
+  border-radius: 11px;
+  padding: 7px 10px;
 }
 
 .stage-progress-track {
-  height: 3.5px;
+  height: 3px;
   width: 100%;
   background: var(--border);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
 }
 
 .stage-progress-fill {
@@ -1662,11 +1686,11 @@ code.cs-tok {
 }
 
 .stage-caption {
-  font-size: calc(13.6px * var(--font-scale));
-  line-height: 1.54;
-  padding: 2px 2px 9px;
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.46;
+  padding: 1px 2px 7px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 9px;
+  margin-bottom: 7px;
 }
 
 .unified-stepper-row {
@@ -1674,25 +1698,26 @@ code.cs-tok {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .stage-pills-compact {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3.5px;
 }
 
 .stage-pill {
   border: 1px solid var(--border-bright);
   background: var(--card);
   color: var(--muted);
-  font-size: 11.8px;
+  font-size: 11.3px;
   font-weight: 800;
-  padding: 5px 9px;
+  padding: 4.5px 7.5px;
   border-radius: 7px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: border-color 0.14s ease, color 0.14s ease;
 }
 
@@ -1716,12 +1741,13 @@ code.cs-tok {
 .stepper-nav-cluster {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 
 .stepper-btn-main {
-  min-width: 146px;
+  min-width: 124px;
+  white-space: nowrap;
 }
 
 /* Cinema Fullscreen Overlay */
@@ -2260,6 +2286,9 @@ code.cs-tok {
 .badge-topic { background: var(--primary-soft); color: var(--primary); }
 
 /* High-Contrast SVG Text Overrides for Light Theme (WCAG AA/AAA) */
+html.light .viz-svg text[fill="#fef08a"],
+html.light .viz-svg text[fill="#fef3c7"],
+html.light .viz-svg text[fill="#fde68a"],
 html.light .viz-svg text[fill="#fde047"],
 html.light .viz-svg text[fill="#fbbf24"],
 html.light .viz-svg text[fill="#f59e0b"] {
@@ -2491,10 +2520,60 @@ html.light .viz-svg text[fill="#a78bfa"] {
    9. THREE CONSOLIDATED RESPONSIVE & ACCESSIBILITY MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1099px) {
+  .topbar {
+    position: relative;
+    flex-wrap: wrap;
+    padding: 7px 12px;
+    gap: 6px;
+  }
+  .hero-pill {
+    display: none;
+  }
+  .window-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .window-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .win-tab {
+    flex: 0 0 auto;
+    font-size: 12.1px;
+    padding: 6px 10px;
+  }
+  .studio-context-bar {
+    padding: 6px 9px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mini-gpill {
+    padding: 4px 8px;
+    font-size: 11.7px;
+  }
+  .studio-prob-select {
+    min-width: 150px;
+    flex: 1 1 175px;
+    font-size: 12.3px;
+    padding: 5px 8px;
+  }
+  .header-exam-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .header-exam-tabs::-webkit-scrollbar {
+    display: none;
+  }
   .workspace-grid,
   .workspace-grid.layout-viz-lg {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 13px;
   }
   .split-resizer {
     display: none;
@@ -2502,18 +2581,21 @@ html.light .viz-svg text[fill="#a78bfa"] {
   .sticky-lab {
     position: static;
   }
+  .viz-svg {
+    max-height: clamp(216px, 42vh, 340px);
+  }
   .problem-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mobile-studio-dock {
     position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
     z-index: 75;
     display: flex;
     gap: 5px;
-    padding: 5px;
+    padding: 4.5px;
     border-radius: 13px;
     background: var(--bg-elev);
     backdrop-filter: blur(12px);
@@ -2525,9 +2607,9 @@ html.light .viz-svg text[fill="#a78bfa"] {
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 12.4px;
+    font-size: 12.2px;
     font-weight: 800;
-    padding: 8px 8px;
+    padding: 7.5px 8px;
     border-radius: 9px;
     cursor: pointer;
     font-family: inherit;
@@ -2537,31 +2619,63 @@ html.light .viz-svg text[fill="#a78bfa"] {
     color: #ffffff;
   }
   .container {
-    padding-bottom: 78px;
+    padding-bottom: 74px;
   }
 }
 
 @media (max-width: 640px) {
   .topbar {
-    padding: 8px 12px;
+    padding: 6px 10px;
+    gap: 5px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand-logo {
+    width: 29px;
+    height: 29px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+  .brand-title {
+    font-size: 13.6px;
+  }
+  .progress-pill,
+  .theme-btn {
+    padding: 4px 8px;
+    font-size: 11.4px;
   }
   .container {
-    padding: 10px 12px 82px;
+    padding: 8px 10px 76px;
   }
   .card {
-    padding: 15px 15px;
-    border-radius: 14px;
+    padding: 13px 12px;
+    border-radius: 13px;
   }
   .window-strip {
-    margin: -15px -15px 13px;
-    padding: 8px 12px;
+    margin: -13px -12px 10px;
+    padding: 5.5px 10px;
+  }
+  .ans-input-wrap {
+    flex: 1 1 100%;
+  }
+  .practice-bar-clean .btn {
+    flex: 1 1 auto;
+    padding: 7px 7.5px;
+    font-size: 11.8px;
   }
   .problem-strip,
   .variant-ladder-grid {
     grid-template-columns: 1fr;
   }
+  .studio-ctx-left {
+    width: 100%;
+    min-width: 0;
+  }
   .studio-prob-select {
-    min-width: 100%;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
 }
 

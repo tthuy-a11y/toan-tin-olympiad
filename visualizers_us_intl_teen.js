@@ -386,10 +386,7 @@
           else if (i + 1 > sorted[0]) cIdx = 1;
         }
         const col = stage >= 2 ? cols[cIdx] : '#fbbf24';
-        starsSvg += `
-          <circle cx="${cx}" cy="84" r="15" fill="${col}" fill-opacity="0.24" stroke="${col}" stroke-width="2" />
-          <text x="${cx}" y="89" text-anchor="middle" font-size="13.5" font-weight="900" fill="${col}">★</text>
-        `;
+        starsSvg += window.SVG_SPRITES.candy(cx, 84, col, 1.02);
       }
 
       let gapsSvg = '';
@@ -564,14 +561,8 @@
       let row15 = '';
       for (let p = 1; p <= 15; p++) {
         const on = stage >= 3 && pos15.includes(p);
-        const x = 14 + (p - 1) * 33.2;
-        row15 += `
-          <rect x="${x}" y="46" width="29" height="42" rx="6"
-            fill="${on ? 'rgba(250,204,21,0.34)' : 'var(--card)'}"
-            stroke="${on ? '#fde047' : 'var(--border)'}" stroke-width="${on ? 2.2 : 1.1}" />
-          <text x="${x + 14.5}" y="65" text-anchor="middle" font-size="12" font-weight="900" fill="${on ? '#fde047' : 'var(--muted)'}">${on ? '💡' : '○'}</text>
-          <text x="${x + 14.5}" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--fg)">${p}</text>
-        `;
+        const x = 28 + (p - 1) * 33.2;
+        row15 += window.SVG_SPRITES.streetLamp(x, 84, on, 0.96, p);
       }
 
       // 11 gaps interleaved with 10 OFF bulbs
@@ -958,17 +949,19 @@
         { k: 6, p: '1/6', e: 6.0, minSt: 3 }
       ];
 
+      const medalCols = ['#38bdf8', '#10b981', '#a855f7', '#fb7185', '#f59e0b', '#ef4444'];
       const bars = steps.map((s, i) => {
         const x = 24 + i * 80;
-        const bh = s.e * 22;
+        const bh = s.e * 19.5;
         const on = stage >= s.minSt;
         return `
           <rect x="${x}" y="${198 - bh}" width="62" height="${bh}" rx="7"
             fill="${on ? (i >= 4 ? 'rgba(245,158,11,0.38)' : 'rgba(16,185,129,0.34)') : 'rgba(148,163,184,0.14)'}"
             stroke="${on ? (i >= 4 ? '#f59e0b' : '#10b981') : 'var(--border)'}" stroke-width="1.8" />
+          ${window.SVG_SPRITES.medalBadge(x + 31, 173 - bh, medalCols[i], s.k, on, 0.86)}
           <text x="${x + 31}" y="216" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">Mẫu #${s.k}</text>
           <text x="${x + 31}" y="232" text-anchor="middle" font-size="10.8" font-weight="750" fill="var(--muted)">p = ${s.p}</text>
-          <text x="${x + 31}" y="${191 - bh}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${on ? 'var(--fg)' : 'var(--muted)'}">${on ? s.e + ' hộp' : '?'}</text>
+          <text x="${x + 31}" y="${156 - bh}" text-anchor="middle" font-size="11.8" font-weight="900" fill="${on ? 'var(--fg)' : 'var(--muted)'}">${on ? s.e + ' hộp' : '?'}</text>
         `;
       }).join('');
 

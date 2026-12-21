@@ -43,11 +43,19 @@
   let sprintIdx = 0;
 
   const STAGE_PILL_LABELS = [
-    '0. Gốc',
-    '1. Bước 1',
-    '2. Bước 2',
-    '3. Bước 3',
-    '4. Đáp án'
+    '0·Gốc',
+    'B1',
+    'B2',
+    'B3',
+    '4·Đáp án'
+  ];
+
+  const STAGE_PILL_TITLES = [
+    'Bước 0: Hình gốc ban đầu (Tự giải không lộ đáp án)',
+    'Bước 1: Mở gợi mở ý tưởng & bước dựng đầu tiên',
+    'Bước 2: Nhịp chứng minh từng bước đồng bộ với mô hình',
+    'Bước 3: Đối chiếu đa cách giải & bẫy sai lầm',
+    'Bước 4: Kết luận & hình đáp án hoàn chỉnh'
   ];
 
   const VIZ_STAGE_CAPTIONS = {
@@ -650,9 +658,16 @@
     });
     const wideBtn = document.getElementById('btn-viz-wide');
     if (wideBtn) {
-      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Về 50:50' : '↔ Hình lớn';
+      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Cân đối' : '↔ Hình lớn';
     }
     if (sketchOpen) resizeSketchCanvas(true);
+  }
+
+  function syncStickyTopOffset() {
+    const tb = document.querySelector('.topbar');
+    if (!tb) return;
+    const h = Math.max(46, Math.round(tb.getBoundingClientRect().height || tb.offsetHeight || 50));
+    document.documentElement.style.setProperty('--sticky-top', (h + 10) + 'px');
   }
 
   window.setLayoutMode = function (mode) {
@@ -1134,7 +1149,7 @@
         sumEl.textContent = prob.code + ' · Đề ' + subExam + '/4: ' + prob.shortTitle + ' (đang thu gọn đề bài)';
       }
     }
-    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề bài' : '▴ Thu gọn đề';
+    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề' : '▴ Thu gọn';
     if (btnFoc) btnFoc.textContent = problemCollapsed ? '⤡ Hiện lại đề bài' : '⤢ Tập trung lời giải';
   }
 
@@ -1273,13 +1288,10 @@
       domainFilter === 'all' || p.domain === domainFilter
     );
 
-    const domPills = [
-      `<button type="button" class="tax-pill ${domainFilter === 'all' ? 'active' : ''}" onclick="setDomainFilter('all')">Tất cả <span class="tax-count">${baseAfterTrad.length}</span></button>`
-    ].concat(domains.map(d => {
-      const cnt = baseAfterTrad.filter(p => p.domain === d.key).length;
-      if (cnt === 0 && domainFilter !== d.key) return '';
-      return `<button type="button" class="tax-pill ${domainFilter === d.key ? 'active' : ''}" onclick="setDomainFilter('${d.key}')" title="${d.label}">${d.icon} ${d.short} <span class="tax-count">${cnt}</span></button>`;
-    })).filter(Boolean).join('');
+    const activeDomObj = domains.find(d => d.key === domainFilter);
+    const activeDomInfo = activeDomObj
+      ? `<button type="button" class="tax-pill active" onclick="setDomainFilter('all')" title="Nhấp để bỏ lọc riêng trục này">${activeDomObj.icon} Đang lọc: ${activeDomObj.short} ✕</button>`
+      : `<span style="font-size:12px;color:var(--muted);font-weight:650;">💡 Nhấp vào thẻ trục ở trên để lọc nhanh (${baseAfterTrad.length} chuyên đề)</span>`;
 
     const tradOptions = [
       `<option value="all" ${traditionFilter === 'all' ? 'selected' : ''}>Trường phái: Tất cả (${baseAfterDom.length})</option>`
@@ -1292,14 +1304,13 @@
     bar.innerHTML = `
       <div class="tax-row" style="justify-content:space-between;">
         <div class="tax-row">
-          <span class="tax-row-label">Trục:</span>
-          ${domPills}
+          ${activeDomInfo}
         </div>
         <div class="tax-row">
           <select class="tax-trad-select" aria-label="Lọc theo trường phái nguồn" onchange="setTraditionFilter(this.value)">
             ${tradOptions}
           </select>
-          <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày">
+          <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày danh sách chuyên đề">
             ${groupedStripMode ? 'Nhóm theo Trục' : 'Lưới gọn'}
           </button>
           ${hasSubFilter ? `<button type="button" class="tax-pill" style="border-color:var(--rose);color:var(--rose);" onclick="resetTaxonomyFilters()">✕ Đặt lại</button>` : ''}
@@ -1777,7 +1788,8 @@
     if (pillsEl) {
       pillsEl.innerHTML = STAGE_PILL_LABELS.map((lbl, idx) => {
         const cls = idx === currentStage ? 'stage-pill active' : (idx < currentStage ? 'stage-pill done' : 'stage-pill');
-        return `<button type="button" class="${cls}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
+        const ttl = STAGE_PILL_TITLES[idx] || '';
+        return `<button type="button" class="${cls}" title="${ttl}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
       }).join('');
     }
 
@@ -1886,7 +1898,13 @@
 
   function renderProblemContent(prob) {
     const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
-    const labels = ['Đề 1: Bài mẫu', 'Đề 2: Tương tự', 'Đề 3: Đề mới', 'Đề 4: Thử thách'];
+    const labels = ['Đề 1: Mẫu', 'Đề 2: Tương tự', 'Đề 3: Mới', 'Đề 4: Khó'];
+    const fullTitles = [
+      'Đề 1: Bài mẫu cốt lõi (3 cách giải)',
+      'Đề 2: Bài tương tự & biến đổi cấu trúc',
+      'Đề 3: Đề thi mới tuyển chọn',
+      'Đề 4: Bài toán thử thách nâng cao'
+    ];
     const objs = [prob, prob.exam2, prob.exam3, prob.exam4];
     eBtns.forEach((btn, i) => {
       if (!btn) return;
@@ -1896,6 +1914,7 @@
       } else {
         btn.classList.remove('hidden');
         btn.textContent = labels[i] + examDoneSymbol(prob.id + '-' + n);
+        btn.title = fullTitles[i];
         btn.className = 'hexam-tab ' + (subExam === n ? 'active' : '');
       }
     });
@@ -2590,7 +2609,7 @@
     if (st === 'star') return `<span class="cat-status-tag st-star">★ Đã tự giải độc lập</span>`;
     if (st === 'solved') return `<span class="cat-status-tag st-solved">✓ Đã hoàn thành</span>`;
     if (st === 'review') return `<span class="cat-status-tag st-review">↺ Cần tự làm lại</span>`;
-    return `<span class="cat-status-tag st-todo">Chưa làm · Đang ẩn ĐS</span>`;
+    return '';
   }
 
   function matchesCatStatus(key) {
@@ -2870,6 +2889,7 @@
     syncSoundButtonUI();
     initSplitPaneResizer();
     initSketchCanvasEvents();
+    syncStickyTopOffset();
 
     const vizMountEl = document.getElementById('viz-mount');
     if (vizMountEl && typeof MutationObserver !== 'undefined') {
@@ -2904,6 +2924,7 @@
     }
 
     window.addEventListener('resize', () => {
+      syncStickyTopOffset();
       if (sketchOpen) resizeSketchCanvas(true);
     });
 

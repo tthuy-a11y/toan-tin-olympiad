@@ -138,66 +138,69 @@ body {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
-  padding: 8px 22px;
+  padding: 6px 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
+  flex-shrink: 0;
 }
 
 .brand-text-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: linear-gradient(135deg, #10b981 0%, #0ea5e9 54%, #6366f1 100%);
   color: #ffffff;
   font-weight: 900;
-  font-size: 19px;
+  font-size: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 15px rgba(14, 165, 233, 0.30);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
   flex-shrink: 0;
 }
 
 .brand-title {
-  font-size: 18px;
+  font-size: clamp(14.8px, 1.15vw, 17px);
   font-weight: 850;
   margin: 0;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .hero-pill {
-  font-size: 11.5px;
+  font-size: 10.8px;
   font-weight: 800;
-  padding: 2px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--primary-soft);
   color: var(--primary);
   border: 1px solid rgba(16, 185, 129, 0.34);
+  white-space: nowrap;
 }
 
 .window-nav {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background: var(--card-alt);
-  padding: 4px;
-  border-radius: 12px;
+  padding: 3px;
+  border-radius: 11px;
   border: 1px solid var(--border);
 }
 
@@ -205,14 +208,15 @@ body {
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: clamp(11.6px, 0.92vw, 12.6px);
   font-weight: 800;
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: 6px clamp(7.5px, 0.78vw, 11.5px);
+  border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
   transition: color 0.14s ease, background 0.14s ease;
 }
 
@@ -228,9 +232,9 @@ body {
 }
 
 .win-tab-count {
-  font-size: 10.8px;
+  font-size: 10.4px;
   font-weight: 850;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.22);
   color: inherit;
@@ -244,19 +248,21 @@ body {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
 .progress-pill {
   font-family: inherit;
-  font-size: 12.8px;
+  font-size: 12.3px;
   font-weight: 800;
-  padding: 6px 13px;
+  padding: 5.5px 11px;
   border-radius: 999px;
   background: var(--primary-soft);
   color: var(--primary);
   border: 1.5px solid rgba(16, 185, 129, 0.42);
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
@@ -269,12 +275,13 @@ body {
   border: 1px solid var(--border-bright);
   background: var(--card-alt);
   color: var(--fg);
-  font-size: 12.8px;
+  font-size: 12.3px;
   font-weight: 750;
-  padding: 6px 12px;
+  padding: 5.5px 11px;
   border-radius: 9px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: border-color 0.14s ease;
 }
 
@@ -370,9 +377,9 @@ body {
    2. CONTAINER, STUDIO CONTEXT BAR, SPRINT BAR & RESIZABLE 2-COLUMN GRID
    ========================================================================== */
 .container {
-  max-width: 1720px;
+  max-width: 1700px;
   margin: 0 auto;
-  padding: 14px 22px 58px;
+  padding: 8px 18px 46px;
 }
 
 .sprint-bar {
@@ -425,12 +432,12 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 7px 12px;
-  margin-bottom: 14px;
+  border-radius: 12px;
+  padding: 5px 11px;
+  margin-bottom: 8px;
 }
 
 .studio-ctx-left,
@@ -438,7 +445,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .mini-grade-pills {
@@ -446,7 +453,7 @@ body {
   background: var(--card-alt);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 3px;
+  padding: 2.5px;
   gap: 2px;
 }
 
@@ -454,12 +461,13 @@ body {
   border: none;
   background: transparent;
   color: var(--muted);
-  font-size: 12.3px;
+  font-size: 12px;
   font-weight: 800;
-  padding: 5px 10px;
+  padding: 4.5px 9.5px;
   border-radius: 7px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
 }
 
 .mini-gpill:hover {
@@ -476,12 +484,12 @@ body {
   color: var(--fg);
   border: 1px solid var(--border-bright);
   border-radius: 9px;
-  padding: 6px 11px;
-  font-size: 13px;
+  padding: 5px 10px;
+  font-size: 12.6px;
   font-weight: 750;
   font-family: inherit;
-  min-width: 245px;
-  max-width: 420px;
+  min-width: 230px;
+  max-width: 410px;
   cursor: pointer;
 }
 
@@ -490,24 +498,24 @@ body {
   border-color: var(--primary);
 }
 
-/* 2-Column Workspace with Subtle Resizer Handle */
+/* 2-Column Workspace with Balanced 45% Text : 55% Interactive Model Ratio */
 .workspace-grid {
-  --left-col: 1.02fr;
-  --right-col: 0.98fr;
+  --left-col: 0.90fr;
+  --right-col: 1.10fr;
   display: grid;
-  grid-template-columns: minmax(340px, var(--left-col)) 14px minmax(360px, var(--right-col));
+  grid-template-columns: minmax(325px, var(--left-col)) 12px minmax(365px, var(--right-col));
   gap: 0;
   align-items: start;
 }
 
 .workspace-grid.layout-viz-lg {
-  --left-col: 0.82fr;
-  --right-col: 1.18fr;
+  --left-col: 0.76fr;
+  --right-col: 1.24fr;
 }
 
 .workspace-grid.layout-stack-xl {
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
 .workspace-grid.layout-stack-xl .split-resizer {
@@ -520,12 +528,13 @@ body {
 
 .workspace-grid.layout-stack-xl .viz-svg {
   max-width: 1040px;
+  max-height: clamp(260px, 52vh, 460px);
   margin: 0 auto;
 }
 
 .split-resizer {
   align-self: stretch;
-  min-height: 280px;
+  min-height: 260px;
   cursor: col-resize;
   display: flex;
   align-items: center;
@@ -548,18 +557,22 @@ body {
   height: 92px;
 }
 
+.workspace-grid > * {
+  min-width: 0;
+}
+
 .left-studio-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 13px;
   min-width: 0;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px 24px;
+  border-radius: 15px;
+  padding: 15px 18px;
   box-shadow: var(--shadow);
 }
 
@@ -572,16 +585,16 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin: -20px -24px 15px;
-  padding: 8px 15px;
+  gap: 4px;
+  margin: -15px -18px 10px;
+  padding: 5px 11px;
   background: var(--card-alt);
   border-bottom: 1px solid var(--border);
 }
 
 .window-strip-tabs {
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: 4.5px;
+  padding-bottom: 4.5px;
 }
 
 .window-strip-left,
@@ -589,12 +602,12 @@ body {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 3.5px;
 }
 
 .window-dot {
-  width: 8.5px;
-  height: 8.5px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -605,36 +618,39 @@ body {
 .dot-violet  { background: #a78bfa; }
 
 .window-strip-title {
-  font-size: 11.4px;
+  font-size: 11.2px;
   font-weight: 850;
   letter-spacing: 0.04em;
   color: var(--fg);
+  white-space: nowrap;
 }
 
 .window-strip-meta {
-  font-size: 11.6px;
+  font-size: 11.3px;
   font-weight: 700;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 /* High-Contrast Exam Tabs in BOTH Dark and Light Themes */
 .header-exam-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 3px;
-  margin-left: 4px;
+  gap: 2px;
+  margin-left: 2px;
 }
 
 .hexam-tab {
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-size: 11.8px;
+  font-size: 11.1px;
   font-weight: 800;
-  padding: 4px 8.5px;
-  border-radius: 7px;
+  padding: 3px 5.8px;
+  border-radius: 6.5px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
 
@@ -654,12 +670,13 @@ body {
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--muted);
-  font-size: 11.8px;
+  font-size: 11.1px;
   font-weight: 750;
-  padding: 4px 10px;
-  border-radius: 7px;
+  padding: 3px 7px;
+  border-radius: 6.5px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: color 0.12s ease, border-color 0.12s ease;
 }
 
@@ -733,19 +750,19 @@ html.light .stars-on {
 }
 
 .prob-heading {
-  font-size: calc(20.5px * var(--font-scale));
+  font-size: calc(19.5px * var(--font-scale));
   font-weight: 850;
-  margin: 2px 0 13px;
-  line-height: 1.34;
+  margin: 2px 0 10px;
+  line-height: 1.32;
   letter-spacing: -0.015em;
 }
 
 /* Flat Editorial Statement (No nested box inside card!) */
 .statement-flat {
-  font-size: calc(16px * var(--font-scale));
-  line-height: 1.74;
+  font-size: calc(15.5px * var(--font-scale));
+  line-height: 1.68;
   color: var(--fg);
-  padding: 2px 0 14px;
+  padding: 2px 0 11px;
   border-bottom: 1px solid var(--border);
   max-width: 72ch;
 }
@@ -870,19 +887,19 @@ code.cs-tok {
    4. PRACTICE BAR, CONTEXT MATH KEYPAD, PROGRESSIVE HINTS & SCRATCHPAD
    ========================================================================== */
 .practice-area-wrap {
-  margin-top: 14px;
+  margin-top: 11px;
 }
 
 .practice-bar-clean {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .ans-input-wrap {
-  flex: 1 1 200px;
-  min-width: 185px;
+  flex: 1 1 132px;
+  min-width: 126px;
   position: relative;
 }
 
@@ -892,11 +909,17 @@ code.cs-tok {
   color: var(--fg);
   border: 1.5px solid var(--border-bright);
   border-radius: 10px;
-  padding: 9px 13px;
-  font-size: calc(14.5px * var(--font-scale));
+  padding: 7.5px 11px;
+  font-size: calc(14px * var(--font-scale));
   font-weight: 650;
   font-family: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.practice-bar-clean .btn {
+  padding: 7.5px 10px;
+  font-size: 12.3px;
+  white-space: nowrap;
 }
 
 .ans-input:focus {
@@ -1431,7 +1454,7 @@ code.cs-tok {
    ========================================================================== */
 .sticky-lab {
   position: sticky;
-  top: 70px;
+  top: var(--sticky-top, 58px);
 }
 
 .viz-pane {
@@ -1440,15 +1463,15 @@ code.cs-tok {
 
 .viz-zoom-tools {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 
 .viz-title {
-  font-size: calc(15.2px * var(--font-scale));
+  font-size: calc(14.5px * var(--font-scale));
   font-weight: 850;
-  margin: 0 0 10px;
-  line-height: 1.35;
+  margin: 0 0 7px;
+  line-height: 1.32;
 }
 
 .viz-stage-container {
@@ -1460,14 +1483,15 @@ code.cs-tok {
   background-image: radial-gradient(var(--canvas-dot) 1.15px, transparent 1.15px);
   background-size: 18px 18px;
   border: 1px solid var(--border-bright);
-  border-radius: 13px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin-bottom: 5px;
 }
 
 .viz-svg {
   width: 100%;
-  min-height: 274px;
+  min-height: 176px;
+  max-height: clamp(192px, 31vh, 348px);
   height: auto;
   display: block;
   user-select: none;
@@ -1511,8 +1535,8 @@ code.cs-tok {
 .viz-controls {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: 4px;
+  margin-bottom: 5px;
 }
 
 /* Hide empty static readout boxes when a visualizer has no interactive widgets */
@@ -1529,8 +1553,8 @@ code.cs-tok {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 7px;
-  font-size: 12.8px;
+  gap: 6px;
+  font-size: 12.3px;
   font-weight: 650;
 }
 
@@ -1538,7 +1562,7 @@ code.cs-tok {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 7px;
+  height: 6.5px;
   border-radius: 999px;
   background: var(--border);
   outline: none;
@@ -1548,8 +1572,8 @@ code.cs-tok {
 .ctrl-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--primary);
   border: 2.5px solid #ffffff;
@@ -1558,8 +1582,8 @@ code.cs-tok {
 }
 
 .ctrl-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--primary);
   border: 2.5px solid #ffffff;
@@ -1569,10 +1593,10 @@ code.cs-tok {
 .readout-box {
   background: var(--card-alt);
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 7px 11px;
-  font-size: calc(12.5px * var(--font-scale));
-  line-height: 1.48;
+  border-radius: 8px;
+  padding: 5.5px 10px;
+  font-size: calc(12.1px * var(--font-scale));
+  line-height: 1.43;
 }
 
 .readout-mono {
@@ -1647,17 +1671,17 @@ code.cs-tok {
 .viz-unified-dock {
   background: var(--card-alt);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 12px;
+  border-radius: 11px;
+  padding: 7px 10px;
 }
 
 .stage-progress-track {
-  height: 3.5px;
+  height: 3px;
   width: 100%;
   background: var(--border);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
 }
 
 .stage-progress-fill {
@@ -1668,11 +1692,11 @@ code.cs-tok {
 }
 
 .stage-caption {
-  font-size: calc(13.6px * var(--font-scale));
-  line-height: 1.54;
-  padding: 2px 2px 9px;
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.46;
+  padding: 1px 2px 7px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 9px;
+  margin-bottom: 7px;
 }
 
 .unified-stepper-row {
@@ -1680,25 +1704,26 @@ code.cs-tok {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .stage-pills-compact {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3.5px;
 }
 
 .stage-pill {
   border: 1px solid var(--border-bright);
   background: var(--card);
   color: var(--muted);
-  font-size: 11.8px;
+  font-size: 11.3px;
   font-weight: 800;
-  padding: 5px 9px;
+  padding: 4.5px 7.5px;
   border-radius: 7px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: border-color 0.14s ease, color 0.14s ease;
 }
 
@@ -1722,12 +1747,13 @@ code.cs-tok {
 .stepper-nav-cluster {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 
 .stepper-btn-main {
-  min-width: 146px;
+  min-width: 124px;
+  white-space: nowrap;
 }
 
 /* Cinema Fullscreen Overlay */
@@ -2266,6 +2292,9 @@ code.cs-tok {
 .badge-topic { background: var(--primary-soft); color: var(--primary); }
 
 /* High-Contrast SVG Text Overrides for Light Theme (WCAG AA/AAA) */
+html.light .viz-svg text[fill="#fef08a"],
+html.light .viz-svg text[fill="#fef3c7"],
+html.light .viz-svg text[fill="#fde68a"],
 html.light .viz-svg text[fill="#fde047"],
 html.light .viz-svg text[fill="#fbbf24"],
 html.light .viz-svg text[fill="#f59e0b"] {
@@ -2497,10 +2526,60 @@ html.light .viz-svg text[fill="#a78bfa"] {
    9. THREE CONSOLIDATED RESPONSIVE & ACCESSIBILITY MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1099px) {
+  .topbar {
+    position: relative;
+    flex-wrap: wrap;
+    padding: 7px 12px;
+    gap: 6px;
+  }
+  .hero-pill {
+    display: none;
+  }
+  .window-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .window-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .win-tab {
+    flex: 0 0 auto;
+    font-size: 12.1px;
+    padding: 6px 10px;
+  }
+  .studio-context-bar {
+    padding: 6px 9px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mini-gpill {
+    padding: 4px 8px;
+    font-size: 11.7px;
+  }
+  .studio-prob-select {
+    min-width: 150px;
+    flex: 1 1 175px;
+    font-size: 12.3px;
+    padding: 5px 8px;
+  }
+  .header-exam-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .header-exam-tabs::-webkit-scrollbar {
+    display: none;
+  }
   .workspace-grid,
   .workspace-grid.layout-viz-lg {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 13px;
   }
   .split-resizer {
     display: none;
@@ -2508,18 +2587,21 @@ html.light .viz-svg text[fill="#a78bfa"] {
   .sticky-lab {
     position: static;
   }
+  .viz-svg {
+    max-height: clamp(216px, 42vh, 340px);
+  }
   .problem-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mobile-studio-dock {
     position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
     z-index: 75;
     display: flex;
     gap: 5px;
-    padding: 5px;
+    padding: 4.5px;
     border-radius: 13px;
     background: var(--bg-elev);
     backdrop-filter: blur(12px);
@@ -2531,9 +2613,9 @@ html.light .viz-svg text[fill="#a78bfa"] {
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 12.4px;
+    font-size: 12.2px;
     font-weight: 800;
-    padding: 8px 8px;
+    padding: 7.5px 8px;
     border-radius: 9px;
     cursor: pointer;
     font-family: inherit;
@@ -2543,31 +2625,63 @@ html.light .viz-svg text[fill="#a78bfa"] {
     color: #ffffff;
   }
   .container {
-    padding-bottom: 78px;
+    padding-bottom: 74px;
   }
 }
 
 @media (max-width: 640px) {
   .topbar {
-    padding: 8px 12px;
+    padding: 6px 10px;
+    gap: 5px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand-logo {
+    width: 29px;
+    height: 29px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+  .brand-title {
+    font-size: 13.6px;
+  }
+  .progress-pill,
+  .theme-btn {
+    padding: 4px 8px;
+    font-size: 11.4px;
   }
   .container {
-    padding: 10px 12px 82px;
+    padding: 8px 10px 76px;
   }
   .card {
-    padding: 15px 15px;
-    border-radius: 14px;
+    padding: 13px 12px;
+    border-radius: 13px;
   }
   .window-strip {
-    margin: -15px -15px 13px;
-    padding: 8px 12px;
+    margin: -13px -12px 10px;
+    padding: 5.5px 10px;
+  }
+  .ans-input-wrap {
+    flex: 1 1 100%;
+  }
+  .practice-bar-clean .btn {
+    flex: 1 1 auto;
+    padding: 7px 7.5px;
+    font-size: 11.8px;
   }
   .problem-strip,
   .variant-ladder-grid {
     grid-template-columns: 1fr;
   }
+  .studio-ctx-left {
+    width: 100%;
+    min-width: 0;
+  }
   .studio-prob-select {
-    min-width: 100%;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -2590,7 +2704,7 @@ html.light .viz-svg text[fill="#a78bfa"] {
       <div class="brand-logo" aria-hidden="true">∑</div>
       <div class="brand-text-wrap">
         <h1 class="brand-title">Toán – Tin Olympiad</h1>
-        <span class="hero-pill">Lớp 6–9 • 256 Đề</span>
+        <span class="hero-pill">6–9 • 256 Đề</span>
       </div>
     </div>
 
@@ -2628,7 +2742,7 @@ html.light .viz-svg text[fill="#a78bfa"] {
           <div class="popover-row">
             <span class="tool-label">Bố cục Phòng học (hoặc kéo vạch giữa 2 cột):</span>
             <div class="tool-cluster" role="group" aria-label="Tỉ lệ khung hình">
-              <button type="button" class="tool-pill active" data-lmode="balanced" onclick="setLayoutMode('balanced')">50 : 50</button>
+              <button type="button" class="tool-pill active" data-lmode="balanced" onclick="setLayoutMode('balanced')">Cân đối</button>
               <button type="button" class="tool-pill" data-lmode="viz-lg" onclick="setLayoutMode('viz-lg')">Hình lớn</button>
               <button type="button" class="tool-pill" data-lmode="stack-xl" onclick="setLayoutMode('stack-xl')">Xếp dọc</button>
             </div>
@@ -2700,10 +2814,10 @@ html.light .viz-svg text[fill="#a78bfa"] {
                 <span class="window-dot dot-blue"></span>
                 <span class="window-strip-title">ĐỀ BÀI</span>
                 <div class="header-exam-tabs" role="tablist" aria-label="Chọn 4 mức đề trong chuyên đề">
-                  <button id="btn-exam-1" type="button" class="hexam-tab active" onclick="switchSubExam(1)">Đề 1: Bài mẫu</button>
+                  <button id="btn-exam-1" type="button" class="hexam-tab active" onclick="switchSubExam(1)">Đề 1: Mẫu</button>
                   <button id="btn-exam-2" type="button" class="hexam-tab" onclick="switchSubExam(2)">Đề 2: Tương tự</button>
-                  <button id="btn-exam-3" type="button" class="hexam-tab" onclick="switchSubExam(3)">Đề 3: Đề mới</button>
-                  <button id="btn-exam-4" type="button" class="hexam-tab" onclick="switchSubExam(4)">Đề 4: Thử thách</button>
+                  <button id="btn-exam-3" type="button" class="hexam-tab" onclick="switchSubExam(3)">Đề 3: Mới</button>
+                  <button id="btn-exam-4" type="button" class="hexam-tab" onclick="switchSubExam(4)">Đề 4: Khó</button>
                 </div>
               </div>
               <div class="strip-right-tools">
@@ -2711,7 +2825,7 @@ html.light .viz-svg text[fill="#a78bfa"] {
                   ✎ Nháp
                 </button>
                 <button type="button" id="btn-collapse-prob" class="btn-strip-action" onclick="toggleProblemCollapse()" title="Thu gọn tạm đề bài để nâng khung lời giải lên ngang tầm mắt">
-                  ▴ Thu gọn đề
+                  ▴ Thu gọn
                 </button>
               </div>
             </div>
@@ -2844,7 +2958,7 @@ html.light .viz-svg text[fill="#a78bfa"] {
         </div>
 
         <!-- Vạch Kéo Chia Tỉ Lệ 2 Cột Tinh Tế (Chỉ lộ sáng mảnh khi rê chuột trên Desktop) -->
-        <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" title="Kéo sang trái/phải để điều chỉnh tỉ lệ Đề bài và Mô hình (nhấp đúp để về 50:50)">
+        <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" title="Kéo sang trái/phải để điều chỉnh tỉ lệ Đề bài và Mô hình (nhấp đúp để về tỉ lệ cân đối)">
           <span class="split-resizer-grip"></span>
         </div>
 
@@ -19437,6 +19551,7 @@ window.LEVEL_METADATA = {
 
 (function () {
   const S = (window.SVG_SPRITES = window.SVG_SPRITES || {});
+  window.SVG_SPRITES_FX = S;
 
   // --------------------------------------------------------------------------
   // 0. SHARED GLOBAL SVG GRADIENT & SHADING BANK (Zero-overhead url(#sg-*))
@@ -21042,6 +21157,159 @@ window.LEVEL_METADATA = {
       </g>
     `;
   };
+
+  // --------------------------------------------------------------------------
+  // 16. EXPANDED V21 2D SPRITES: CONE, BOOKSHOP, CANDY, LAMP, MEDAL, PROBE, KNIGHT
+  // --------------------------------------------------------------------------
+  S.trafficCone = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-traffic-cone" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})" pointer-events="none">
+        <ellipse cx="0" cy="8.5" rx="10.5" ry="2.6" fill="rgba(2,6,23,0.38)" />
+        <rect x="-10" y="6" width="20" height="3.2" rx="1.2" fill="#ea580c" stroke="#9a3412" stroke-width="0.8" />
+        <polygon points="-7.2,6.2 7.2,6.2 2.4,-9.5 -2.4,-9.5" fill="#f97316" stroke="#c2410c" stroke-width="0.85" stroke-linejoin="round" />
+        <polygon points="-5.3,0.8 5.3,0.8 4.2,-2.6 -4.2,-2.6" fill="#f8fafc" />
+        <polygon points="-3.4,-4.8 3.4,-4.8 2.6,-7.4 -2.6,-7.4" fill="#f8fafc" />
+      </g>
+    `;
+  };
+
+  S.bookShop = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-bookshop" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})" pointer-events="none">
+        <rect x="-11" y="-5" width="22" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+        <!-- Striped Awning Roof -->
+        <polygon points="-13,-5 13,-5 10,-12 -10,-12" fill="#ef4444" stroke="#991b1b" stroke-width="0.8" />
+        <polygon points="-7,-5 -2,-5 -1.5,-12 -5.5,-12" fill="#ffffff" />
+        <polygon points="2,-5 7,-5 5.5,-12 1.5,-12" fill="#ffffff" />
+        <!-- Door & Open Book Sign -->
+        <rect x="-3.2" y="0.5" width="6.4" height="8.5" rx="1" fill="url(#sg-wood)" />
+        <rect x="-9.2" y="-2.2" width="4.4" height="5" rx="0.8" fill="url(#sg-glass)" stroke="#0284c7" stroke-width="0.6" />
+        <rect x="4.8" y="-2.2" width="4.4" height="5" rx="0.8" fill="url(#sg-glass)" stroke="#0284c7" stroke-width="0.6" />
+      </g>
+    `;
+  };
+
+  S.bookStack = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-book-stack" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <ellipse cx="0" cy="8.2" rx="14" ry="2.4" fill="rgba(2,6,23,0.34)" />
+        <rect x="-12" y="2.5" width="24" height="5.2" rx="1.5" fill="url(#sg-paint-blue)" stroke="#1e3a8a" stroke-width="0.7" />
+        <rect x="-10" y="3.5" width="20.5" height="3.2" rx="0.8" fill="#fef3c7" />
+        <rect x="-11" y="-2.8" width="23" height="5.2" rx="1.5" fill="url(#sg-paint-green)" stroke="#064e3b" stroke-width="0.7" />
+        <rect x="-9" y="-1.8" width="19.5" height="3.2" rx="0.8" fill="#f8fafc" />
+        <rect x="-12.5" y="-8.0" width="23.5" height="5.2" rx="1.5" fill="url(#sg-paint-red)" stroke="#7f1d1d" stroke-width="0.7" />
+        <rect x="-10.5" y="-7.0" width="20" height="3.2" rx="0.8" fill="#fef9c3" />
+      </g>
+    `;
+  };
+
+  S.candy = function (cx, cy, color, scale) {
+    const s = scale || 1;
+    const paint = paintGrad(color || '#f59e0b');
+    return `
+      <g class="svg-candy" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <!-- Twisted Foil Wrapper Ends -->
+        <polygon points="-8,0 -15,-5.5 -13.5,0 -15,5.5" fill="${paint}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7" />
+        <polygon points="8,0 15,-5.5 13.5,0 15,5.5" fill="${paint}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7" />
+        <!-- Glossy Bonbon Center with Swirl Stripe -->
+        <ellipse cx="0" cy="0" rx="9.2" ry="6.8" fill="${paint}" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.95" />
+        <path d="M -3.5 -6.2 Q 0 0 -2.5 6.2 M 2.5 -6.2 Q 5.5 0 3.2 6.2" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3" />
+        <ellipse cx="-2.8" cy="-2.6" rx="3.0" ry="1.3" fill="#ffffff" fill-opacity="0.72" />
+      </g>
+    `;
+  };
+
+  S.streetLamp = function (cx, yBase, lit, scale, num) {
+    const s = scale || 1;
+    return `
+      <g class="svg-street-lamp" transform="translate(${cx.toFixed(1)},${yBase.toFixed(1)}) scale(${s.toFixed(3)})">
+        ${lit ? `
+          <polygon points="0,-29 -13,-4 13,-4" fill="#fde047" fill-opacity="0.24" class="fx-beacon-glow" />
+          <circle cx="0" cy="-31" r="9.5" fill="#fef08a" fill-opacity="0.34" class="fx-beacon-glow" />
+        ` : ''}
+        <rect x="-5.5" y="-3" width="11" height="3.2" rx="1.2" fill="#475569" />
+        <rect x="-1.6" y="-27" width="3.2" height="24" fill="url(#sg-chrome-v)" />
+        <!-- Classic Lantern Head -->
+        <polygon points="-5.8,-27 5.8,-27 4.2,-35 -4.2,-35" fill="${lit ? '#fef08a' : 'rgba(148,163,184,0.22)'}" stroke="${lit ? '#f59e0b' : '#64748b'}" stroke-width="1.1" />
+        <polygon points="-7,-35 7,-35 0,-39.5" fill="#334155" stroke="#94a3b8" stroke-width="0.7" />
+        ${num !== undefined ? `<text x="0" y="10.5" text-anchor="middle" font-size="10.2" font-weight="850" fill="${lit ? '#fbbf24' : 'var(--muted)'}">${num}</text>` : ''}
+      </g>
+    `;
+  };
+
+  S.medalBadge = function (cx, cy, color, num, active, scale) {
+    const s = scale || 1;
+    const paint = active ? paintGrad(color || '#f59e0b') : 'url(#sg-chrome-v)';
+    return `
+      <g class="svg-medal-badge" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <!-- Twin Ribbon Tails -->
+        <polygon points="-5,6 -9,16 -4.5,13.5 -1,16 -1,6" fill="${active ? '#ef4444' : '#475569'}" />
+        <polygon points="5,6 9,16 4.5,13.5 1,16 1,6" fill="${active ? '#dc2626' : '#334155'}" />
+        <!-- Enamel Medal Rosette & Star -->
+        <circle cx="0" cy="0" r="10.5" fill="${paint}" stroke="${active ? '#fef08a' : '#94a3b8'}" stroke-width="1.5" />
+        <polygon points="0,-6.5 1.8,-2.2 6.4,-1.8 2.8,1.2 3.9,5.8 0,3.3 -3.9,5.8 -2.8,1.2 -6.4,-1.8 -1.8,-2.2"
+          fill="${active ? '#fef08a' : '#cbd5e1'}" />
+        ${num !== undefined ? `<text x="0" y="2.6" text-anchor="middle" font-size="7.2" font-weight="900" fill="#0f172a">${num}</text>` : ''}
+      </g>
+    `;
+  };
+
+  S.spaceProbe = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-space-probe" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <!-- Twin Blue Photovoltaic Solar Wings -->
+        <rect x="-32" y="-5.5" width="19" height="11" rx="1.5" fill="url(#sg-paint-blue)" stroke="#bae6fd" stroke-width="0.9" />
+        <line x1="-25.6" y1="-5.5" x2="-25.6" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="-19.3" y1="-5.5" x2="-19.3" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="-32" y1="0" x2="-13" y2="0" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+
+        <rect x="13" y="-5.5" width="19" height="11" rx="1.5" fill="url(#sg-paint-blue)" stroke="#bae6fd" stroke-width="0.9" />
+        <line x1="19.3" y1="-5.5" x2="19.3" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="25.6" y1="-5.5" x2="25.6" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="13" y1="0" x2="32" y2="0" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+
+        <!-- Gold-Foil Bus & High-Gain Dish Antenna -->
+        <line x1="-13" y1="0" x2="13" y2="0" stroke="#cbd5e1" stroke-width="2" />
+        <rect x="-8" y="-7.5" width="16" height="15" rx="3" fill="url(#sg-brass)" stroke="#fef08a" stroke-width="1" />
+        <path d="M -9 7.5 Q 0 15 9 7.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+        <line x1="0" y1="11" x2="0" y2="16.5" stroke="#38bdf8" stroke-width="1.4" />
+        <circle cx="0" cy="17" r="1.8" fill="#38bdf8" class="fx-beacon-glow" />
+        <!-- Radio Telemetry Waves -->
+        <path d="M -6 21 Q 0 25 6 21 M -10 25 Q 0 30 10 25" fill="none" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round" class="fx-beacon-glow" />
+      </g>
+    `;
+  };
+
+  S.knightAvatar = function (cx, cy, isKnight, ok, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-knight-avatar" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <circle cx="0" cy="0" r="24"
+          fill="${isKnight ? 'rgba(16,185,129,0.24)' : 'rgba(245,158,11,0.20)'}"
+          stroke="${ok ? (isKnight ? '#10b981' : '#f59e0b') : '#f43f5e'}" stroke-width="${ok ? 2.4 : 3.2}" />
+        ${isKnight ? `
+          <!-- Silver Knight Plumed Helmet -->
+          <path d="M -4 -17 Q 0 -24 7 -19 Q 4 -15 0 -15 Z" fill="#ef4444" />
+          <path d="M -9 -4 Q -9 -15 0 -15 Q 9 -15 9 -4 L 8 6 Q 0 9 -8 6 Z" fill="url(#sg-silver)" stroke="#334155" stroke-width="1" />
+          <rect x="-6" y="-5" width="12" height="3.2" rx="1.2" fill="#0f172a" />
+          <line x1="0" y1="-11" x2="0" y2="6.5" stroke="#475569" stroke-width="1.1" />
+        ` : `
+          <!-- Trickster Knave Hood & Domino Mask -->
+          <path d="M -9 -3 Q -9 -14 0 -14 Q 9 -14 11 -18 Q 11 -9 9 -3 Z" fill="url(#sg-paint-amber)" stroke="#78350f" stroke-width="0.9" />
+          <circle cx="11.2" cy="-18.2" r="1.8" fill="#fef08a" />
+          <circle cx="0" cy="-1" r="7.5" fill="url(#sg-skin)" stroke="#9a3412" stroke-width="0.6" />
+          <path d="M -7 -3.5 Q -3.5 -5.5 0 -3 Q 3.5 -5.5 7 -3.5 L 6.5 0 Q 3.5 1 0 -0.8 Q -3.5 1 -6.5 0 Z" fill="#1e293b" />
+          <circle cx="-3.4" cy="-2.0" r="1.0" fill="#fef08a" />
+          <circle cx="3.4" cy="-2.0" r="1.0" fill="#fef08a" />
+          <path d="M -2.6 3.2 Q 0.5 4.8 3.4 2.4" fill="none" stroke="#7c2d12" stroke-width="1" stroke-linecap="round" />
+        `}
+      </g>
+    `;
+  };
 })();
 </script>
   <script>/* ==========================================================================
@@ -21409,8 +21677,8 @@ function mountGridPaths(el) {
           <g data-xy="${key}" style="cursor:pointer" transform="translate(${gx(x)}, ${gy(y)})">
             <circle r="15.5" fill="var(--card)" />
             <circle r="15.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-            <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="${isBlk ? '#ef4444' : 'var(--fg)'}">${txt}</text>
-            ${isStart ? `<text x="-20" y="-12" font-size="12" font-weight="800" fill="#10b981">A</text>` : ''}
+            ${isBlk ? window.SVG_SPRITES.trafficCone(0, -1, 0.88) : `<text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${txt}</text>`}
+            ${isStart ? `${window.SVG_SPRITES.person(-24, 10, { role: 'student', scale: 0.62, color: '#10b981' })}<text x="-26" y="-12" font-size="12" font-weight="800" fill="#10b981">A</text>` : ''}
             ${isGoal ? `<text x="16" y="-12" font-size="12" font-weight="800" fill="#10b981">B</text>` : ''}
           </g>
         `;
@@ -25345,8 +25613,13 @@ window.VARIANT_STAGE_CAPTIONS = {};
           <text x="${x+60}" y="126" text-anchor="middle" font-size="12" fill="${ok?'#10b981':'var(--muted)'}">${ok ? 'Thiếu 1 ở 2N ✓' : 'Chưa khớp'}</text>
         `;
       }).join('');
+      const S = window.SVG_SPRITES || null;
+      const booksLeft = S ? S.bookStack(36, 24, 0.85) : '';
+      const booksRight = S ? S.bookStack(404, 24, 0.85) : '';
       svg.innerHTML = `
-        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đang Thử N = ${N} ⟹ 2N + 1 = ${2 * N + 1}</text>
+        ${booksLeft}
+        <text x="220" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Đang Thử N = ${N} quyển ⟹ 2N + 1 = ${2 * N + 1}</text>
+        ${booksRight}
         ${cards}
         <text x="220" y="186" text-anchor="middle" font-size="13.5" font-weight="900" fill="${okAll ? '#10b981' : 'var(--amber)'}">
           ${okAll ? '★ 2(157) + 1 = 315 = 3 × BCNN(3,5,7) ⟹ N = 157!' : 'Cần 2N + 1 chia hết cho BCNN(3,5,7) = 105'}
@@ -25901,7 +26174,9 @@ window.VARIANT_STAGE_CAPTIONS = {};
         let fill = isY ? 'rgba(239,68,68,0.28)' : (isM ? 'rgba(245,158,11,0.38)' : (vis && !pruned ? 'rgba(16,185,129,0.26)' : 'var(--card)'));
         let stroke = isY ? '#ef4444' : (isM ? '#f59e0b' : (vis && !pruned ? '#10b981' : 'var(--border)'));
         const txt = isY ? '✕' : (wave === 0 ? (isM ? 'M★' : (x===0&&y===0?'A':(x===6&&y===4?'B':''))) : (vis ? dp[x][y] : ''));
-        h += `<g transform="translate(${gx(x)},${gy(y)})"><circle r="14.5" fill="var(--card)"/><circle r="14.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${txt}</text></g>`;
+        const icon = isY ? window.SVG_SPRITES.trafficCone(0, -1, 0.85) : (isM && wave === 0 ? window.SVG_SPRITES.bookShop(0, -1, 0.86) : `<text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${txt}</text>`);
+        const shopTag = isM && wave > 0 ? window.SVG_SPRITES.bookShop(0, -24, 0.62) : '';
+        h += `<g transform="translate(${gx(x)},${gy(y)})"><circle r="14.5" fill="var(--card)"/><circle r="14.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${icon}${shopTag}</g>`;
       }
       svg.innerHTML = h;
       el.querySelector('#vg2-info').innerHTML = `<div>${wave === 0 ? 'Bắt buộc hội tụ qua nút vàng M(2,2) rồi tỏa đi vòng tránh nút đỏ Y(4,3).' : `Tại M(2,2) có <b>6</b> đường; nhân với <b>6</b> đường từ M→B = <b style="color:var(--primary)">36 lộ trình ★</b>!`}</div>`;
@@ -26207,6 +26482,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <polygon points="250,86 ${(250 + 56*(1-u) + 95*u).toFixed(1)},${(86 - 32*(1-u)).toFixed(1)} ${(250 + 56*(1-u) + 95*u).toFixed(1)},${(178 - 32*(1-u)).toFixed(1)} 250,178"
           fill="rgba(16,185,129,0.24)" stroke="#10b981" stroke-width="2" />
         ${u > 0.75 ? `<line x1="70" y1="178" x2="345" y2="86" stroke="#10b981" stroke-width="3.5" />` : ''}
+        ${window.SVG_SPRITES.ant(70 + 165 * u, 178 - 55 * u, -18.5, { scale: 0.96 })}
         <text x="220" y="218" text-anchor="middle" font-size="13" font-weight="900" fill="${st===1?'#ef4444':'#10b981'}">
           ${st === 1 ? '⚠ Cấm đi qua mặt trần 16×8!' : `Đường thẳng qua 2 tường đứng: √((16 + 8)² + 7²) = √(24² + 7²) = 25 dm ★`}
         </text>
@@ -27264,23 +27540,41 @@ window.VARIANT_STAGE_CAPTIONS = {};
   ], function (el) {
     el.innerHTML = `<div class="viz-svg-wrap"><svg id="vp2-svg" viewBox="0 0 440 242" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="vp2-info"></div></div>`;
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
+      const S = window.SVG_SPRITES || null;
       let nodes = '';
       for (let i = 0; i <= 12; i++) {
         const x = 18 + i * 31.8, isL = (i % 3 === 0);
         const show = st >= 2 || (st === 1 && i <= 3);
         nodes += `
-          <rect x="${x.toFixed(1)}" y="74" width="28" height="44" rx="6"
+          <rect x="${x.toFixed(1)}" y="50" width="28" height="44" rx="6"
             fill="${!show ? 'var(--card)' : (isL ? 'rgba(239,68,68,0.32)' : 'rgba(16,185,129,0.28)')}"
             stroke="${!show ? 'var(--border)' : (isL ? '#ef4444' : '#10b981')}" stroke-width="1.8" />
-          <text x="${(x+14).toFixed(1)}" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${i}</text>
-          <text x="${(x+14).toFixed(1)}" y="111" text-anchor="middle" font-size="12" font-weight="900" fill="${isL ? '#ef4444' : '#10b981'}">${show ? (isL ? 'L' : 'W') : '?'}</text>
+          <text x="${(x+14).toFixed(1)}" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${i}</text>
+          <text x="${(x+14).toFixed(1)}" y="87" text-anchor="middle" font-size="12" font-weight="900" fill="${isL ? '#ef4444' : '#10b981'}">${show ? (isL ? 'L' : 'W') : '?'}</text>
         `;
       }
+      const pebbleGroup = S ? `
+        <rect x="44" y="106" width="96" height="34" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--border)" stroke-dasharray="4 3" />
+        ${S.pebble(64, 123, 9.5, 7, '#64748b')}
+        ${S.pebble(92, 123, 9.5, 7, '#94a3b8')}
+        ${S.pebble(120, 123, 9.5, 7, '#64748b')}
+        <text x="155" y="127" text-anchor="middle" font-size="13" font-weight="900" fill="var(--muted)">···</text>
+        <rect x="170" y="106" width="96" height="34" rx="8" fill="rgba(148,163,184,0.10)" stroke="var(--border)" stroke-dasharray="4 3" />
+        ${S.pebble(190, 123, 9.5, 7, '#94a3b8')}
+        ${S.pebble(218, 123, 9.5, 7, '#64748b')}
+        ${S.pebble(246, 123, 9.5, 7, '#94a3b8')}
+        <text x="282" y="128" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">+</text>
+        <rect x="298" y="106" width="98" height="34" rx="8" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.6" />
+        ${S.pebble(322, 123, 10, 7.5, '#10b981')}
+        ${S.pebble(352, 123, 10, 7.5, '#10b981')}
+        <text x="380" y="127" text-anchor="middle" font-size="11.2" font-weight="900" fill="#10b981">dư 2</text>
+      ` : '';
       el.querySelector('#vp2-svg').innerHTML = `
-        <text x="220" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bảng Trạng Thái Bốc 2ᵏ Viên Sỏi — Chu Kỳ Tử Huyệt Mod 3</text>
+        <text x="220" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Bảng Trạng Thái Bốc 2ᵏ Viên Sỏi — Chu Kỳ Tử Huyệt Mod 3</text>
         ${nodes}
-        <text x="220" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#3b82f6">Mọi lũy thừa 2ᵏ ≡ 1 hoặc 2 (mod 3) — Không bao giờ chia hết cho 3!</text>
-        <text x="220" y="206" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">
+        ${pebbleGroup}
+        <text x="220" y="172" text-anchor="middle" font-size="12.6" font-weight="800" fill="#3b82f6">Mọi lũy thừa 2ᵏ ≡ 1 hoặc 2 (mod 3) — Không bao giờ chia hết cho 3!</text>
+        <text x="220" y="208" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
           ${st >= 3 ? '★ 2027 = 3×675 + 2 ⟹ Bốc nhỏ nhất 2¹ = 2 viên để khóa Bình vào 2025 (L)!' : 'Quan sát quy luật các ô L màu đỏ xuất hiện cách đều 3 bước!'}
         </text>
       `;
@@ -27372,12 +27666,17 @@ window.VARIANT_STAGE_CAPTIONS = {};
       '3124','3142','3214','3241','3412','3421',
       '4123','4132','4213','4231','4312','4321'
     ];
-    el.innerHTML = `<div class="viz-svg-wrap"><svg id="vdr-svg" viewBox="0 0 440 246" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="vdr-info"></div></div>`;
+    el.innerHTML = `<div class="viz-svg-wrap"><svg id="vdr-svg" viewBox="0 0 440 262" class="viz-svg"></svg></div><div class="viz-controls"><div class="readout-box readout-mono" id="vdr-info"></div></div>`;
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
+      const S = window.SVG_SPRITES || null;
+      const hatsShelf = S ? [1, 2, 3, 4].map((hNum, idx) => {
+        const hx = 82 + idx * 92;
+        return S.hat(hx, 39, 0.92, st >= 2, '#' + hNum);
+      }).join('') : '';
       let cells = '';
       perms.forEach((p, idx) => {
         const r = Math.floor(idx / 6), c = idx % 6;
-        const x = 22 + c * 67, y = 34 + r * 40;
+        const x = 22 + c * 67, y = 58 + r * 38;
         const der = p[0]!=='1' && p[1]!=='2' && p[2]!=='3' && p[3]!=='4';
         let fill = 'var(--card)', stroke = 'var(--border)';
         if (st >= 2) {
@@ -27385,14 +27684,15 @@ window.VARIANT_STAGE_CAPTIONS = {};
           stroke = der ? '#10b981' : '#ef4444';
         }
         cells += `
-          <rect x="${x}" y="${y}" width="61" height="32" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${der && st>=2 ? 2.2 : 1.1}" />
-          <text x="${x + 30.5}" y="${y + 21}" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--fg)">${p}</text>
+          <rect x="${x}" y="${y}" width="61" height="31" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${der && st>=2 ? 2.2 : 1.1}" />
+          <text x="${x + 30.5}" y="${y + 20.5}" text-anchor="middle" font-size="12.4" font-weight="800" fill="var(--fg)">${p}</text>
         `;
       });
       el.querySelector('#vdr-svg').innerHTML = `
-        <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--fg)">Toàn Bộ 4! = 24 Hoán Vị — Lọc 9 Hoán Vị Không Có pᵢ = i (Xanh Lá)</text>
+        <text x="220" y="19" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--fg)">Toàn Bộ 4! = 24 Hoán Vị 4 Chiếc Mũ — Lọc 9 Cấu Hình Mất Thứ Tự (Xanh Lá)</text>
+        ${hatsShelf}
         ${cells}
-        <text x="220" y="222" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
+        <text x="220" y="238" text-anchor="middle" font-size="11.5" font-weight="900" fill="#10b981">
           ${st < 2 ? 'Mỗi ô là thứ tự mũ phát cho (Người 1, 2, 3, 4)' : '★ Đúng 9 ô xanh lá hợp lệ: 2143, 2341, 2413, 3142, 3412, 3421, 4123, 4312, 4321!'}
         </text>
       `;
@@ -27793,28 +28093,39 @@ window.VARIANT_STAGE_CAPTIONS = {};
       `;
       const svg = el.querySelector('#vdp-svg'), nIn = el.querySelector('#vdp-n');
       function render() {
+        const S = window.SVG_SPRITES || null;
         const k = parseInt(nIn.value, 10), tot = cfg.arr.length;
+        const hasBroken = cfg.arr.some(o => o.broken);
+        const maxBarH = hasBroken ? 96 : 124;
         el.querySelector('#vdp-nl').textContent = `${k} / ${tot}`;
         const maxV = Math.max(...cfg.arr.map(o => o.v), 1);
         const cw = (392 - (tot - 1) * 5) / tot;
         let bars = '';
         cfg.arr.forEach((o, i) => {
           const show = i < k;
-          const h = show ? Math.max(4, (o.v / maxV) * 124) : 4;
+          const h = show ? Math.max(4, (o.v / maxV) * maxBarH) : 4;
           const x = 24 + i * (cw + 5), y = 178 - h;
+          const cx = x + cw / 2;
           const broken = o.broken;
+          const isRunnerHere = hasBroken && !broken && i === k - 1;
+          const lblY = broken ? 139 : (isRunnerHere ? y - 27 : y - 6);
           bars += `
             <rect x="${x.toFixed(1)}" y="${broken ? 154 : y.toFixed(1)}" width="${cw.toFixed(1)}" height="${broken ? 24 : h.toFixed(1)}" rx="5"
               fill="${broken ? 'rgba(239,68,68,0.34)' : (i === tot - 1 && show ? 'rgba(16,185,129,0.48)' : (show ? 'rgba(59,130,246,0.30)' : 'var(--card)'))}"
               stroke="${broken ? '#ef4444' : (i === tot - 1 && show ? '#10b981' : 'var(--border)')}" stroke-width="1.6" />
-            <text x="${(x + cw / 2).toFixed(1)}" y="${(broken ? 148 : y - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${broken ? '#ef4444' : 'var(--fg)'}">${show ? (broken ? '✕0' : o.v) : '?'}</text>
-            <text x="${(x + cw / 2).toFixed(1)}" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${o.lbl}</text>
+            ${broken ? `
+              <path d="M ${(x + 4).toFixed(1)} 160 L ${(cx - 3).toFixed(1)} 168 L ${(cx + 4).toFixed(1)} 163 L ${(x + cw - 4).toFixed(1)} 173" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              ${S ? S.trafficCone(cx, 152, 0.72) : ''}
+            ` : ''}
+            ${isRunnerHere && S ? S.runner(cx, y - 1, { scale: 0.70, color: '#10b981' }) : ''}
+            <text x="${cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${broken ? '#ef4444' : 'var(--fg)'}">${show ? (broken ? '✕0' : o.v) : '?'}</text>
+            <text x="${cx.toFixed(1)}" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${o.lbl}</text>
           `;
         });
         svg.innerHTML = `
-          <text x="220" y="25" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--fg)">${cfg.title}</text>
+          <text x="220" y="23" text-anchor="middle" font-size="12.8" font-weight="800" fill="var(--fg)">${cfg.title}</text>
           ${bars}
-          <text x="220" y="228" text-anchor="middle" font-size="13" font-weight="900" fill="#10b981">
+          <text x="220" y="228" text-anchor="middle" font-size="12.8" font-weight="900" fill="#10b981">
             ${k === tot ? cfg.finalLine : cfg.ruleLine}
           </text>
         `;
@@ -31183,11 +31494,9 @@ window.VARIANT_STAGE_CAPTIONS = {};
         const p = coords[i], ok = checks[i];
         nodesSvg += `
           <g data-idx="${i}" style="cursor:pointer">
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="26"
-              fill="${isT ? 'rgba(16,185,129,0.32)' : 'rgba(245,158,11,0.25)'}"
-              stroke="${ok ? (isT ? '#10b981' : '#f59e0b') : '#f43f5e'}" stroke-width="${ok ? 2.4 : 3.2}" />
-            <text x="${p.x.toFixed(1)}" y="${(p.y - 3).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">#${i + 1}: ${isT ? 'T' : 'F'}</text>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 14).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="850" fill="${ok ? '#10b981' : '#f43f5e'}">${ok ? '✓ Khớp' : '✗ Mâu!'}</text>
+            ${window.SVG_SPRITES.knightAvatar(p.x, p.y - 3, isT, ok, 0.90)}
+            <rect x="${(p.x - 24).toFixed(1)}" y="${(p.y + 13).toFixed(1)}" width="48" height="15" rx="5" fill="var(--card)" stroke="${ok ? '#10b981' : '#f43f5e'}" stroke-width="1.2" />
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 24).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="900" fill="${ok ? '#10b981' : '#f43f5e'}">#${i + 1}:${isT ? 'T' : 'F'} ${ok ? '✓' : '✗'}</text>
           </g>
         `;
       });
@@ -31196,6 +31505,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
       svg.innerHTML = `
         <text x="142" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bàn Tròn 5 Cư Dân (Nhấp Để Đổi T/F)</text>
+        <circle cx="${cx}" cy="${cy}" r="42" fill="url(#sg-wood)" fill-opacity="0.38" stroke="#b45309" stroke-width="1.8" />
         ${ringLines}
         ${nodesSvg}
         <rect x="276" y="28" width="228" height="222" rx="12" fill="var(--card-alt)" stroke="${okAll ? '#10b981' : 'var(--border)'}" stroke-width="${okAll ? 2.2 : 1.3}" />
@@ -33330,10 +33640,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
           else if (i + 1 > sorted[0]) cIdx = 1;
         }
         const col = stage >= 2 ? cols[cIdx] : '#fbbf24';
-        starsSvg += `
-          <circle cx="${cx}" cy="84" r="15" fill="${col}" fill-opacity="0.24" stroke="${col}" stroke-width="2" />
-          <text x="${cx}" y="89" text-anchor="middle" font-size="13.5" font-weight="900" fill="${col}">★</text>
-        `;
+        starsSvg += window.SVG_SPRITES.candy(cx, 84, col, 1.02);
       }
 
       let gapsSvg = '';
@@ -33508,14 +33815,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
       let row15 = '';
       for (let p = 1; p <= 15; p++) {
         const on = stage >= 3 && pos15.includes(p);
-        const x = 14 + (p - 1) * 33.2;
-        row15 += `
-          <rect x="${x}" y="46" width="29" height="42" rx="6"
-            fill="${on ? 'rgba(250,204,21,0.34)' : 'var(--card)'}"
-            stroke="${on ? '#fde047' : 'var(--border)'}" stroke-width="${on ? 2.2 : 1.1}" />
-          <text x="${x + 14.5}" y="65" text-anchor="middle" font-size="12" font-weight="900" fill="${on ? '#fde047' : 'var(--muted)'}">${on ? '💡' : '○'}</text>
-          <text x="${x + 14.5}" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--fg)">${p}</text>
-        `;
+        const x = 28 + (p - 1) * 33.2;
+        row15 += window.SVG_SPRITES.streetLamp(x, 84, on, 0.96, p);
       }
 
       // 11 gaps interleaved with 10 OFF bulbs
@@ -33902,17 +34203,19 @@ window.VARIANT_STAGE_CAPTIONS = {};
         { k: 6, p: '1/6', e: 6.0, minSt: 3 }
       ];
 
+      const medalCols = ['#38bdf8', '#10b981', '#a855f7', '#fb7185', '#f59e0b', '#ef4444'];
       const bars = steps.map((s, i) => {
         const x = 24 + i * 80;
-        const bh = s.e * 22;
+        const bh = s.e * 19.5;
         const on = stage >= s.minSt;
         return `
           <rect x="${x}" y="${198 - bh}" width="62" height="${bh}" rx="7"
             fill="${on ? (i >= 4 ? 'rgba(245,158,11,0.38)' : 'rgba(16,185,129,0.34)') : 'rgba(148,163,184,0.14)'}"
             stroke="${on ? (i >= 4 ? '#f59e0b' : '#10b981') : 'var(--border)'}" stroke-width="1.8" />
+          ${window.SVG_SPRITES.medalBadge(x + 31, 173 - bh, medalCols[i], s.k, on, 0.86)}
           <text x="${x + 31}" y="216" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">Mẫu #${s.k}</text>
           <text x="${x + 31}" y="232" text-anchor="middle" font-size="10.8" font-weight="750" fill="var(--muted)">p = ${s.p}</text>
-          <text x="${x + 31}" y="${191 - bh}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${on ? 'var(--fg)' : 'var(--muted)'}">${on ? s.e + ' hộp' : '?'}</text>
+          <text x="${x + 31}" y="${156 - bh}" text-anchor="middle" font-size="11.8" font-weight="900" fill="${on ? 'var(--fg)' : 'var(--muted)'}">${on ? s.e + ' hộp' : '?'}</text>
         `;
       }).join('');
 
@@ -36946,7 +37249,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <text x="418" y="156" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Đã cắt: ${lim} / 10 vuông</text>
         <text x="418" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#fb7185">Lưu ý cuối: 2 ÷ 1 = 2 ô 1×1!</text>
         <text x="418" y="207" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">🎯 Tổng = 10 vuông!</text>
-        <text x="172" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">Kiểm chứng diện tích: 55²+34²+21²+13²+8²+5²+3²+2²+1²+1² = 4895 = 89 × 55 ✓</text>
+        <text x="260" y="248" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--muted)">Kiểm chứng diện tích: 55²+34²+21²+13²+8²+5²+3²+2²+1²+1² = 4895 = 89 × 55 ✓</text>
       `;
       el.querySelector('#v15-315d-info').innerHTML = `Cắt tham lam chính là tổng các thương số của Thuật toán Euclid: <code>1+1+1+1+1+1+1+1 + 2 =</code> <b>10 hình vuông</b>!`;
     }
@@ -38013,6 +38316,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         <text x="52" y="54" font-size="11" font-weight="900" fill="${s1?'#fb7185':'#10b981'}">V₁ (s₁=${s1})</text>
         <text x="218" y="54" font-size="11" font-weight="900" fill="${s2?'#fb7185':'#38bdf8'}">V₂ (s₂=${s2})</text>
         <text x="153" y="254" text-anchor="middle" font-size="11" font-weight="900" fill="${s4?'#fb7185':'#f59e0b'}">V₄ (s₄=${s4})</text>
+        ${window.SVG_SPRITES.spaceProbe(42, 232, 0.78)}
         ${bitNodes}
         <rect x="284" y="42" width="218" height="206" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="393" y="68" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">BỘ GIẢI MÃ SYNDROME</text>
@@ -38260,11 +38564,19 @@ window.VARIANT_STAGE_CAPTIONS = {};
   let sprintIdx = 0;
 
   const STAGE_PILL_LABELS = [
-    '0. Gốc',
-    '1. Bước 1',
-    '2. Bước 2',
-    '3. Bước 3',
-    '4. Đáp án'
+    '0·Gốc',
+    'B1',
+    'B2',
+    'B3',
+    '4·Đáp án'
+  ];
+
+  const STAGE_PILL_TITLES = [
+    'Bước 0: Hình gốc ban đầu (Tự giải không lộ đáp án)',
+    'Bước 1: Mở gợi mở ý tưởng & bước dựng đầu tiên',
+    'Bước 2: Nhịp chứng minh từng bước đồng bộ với mô hình',
+    'Bước 3: Đối chiếu đa cách giải & bẫy sai lầm',
+    'Bước 4: Kết luận & hình đáp án hoàn chỉnh'
   ];
 
   const VIZ_STAGE_CAPTIONS = {
@@ -38867,9 +39179,16 @@ window.VARIANT_STAGE_CAPTIONS = {};
     });
     const wideBtn = document.getElementById('btn-viz-wide');
     if (wideBtn) {
-      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Về 50:50' : '↔ Hình lớn';
+      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Cân đối' : '↔ Hình lớn';
     }
     if (sketchOpen) resizeSketchCanvas(true);
+  }
+
+  function syncStickyTopOffset() {
+    const tb = document.querySelector('.topbar');
+    if (!tb) return;
+    const h = Math.max(46, Math.round(tb.getBoundingClientRect().height || tb.offsetHeight || 50));
+    document.documentElement.style.setProperty('--sticky-top', (h + 10) + 'px');
   }
 
   window.setLayoutMode = function (mode) {
@@ -39351,7 +39670,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
         sumEl.textContent = prob.code + ' · Đề ' + subExam + '/4: ' + prob.shortTitle + ' (đang thu gọn đề bài)';
       }
     }
-    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề bài' : '▴ Thu gọn đề';
+    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề' : '▴ Thu gọn';
     if (btnFoc) btnFoc.textContent = problemCollapsed ? '⤡ Hiện lại đề bài' : '⤢ Tập trung lời giải';
   }
 
@@ -39490,13 +39809,10 @@ window.VARIANT_STAGE_CAPTIONS = {};
       domainFilter === 'all' || p.domain === domainFilter
     );
 
-    const domPills = [
-      `<button type="button" class="tax-pill ${domainFilter === 'all' ? 'active' : ''}" onclick="setDomainFilter('all')">Tất cả <span class="tax-count">${baseAfterTrad.length}</span></button>`
-    ].concat(domains.map(d => {
-      const cnt = baseAfterTrad.filter(p => p.domain === d.key).length;
-      if (cnt === 0 && domainFilter !== d.key) return '';
-      return `<button type="button" class="tax-pill ${domainFilter === d.key ? 'active' : ''}" onclick="setDomainFilter('${d.key}')" title="${d.label}">${d.icon} ${d.short} <span class="tax-count">${cnt}</span></button>`;
-    })).filter(Boolean).join('');
+    const activeDomObj = domains.find(d => d.key === domainFilter);
+    const activeDomInfo = activeDomObj
+      ? `<button type="button" class="tax-pill active" onclick="setDomainFilter('all')" title="Nhấp để bỏ lọc riêng trục này">${activeDomObj.icon} Đang lọc: ${activeDomObj.short} ✕</button>`
+      : `<span style="font-size:12px;color:var(--muted);font-weight:650;">💡 Nhấp vào thẻ trục ở trên để lọc nhanh (${baseAfterTrad.length} chuyên đề)</span>`;
 
     const tradOptions = [
       `<option value="all" ${traditionFilter === 'all' ? 'selected' : ''}>Trường phái: Tất cả (${baseAfterDom.length})</option>`
@@ -39509,14 +39825,13 @@ window.VARIANT_STAGE_CAPTIONS = {};
     bar.innerHTML = `
       <div class="tax-row" style="justify-content:space-between;">
         <div class="tax-row">
-          <span class="tax-row-label">Trục:</span>
-          ${domPills}
+          ${activeDomInfo}
         </div>
         <div class="tax-row">
           <select class="tax-trad-select" aria-label="Lọc theo trường phái nguồn" onchange="setTraditionFilter(this.value)">
             ${tradOptions}
           </select>
-          <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày">
+          <button type="button" class="tax-pill" onclick="toggleGroupedStripMode()" title="Đổi cách trình bày danh sách chuyên đề">
             ${groupedStripMode ? 'Nhóm theo Trục' : 'Lưới gọn'}
           </button>
           ${hasSubFilter ? `<button type="button" class="tax-pill" style="border-color:var(--rose);color:var(--rose);" onclick="resetTaxonomyFilters()">✕ Đặt lại</button>` : ''}
@@ -39994,7 +40309,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
     if (pillsEl) {
       pillsEl.innerHTML = STAGE_PILL_LABELS.map((lbl, idx) => {
         const cls = idx === currentStage ? 'stage-pill active' : (idx < currentStage ? 'stage-pill done' : 'stage-pill');
-        return `<button type="button" class="${cls}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
+        const ttl = STAGE_PILL_TITLES[idx] || '';
+        return `<button type="button" class="${cls}" title="${ttl}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
       }).join('');
     }
 
@@ -40103,7 +40419,13 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
   function renderProblemContent(prob) {
     const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
-    const labels = ['Đề 1: Bài mẫu', 'Đề 2: Tương tự', 'Đề 3: Đề mới', 'Đề 4: Thử thách'];
+    const labels = ['Đề 1: Mẫu', 'Đề 2: Tương tự', 'Đề 3: Mới', 'Đề 4: Khó'];
+    const fullTitles = [
+      'Đề 1: Bài mẫu cốt lõi (3 cách giải)',
+      'Đề 2: Bài tương tự & biến đổi cấu trúc',
+      'Đề 3: Đề thi mới tuyển chọn',
+      'Đề 4: Bài toán thử thách nâng cao'
+    ];
     const objs = [prob, prob.exam2, prob.exam3, prob.exam4];
     eBtns.forEach((btn, i) => {
       if (!btn) return;
@@ -40113,6 +40435,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       } else {
         btn.classList.remove('hidden');
         btn.textContent = labels[i] + examDoneSymbol(prob.id + '-' + n);
+        btn.title = fullTitles[i];
         btn.className = 'hexam-tab ' + (subExam === n ? 'active' : '');
       }
     });
@@ -40807,7 +41130,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     if (st === 'star') return `<span class="cat-status-tag st-star">★ Đã tự giải độc lập</span>`;
     if (st === 'solved') return `<span class="cat-status-tag st-solved">✓ Đã hoàn thành</span>`;
     if (st === 'review') return `<span class="cat-status-tag st-review">↺ Cần tự làm lại</span>`;
-    return `<span class="cat-status-tag st-todo">Chưa làm · Đang ẩn ĐS</span>`;
+    return '';
   }
 
   function matchesCatStatus(key) {
@@ -41087,6 +41410,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     syncSoundButtonUI();
     initSplitPaneResizer();
     initSketchCanvasEvents();
+    syncStickyTopOffset();
 
     const vizMountEl = document.getElementById('viz-mount');
     if (vizMountEl && typeof MutationObserver !== 'undefined') {
@@ -41121,6 +41445,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
     }
 
     window.addEventListener('resize', () => {
+      syncStickyTopOffset();
       if (sketchOpen) resizeSketchCanvas(true);
     });
 

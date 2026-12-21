@@ -669,11 +669,9 @@
         const p = coords[i], ok = checks[i];
         nodesSvg += `
           <g data-idx="${i}" style="cursor:pointer">
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="26"
-              fill="${isT ? 'rgba(16,185,129,0.32)' : 'rgba(245,158,11,0.25)'}"
-              stroke="${ok ? (isT ? '#10b981' : '#f59e0b') : '#f43f5e'}" stroke-width="${ok ? 2.4 : 3.2}" />
-            <text x="${p.x.toFixed(1)}" y="${(p.y - 3).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">#${i + 1}: ${isT ? 'T' : 'F'}</text>
-            <text x="${p.x.toFixed(1)}" y="${(p.y + 14).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="850" fill="${ok ? '#10b981' : '#f43f5e'}">${ok ? '✓ Khớp' : '✗ Mâu!'}</text>
+            ${window.SVG_SPRITES.knightAvatar(p.x, p.y - 3, isT, ok, 0.90)}
+            <rect x="${(p.x - 24).toFixed(1)}" y="${(p.y + 13).toFixed(1)}" width="48" height="15" rx="5" fill="var(--card)" stroke="${ok ? '#10b981' : '#f43f5e'}" stroke-width="1.2" />
+            <text x="${p.x.toFixed(1)}" y="${(p.y + 24).toFixed(1)}" text-anchor="middle" font-size="10.2" font-weight="900" fill="${ok ? '#10b981' : '#f43f5e'}">#${i + 1}:${isT ? 'T' : 'F'} ${ok ? '✓' : '✗'}</text>
           </g>
         `;
       });
@@ -682,6 +680,7 @@
 
       svg.innerHTML = `
         <text x="142" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Bàn Tròn 5 Cư Dân (Nhấp Để Đổi T/F)</text>
+        <circle cx="${cx}" cy="${cy}" r="42" fill="url(#sg-wood)" fill-opacity="0.38" stroke="#b45309" stroke-width="1.8" />
         ${ringLines}
         ${nodesSvg}
         <rect x="276" y="28" width="228" height="222" rx="12" fill="var(--card-alt)" stroke="${okAll ? '#10b981' : 'var(--border)'}" stroke-width="${okAll ? 2.2 : 1.3}" />

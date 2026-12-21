@@ -7,6 +7,7 @@
 
 (function () {
   const S = (window.SVG_SPRITES = window.SVG_SPRITES || {});
+  window.SVG_SPRITES_FX = S;
 
   // --------------------------------------------------------------------------
   // 0. SHARED GLOBAL SVG GRADIENT & SHADING BANK (Zero-overhead url(#sg-*))
@@ -1609,6 +1610,159 @@
         <circle cx="0" cy="-26.5" r="4.6" fill="${lit ? col : '#334155'}" stroke="#ffffff" stroke-width="1.1" />
         <polygon points="-5.2,-29.8 5.2,-29.8 0,-34.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.7" />
         ${label ? `<text x="0" y="14" text-anchor="middle" font-size="10.8" font-weight="850" fill="${lit ? col : 'var(--muted)'}">${label}</text>` : ''}
+      </g>
+    `;
+  };
+
+  // --------------------------------------------------------------------------
+  // 16. EXPANDED V21 2D SPRITES: CONE, BOOKSHOP, CANDY, LAMP, MEDAL, PROBE, KNIGHT
+  // --------------------------------------------------------------------------
+  S.trafficCone = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-traffic-cone" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})" pointer-events="none">
+        <ellipse cx="0" cy="8.5" rx="10.5" ry="2.6" fill="rgba(2,6,23,0.38)" />
+        <rect x="-10" y="6" width="20" height="3.2" rx="1.2" fill="#ea580c" stroke="#9a3412" stroke-width="0.8" />
+        <polygon points="-7.2,6.2 7.2,6.2 2.4,-9.5 -2.4,-9.5" fill="#f97316" stroke="#c2410c" stroke-width="0.85" stroke-linejoin="round" />
+        <polygon points="-5.3,0.8 5.3,0.8 4.2,-2.6 -4.2,-2.6" fill="#f8fafc" />
+        <polygon points="-3.4,-4.8 3.4,-4.8 2.6,-7.4 -2.6,-7.4" fill="#f8fafc" />
+      </g>
+    `;
+  };
+
+  S.bookShop = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-bookshop" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})" pointer-events="none">
+        <rect x="-11" y="-5" width="22" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+        <!-- Striped Awning Roof -->
+        <polygon points="-13,-5 13,-5 10,-12 -10,-12" fill="#ef4444" stroke="#991b1b" stroke-width="0.8" />
+        <polygon points="-7,-5 -2,-5 -1.5,-12 -5.5,-12" fill="#ffffff" />
+        <polygon points="2,-5 7,-5 5.5,-12 1.5,-12" fill="#ffffff" />
+        <!-- Door & Open Book Sign -->
+        <rect x="-3.2" y="0.5" width="6.4" height="8.5" rx="1" fill="url(#sg-wood)" />
+        <rect x="-9.2" y="-2.2" width="4.4" height="5" rx="0.8" fill="url(#sg-glass)" stroke="#0284c7" stroke-width="0.6" />
+        <rect x="4.8" y="-2.2" width="4.4" height="5" rx="0.8" fill="url(#sg-glass)" stroke="#0284c7" stroke-width="0.6" />
+      </g>
+    `;
+  };
+
+  S.bookStack = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-book-stack" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <ellipse cx="0" cy="8.2" rx="14" ry="2.4" fill="rgba(2,6,23,0.34)" />
+        <rect x="-12" y="2.5" width="24" height="5.2" rx="1.5" fill="url(#sg-paint-blue)" stroke="#1e3a8a" stroke-width="0.7" />
+        <rect x="-10" y="3.5" width="20.5" height="3.2" rx="0.8" fill="#fef3c7" />
+        <rect x="-11" y="-2.8" width="23" height="5.2" rx="1.5" fill="url(#sg-paint-green)" stroke="#064e3b" stroke-width="0.7" />
+        <rect x="-9" y="-1.8" width="19.5" height="3.2" rx="0.8" fill="#f8fafc" />
+        <rect x="-12.5" y="-8.0" width="23.5" height="5.2" rx="1.5" fill="url(#sg-paint-red)" stroke="#7f1d1d" stroke-width="0.7" />
+        <rect x="-10.5" y="-7.0" width="20" height="3.2" rx="0.8" fill="#fef9c3" />
+      </g>
+    `;
+  };
+
+  S.candy = function (cx, cy, color, scale) {
+    const s = scale || 1;
+    const paint = paintGrad(color || '#f59e0b');
+    return `
+      <g class="svg-candy" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <!-- Twisted Foil Wrapper Ends -->
+        <polygon points="-8,0 -15,-5.5 -13.5,0 -15,5.5" fill="${paint}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7" />
+        <polygon points="8,0 15,-5.5 13.5,0 15,5.5" fill="${paint}" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7" />
+        <!-- Glossy Bonbon Center with Swirl Stripe -->
+        <ellipse cx="0" cy="0" rx="9.2" ry="6.8" fill="${paint}" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.95" />
+        <path d="M -3.5 -6.2 Q 0 0 -2.5 6.2 M 2.5 -6.2 Q 5.5 0 3.2 6.2" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3" />
+        <ellipse cx="-2.8" cy="-2.6" rx="3.0" ry="1.3" fill="#ffffff" fill-opacity="0.72" />
+      </g>
+    `;
+  };
+
+  S.streetLamp = function (cx, yBase, lit, scale, num) {
+    const s = scale || 1;
+    return `
+      <g class="svg-street-lamp" transform="translate(${cx.toFixed(1)},${yBase.toFixed(1)}) scale(${s.toFixed(3)})">
+        ${lit ? `
+          <polygon points="0,-29 -13,-4 13,-4" fill="#fde047" fill-opacity="0.24" class="fx-beacon-glow" />
+          <circle cx="0" cy="-31" r="9.5" fill="#fef08a" fill-opacity="0.34" class="fx-beacon-glow" />
+        ` : ''}
+        <rect x="-5.5" y="-3" width="11" height="3.2" rx="1.2" fill="#475569" />
+        <rect x="-1.6" y="-27" width="3.2" height="24" fill="url(#sg-chrome-v)" />
+        <!-- Classic Lantern Head -->
+        <polygon points="-5.8,-27 5.8,-27 4.2,-35 -4.2,-35" fill="${lit ? '#fef08a' : 'rgba(148,163,184,0.22)'}" stroke="${lit ? '#f59e0b' : '#64748b'}" stroke-width="1.1" />
+        <polygon points="-7,-35 7,-35 0,-39.5" fill="#334155" stroke="#94a3b8" stroke-width="0.7" />
+        ${num !== undefined ? `<text x="0" y="10.5" text-anchor="middle" font-size="10.2" font-weight="850" fill="${lit ? '#fbbf24' : 'var(--muted)'}">${num}</text>` : ''}
+      </g>
+    `;
+  };
+
+  S.medalBadge = function (cx, cy, color, num, active, scale) {
+    const s = scale || 1;
+    const paint = active ? paintGrad(color || '#f59e0b') : 'url(#sg-chrome-v)';
+    return `
+      <g class="svg-medal-badge" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <!-- Twin Ribbon Tails -->
+        <polygon points="-5,6 -9,16 -4.5,13.5 -1,16 -1,6" fill="${active ? '#ef4444' : '#475569'}" />
+        <polygon points="5,6 9,16 4.5,13.5 1,16 1,6" fill="${active ? '#dc2626' : '#334155'}" />
+        <!-- Enamel Medal Rosette & Star -->
+        <circle cx="0" cy="0" r="10.5" fill="${paint}" stroke="${active ? '#fef08a' : '#94a3b8'}" stroke-width="1.5" />
+        <polygon points="0,-6.5 1.8,-2.2 6.4,-1.8 2.8,1.2 3.9,5.8 0,3.3 -3.9,5.8 -2.8,1.2 -6.4,-1.8 -1.8,-2.2"
+          fill="${active ? '#fef08a' : '#cbd5e1'}" />
+        ${num !== undefined ? `<text x="0" y="2.6" text-anchor="middle" font-size="7.2" font-weight="900" fill="#0f172a">${num}</text>` : ''}
+      </g>
+    `;
+  };
+
+  S.spaceProbe = function (cx, cy, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-space-probe" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <!-- Twin Blue Photovoltaic Solar Wings -->
+        <rect x="-32" y="-5.5" width="19" height="11" rx="1.5" fill="url(#sg-paint-blue)" stroke="#bae6fd" stroke-width="0.9" />
+        <line x1="-25.6" y1="-5.5" x2="-25.6" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="-19.3" y1="-5.5" x2="-19.3" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="-32" y1="0" x2="-13" y2="0" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+
+        <rect x="13" y="-5.5" width="19" height="11" rx="1.5" fill="url(#sg-paint-blue)" stroke="#bae6fd" stroke-width="0.9" />
+        <line x1="19.3" y1="-5.5" x2="19.3" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="25.6" y1="-5.5" x2="25.6" y2="5.5" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+        <line x1="13" y1="0" x2="32" y2="0" stroke="#bae6fd" stroke-opacity="0.6" stroke-width="0.7" />
+
+        <!-- Gold-Foil Bus & High-Gain Dish Antenna -->
+        <line x1="-13" y1="0" x2="13" y2="0" stroke="#cbd5e1" stroke-width="2" />
+        <rect x="-8" y="-7.5" width="16" height="15" rx="3" fill="url(#sg-brass)" stroke="#fef08a" stroke-width="1" />
+        <path d="M -9 7.5 Q 0 15 9 7.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+        <line x1="0" y1="11" x2="0" y2="16.5" stroke="#38bdf8" stroke-width="1.4" />
+        <circle cx="0" cy="17" r="1.8" fill="#38bdf8" class="fx-beacon-glow" />
+        <!-- Radio Telemetry Waves -->
+        <path d="M -6 21 Q 0 25 6 21 M -10 25 Q 0 30 10 25" fill="none" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round" class="fx-beacon-glow" />
+      </g>
+    `;
+  };
+
+  S.knightAvatar = function (cx, cy, isKnight, ok, scale) {
+    const s = scale || 1;
+    return `
+      <g class="svg-knight-avatar" transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s.toFixed(3)})">
+        <circle cx="0" cy="0" r="24"
+          fill="${isKnight ? 'rgba(16,185,129,0.24)' : 'rgba(245,158,11,0.20)'}"
+          stroke="${ok ? (isKnight ? '#10b981' : '#f59e0b') : '#f43f5e'}" stroke-width="${ok ? 2.4 : 3.2}" />
+        ${isKnight ? `
+          <!-- Silver Knight Plumed Helmet -->
+          <path d="M -4 -17 Q 0 -24 7 -19 Q 4 -15 0 -15 Z" fill="#ef4444" />
+          <path d="M -9 -4 Q -9 -15 0 -15 Q 9 -15 9 -4 L 8 6 Q 0 9 -8 6 Z" fill="url(#sg-silver)" stroke="#334155" stroke-width="1" />
+          <rect x="-6" y="-5" width="12" height="3.2" rx="1.2" fill="#0f172a" />
+          <line x1="0" y1="-11" x2="0" y2="6.5" stroke="#475569" stroke-width="1.1" />
+        ` : `
+          <!-- Trickster Knave Hood & Domino Mask -->
+          <path d="M -9 -3 Q -9 -14 0 -14 Q 9 -14 11 -18 Q 11 -9 9 -3 Z" fill="url(#sg-paint-amber)" stroke="#78350f" stroke-width="0.9" />
+          <circle cx="11.2" cy="-18.2" r="1.8" fill="#fef08a" />
+          <circle cx="0" cy="-1" r="7.5" fill="url(#sg-skin)" stroke="#9a3412" stroke-width="0.6" />
+          <path d="M -7 -3.5 Q -3.5 -5.5 0 -3 Q 3.5 -5.5 7 -3.5 L 6.5 0 Q 3.5 1 0 -0.8 Q -3.5 1 -6.5 0 Z" fill="#1e293b" />
+          <circle cx="-3.4" cy="-2.0" r="1.0" fill="#fef08a" />
+          <circle cx="3.4" cy="-2.0" r="1.0" fill="#fef08a" />
+          <path d="M -2.6 3.2 Q 0.5 4.8 3.4 2.4" fill="none" stroke="#7c2d12" stroke-width="1" stroke-linecap="round" />
+        `}
       </g>
     `;
   };

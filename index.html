@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toán – Tin Olympiad Studio | Lớp 6–9 • 64 Chuyên Đề • 256 Đề Thi &amp; Mô Hình Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
 
@@ -17,7 +17,7 @@
       <div class="brand-logo" aria-hidden="true">∑</div>
       <div class="brand-text-wrap">
         <h1 class="brand-title">Toán – Tin Olympiad</h1>
-        <span class="hero-pill">Lớp 6–9 • 256 Đề</span>
+        <span class="hero-pill">6–9 • 256 Đề</span>
       </div>
     </div>
 
@@ -55,7 +55,7 @@
           <div class="popover-row">
             <span class="tool-label">Bố cục Phòng học (hoặc kéo vạch giữa 2 cột):</span>
             <div class="tool-cluster" role="group" aria-label="Tỉ lệ khung hình">
-              <button type="button" class="tool-pill active" data-lmode="balanced" onclick="setLayoutMode('balanced')">50 : 50</button>
+              <button type="button" class="tool-pill active" data-lmode="balanced" onclick="setLayoutMode('balanced')">Cân đối</button>
               <button type="button" class="tool-pill" data-lmode="viz-lg" onclick="setLayoutMode('viz-lg')">Hình lớn</button>
               <button type="button" class="tool-pill" data-lmode="stack-xl" onclick="setLayoutMode('stack-xl')">Xếp dọc</button>
             </div>
@@ -127,10 +127,10 @@
                 <span class="window-dot dot-blue"></span>
                 <span class="window-strip-title">ĐỀ BÀI</span>
                 <div class="header-exam-tabs" role="tablist" aria-label="Chọn 4 mức đề trong chuyên đề">
-                  <button id="btn-exam-1" type="button" class="hexam-tab active" onclick="switchSubExam(1)">Đề 1: Bài mẫu</button>
+                  <button id="btn-exam-1" type="button" class="hexam-tab active" onclick="switchSubExam(1)">Đề 1: Mẫu</button>
                   <button id="btn-exam-2" type="button" class="hexam-tab" onclick="switchSubExam(2)">Đề 2: Tương tự</button>
-                  <button id="btn-exam-3" type="button" class="hexam-tab" onclick="switchSubExam(3)">Đề 3: Đề mới</button>
-                  <button id="btn-exam-4" type="button" class="hexam-tab" onclick="switchSubExam(4)">Đề 4: Thử thách</button>
+                  <button id="btn-exam-3" type="button" class="hexam-tab" onclick="switchSubExam(3)">Đề 3: Mới</button>
+                  <button id="btn-exam-4" type="button" class="hexam-tab" onclick="switchSubExam(4)">Đề 4: Khó</button>
                 </div>
               </div>
               <div class="strip-right-tools">
@@ -138,7 +138,7 @@
                   ✎ Nháp
                 </button>
                 <button type="button" id="btn-collapse-prob" class="btn-strip-action" onclick="toggleProblemCollapse()" title="Thu gọn tạm đề bài để nâng khung lời giải lên ngang tầm mắt">
-                  ▴ Thu gọn đề
+                  ▴ Thu gọn
                 </button>
               </div>
             </div>
@@ -271,7 +271,7 @@
         </div>
 
         <!-- Vạch Kéo Chia Tỉ Lệ 2 Cột Tinh Tế (Chỉ lộ sáng mảnh khi rê chuột trên Desktop) -->
-        <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" title="Kéo sang trái/phải để điều chỉnh tỉ lệ Đề bài và Mô hình (nhấp đúp để về 50:50)">
+        <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" title="Kéo sang trái/phải để điều chỉnh tỉ lệ Đề bài và Mô hình (nhấp đúp để về tỉ lệ cân đối)">
           <span class="split-resizer-grip"></span>
         </div>
 
@@ -470,16 +470,16 @@
   <script src="data_global_traditions_g6_g7_v15.js?v=19"></script>
   <script src="data_global_traditions_g8_g9_v15.js?v=19"></script>
   <script src="problems_data.js?v=19"></script>
-  <script src="svg_sprites_fx.js?v=20"></script>
-  <script src="visualizers.js?v=20"></script>
-  <script src="visualizers_extra.js?v=20"></script>
-  <script src="visualizers_recent.js?v=20"></script>
-  <script src="visualizers_variants.js?v=20"></script>
-  <script src="visualizers_spatial_3d_2d.js?v=20"></script>
-  <script src="visualizers_diverse_competitions.js?v=20"></script>
-  <script src="visualizers_us_intl_teen.js?v=20"></script>
-  <script src="visualizers_global_v15_g6_g7.js?v=20"></script>
-  <script src="visualizers_global_v15_g8_g9.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="svg_sprites_fx.js?v=21"></script>
+  <script src="visualizers.js?v=21"></script>
+  <script src="visualizers_extra.js?v=21"></script>
+  <script src="visualizers_recent.js?v=21"></script>
+  <script src="visualizers_variants.js?v=21"></script>
+  <script src="visualizers_spatial_3d_2d.js?v=21"></script>
+  <script src="visualizers_diverse_competitions.js?v=21"></script>
+  <script src="visualizers_us_intl_teen.js?v=21"></script>
+  <script src="visualizers_global_v15_g6_g7.js?v=21"></script>
+  <script src="visualizers_global_v15_g8_g9.js?v=21"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

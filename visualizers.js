@@ -363,8 +363,8 @@ function mountGridPaths(el) {
           <g data-xy="${key}" style="cursor:pointer" transform="translate(${gx(x)}, ${gy(y)})">
             <circle r="15.5" fill="var(--card)" />
             <circle r="15.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-            <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="${isBlk ? '#ef4444' : 'var(--fg)'}">${txt}</text>
-            ${isStart ? `<text x="-20" y="-12" font-size="12" font-weight="800" fill="#10b981">A</text>` : ''}
+            ${isBlk ? window.SVG_SPRITES.trafficCone(0, -1, 0.88) : `<text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">${txt}</text>`}
+            ${isStart ? `${window.SVG_SPRITES.person(-24, 10, { role: 'student', scale: 0.62, color: '#10b981' })}<text x="-26" y="-12" font-size="12" font-weight="800" fill="#10b981">A</text>` : ''}
             ${isGoal ? `<text x="16" y="-12" font-size="12" font-weight="800" fill="#10b981">B</text>` : ''}
           </g>
         `;

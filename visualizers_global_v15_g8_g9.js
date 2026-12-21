@@ -897,7 +897,7 @@
         <text x="418" y="156" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Đã cắt: ${lim} / 10 vuông</text>
         <text x="418" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#fb7185">Lưu ý cuối: 2 ÷ 1 = 2 ô 1×1!</text>
         <text x="418" y="207" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">🎯 Tổng = 10 vuông!</text>
-        <text x="172" y="246" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">Kiểm chứng diện tích: 55²+34²+21²+13²+8²+5²+3²+2²+1²+1² = 4895 = 89 × 55 ✓</text>
+        <text x="260" y="248" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--muted)">Kiểm chứng diện tích: 55²+34²+21²+13²+8²+5²+3²+2²+1²+1² = 4895 = 89 × 55 ✓</text>
       `;
       el.querySelector('#v15-315d-info').innerHTML = `Cắt tham lam chính là tổng các thương số của Thuật toán Euclid: <code>1+1+1+1+1+1+1+1 + 2 =</code> <b>10 hình vuông</b>!`;
     }
@@ -1964,6 +1964,7 @@
         <text x="52" y="54" font-size="11" font-weight="900" fill="${s1?'#fb7185':'#10b981'}">V₁ (s₁=${s1})</text>
         <text x="218" y="54" font-size="11" font-weight="900" fill="${s2?'#fb7185':'#38bdf8'}">V₂ (s₂=${s2})</text>
         <text x="153" y="254" text-anchor="middle" font-size="11" font-weight="900" fill="${s4?'#fb7185':'#f59e0b'}">V₄ (s₄=${s4})</text>
+        ${window.SVG_SPRITES.spaceProbe(42, 232, 0.78)}
         ${bitNodes}
         <rect x="284" y="42" width="218" height="206" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="393" y="68" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">BỘ GIẢI MÃ SYNDROME</text>
