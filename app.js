@@ -1126,13 +1126,81 @@
   }
 
   let v24VizMutGuard = false;
+  let vizZoomPct = 100; // 100 | 130 | 160
+
+  window.cycleVizSvgZoom = function (forcePct) {
+    if (typeof forcePct === 'number') {
+      vizZoomPct = forcePct;
+    } else {
+      vizZoomPct = vizZoomPct === 100 ? 130 : (vizZoomPct === 130 ? 160 : 100);
+    }
+    applyVizZoomClass();
+  };
+
+  function applyVizZoomClass() {
+    const wrap = document.querySelector('#viz-mount .viz-svg-wrap');
+    if (wrap) {
+      wrap.classList.toggle('viz-zoom-130', vizZoomPct === 130);
+      wrap.classList.toggle('viz-zoom-160', vizZoomPct === 160);
+    }
+    const zBtn = document.getElementById('btn-viz-zoom');
+    if (zBtn) {
+      zBtn.textContent = `🔍 ${vizZoomPct}%`;
+      zBtn.classList.toggle('active', vizZoomPct > 100);
+    }
+  }
+
+  function showVizHoverTooltip(msg) {
+    const tip = document.getElementById('viz-hover-tooltip');
+    if (!tip) return;
+    if (!msg) {
+      tip.classList.add('hidden');
+      tip.textContent = '';
+    } else {
+      tip.textContent = msg;
+      tip.classList.remove('hidden');
+    }
+  }
+
+  function syncSvgStageProgressHud(svg) {
+    if (!svg) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const vb = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) ? svg.viewBox.baseVal.width : 520;
+    let hud = svg.querySelector('g[data-v33-stage-hud]');
+    if (hud && hud.getAttribute('data-stage') === String(currentStage)) return;
+    if (!hud) {
+      hud = document.createElementNS(ns, 'g');
+      hud.setAttribute('data-v33-stage-hud', '1');
+      hud.setAttribute('pointer-events', 'none');
+      svg.appendChild(hud);
+    }
+    hud.setAttribute('data-stage', String(currentStage));
+    const startX = vb - 34;
+    let dotsHtml = '';
+    for (let k = 0; k <= 4; k++) {
+      const cx = (startX + k * 6.5).toFixed(1);
+      const isCur = k === currentStage;
+      const isDone = k < currentStage;
+      const fill = isCur ? '#10b981' : (isDone ? '#0ea5e9' : 'rgba(148,163,184,0.35)');
+      const r = isCur ? '2.5' : '1.9';
+      dotsHtml += `<circle cx="${cx}" cy="6.5" r="${r}" fill="${fill}" data-st-dot="${k}-${currentStage}"/>`;
+    }
+    hud.innerHTML = dotsHtml;
+  }
+
+  function releaseVizMutGuardMicrotask() {
+    Promise.resolve().then(() => { v24VizMutGuard = false; });
+  }
 
   function enhanceVisualizerStageFx() {
     const svg = document.querySelector('#viz-mount svg');
-    if (!svg || svg.querySelector('[data-v24-defs]')) return;
+    if (!svg) return;
+    applyVizZoomClass();
     const ns = 'http://www.w3.org/2000/svg';
     v24VizMutGuard = true;
     try {
+      syncSvgStageProgressHud(svg);
+      if (svg.querySelector('[data-v24-defs]')) return;
       const defs = document.createElementNS(ns, 'defs');
       defs.setAttribute('data-v24-defs', '1');
       defs.innerHTML = `
@@ -1203,7 +1271,7 @@
       }
     } catch (_) {
     } finally {
-      v24VizMutGuard = false;
+      releaseVizMutGuardMicrotask();
     }
   }
 
@@ -1239,9 +1307,23 @@
         }
       }
     });
+    // Attach interactive hover tooltips on clickable/draggable SVG controls
+    svg.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell], .viz-drag-handle').forEach(node => {
+      if (node.getAttribute('data-v33-tip')) return;
+      node.setAttribute('data-v33-tip', '1');
+      node.addEventListener('mouseenter', () => {
+        const isDrag = node.classList && node.classList.contains('viz-drag-handle');
+        const label = (node.textContent || '').trim().slice(0, 28);
+        showVizHoverTooltip(isDrag
+          ? '👆 Giữ chuột / ngón tay kéo trực tiếp điểm này trên hình'
+          : `👆 Nhấp trực tiếp trên hình${label ? ': ' + label : ' để đổi trạng thái'}`);
+      });
+      node.addEventListener('mouseleave', () => showVizHoverTooltip(''));
+    });
+
     if (svgLabels.size === 0) return;
 
-    const proofContainers = document.querySelectorAll('#sol-body, #thinking-box, #proof-primer-bridge, #final-ans');
+    const proofContainers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #proof-primer-bridge, #final-ans');
     proofContainers.forEach(box => {
       box.querySelectorAll('code:not(.cs-tok)').forEach(c => {
         const txt = (c.textContent || '').trim();
@@ -1249,8 +1331,14 @@
         if (!key) return;
         if (!svgLabels.has(txt) && !(key.length === 3 && [...key].every(ch => svgLabels.has(ch)))) return;
         c.classList.add('svg-hl-term');
-        c.onmouseenter = () => highlightSvgTargets(txt, true, svgLabels);
-        c.onmouseleave = () => highlightSvgTargets(txt, false, svgLabels);
+        c.onmouseenter = () => {
+          highlightSvgTargets(txt, true, svgLabels);
+          showVizHoverTooltip(`🔍 Đang soi đối tượng "${txt}" trên mô hình`);
+        };
+        c.onmouseleave = () => {
+          highlightSvgTargets(txt, false, svgLabels);
+          showVizHoverTooltip('');
+        };
       });
     });
   }
@@ -1296,7 +1384,7 @@
       barEl.classList.toggle('hidden', !problemCollapsed);
       const sumEl = document.getElementById('prob-collapsed-summary');
       if (sumEl && prob) {
-        sumEl.textContent = prob.code + ' · Đề ' + subExam + '/4: ' + prob.shortTitle + ' (đang thu gọn đề bài)';
+        sumEl.textContent = prob.code + ' · Bài ' + subExam + '/4: ' + prob.shortTitle + ' (đang thu gọn đề bài)';
       }
     }
     if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề' : '▴ Thu gọn';
@@ -1571,7 +1659,7 @@
       const st = masteryStatusOf(key);
       const cls = st === 'star' || st === 'solved' ? 'done' : (st === 'review' ? 'review' : '');
       const mark = st === 'star' ? '★ ' : (st === 'solved' ? '✓ ' : (st === 'review' ? '↺ ' : ''));
-      return `<button type="button" class="chip-exam-pill ${cls}" onclick="event.stopPropagation(); openProblemInStudio(${p.id}, ${k})">${mark}Đề ${k}</button>`;
+      return `<button type="button" class="chip-exam-pill ${cls}" onclick="event.stopPropagation(); openProblemInStudio(${p.id}, ${k})">${mark}Bài ${k}</button>`;
     }).join('');
     return `
       <div class="prob-chip ${active ? 'active' : ''}" onclick="openProblemInStudio(${p.id}, 1)">
@@ -1994,6 +2082,11 @@
     if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
       window.VIZ_ACTIVE_SET_STAGE(currentStage);
     }
+    const curSvg = document.querySelector('#viz-mount svg');
+    if (curSvg) {
+      v24VizMutGuard = true;
+      try { syncSvgStageProgressHud(curSvg); } finally { releaseVizMutGuardMicrotask(); }
+    }
     if (changed) triggerControlledVizStageAnim();
     if (prob) {
       updateStageVisibility(prob);
@@ -2085,6 +2178,28 @@
         ? arr[currentStage]
         : `<b>Bước ${currentStage}/4:</b> Quan sát sự thay đổi tương ứng trên mô hình trực quan.`;
     }
+    syncVizInteractiveGuide(prob);
+  }
+
+  function syncVizInteractiveGuide(prob) {
+    const guideEl = document.getElementById('viz-guide');
+    if (!guideEl || !prob) return;
+    const mount = document.getElementById('viz-mount');
+    const sliders = mount ? mount.querySelectorAll('input[type="range"]').length : 0;
+    const btns = mount ? mount.querySelectorAll('button').length : 0;
+    const drags = mount ? mount.querySelectorAll('.viz-drag-handle').length : 0;
+    const clickNodes = mount ? mount.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell]').length : 0;
+
+    const actions = [];
+    if (drags > 0) actions.push('<b>Kéo trực tiếp điểm sáng</b> trên hình SVG');
+    if (clickNodes > 0) actions.push('<b>Nhấp trực tiếp vào phần tử trên hình</b> để đổi trạng thái');
+    if (sliders > 0) actions.push(`<b>Kéo ${sliders > 1 ? sliders + ' thanh trượt' : 'thanh trượt'} tham số</b> để thử nghiệm tức thì`);
+    if (btns > 0) actions.push('<b>Bấm nút điều khiển</b> dưới hình để chạy thử kịch bản');
+    actions.push('Dùng dãy <b>0·Gốc → 4·Đáp án</b> (hoặc phím <b>← / →</b>) để xem 5 bước dựng hình &amp; bấm <b>✎ Vẽ lên hình</b> để kẻ đường phụ');
+
+    const customNote = (subExam === 1 && prob.vizGuideHtml) ? `<div style="margin-bottom:3px;">${prob.vizGuideHtml}</div>` : '';
+    guideEl.innerHTML = `${customNote}<div>💡 <b>Hướng dẫn tương tác:</b> ${actions.join(' • ')}.</div>`;
+    guideEl.classList.remove('hidden');
   }
 
   function getSubExamObj(prob) {
@@ -2109,12 +2224,12 @@
         ${tiers.map(t => `
           <div class="variant-card">
             <div>
-              <div style="font-size:12px;font-weight:850;color:var(--blue);margin-bottom:4px;">Đề ${t.num}/4</div>
-              <div style="font-weight:800;font-size:13.5px;">${t.title}</div>
+              <div style="font-size:12px;font-weight:850;color:var(--blue);margin-bottom:4px;">Bài ${t.num}/4</div>
+              <div style="font-weight:800;font-size:13.5px;">${String(t.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '')}</div>
               <div style="font-size:12.2px;color:var(--muted);margin-top:4px;">${t.twist}</div>
             </div>
             <div>
-              <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 0)">Mở Đề ${t.num} →</button>
+              <button type="button" class="btn stepper-btn" onclick="openVariantAndScroll(${t.num}, 0)">Mở Bài ${t.num} →</button>
             </div>
           </div>
         `).join('')}
@@ -2136,8 +2251,8 @@
       ? prob.shortTitle
       : String(nextObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
     strip.innerHTML = `
-      <span>${subExam < 4 ? '🔥 <b>Bước luyện tiếp theo trong chuyên đề:</b>' : '↺ <b>Đã ở mức cuối chuyên đề:</b>'} Đề ${nextNum}/4 — ${cleanNext}</span>
-      <button type="button" class="btn btn-amber stepper-btn" onclick="openVariantAndScroll(${nextNum}, 0)">Làm Đề ${nextNum} →</button>
+      <span>${subExam < 4 ? '🔥 <b>Bài luyện tiếp theo trong chuyên đề:</b>' : '↺ <b>Đã ở mức cuối chuyên đề:</b>'} Bài ${nextNum}/4 — ${cleanNext}</span>
+      <button type="button" class="btn btn-amber stepper-btn" onclick="openVariantAndScroll(${nextNum}, 0)">Làm Bài ${nextNum} →</button>
     `;
   }
 
@@ -2216,10 +2331,10 @@
       if (!desc) return '';
       const isAct = mode !== 'atlas' && t === activeTier;
       const btnAction = mode === 'atlas'
-        ? `<button type="button" class="btn-strip-action" onclick="openProblemInStudio(${prob.id}, ${t})">Đề ${t} →</button>`
+        ? `<button type="button" class="btn-strip-action" onclick="openProblemInStudio(${prob.id}, ${t})">Bài ${t} →</button>`
         : (isAct
-          ? `<span class="badge badge-topic" style="white-space:nowrap;">Đang xem Đề ${t}</span>`
-          : `<button type="button" class="btn-strip-action" onclick="switchSubExamKeepFormula(${t})">Sang Đề ${t}</button>`);
+          ? `<span class="badge badge-topic" style="white-space:nowrap;">Đang xem Bài ${t}</span>`
+          : `<button type="button" class="btn-strip-action" onclick="switchSubExamKeepFormula(${t})">Sang Bài ${t}</button>`);
       return `
         <div class="formula-tier-item ${isAct ? 'active-tier' : ''}">
           <div>${desc}</div>
@@ -2326,7 +2441,7 @@
 
     const hasFormula = Boolean((window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id]);
     document.getElementById('p-badges').innerHTML = `
-      <span class="meta-code-tag">${prob.code} · Đề ${subExam}/4</span>
+      <span class="meta-code-tag">${prob.code} · Bài ${subExam}/4</span>
       <span class="meta-sep">•</span>
       <span>${prob.domainShort || prob.topic} (${tradFlagsOf(prob)})</span>
       <span class="meta-sep">•</span>
@@ -2338,9 +2453,14 @@
 
     const cleanTitle = !subObj
       ? (prob.shortTitle || prob.title)
-      : String(subObj.title || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+      : String(subObj.title || '').replace(/^(?:Đề|Bài)\s*[1-4]\s*(\([^)]*\))?\s*:\s*/i, '');
     document.getElementById('p-title').textContent = cleanTitle;
-    document.getElementById('p-statement').innerHTML = subObj ? subObj.statementHtml : prob.statementHtml;
+    document.getElementById('p-statement').innerHTML = formatEditorialProblemStatement(subObj ? subObj.statementHtml : prob.statementHtml);
+
+    const fmtEl = document.getElementById('ans-format-hint');
+    if (fmtEl) {
+      fmtEl.innerHTML = buildAnswerFormatHintHtml(subObj || prob);
+    }
 
     const inp = document.getElementById('ans-input');
     inp.value = '';
@@ -2536,6 +2656,184 @@
     if (typeof window.syncParametricDrillForProblem === 'function') {
       window.syncParametricDrillForProblem(prob.id);
     }
+  }
+
+  function sanitizeStatementMarkup(rawHtml) {
+    if (!rawHtml) return '';
+    let s = String(rawHtml);
+    // 1. Strip redundant standalone meta-bracket headers <p><b>[Đề chính thức...]:</b></p>
+    s = s.replace(/<p>\s*<(?:b|strong)>\s*\[[^\]]+\]\s*:?\s*<\/(?:b|strong)>\s*:?\s*<\/p>/gi, '');
+    // 2. Strip inline leading meta-bracket tags [Đề ...]: / [Thử thách ...]:
+    s = s.replace(/<(?:b|strong)>\s*\[(?:Đề|Thử thách|Biến đổi|Bài toán)[^\]]*\]\s*:?\s*<\/(?:b|strong)>\s*:?\s*/gi, '');
+    s = s.replace(/\[(?:Đề|Thử thách|Biến đổi|Bài toán)[^\]]*\]\s*:?\s*/gi, '');
+    // 3. Upgrade inline raw slash fractions inside <code>...</code> to vertical textbook .m-frac
+    s = s.replace(/<code>\s*\{(\d+)\s*\/\s*(\d+)\}\s*<\/code>/g,
+      '{<span class="m-frac"><span class="num">$1</span><span class="den">$2</span></span>}');
+    s = s.replace(/<code>\s*(-?\d+)\s*\/\s*(\d+)\s*<\/code>/g,
+      '<span class="m-frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    s = s.replace(/<code>\s*([A-Z]{1,3})\s*\/\s*([A-Z]{1,3})\s*=\s*(-?\d+)\s*\/\s*(\d+)\s*<\/code>/g,
+      '<span class="m-frac"><span class="num"><code>$1</code></span><span class="den"><code>$2</code></span></span> = <span class="m-frac"><span class="num">$3</span><span class="den">$4</span></span>');
+    return s.trim();
+  }
+
+  function cleanVizHeadingSpoiler(rawTitle, acceptedAnswers) {
+    let t = String(rawTitle || '').trim();
+    if (!t) return 'Mô Hình Trực Quan Tương Tác';
+    const ans0 = String((acceptedAnswers || [])[0] || '').trim();
+    const escAns = ans0 ? ans0.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+
+    // 1. Strip trailing parenthetical spoiler "(... = ans ...)" before arrow/colon splits so clock times like "4:00" remain intact
+    if (escAns) {
+      const parenAnsRe = new RegExp(`\\s*\\([^()]*\\b${escAns}(?:\\b|°|!|cm|m|dm|km|giờ|phút|\\))[^()]*\\)\\s*$`, 'i');
+      const candP = t.replace(parenAnsRe, '').trim();
+      if (candP.length >= 12) t = candP;
+    }
+
+    // 2. Strip trailing arrow consequence "⇒ ..." or "→ ..."
+    if (/[⇒→]/.test(t)) {
+      const idx = t.search(/\s*[⇒→]/);
+      if (idx >= 12) {
+        t = t.slice(0, idx).trim();
+      } else {
+        t = t.replace(/[⇒→]/g, '—').trim();
+      }
+    }
+
+    // 3. Strip trailing ": <conclusion containing answer>" or "— <conclusion containing answer>" (requiring whitespace after colon so "4:00" is untouched)
+    if (escAns) {
+      const ansTailColonRe = new RegExp(`\\s*(?::\\s+|[—–-]\\s*)[^:—–-]*\\b${escAns}(\\b|°|!|cm|m|dm|km|giờ|phút|$).*$`, 'i');
+      const candidate = t.replace(ansTailColonRe, '').trim();
+      if (candidate.length >= 14) t = candidate;
+    }
+
+    // 4. Strip trailing "= <ans> [unit]!"
+    if (escAns) {
+      const eqAnsRe = new RegExp(`\\s*(=|là|được)\\s*${escAns}(?:\\s*(?:cm²|cm|m²|m|dm|km|ft²|ft|giờ|phút|tủ|cách|vòng|lần|điểm|độ|°|que|ô|số|viên|cặp|bộ|hình|nghiệm))?\\s*[!)]*\\s*$`, 'i');
+      const cand2 = t.replace(eqAnsRe, '').trim();
+      if (cand2.length >= 12) t = cand2;
+    }
+
+    const genericTailEq = /\s*=\s*\d+\s*(?:cm²|cm|m|giờ|phút|tủ|cách|vòng|lần|điểm|độ|°)\s*!?\s*$/i;
+    if (genericTailEq.test(t)) {
+      const cand3 = t.replace(genericTailEq, '').trim();
+      if (cand3.length >= 12) t = cand3;
+    }
+    t = t.replace(/\s*=\s*-?\d+(?:\/\d+)?\s*!\s*$/, '').trim();
+    if ((t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length) {
+      t = t.replace(/\s*\([^()]*$/, '').trim();
+    }
+    t = t.replace(/[\s:—–\-,;]+$/, '').replace(/!+$/, '').trim();
+
+    if (escAns && ans0.length >= 2) {
+      const checkRe = new RegExp('(=|→|⇒|là|được)\\s*' + escAns + '(\\b|°|!|$)', 'i');
+      if (checkRe.test(t)) {
+        t = t.replace(new RegExp('\\s*(=|là|được)\\s*' + escAns + '[^,;:)]*', 'gi'), '').replace(/[\s:—–\-,;]+$/, '').trim();
+      }
+    }
+    if (/(⇒|→|=\s*\d+\s*(cm|m|giờ|phút|tủ|cách|vòng|lần|điểm|độ|°)?\s*(!|\))?$)/i.test(t)) {
+      t = t.replace(/\s*=\s*\d+\s*(cm|m|giờ|phút|tủ|cách|vòng|lần|điểm|độ|°)?\s*(!|\))?$/i, '').replace(/[⇒→]/g, '·').trim();
+    }
+    return t;
+  }
+
+  function sanitizeAllStatementsAndVizTitlesAtBoot() {
+    const vCap = window.VARIANT_STAGE_CAPTIONS || {};
+    problems.forEach(p => {
+      p.statementHtml = sanitizeStatementMarkup(p.statementHtml);
+      p.vizTitle = cleanVizHeadingSpoiler(p.vizTitle, p.acceptedAnswers);
+      [2, 3, 4].forEach(ex => {
+        const sub = p['exam' + ex];
+        if (!sub) return;
+        sub.statementHtml = sanitizeStatementMarkup(sub.statementHtml);
+        const vk = p.id + '-' + ex;
+        if (vCap[vk] && vCap[vk].title) {
+          vCap[vk].title = cleanVizHeadingSpoiler(vCap[vk].title, sub.acceptedAnswers);
+        }
+      });
+    });
+  }
+
+  function formatEditorialProblemStatement(rawHtml) {
+    const cleaned = sanitizeStatementMarkup(rawHtml);
+    if (!cleaned) return '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = cleaned;
+    const children = Array.from(tmp.children);
+    if (!children.length) return `<div class="stmt-editorial-wrap"><p>${cleaned}</p></div>`;
+
+    const qStartRe = /^\s*(?:<(?:b|strong)>\s*(?:Câu\s*hỏi|Yêu\s*cầu)[^<]*<\/(?:b|strong)>\s*:?\s*|(?:Hỏi|Tìm|Tính|Hãy\s+(?:tính|tìm|xác định|cho biết|đếm|chứng minh)|Xác định|Đếm\s+xem|Chứng minh)\b)/i;
+    const outBlocks = [];
+    let questionHtml = '';
+
+    // Check if last <p> is a dedicated target question paragraph (or split final question sentence of a single <p>)
+    const lastEl = children[children.length - 1];
+    if (children.length >= 2 && lastEl.tagName === 'P' && qStartRe.test(lastEl.innerHTML || '')) {
+      questionHtml = (lastEl.innerHTML || '').replace(/^\s*<(?:b|strong)>\s*Câu\s*hỏi\s*:?\s*<\/(?:b|strong)>\s*:?\s*/i, '').trim();
+      children.pop();
+    } else if (children.length === 1 && lastEl.tagName === 'P') {
+      const fullH = (lastEl.innerHTML || '').trim();
+      const splitM = fullH.match(/^([\s\S]{48,}?[.!])\s+((?:<(?:b|strong)>\s*Câu\s*hỏi[^<]*<\/(?:b|strong)>\s*:?\s*|(?:Hỏi|Tìm|Tính|Hãy\s+(?:tính|tìm|xác định|cho biết|đếm)|Xác định)\s+)[\s\S]+)$/i);
+      if (splitM) {
+        lastEl.innerHTML = splitM[1].trim();
+        questionHtml = splitM[2].replace(/^\s*<(?:b|strong)>\s*Câu\s*hỏi\s*:?\s*<\/(?:b|strong)>\s*:?\s*/i, '').trim();
+      }
+    }
+
+    children.forEach(el => {
+      if (el.tagName === 'UL' || el.tagName === 'OL') {
+        const lis = Array.from(el.children).filter(c => c.tagName === 'LI');
+        if (lis.length) {
+          outBlocks.push(`<div class="stmt-cond-list">${lis.map(li => `<div class="stmt-cond-item">${li.innerHTML}</div>`).join('')}</div>`);
+          return;
+        }
+      }
+      if (el.tagName === 'P') {
+        const pHtml = (el.innerHTML || '').trim();
+        const bulletParts = pHtml.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-]\s+)/i);
+        if (bulletParts.length >= 2) {
+          if (bulletParts[0].trim()) outBlocks.push(`<p>${bulletParts[0].trim()}</p>`);
+          const items = bulletParts.slice(1).map(seg => `<div class="stmt-cond-item">${seg.replace(/^(<b>\s*)?[•–—\-]\s*/i, '$1').trim()}</div>`).join('');
+          outBlocks.push(`<div class="stmt-cond-list">${items}</div>`);
+          return;
+        }
+      }
+      outBlocks.push(el.outerHTML);
+    });
+
+    if (questionHtml) {
+      outBlocks.push(`
+        <div class="stmt-question-callout">
+          <span class="stmt-q-badge">🎯 YÊU CẦU</span>
+          <div class="stmt-q-text">${questionHtml}</div>
+        </div>
+      `);
+    }
+    return `<div class="stmt-editorial-wrap">${outBlocks.join('')}</div>`;
+  }
+
+  function buildAnswerFormatHintHtml(activeObj) {
+    if (!activeObj) return '';
+    const acc = Array.isArray(activeObj.acceptedAnswers) ? activeObj.acceptedAnswers : [];
+    const primary = String(acc[0] || '').trim();
+    const lowerAll = acc.map(a => String(a || '').toLowerCase().trim());
+    let fmtLabel = 'Số nguyên chính xác (không ghi kèm đơn vị)';
+    if (lowerAll.some(a => a === 'khong' || a === 'khong the' || a === 'co' || a === 'an' || a === 'binh')) {
+      if (lowerAll.some(a => a === 'an' || a === 'binh')) {
+        fmtLabel = 'Tên người thắng hoặc nước đi đầu theo đề';
+      } else {
+        fmtLabel = 'Kết luận Có / Không (hoặc mã số theo quy ước đề)';
+      }
+    } else if (/^-?\d+\s*\/\s*\d+$/.test(primary)) {
+      fmtLabel = 'Phân số tối giản a/b (không để khoảng trắng thừa)';
+    } else if (/^-?\d+\.\d+$/.test(primary)) {
+      fmtLabel = 'Số thập phân hoặc phân số tối giản';
+    } else if (/[,;()]/.test(primary)) {
+      fmtLabel = 'Cặp / bộ số đúng thứ tự đề yêu cầu';
+    }
+    return `
+      <span class="ans-fmt-pill">⌨️ Định dạng đáp số: <b>${fmtLabel}</b></span>
+      <span class="ans-fmt-couple-tip">💡 Rê chuột vào ký hiệu gạch chân để soi trực tiếp trên mô hình</span>
+    `;
   }
 
   // Format Concept & Symbol Primer inside #thinking-box into a dedicated visual card + numbered roadmap across all 4 grades
@@ -3110,8 +3408,8 @@
     const heading = document.getElementById('sol-section-heading');
     const tabsEl = document.getElementById('sol-tabs');
     const dLabel = subExam === 4
-      ? `Đề 4 (${subObj.exam})`
-      : (subExam === 3 ? `Đề 3 (${subObj.exam})` : `Đề 2 (${subObj.exam})`);
+      ? `Bài 4 (${subObj.exam})`
+      : (subExam === 3 ? `Bài 3 (${subObj.exam})` : `Bài 2 (${subObj.exam})`);
 
     if (!subObj.secondWayHtml) {
       if (heading) heading.textContent = `Lời giải chi tiết — ${dLabel}`;
@@ -3243,7 +3541,7 @@
 
     hb.innerHTML = `
       <div class="hint-header">
-        <span class="hint-header-title">GỢI Ý SOCRATIC TỪNG NẤC — ĐỀ ${subExam}/4</span>
+        <span class="hint-header-title">GỢI Ý SOCRATIC TỪNG NẤC — BÀI ${subExam}/4</span>
         <button type="button" class="btn-strip-action" onclick="toggleHint()">✕ Thu gọn</button>
       </div>
       <div class="hint-tier-tabs">${tabsHtml}</div>
@@ -3617,7 +3915,7 @@
   };
 
   function shortCatTitle(t) {
-    return String(t || '').replace(/^Đề\s*[2-4]\s*(\([^)]*\))?\s*:\s*/i, '');
+    return String(t || '').replace(/^(?:Đề|Bài)\s*[1-4]\s*(\([^)]*\))?\s*:\s*/i, '');
   }
 
   function renderCatalogStatusOrAns(key, ansHtml) {
@@ -3648,9 +3946,9 @@
       <td style="padding:9px 8px;${dimStyle}">
         <div class="cat-cell-head">
           <button type="button" class="cat-exam-btn" onclick="jumpFromCatalog(${p.id}, ${tier}, 0)">
-            <span class="cat-tier-tag">Đề ${tier}</span>${titleStr}
+            <span class="cat-tier-tag">Bài ${tier}</span>${titleStr}
           </button>
-          <span role="button" tabindex="0" class="cat-peek-sol-btn" onclick="jumpFromCatalog(${p.id}, ${tier}, 4)" title="Mở thẳng lời giải Đề ${tier}">📖</span>
+          <span role="button" tabindex="0" class="cat-peek-sol-btn" onclick="jumpFromCatalog(${p.id}, ${tier}, 4)" title="Mở thẳng hồ sơ lời giải 6 mục Bài ${tier}">📖</span>
         </div>
         ${renderCatalogStatusOrAns(key, ansHtml)}
       </td>
@@ -3746,10 +4044,10 @@
           <thead>
             <tr style="border-bottom:2px solid var(--border);color:var(--muted);">
               <th style="padding:8px;">Mã CĐ</th>
-              <th style="padding:8px;">Đề 1 • Bài Mẫu (3 Cách)</th>
-              <th style="padding:8px;">Đề 2 • Biến Đổi Tương Tự</th>
-              <th style="padding:8px;">Đề 3 • Đề Thi Mới</th>
-              <th style="padding:8px;">Đề 4 • Thử Thách</th>
+              <th style="padding:8px;">Bài 1 • Bài Mẫu (3 Cách)</th>
+              <th style="padding:8px;">Bài 2 • Biến Đổi Tương Tự</th>
+              <th style="padding:8px;">Bài 3 • Vận Dụng Thực Chiến</th>
+              <th style="padding:8px;">Bài 4 • Thử Thách Nâng Cao</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -4008,6 +4306,7 @@
   };
 
   function bootApp() {
+    sanitizeAllStatementsAndVizTitlesAtBoot();
     syncDynamicCatalogCounters();
     applyThemeClasses();
     applyFontScale();

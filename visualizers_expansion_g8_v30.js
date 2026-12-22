@@ -243,7 +243,7 @@
     sl.addEventListener('input', () => { idx = parseInt(sl.value, 10); if (st === 0) st = 2; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      idx = [1, 1, 1, 3, 4][s] || 1;
+      idx = [0, 1, 2, 3, 4][s] ?? 1;
       sl.value = String(idx);
       render();
     };
@@ -398,7 +398,7 @@
     sl.addEventListener('input', () => { xv = parseInt(sl.value, 10) * 0.5; if (st === 0) st = 2; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      const preset = [2, 2, 2, 4, 2][s] || 2;
+      const preset = [0, 2, 3, 4, 2][s] ?? 2;
       sl.value = String(preset);
       xv = preset * 0.5;
       render();
@@ -492,7 +492,7 @@
     });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      mode = [0, 0, 0, 1, 0][s] || 0;
+      mode = [0, 1, 0, 1, 0][s] || 0;
       render();
     };
     render();
@@ -570,7 +570,7 @@
     sl.addEventListener('input', () => { xv = parseInt(sl.value, 10); if (st === 0) st = 3; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      xv = [-2, -2, -2, -5, 0][s] ?? 0;
+      xv = [-3, -2, -1, -5, 0][s] ?? 0;
       sl.value = String(xv);
       render();
     };
@@ -731,7 +731,7 @@
     sl.addEventListener('input', () => { mv = parseInt(sl.value, 10); if (st === 0) st = 3; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      mv = [1, 1, 3, 2, 2][s] ?? 2;
+      mv = [0, 1, 3, 2, 2][s] ?? 2;
       sl.value = String(mv);
       render();
     };
@@ -1072,7 +1072,7 @@
     el.querySelector('#v30-319d-btn').addEventListener('click', () => { mode = 1 - mode; if (st === 0) st = 2; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      mode = s === 3 ? 1 : 0;
+      mode = s % 2;
       render();
     };
     render();
@@ -1952,7 +1952,7 @@
     sl.addEventListener('input', () => { wIdx = parseInt(sl.value, 10); if (st === 0) st = 3; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      wIdx = [0, 0, 2, 3, 5][s] ?? 5;
+      wIdx = [0, 1, 2, 3, 5][s] ?? 5;
       sl.value = String(wIdx);
       render();
     };
@@ -2030,7 +2030,7 @@
     sl.addEventListener('input', () => { step = parseInt(sl.value, 10); if (st === 0) st = 3; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      step = [0, 0, 1, 2, 2][s] ?? 2;
+      step = [0, 1, 0, 2, 2][s] ?? 2;
       sl.value = String(step);
       render();
     };
@@ -2408,7 +2408,7 @@
     sl.addEventListener('input', () => { Tv = parseInt(sl.value, 10); if (st === 0) st = 3; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      Tv = [18, 18, 20, 20, 21][s] ?? 21;
+      Tv = [15, 18, 19, 20, 21][s] ?? 21;
       sl.value = String(Tv);
       render();
     };

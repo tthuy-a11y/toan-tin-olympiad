@@ -146,7 +146,7 @@
         bars += `
           <rect x="${x}" y="${(214 - bh).toFixed(1)}" width="20" height="${bh.toFixed(1)}" rx="4"
             fill="${valid ? 'rgba(16,185,129,0.55)' : 'rgba(244,63,94,0.38)'}"
-            stroke="${sel ? '#fde047' : (valid ? '#10b981' : '#f43f5e')}" stroke-width="${sel ? 2.5 : 1.3}" />
+            stroke="${sel ? '#d97706' : (valid ? '#10b981' : '#f43f5e')}" stroke-width="${sel ? 2.5 : 1.3}" />
           <text x="${x + 10}" y="230" text-anchor="middle" font-size="11.5" font-weight="800" fill="${valid ? '#10b981' : 'var(--muted)'}">${m}</text>
           <text x="${x + 10}" y="${(208 - bh).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="850" fill="var(--fg)">${w}</text>
         `;
@@ -853,7 +853,7 @@
         ${drawChain(rF, 48, 'Nhánh #1=F:', !firstT || stage >= 2)}
         ${drawChain(rT, 102, 'Nhánh #1=T:', firstT || stage >= 2)}
         ${stage >= 2 ? `
-          <rect x="194" y="43" width="298" height="98" rx="9" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5,3" />
+          <rect x="194" y="43" width="298" height="98" rx="9" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
           <text x="343" y="156" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">▲ Từ #3 đến #2025: HAI NHÁNH TRÙNG KHÍT 100% (F, T, F, T, ..., F)!</text>
         ` : ''}
         <rect x="24" y="172" width="472" height="76" rx="10" fill="var(--card-alt)" stroke="var(--border)" />
@@ -915,7 +915,7 @@
         grid += `
           <rect x="${x}" y="${y}" width="24" height="21" rx="4"
             fill="${win ? 'rgba(250,204,21,0.45)' : (elim ? 'rgba(244,63,94,0.14)' : 'rgba(16,185,129,0.28)')}"
-            stroke="${win ? '#fde047' : (elim ? 'rgba(244,63,94,0.4)' : '#10b981')}" stroke-width="${win ? 2.4 : 1.1}" />
+            stroke="${win ? '#d97706' : (elim ? 'rgba(244,63,94,0.4)' : '#10b981')}" stroke-width="${win ? 2.4 : 1.1}" />
           <text x="${x + 12}" y="${y + 14.5}" text-anchor="middle" font-size="10.5" font-weight="850" fill="${elim ? 'var(--muted)' : 'var(--fg)'}">${win ? '★' : (elim ? '✗' : i + 1)}</text>
         `;
       }
@@ -1000,8 +1000,8 @@
           <!-- Diagonal AC = 20 and Crease EF = 15 perpendicular at M(8,6) -->
           <line x1="${X(0)}" y1="${Y(0)}" x2="${X(16)}" y2="${Y(12)}" stroke="rgba(16,185,129,0.7)" stroke-width="1.8" stroke-dasharray="4,3" />
           <line x1="${X(12.5)}" y1="${Y(0)}" x2="${X(3.5)}" y2="${Y(12)}" stroke="#10b981" stroke-width="3" />
-          <circle cx="${X(8)}" cy="${Y(6)}" r="4.5" fill="#fde047" stroke="#111827" stroke-width="1.4" />
-          <text x="${X(8)+8}" y="${Y(6)+4}" font-size="12" font-weight="900" fill="#fde047">M(vuông góc)</text>
+          <circle cx="${X(8)}" cy="${Y(6)}" r="4.5" fill="#d97706" stroke="#111827" stroke-width="1.4" />
+          <text x="${X(8)+8}" y="${Y(6)+4}" font-size="12" font-weight="900" fill="#d97706">M(vuông góc)</text>
           <text x="${X(12.5)}" y="${Y(0)+16}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">E(12.5)</text>
           <text x="${X(3.5)}" y="${Y(12)-6}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">F(3.5)</text>
         ` : ''}
@@ -1078,8 +1078,8 @@
           <text x="${X(12)+5}" y="${Y(7.5)+4}" font-size="12" font-weight="900" fill="#f59e0b">E(DE=4.5)</text>
           <text x="${X(0)-6}" y="${Y(4)+4}" text-anchor="end" font-size="12" font-weight="900" fill="#10b981">F(AF=8)</text>
         ` : ''}
-        <circle cx="${X(6)}" cy="${Y(12)}" r="5" fill="#fde047" stroke="#111827" stroke-width="1.5" />
-        <text x="${X(6)}" y="${Y(12)-8}" text-anchor="middle" font-size="12" font-weight="900" fill="#fde047">M(C' trùng M)</text>
+        <circle cx="${X(6)}" cy="${Y(12)}" r="5" fill="#d97706" stroke="#111827" stroke-width="1.5" />
+        <text x="${X(6)}" y="${Y(12)-8}" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">M(C' trùng M)</text>
         <text x="${X(0)-5}" y="${Y(12)-6}" font-size="12" font-weight="800" fill="var(--fg)">A</text>
         <text x="${X(12)+5}" y="${Y(12)-6}" font-size="12" font-weight="800" fill="var(--fg)">D</text>
         <text x="${X(12)+5}" y="${Y(0)+12}" font-size="12" font-weight="800" fill="var(--muted)">C</text>
@@ -1150,7 +1150,7 @@
       const sumAng = angles.reduce((a, b) => a + b, 0);
 
       const vLabels = V.map((pt, i) => `
-        <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4.5" fill="#fde047" stroke="#111827" stroke-width="1.3" />
+        <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4.5" fill="#d97706" stroke="#111827" stroke-width="1.3" />
         <text x="${(cx + (pt[0]-cx)*1.16).toFixed(1)}" y="${(cy + (pt[1]-cy)*1.16 + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">A${i+1}</text>
       `).join('');
 
@@ -1552,7 +1552,7 @@
         bars += `
           <rect x="${bx}" y="${204 - bh}" width="14" height="${bh}" rx="3"
             fill="${e === 42 ? '#10b981' : 'rgba(56,189,248,0.35)'}"
-            stroke="${k === a ? '#fde047' : 'none'}" stroke-width="2" />
+            stroke="${k === a ? '#d97706' : 'none'}" stroke-width="2" />
           <text x="${bx + 7}" y="220" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--muted)">${k}</text>
         `;
       }
@@ -1615,7 +1615,7 @@
           <g data-i="${i}" style="cursor:pointer">
             <rect x="${x}" y="${y}" width="90" height="44" rx="8"
               fill="${stage >= 2 && hit ? 'rgba(16,185,129,0.30)' : 'var(--card)'}"
-              stroke="${sel ? '#fde047' : (stage >= 2 && hit ? '#10b981' : 'var(--border)')}" stroke-width="${sel ? 2.5 : 1.4}" />
+              stroke="${sel ? '#d97706' : (stage >= 2 && hit ? '#10b981' : 'var(--border)')}" stroke-width="${sel ? 2.5 : 1.4}" />
             <text x="${x + 45}" y="${y + 18}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">n = ${v}</text>
             <text x="${x + 45}" y="${y + 35}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${hit ? '#10b981' : 'var(--muted)'}">
               ${stage >= 1 ? `→ ${t} ${hit ? '★' : ''}` : 'n ⋮ 3'}
@@ -1689,7 +1689,7 @@
         pills += `
           <rect x="${px}" y="${py}" width="74" height="38" rx="8"
             fill="${sel ? 'rgba(245,158,11,0.34)' : 'rgba(16,185,129,0.20)'}"
-            stroke="${sel ? '#fde047' : '#10b981'}" stroke-width="${sel ? 2.4 : 1.4}" />
+            stroke="${sel ? '#d97706' : '#10b981'}" stroke-width="${sel ? 2.4 : 1.4}" />
           <text x="${px + 37}" y="${py + 16}" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--muted)">d = ${v}</text>
           <text x="${px + 37}" y="${py + 32}" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">x=${10000/v - 100}%</text>
         `;
@@ -1968,7 +1968,7 @@
         ${stage >= 2 ? `<polyline points="${pPts.join(' ')}" fill="none" stroke="#10b981" stroke-width="2.8" />` : ''}
         ${dots}
         ${stage >= 3 ? `
-          <circle cx="${X(5).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="6" fill="#10b981" stroke="#fde047" stroke-width="2" />
+          <circle cx="${X(5).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="6" fill="#10b981" stroke="#d97706" stroke-width="2" />
           <text x="${X(5).toFixed(1)}" y="${Y(0)+22}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#10b981">P(5) = 0 ★</text>
           <circle cx="${X(5).toFixed(1)}" cy="${Y(0.2).toFixed(1)}" r="4" fill="#f43f5e" />
           <text x="${X(5)-6}" y="${Y(0.2)-7}" text-anchor="end" font-size="11" font-weight="800" fill="#f43f5e">1/5 (Bẫy!)</text>
@@ -2388,16 +2388,16 @@
       }
       const beamCone = cur.torch === 'L'
         ? `<polygon points="169,86 300,58 300,118" fill="url(#sg-headlight)" class="fx-beacon-glow" />
-           <rect x="158" y="83" width="12" height="6.5" rx="2" fill="url(#sg-brass)" stroke="#fef08a" stroke-width="0.9" />`
+           <rect x="158" y="83" width="12" height="6.5" rx="2" fill="url(#sg-brass)" stroke="#d97706" stroke-width="0.9" />`
         : `<polygon points="351,86 220,58 220,118" fill="url(#sg-headlight-l)" class="fx-beacon-glow" />
-           <rect x="350" y="83" width="12" height="6.5" rx="2" fill="url(#sg-brass)" stroke="#fef08a" stroke-width="0.9" />`;
+           <rect x="350" y="83" width="12" height="6.5" rx="2" fill="url(#sg-brass)" stroke="#d97706" stroke-width="0.9" />`;
 
       svg.innerHTML = `
         <text x="260" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">Mô Phỏng Lịch Trình Qua Cầu Đêm Tối Ưu: t₁ + 2t₂ + t₄ = 1 + 4 + 10 + 2 = 17 Phút</text>
         <!-- Crescent Moon & Starry Night Backdrop over River -->
-        <path d="M 294 42 A 8 8 0 1 0 306 52 A 6.5 6.5 0 1 1 294 42 Z" fill="#fef08a" opacity="0.85" />
+        <path d="M 294 42 A 8 8 0 1 0 306 52 A 6.5 6.5 0 1 1 294 42 Z" fill="#d97706" opacity="0.85" />
         <circle cx="212" cy="45" r="1.2" fill="#e2e8f0" opacity="0.8" />
-        <circle cx="242" cy="39" r="1.0" fill="#fef08a" opacity="0.7" />
+        <circle cx="242" cy="39" r="1.0" fill="#d97706" opacity="0.7" />
         <circle cx="324" cy="46" r="1.1" fill="#e2e8f0" opacity="0.7" />
         ${drawBank(18, cur.L, cur.torch === 'L', 'BỜ XUẤT PHÁT', false)}
         <!-- Flowing Night River & Wooden Suspension Bridge + Flashlight Beam -->

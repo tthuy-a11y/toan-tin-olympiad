@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toán – Tin Olympiad Studio | Lớp 6–9 • 90 Chuyên Đề • 360 Bài Toán Học Sâu 6 Mục &amp; Mô Hình Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
 
@@ -17,7 +17,7 @@
       <div class="brand-logo" aria-hidden="true">∑</div>
       <div class="brand-text-wrap">
         <h1 class="brand-title">Toán – Tin Olympiad</h1>
-        <span id="hero-total-pill" class="hero-pill">6–9 • 256 Đề</span>
+        <span id="hero-total-pill" class="hero-pill">6–9 • 360 Bài</span>
       </div>
     </div>
 
@@ -29,7 +29,7 @@
       <button type="button" class="win-tab" data-appview="curriculum" onclick="switchAppView('curriculum')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span>Lộ Trình &amp; Năng Lực</span>
-        <span id="tab-cnt-curriculum" class="win-tab-count">64</span>
+        <span id="tab-cnt-curriculum" class="win-tab-count">90</span>
       </button>
       <button type="button" class="win-tab" data-appview="vault" onclick="switchAppView('vault')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -44,7 +44,7 @@
 
     <div class="topbar-right">
       <button type="button" id="progress-pill" class="progress-pill" onclick="switchAppView('curriculum')" title="Xem bản đồ tiến độ & năng lực 6 trục chuyên môn">
-        ✓ 0 / 256
+        ✓ 0 / 360
       </button>
       <div class="settings-dropdown-wrap">
         <button type="button" id="btn-display-settings" class="theme-btn" onclick="toggleDisplayPopover(event)" title="Tùy chỉnh cỡ chữ, bố cục khung hình, bảng màu và âm phản hồi">
@@ -121,7 +121,7 @@
           <select id="studio-prob-select" class="studio-prob-select" aria-label="Chọn nhanh chuyên đề trong khối" onchange="selectProblem(parseInt(this.value, 10), 1)"></select>
 
           <button type="button" id="btn-ctx-curriculum" class="btn stepper-btn" onclick="switchAppView('curriculum')" title="Xem bản đồ toàn bộ chuyên đề & tiến độ 6 trục">
-            Lộ trình 64 CĐ
+            Lộ trình 90 CĐ
           </button>
         </div>
 
@@ -178,6 +178,7 @@
 
               <!-- Thanh Tự Chấm & Dẫn Dắt Từng Bước -->
               <div class="practice-area-wrap">
+                <div id="ans-format-hint" class="ans-format-hint"></div>
                 <div class="practice-bar-clean">
                   <div class="ans-input-wrap">
                     <input id="ans-input" type="text" class="ans-input" autocomplete="off" placeholder="Nhập đáp số của bạn..." />
@@ -338,6 +339,7 @@
               <span id="viz-code-badge" class="window-strip-meta"></span>
             </div>
             <div class="viz-zoom-tools">
+              <button type="button" id="btn-viz-zoom" class="btn-strip-action" onclick="cycleVizSvgZoom()" title="Phóng cận cảnh chi tiết bên trong khung hình SVG (100% → 130% → 160%)">🔍 100%</button>
               <button type="button" id="btn-sketch-overlay" class="btn-strip-action" onclick="toggleSketchOverlay()" title="Vẽ phác đường phụ hoặc đánh dấu góc trực tiếp lên hình">✎ Vẽ lên hình</button>
               <button type="button" id="btn-viz-wide" class="btn-strip-action" onclick="toggleQuickWideViz()" title="Mở rộng kích thước cột hình minh họa">↔ Hình lớn</button>
               <button type="button" id="btn-viz-cinema" class="btn-strip-action" onclick="toggleVizCinema()" title="Phóng mô hình lên toàn màn hình">⛶ Toàn màn hình</button>
@@ -365,6 +367,7 @@
 
           <!-- Khung Sân Khấu SVG + Lớp Giấy Can Vẽ Đường Phụ Trong Suốt -->
           <div class="viz-stage-container">
+            <div id="viz-hover-tooltip" class="viz-hover-tooltip hidden" aria-hidden="true"></div>
             <div id="viz-mount" class="viz-mount-stage"></div>
 
             <!-- Lớp Giấy Can Vẽ Đường Phụ (Chỉ phủ đúng vùng hình SVG, không phủ lên thanh trượt bên dưới!) -->
@@ -542,36 +545,41 @@
 
   </main>
 
-  <script src="core_catalogs.js?v=32"></script>
-  <script src="compiled_data_g6.js?v=32"></script>
-  <script src="compiled_data_g7.js?v=32"></script>
-  <script src="compiled_data_g8.js?v=32"></script>
-  <script src="compiled_data_g9.js?v=32"></script>
-  <script src="data_expansion_g6_v30.js?v=32"></script>
-  <script src="data_expansion_g7_v30.js?v=32"></script>
-  <script src="data_expansion_g8_v30.js?v=32"></script>
-  <script src="data_expansion_g9_v30.js?v=32"></script>
-  <script src="problems_data.js?v=32"></script>
-  <script src="data_formula_encyclopedia_v22.js?v=32"></script>
-  <script src="data_deep_pedagogy_g6_v32.js?v=32"></script>
-  <script src="data_deep_pedagogy_g7_v32.js?v=32"></script>
-  <script src="data_deep_pedagogy_g8_v32.js?v=32"></script>
-  <script src="data_deep_pedagogy_g9_v32.js?v=32"></script>
-  <script src="svg_sprites_fx.js?v=32"></script>
-  <script src="visualizers.js?v=32"></script>
-  <script src="visualizers_extra.js?v=32"></script>
-  <script src="visualizers_recent.js?v=32"></script>
-  <script src="visualizers_variants.js?v=32"></script>
-  <script src="visualizers_spatial_3d_2d.js?v=32"></script>
-  <script src="visualizers_diverse_competitions.js?v=32"></script>
-  <script src="visualizers_us_intl_teen.js?v=32"></script>
-  <script src="visualizers_global_v15_g6_g7.js?v=32"></script>
-  <script src="visualizers_global_v15_g8_g9.js?v=32"></script>
-  <script src="visualizers_expansion_g6_v30.js?v=32"></script>
-  <script src="visualizers_expansion_g7_v30.js?v=32"></script>
-  <script src="visualizers_expansion_g8_v30.js?v=32"></script>
-  <script src="visualizers_expansion_g9_v30.js?v=32"></script>
-  <script src="app.js?v=32"></script>
-  <script src="mock_and_drill_engine_v31.js?v=32"></script>
+  <script src="core_catalogs.js?v=33"></script>
+  <script src="compiled_data_g6.js?v=33"></script>
+  <script src="compiled_data_g7.js?v=33"></script>
+  <script src="compiled_data_g8.js?v=33"></script>
+  <script src="compiled_data_g9.js?v=33"></script>
+  <script src="data_expansion_g6_v30.js?v=33"></script>
+  <script src="data_expansion_g7_v30.js?v=33"></script>
+  <script src="data_expansion_g8_v30.js?v=33"></script>
+  <script src="data_expansion_g9_v30.js?v=33"></script>
+  <script src="problems_data.js?v=33"></script>
+  <script src="data_formula_encyclopedia_v22.js?v=33"></script>
+  <script src="data_deep_pedagogy_g6_v32.js?v=33"></script>
+  <script src="data_deep_pedagogy_g7_v32.js?v=33"></script>
+  <script src="data_deep_pedagogy_g8_v32.js?v=33"></script>
+  <script src="data_deep_pedagogy_g9_v32.js?v=33"></script>
+  <script src="svg_sprites_fx.js?v=33"></script>
+  <script src="visualizers.js?v=33"></script>
+  <script src="visualizers_extra.js?v=33"></script>
+  <script src="visualizers_recent.js?v=33"></script>
+  <script src="visualizers_variants.js?v=33"></script>
+  <script src="visualizers_spatial_3d_2d.js?v=33"></script>
+  <script src="visualizers_diverse_competitions.js?v=33"></script>
+  <script src="visualizers_us_intl_teen.js?v=33"></script>
+  <script src="visualizers_global_v15_g6_g7.js?v=33"></script>
+  <script src="visualizers_global_v15_g8_g9.js?v=33"></script>
+  <script src="visualizers_expansion_g6_v30.js?v=33"></script>
+  <script src="visualizers_expansion_g7_v30.js?v=33"></script>
+  <script src="visualizers_expansion_g8_v30.js?v=33"></script>
+  <script src="visualizers_expansion_g9_v30.js?v=33"></script>
+  <script src="visualizers_upgrade_g6_v33.js?v=33"></script>
+  <script src="visualizers_upgrade_g7_v33.js?v=33"></script>
+  <script src="visualizers_upgrade_g8_v33.js?v=33"></script>
+  <script src="visualizers_upgrade_g9a_v33.js?v=33"></script>
+  <script src="visualizers_upgrade_g9b_v33.js?v=33"></script>
+  <script src="app.js?v=33"></script>
+  <script src="mock_and_drill_engine_v31.js?v=33"></script>
 </body>
 </html>

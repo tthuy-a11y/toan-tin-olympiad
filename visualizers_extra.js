@@ -273,11 +273,9 @@
 
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
       stop();
-      if (st === 0) { tIn.value = 0; render(); }
-      else if (st === 1) { animateToT(111, 1400); } // First encounter at t = 10/9 = 1.11h
-      else if (st === 2) { animateToT(159, 1200); } // Return encounter at An
-      else if (st === 3) { animateToT(188, 1200); }
-      else { animateToT(200, 1200); }
+      const targets = [0, 111, 159, 188, 200];
+      tIn.value = targets[st] !== undefined ? targets[st] : 200;
+      render();
     };
 
     tIn.oninput = () => { stop(); render(); };

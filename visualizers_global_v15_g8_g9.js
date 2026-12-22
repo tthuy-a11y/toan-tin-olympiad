@@ -90,7 +90,7 @@
         const kingShow = (st >= 1 && i === 0) || (st >= 2 && i === 1) || (st >= 3 && i === 2);
         const isSel = st >= 1 && i === sel;
         const fill = kingShow ? 'rgba(245,158,11,0.32)' : (step1.has(i) && st >= 1 ? 'rgba(16,185,129,0.25)' : (step2.has(i) && st >= 1 ? 'rgba(56,189,248,0.25)' : 'var(--card)'));
-        const stroke = isSel ? '#fde047' : (kingShow ? '#f59e0b' : (i < 3 ? '#38bdf8' : 'var(--border-bright)'));
+        const stroke = isSel ? '#d97706' : (kingShow ? '#f59e0b' : (i < 3 ? '#38bdf8' : 'var(--border-bright)'));
         nodes += `
           <g data-v="${i}" style="cursor:pointer">
             <circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${i < 3 ? 19 : 14}" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3 : 1.8}"/>
@@ -112,7 +112,7 @@
         <text x="421" y="170" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--muted)">Cực hạn liên tiếp:</text>
         <text x="421" y="191" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--fg)">A → B → C → A (3 Vua)</text>
         <text x="421" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">D₁..D₇ thua cả {A,B,C}</text>
-        <text x="421" y="236" text-anchor="middle" font-size="13.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">${st >= 4 ? '🎯 Min = 3 Vua!' : 'Không có 1 Vua ⇒ ≥ 3 Vua'}</text>
+        <text x="421" y="236" text-anchor="middle" font-size="13.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">${st >= 4 ? '🎯 Min = 3 Vua!' : 'Không có 1 Vua ⇒ ≥ 3 Vua'}</text>
       `;
       svg.querySelectorAll('[data-v]').forEach(g => g.addEventListener('click', () => {
         sel = +g.getAttribute('data-v');
@@ -164,7 +164,7 @@
         arrows += `<path d="M ${xs[1]-14} 140 Q ${(xs[0]+xs[1])/2} 168 ${xs[0]+14} 140" fill="none" stroke="#fbbf24" stroke-width="2.4"/>`;
         arrows += `<ellipse cx="${(xs[0]+xs[1])/2}" cy="96" rx="5.5" ry="4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>`;
         arrows += `<ellipse cx="${(xs[0]+xs[1])/2}" cy="156" rx="5.5" ry="4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>`;
-        arrows += `<text x="${(xs[0]+xs[1])/2}" y="80" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fde047">Min d=1: P₁ ⇄ P₂</text>`;
+        arrows += `<text x="${(xs[0]+xs[1])/2}" y="80" text-anchor="middle" font-size="10.8" font-weight="900" fill="#d97706">Min d=1: P₁ ⇄ P₂</text>`;
       }
       if (st >= 2) {
         for (let i = 2; i < 7; i++) {
@@ -444,7 +444,7 @@
         }).join('')}
         ${hexes}
         <polygon points="${polyPts(cx, cy, 33, 5, -90)}" fill="#0f172a" stroke="#fbbf24" stroke-width="2.6"/>
-        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047">Đen (5 cạnh)</text>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d97706">Đen (5 cạnh)</text>
         <!-- Clean Open Euler Balance Bars on Right -->
         <text x="398" y="62" text-anchor="middle" font-size="12.5" font-weight="900" fill="#38bdf8">${sol.name}</text>
         <text x="322" y="96" font-size="12.5" font-weight="800" fill="var(--fg)">Đỉnh V = ${sol.V}</text>
@@ -560,7 +560,7 @@
         <text x="390" y="70" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">CHỨNG MINH E ≤ 3V − 6</text>
         <text x="390" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">Mỗi mặt ≥ 3 cạnh ⇒ 3F ≤ 2E</text>
         <text x="390" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8">2 = V − E + F ≤ V − E/3</text>
-        <text x="390" y="146" text-anchor="middle" font-size="12.2" font-weight="900" fill="#fde047">⇒ E ≤ 3(12) − 6 = 30!</text>
+        <text x="390" y="146" text-anchor="middle" font-size="12.2" font-weight="900" fill="#d97706">⇒ E ≤ 3(12) − 6 = 30!</text>
         <line x1="294" y1="164" x2="486" y2="164" stroke="var(--border)"/>
         <text x="390" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--muted)">Đang dựng: ${showCnt} / 30 tuyến phẳng</text>
         <text x="390" y="220" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">${st >= 4 ? '🎯 E_max = 30 tuyến!' : 'F = 20 mặt tam giác'}</text>
@@ -639,7 +639,7 @@
         <text x="384" y="185" text-anchor="middle" font-size="11.3" font-weight="800" fill="${regions === pow2 ? 'var(--muted)' : '#fb7185'}">
           So với 2^(${n}−1) = ${pow2}: ${regions === pow2 ? 'Đang khớp ngẫu nhiên!' : 'PHÁ VỠ QUY LUẬT 32 → 31!'}
         </text>
-        <text x="384" y="216" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fde047">1, 2, 4, 8, 16, 31!</text>
+        <text x="384" y="216" text-anchor="middle" font-size="13.5" font-weight="900" fill="#d97706">1, 2, 4, 8, 16, 31!</text>
       `;
       el.querySelector('#v15-314c-lbl').textContent = `${n} điểm → ${regions} miền`;
       el.querySelector('#v15-314c-info').innerHTML = `Tại <code>n = 6</code>: <code>V = 6 + 15 = 21</code>, <code>E = 6 + 15 + 30 = 51</code> ⇒ <b>R(6) = 51 − 21 + 1 = 31 miền</b> (cảnh tỉnh mọi phép đoán quy nạp thiếu chứng minh)!`;
@@ -702,7 +702,7 @@
         <text x="388" y="148" text-anchor="middle" font-size="12.2" font-weight="800" fill="#f59e0b">Số mặt F = ${st === 0 ? '6' : '6 + 8 = 14'}</text>
         <text x="388" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#10b981">Euler: ${st === 0 ? '8 − 12 + 6 = 2 ✓' : '24 − 36 + 14 = 2 ✓'}</text>
         <line x1="290" y1="188" x2="486" y2="188" stroke="var(--border)"/>
-        <text x="388" y="220" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">${st >= 4 ? '🎯 V + E + F = 74!' : 'Tổng 24 + 36 + 14 = ?'}</text>
+        <text x="388" y="220" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">${st >= 4 ? '🎯 V + E + F = 74!' : 'Tổng 24 + 36 + 14 = ?'}</text>
       `;
       el.querySelector('#v15-314d-info').innerHTML = `Cắt 8 góc chưa chạm trung điểm: <code>V = 24, E = 36, F = 14</code> (Euler <code>24 − 36 + 14 = 2</code>) ⇒ <b>V + E + F = 74</b>!`;
     }
@@ -750,8 +750,8 @@
         <text x="382" y="125" text-anchor="middle" font-size="11.5" font-weight="850" fill="#34d399">Bước 2 Euclid: B − 2(7n + 1)</text>
         <text x="382" y="147" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">${B} − 2×${R1} = 1!</text>
         <rect x="26" y="178" width="468" height="72" rx="11" fill="${st >= 4 ? 'rgba(16,185,129,0.14)' : 'var(--card)'}" stroke="${st >= 3 ? '#10b981' : 'var(--border)'}" stroke-width="${st >= 4 ? 2.4 : 1.8}" class="${st >= 4 ? 'fx-target-pulse' : ''}"/>
-        <text x="260" y="205" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">Đẳng thức Bézout: 3×(${B}) − 2×(${A}) = ${3*B} − ${2*A} = 1</text>
-        <text x="260" y="234" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">🎯 ƯCLN(21n + 4, 14n + 3) = 1 với MỌI n!</text>
+        <text x="260" y="205" text-anchor="middle" font-size="12.5" font-weight="900" fill="#d97706">Đẳng thức Bézout: 3×(${B}) − 2×(${A}) = ${3*B} − ${2*A} = 1</text>
+        <text x="260" y="234" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">${st >= 4 ? '🎯 ƯCLN(21n + 4, 14n + 3) = 1 với MỌI n!' : 'Khử tuyến tính n qua 2 nhịp chia Euclid'}</text>
       `;
       el.querySelector('#v15-315a-lbl').textContent = `${n} → phân số ${A}/${B}`;
       el.querySelector('#v15-315a-info').innerHTML = `Vì <code>3(14n + 3) − 2(21n + 4) = 1</code> đúng với mọi <code>n</code> nên ước chung lớn nhất luôn bằng <b>1</b>!`;
@@ -791,12 +791,12 @@
         const sel = k === n;
         bars += `<rect x="${x.toFixed(1)}" y="${y}" width="14" height="${h}" rx="3"
           fill="${g === 17 ? 'rgba(16,185,129,0.75)' : (sel ? 'rgba(56,189,248,0.7)' : 'rgba(148,163,184,0.28)')}"
-          stroke="${sel ? '#fde047' : (g === 17 ? '#10b981' : 'none')}" stroke-width="${sel ? 2.2 : 1}"/>`;
+          stroke="${sel ? '#d97706' : (g === 17 ? '#10b981' : 'none')}" stroke-width="${sel ? 2.2 : 1}"/>`;
         if (g === 17 || k === 1 || k === 26 || sel) {
           bars += `<text x="${(x + 7).toFixed(1)}" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="${g===17?'#10b981':'var(--muted)'}">${k}</text>`;
         }
         if (g === 17) {
-          bars += `<text x="${(x + 7).toFixed(1)}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="900" fill="#fde047">17★</text>`;
+          bars += `<text x="${(x + 7).toFixed(1)}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="900" fill="#d97706">17★</text>`;
         }
       }
       const A = n * n + 4, B = (n + 1) * (n + 1) + 4, G = gcd(A, B);
@@ -850,7 +850,7 @@
         <text x="260" y="213" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">
           ${st < 3 ? 'Mỗi phép chia có dư ở số mũ a = bq + r khớp 1-1 với phép chia đa thức nhị phân!' : 'Bước 3: 12 mod 6 = 0 ⇒ 2¹² − 1 = (2⁶ − 1)(2⁶ + 1) chia hết hoàn toàn!'}
         </text>
-        <text x="260" y="239" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="239" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 ƯCLN(2³⁰ − 1, 2¹⁸ − 1) = 2⁶ − 1 = 63!' : 'ƯCLN(30, 18) = 6 ⇒ 111111₂ = 63'}
         </text>
       `;
@@ -899,7 +899,7 @@
         <line x1="348" y1="132" x2="488" y2="132" stroke="var(--border)"/>
         <text x="418" y="156" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Đã cắt: ${lim} / 10 vuông</text>
         <text x="418" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#fb7185">Lưu ý cuối: 2 ÷ 1 = 2 ô 1×1!</text>
-        <text x="418" y="207" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">🎯 Tổng = 10 vuông!</text>
+        <text x="418" y="207" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">${st >= 4 ? '🎯 Tổng = 10 vuông!' : 'Cắt dần theo thương Euclid'}</text>
         <text x="260" y="248" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--muted)">Kiểm chứng diện tích: 55²+34²+21²+13²+8²+5²+3²+2²+1²+1² = 4895 = 89 × 55 ✓</text>
       `;
       el.querySelector('#v15-315d-info').innerHTML = `Cắt tham lam chính là tổng các thương số của Thuật toán Euclid: <code>1+1+1+1+1+1+1+1 + 2 =</code> <b>10 hình vuông</b>!`;
@@ -1045,7 +1045,7 @@
           nHtml += `
             <circle cx="${nd.x}" cy="${nd.y}" r="19" fill="${st >= 4 ? 'rgba(16,185,129,0.3)' : 'rgba(56,189,248,0.25)'}" stroke="${st >= 4 ? '#10b981' : '#38bdf8'}" stroke-width="2.3"/>
             <text x="${nd.x}" y="${nd.y + 5}" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">${nd.v}</text>
-            ${st >= 4 ? `<text x="${nd.x}" y="${nd.y + 34}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fde047">#${nd.ord}</text>` : ''}
+            ${st >= 4 ? `<text x="${nd.x}" y="${nd.y + 34}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#d97706">#${nd.ord}</text>` : ''}
           `;
         }
       });
@@ -1060,7 +1060,7 @@
         <text x="404" y="136" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Trái: 4 → 5 → 2</text>
         <text x="404" y="158" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Phải: 6 (con trái) → 3</text>
         <text x="404" y="180" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--fg)">Gốc cuối: 1</text>
-        <text x="404" y="216" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">${st >= 4 ? '🎯 452631!' : 'Postorder = ?'}</text>
+        <text x="404" y="216" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">${st >= 4 ? '🎯 452631!' : 'Postorder = ?'}</text>
       `;
       el.querySelector('#v15-316b-info').innerHTML = `Đầu <code>Preorder</code> chỉ định Gốc, <code>Inorder</code> chẻ đôi Trái/Phải ⇒ Hậu thứ tự duy nhất là <b>452631</b>!`;
     }
@@ -1098,7 +1098,7 @@
         const just = i === step - 1;
         return `<rect x="${338 + i * 23}" y="68" width="20" height="28" rx="4"
           fill="${just ? 'rgba(250,204,21,0.35)' : (done ? 'rgba(16,185,129,0.25)' : 'var(--card)')}"
-          stroke="${just ? '#fde047' : (done ? '#10b981' : 'var(--border)')}" stroke-width="1.6"/>
+          stroke="${just ? '#d97706' : (done ? '#10b981' : 'var(--border)')}" stroke-width="1.6"/>
           <text x="${348 + i * 23}" y="87" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">${b}</text>`;
       }).join('');
       const stCircles = [0, 1, 2].map(r => `
@@ -1122,7 +1122,7 @@
         <text x="418" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Giá trị tiền tố: ${val}</text>
         <text x="418" y="150" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">${val} mod 3 = ${cur}</text>
         <line x1="342" y1="168" x2="494" y2="168" stroke="var(--border)"/>
-        <text x="418" y="204" text-anchor="middle" font-size="15" font-weight="900" fill="${step === 7 ? '#10b981' : '#fde047'}">
+        <text x="418" y="204" text-anchor="middle" font-size="15" font-weight="900" fill="${step === 7 ? '#10b981' : '#d97706'}">
           ${step === 7 ? '🎯 Dừng ở S₀ ⇒ k = 0!' : `Trạng thái: S_${cur}`}
         </text>
       `;
@@ -1355,7 +1355,7 @@
         <text x="260" y="22" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Kỹ Thuật Kẹp Bình Phương: n² + 3n²/k = m² ⇔ k² + 3k = t²</text>
         <text x="260" y="44" text-anchor="middle" font-size="11.3" font-weight="700" fill="#38bdf8">Với mọi k ≥ 2: (k + 1)² &lt; k² + 3k &lt; (k + 2)² ⇒ Vô nghiệm!</text>
         ${rows}
-        <text x="260" y="250" text-anchor="middle" font-size="14.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="250" text-anchor="middle" font-size="14.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 Duy nhất k = 1 ⇒ d = 3 × 12² = 432 (144 + 432 = 24² ✓)!' : 'So sánh đề gốc d | 2n²: k² < k² + 2k < (k+1)² với mọi k ≥ 1 (0 nghiệm)'}
         </text>
       `;
@@ -1390,7 +1390,7 @@
           <rect x="${x - 16}" y="${194 - h1}" width="14" height="${h1}" rx="2" fill="rgba(244,63,94,0.7)"/>
           <rect x="${x + 2}" y="${194 - h2}" width="14" height="${h2}" rx="2" fill="rgba(56,189,248,0.8)"/>
           <text x="${x}" y="212" text-anchor="middle" font-size="11" font-weight="900" fill="${valid ? '#10b981' : 'var(--muted)'}">y=${yv}</text>
-          <text x="${x}" y="227" text-anchor="middle" font-size="9.8" font-weight="800" fill="${valid ? '#fde047' : 'var(--muted)'}">${yv===-1?'0=0★':(valid?'Xét!':'7y²>4|y+1|')}</text>
+          <text x="${x}" y="227" text-anchor="middle" font-size="9.8" font-weight="800" fill="${valid ? '#d97706' : 'var(--muted)'}">${yv===-1?'0=0★':(valid?'Xét!':'7y²>4|y+1|')}</text>
         `;
       });
       svg.innerHTML = `
@@ -1437,7 +1437,7 @@
         <text x="260" y="21" text-anchor="middle" font-size="12.6" font-weight="900" fill="var(--fg)">Nguyên Lý Kẹp Lập Phương: x³ &lt; x³ + 2x² + 3x + 2 &lt; (x + 1)³ Với Mọi |x| ≥ 2</text>
         <text x="260" y="41" text-anchor="middle" font-size="11.2" font-weight="700" fill="#38bdf8">Hiệu dưới: 2(x + 3/4)² + 7/8 &gt; 0 ∀x &nbsp;|&nbsp; Hiệu trên: (x+1)³ − y³ = x² − 1 &gt; 0 ∀|x| ≥ 2</text>
         ${rows}
-        <text x="260" y="254" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="254" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 Nghiệm (−1, 0) & (1, 2) ⇒ Tổng các giá trị y = 0 + 2 = 2!' : 'Tại x = ±1 chạm khít biên trên y = x + 1!'}
         </text>
       `;
@@ -1490,7 +1490,7 @@
             stroke="${hit ? '#10b981' : 'var(--border)'}" stroke-width="${hit ? 2.4 : 1.3}"/>
           <text x="${(x + 22).toFixed(1)}" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="var(--muted)">F_${i + 1}</text>
           <text x="${(x + 22).toFixed(1)}" y="118" text-anchor="middle" font-size="14" font-weight="900" fill="${hit ? '#10b981' : 'var(--fg)'}">${F[i]}</text>
-          <text x="${(x + 22).toFixed(1)}" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="${hit ? '#fde047' : 'var(--muted)'}">${hit ? 'CHỌN' : '0'}</text>
+          <text x="${(x + 22).toFixed(1)}" y="138" text-anchor="middle" font-size="10.5" font-weight="900" fill="${hit ? '#d97706' : 'var(--muted)'}">${hit ? 'CHỌN' : '0'}</text>
         `;
       }
       svg.innerHTML = `
@@ -1501,16 +1501,17 @@
         <text x="260" y="198" text-anchor="middle" font-size="13.2" font-weight="900" fill="var(--fg)">
           ${N} = ${valList.join(' + ')} = ${idxList.map(k => 'F_' + k).join(' + ')}
         </text>
-        <text x="260" y="232" text-anchor="middle" font-size="15.5" font-weight="900" fill="#fde047">
-          🎯 Tổng chỉ số = ${idxList.join(' + ')} = ${idxSum}!
+        <text x="260" y="232" text-anchor="middle" font-size="15.5" font-weight="900" fill="#d97706">
+          ${N === 100 && (typeof st414 !== 'undefined' && st414 >= 4) ? `🎯 Tổng chỉ số = ${idxList.join(' + ')} = ${idxSum}!` : `Tổng chỉ số hiện tại = ${idxList.join(' + ')} = ${idxSum}`}
         </text>
       `;
       el.querySelector('#v15-414a-lbl').textContent = `${N} → Tổng chỉ số = ${idxSum}`;
       el.querySelector('#v15-414a-info').innerHTML = `Với <code>N = 100</code>: <code>100 = 89 + 8 + 3 = F₁₀ + F₅ + F₃</code> ⇒ Tổng chỉ số = <b>10 + 5 + 3 = 18</b>!`;
     }
     sl.addEventListener('input', () => { N = +sl.value; render(); });
-    window.VIZ_ACTIVE_SET_STAGE = function (s) { N = 100; sl.value = '100'; render(); };
-    render();
+    var st414 = 0;
+    window.VIZ_ACTIVE_SET_STAGE = function (s) { st414 = s; N = [20, 34, 55, 89, 100][s] || 100; sl.value = String(N); render(); };
+    window.VIZ_ACTIVE_SET_STAGE(0);
   };
 
   regVar('414-2', 'Đường Chéo Lưới Gạch 24 × 18: Đi Qua 24 + 18 − ƯCLN(24, 18) = 36 Ô Vuông Đơn Vị (6 Khối 4 × 3)!', [
@@ -1540,7 +1541,7 @@
       if (st >= 1) {
         for (let k = 0; k <= 6; k++) {
           const kx = ox + k * 4 * cs, ky = oy + (18 - k * 3) * cs;
-          knots += `<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="3.8" fill="#fde047" stroke="#0f172a" stroke-width="1"/>`;
+          knots += `<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="3.8" fill="#d97706" stroke="#0f172a" stroke-width="1"/>`;
         }
       }
       svg.innerHTML = `
@@ -1554,7 +1555,7 @@
         <text x="398" y="118" text-anchor="middle" font-size="11.3" font-weight="800" fill="#38bdf8">Mỗi khối 4×3: 4 + 3 − 1 = 6 ô</text>
         <text x="398" y="142" text-anchor="middle" font-size="11.3" font-weight="700" fill="var(--muted)">(5 nút vàng giữa làm hụt 5 ô!)</text>
         <line x1="312" y1="160" x2="484" y2="160" stroke="var(--border)"/>
-        <text x="398" y="198" text-anchor="middle" font-size="15.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="398" y="198" text-anchor="middle" font-size="15.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 6 × 6 = 36 ô!' : '24 + 18 − 6 = 36'}
         </text>
       `;
@@ -1589,7 +1590,7 @@
         <rect x="30" y="126" width="460" height="122" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">1 − 1/2 = 1/2 &nbsp;→&nbsp; 1/2 − 1/3 = 1/6 &nbsp;→&nbsp; 1/6 − 1/7 = 1/42</text>
         <text x="260" y="182" text-anchor="middle" font-size="12.5" font-weight="900" fill="#38bdf8">1/42 − 1/43 = 1 / (42 × 43) = 1 / 1806</text>
-        <text x="260" y="222" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="222" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 Tổng = 1805 / 1806 ⇒ Mẫu tối giản M = 1806!' : 'Khe hở còn lại = 1 / (2 × 3 × 7 × 43)'}
         </text>
       `;
@@ -1628,7 +1629,7 @@
           <rect x="28" y="${y}" width="${layers[i].w}" height="25" rx="6"
             fill="${active ? 'rgba(16,185,129,0.3)' : 'var(--card)'}" stroke="${active ? '#10b981' : 'var(--border)'}" stroke-width="1.6"/>
           <text x="38" y="${y + 17}" font-size="10.8" font-weight="800" fill="var(--fg)">${layers[i].lbl}</text>
-          <text x="482" y="${y + 17}" text-anchor="end" font-size="12" font-weight="900" fill="${active ? '#fde047' : 'var(--muted)'}">+${layers[i].val}</text>
+          <text x="482" y="${y + 17}" text-anchor="end" font-size="12" font-weight="900" fill="${active ? '#d97706' : 'var(--muted)'}">+${layers[i].val}</text>
         `;
       }
       svg.innerHTML = `
@@ -1785,8 +1786,8 @@
         <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#10b981" stroke-width="2.5"/>
         <line x1="${C[0]}" y1="${C[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#f59e0b" stroke-width="2.5"/>
         ${st >= 2 ? `<line x1="${O[0]}" y1="${O[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#fb7185" stroke-width="2"/>
-                     <line x1="${O[0]}" y1="${O[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>` : ''}
-        <circle cx="${O[0]}" cy="${O[1]}" r="4.5" fill="#fde047"/><text x="${O[0]+7}" y="${O[1]-5}" font-size="11.5" font-weight="900" fill="#fde047">O</text>
+                     <line x1="${O[0]}" y1="${O[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>` : ''}
+        <circle cx="${O[0]}" cy="${O[1]}" r="4.5" fill="#d97706"/><text x="${O[0]+7}" y="${O[1]-5}" font-size="11.5" font-weight="900" fill="#d97706">O</text>
         <circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="#fff"/><text x="${P[0]-15}" y="${P[1]-6}" font-size="11" font-weight="900" fill="var(--fg)">P</text>
         <text x="${A[0]-14}" y="${A[1]+4}" font-size="11" font-weight="900" fill="#10b981">A</text>
         <text x="${B[0]+6}" y="${B[1]+4}" font-size="11" font-weight="900" fill="#10b981">B</text>
@@ -1799,7 +1800,7 @@
         <text x="385" y="144" text-anchor="middle" font-size="11.3" font-weight="700" fill="var(--muted)">R² = 5.5² + 1² = 125 / 4</text>
         <line x1="284" y1="164" x2="486" y2="164" stroke="var(--border)"/>
         <text x="385" y="192" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">3² + 8² + 4² + 6² = 9+64+16+36</text>
-        <text x="385" y="220" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">🎯 4R² = 125!</text>
+        <text x="385" y="220" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">${st >= 4 ? '🎯 4R² = 125!' : '4R² = PA² + PB² + PC² + PD²'}</text>
       `;
       el.querySelector('#v15-415b-info').innerHTML = `Phương tích cho <code>PD = 6</code>, rồi Bổ đề Archimedes cho ngay <b>4R² = 3² + 8² + 4² + 6² = 125</b>!`;
     }
@@ -1830,15 +1831,15 @@
         <line x1="146" y1="68" x2="138" y2="208" stroke="#38bdf8" stroke-width="2"/>
         <line x1="78" y1="158" x2="206" y2="118" stroke="#10b981" stroke-width="2"/>
         <line x1="76" y1="115" x2="208" y2="161" stroke="${st >= 3 ? '#f43f5e' : 'rgba(244,63,94,0.45)'}" stroke-width="2.3"/>
-        <circle cx="142" cy="138" r="5.5" fill="#fde047" stroke="#0f172a" stroke-width="1.5"/>
-        <text x="152" y="135" font-size="12" font-weight="900" fill="#fde047">P</text>
+        <circle cx="142" cy="138" r="5.5" fill="#d97706" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="152" y="135" font-size="12" font-weight="900" fill="#d97706">P</text>
         <rect x="264" y="42" width="238" height="204" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="383" y="68" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">BẮC CẦU PHƯƠNG TÍCH</text>
         <text x="383" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">Trong (O₁): PA · PB = 4 × 9 = 36</text>
         <text x="383" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#10b981">Trong (O₂): PA · PB = PC · PD = 36</text>
         <text x="383" y="148" text-anchor="middle" font-size="11.5" font-weight="800" fill="#f59e0b">Trong (O₃): PC · PD = PE · PF = 36</text>
         <line x1="280" y1="168" x2="486" y2="168" stroke="var(--border)"/>
-        <text x="383" y="206" text-anchor="middle" font-size="16.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="383" y="206" text-anchor="middle" font-size="16.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 PF = 36 ÷ 3 = 12!' : '3 × PF = 36 ⇒ PF = ?'}
         </text>
       `;
@@ -1887,7 +1888,7 @@
           fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="2.2"/>` : ''}
         <circle cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="4.5" fill="#fbbf24"/><text x="${(M[0]-12).toFixed(1)}" y="${(M[1]+4).toFixed(1)}" font-size="11" font-weight="900" fill="#fbbf24">M</text>
         <circle cx="${H[0].toFixed(1)}" cy="${H[1].toFixed(1)}" r="4.5" fill="#10b981"/><text x="${(H[0]-4).toFixed(1)}" y="${(H[1]+15).toFixed(1)}" font-size="11" font-weight="900" fill="#10b981">H</text>
-        <circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="4.5" fill="#fde047"/><text x="${(O[0]+6).toFixed(1)}" y="${(O[1]+14).toFixed(1)}" font-size="11" font-weight="900" fill="#fde047">O</text>
+        <circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="4.5" fill="#d97706"/><text x="${(O[0]+6).toFixed(1)}" y="${(O[1]+14).toFixed(1)}" font-size="11" font-weight="900" fill="#d97706">O</text>
         <circle cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="4.5" fill="#fb7185"/><text x="${(C[0]-10).toFixed(1)}" y="${(C[1]-7).toFixed(1)}" font-size="11" font-weight="900" fill="#fb7185">C</text>
         <circle cx="${D[0].toFixed(1)}" cy="${D[1].toFixed(1)}" r="4.5" fill="#fb7185"/><text x="${(D[0]+6).toFixed(1)}" y="${(D[1]-6).toFixed(1)}" font-size="11" font-weight="900" fill="#fb7185">D</text>
         <rect x="276" y="42" width="228" height="204" rx="11" fill="var(--card)" stroke="var(--border)"/>
@@ -1897,7 +1898,7 @@
         <text x="390" y="140" text-anchor="middle" font-size="11.2" font-weight="800" fill="#10b981">OC = OD ⇒ HM là phân giác ngoài</text>
         <text x="390" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">(Thực đo: HC = 4.8, HD = 10.8!)</text>
         <line x1="292" y1="180" x2="488" y2="180" stroke="var(--border)"/>
-        <text x="390" y="214" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="390" y="214" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 HC / HD = 8/18 = 4/9!' : 'HC / HD = MC / MD'}
         </text>
       `;
@@ -1954,7 +1955,7 @@
           <g data-bi="${i}" style="cursor:pointer">
             <circle cx="${bp[i][0]}" cy="${bp[i][1]}" r="16"
               fill="${isErr ? 'rgba(244,63,94,0.45)' : 'var(--card)'}"
-              stroke="${isErr ? '#fde047' : (i===3||i>=5 ? '#38bdf8' : '#94a3b8')}" stroke-width="${isErr ? 2.8 : 1.8}"/>
+              stroke="${isErr ? '#d97706' : (i===3||i>=5 ? '#38bdf8' : '#94a3b8')}" stroke-width="${isErr ? 2.8 : 1.8}"/>
             <text x="${bp[i][0]}" y="${bp[i][1] + 4}" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">b${i}:${b[i]}</text>
           </g>
         `;
@@ -1978,8 +1979,8 @@
         <text x="393" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">Sau sửa: ${fixed.slice(1).join('')}</text>
         <text x="393" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">Data (b₃b₅b₆b₇) = ${fixed[3]}${fixed[5]}${fixed[6]}${fixed[7]}₂</text>
         <line x1="300" y1="184" x2="486" y2="184" stroke="var(--border)"/>
-        <text x="393" y="218" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 || syn === 0 ? '#10b981' : '#fde047'}">
-          🎯 Giá trị = ${dataVal}!
+        <text x="393" y="218" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 || syn === 0 ? '#10b981' : '#d97706'}">
+          ${st >= 4 ? `🎯 Giá trị = ${dataVal}!` : 'Nhấp bit hoặc bấm Bước tiếp để dò lỗi'}
         </text>
       `;
       svg.querySelectorAll('[data-bi]').forEach(g => g.addEventListener('click', () => {
@@ -2020,7 +2021,7 @@
       const centers = [[84, 96], [176, 96], [84, 184], [176, 184]];
       centers.forEach(([cx, cy], idx) => {
         spheres += `<circle cx="${cx}" cy="${cy}" r="38" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>`;
-        spheres += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#fde047"/>`;
+        spheres += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#d97706"/>`;
         for (let j = 0; j < 15; j++) {
           const a = (2 * Math.PI * j) / 15;
           spheres += `<circle cx="${(cx + 26*Math.cos(a)).toFixed(1)}" cy="${(cy + 26*Math.sin(a)).toFixed(1)}" r="2.3" fill="#38bdf8"/>`;
@@ -2035,7 +2036,7 @@
         <text x="374" y="68" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">CẬN HAMMING (n = 15)</text>
         <text x="374" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">Không gian mẫu: 2¹⁵ = 32,768</text>
         <text x="374" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">1 quả cầu R=1: 1 + 15 = 16 = 2⁴</text>
-        <text x="374" y="146" text-anchor="middle" font-size="12" font-weight="900" fill="#fde047">2ᵏ · 2⁴ ≤ 2¹⁵ ⇒ k ≤ 15 − 4 = 11</text>
+        <text x="374" y="146" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">2ᵏ · 2⁴ ≤ 2¹⁵ ⇒ k ≤ 15 − 4 = 11</text>
         <line x1="268" y1="166" x2="480" y2="166" stroke="var(--border)"/>
         <text x="374" y="206" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#38bdf8'}">
           ${st >= 4 ? '🎯 k_max = 11 bit dữ liệu!' : 'Hamming(15, 11) lấp kín 100%!'}
@@ -2091,8 +2092,8 @@
         <text x="418" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">5 quả cầu R=1 không thể</text>
         <text x="418" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">xếp khít trong Q₅ = 32!</text>
         <line x1="348" y1="164" x2="488" y2="164" stroke="var(--border)"/>
-        <text x="418" y="202" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
-          🎯 A(5, 3) = 4!
+        <text x="418" y="202" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
+          ${st >= 4 ? '🎯 A(5, 3) = 4!' : 'Kiểm tra ma trận khoảng cách d ≥ 3'}
         </text>
         <text x="176" y="252" text-anchor="middle" font-size="11.3" font-weight="800" fill="#38bdf8">Mọi cặp khác nhau đều có khoảng cách d ∈ {3, 4} ≥ 3 ✓</text>
       `;
@@ -2134,7 +2135,7 @@
           cells += `
             <rect x="${x}" y="${y}" width="36" height="36" rx="6"
               fill="${err ? 'rgba(244,63,94,0.42)' : 'var(--card)'}"
-              stroke="${err ? '#fde047' : 'var(--border-bright)'}" stroke-width="${err ? 2.4 : 1.4}"/>
+              stroke="${err ? '#d97706' : 'var(--border-bright)'}" stroke-width="${err ? 2.4 : 1.4}"/>
             <text x="${x + 18}" y="${y + 23}" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">${err ? '⚡1' : '0'}</text>
           `;
         }
@@ -2152,8 +2153,8 @@
         <text x="387" y="122" text-anchor="middle" font-size="11.3" font-weight="800" fill="#38bdf8">Cặp cột: (${cp[0]+1}, ${cp[1]+1}) — C(4,2) = 6</text>
         <text x="387" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Mỗi hàng &amp; cột đều có 0 hoặc 2 lỗi</text>
         <line x1="290" y1="166" x2="484" y2="166" stroke="var(--border)"/>
-        <text x="387" y="204" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
-          🎯 6 × 6 = 36 mẫu lỗi!
+        <text x="387" y="204" text-anchor="middle" font-size="16" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
+          ${st >= 4 ? '🎯 6 × 6 = 36 mẫu lỗi!' : 'C(4, 2) cặp hàng × C(4, 2) cặp cột'}
         </text>
       `;
       el.querySelector('#v15-416d-lbl').textContent = `${idx + 1} / 36 (Hàng ${rp[0]+1},${rp[1]+1} × Cột ${cp[0]+1},${cp[1]+1})`;
@@ -2162,7 +2163,7 @@
     sl.addEventListener('input', () => { idx = +sl.value; if (st === 0) st = 3; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (s) {
       st = s;
-      idx = [0, 0, 14, 17, 17][s] || 0; // idx=14 is outer corners (1,4)x(1,4)!
+      idx = [0, 3, 14, 25, 17][s] || 0; // idx=14 is outer corners (1,4)x(1,4)!
       sl.value = String(idx);
       render();
     };

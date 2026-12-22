@@ -110,7 +110,7 @@
       </div>
     `;
     let cups = [1, 1, 1, 1, 1, 1, 1]; // 1 = Úp (-1), 0 = Ngửa (+1)
-    let sel = [];
+    let sel = [], stCur = 0;
     const svg = el.querySelector('#v15-113b-svg');
     function render() {
       const upCnt = cups.reduce((a, b) => a + b, 0);
@@ -126,7 +126,7 @@
         ${items}
         <rect x="36" y="202" width="448" height="52" rx="10" fill="rgba(244,63,94,0.13)" stroke="#f43f5e" />
         <text x="260" y="224" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">Bất biến: U_mới = U + 4 − 2a ≡ U ≡ 1 (mod 2) • Không bao giờ đạt U = 0!</text>
-        <text x="260" y="243" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fb7185">Đáp số quy ước khi Bất khả thi: 0</text>
+        <text x="260" y="243" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fb7185">${stCur >= 4 ? '🎯 Kết luận Bất khả thi (nhập 0)' : 'Nhấp chọn đủ 4 chiếc cốc bất kỳ để lật thử!'}</text>
       `;
       svg.querySelectorAll('[data-idx]').forEach(g => g.addEventListener('click', () => {
         const idx = +g.getAttribute('data-idx');
@@ -144,7 +144,7 @@
     el.querySelector('#v15-113b-f2').addEventListener('click', () => { [3,4,5,6].forEach(i => cups[i] = 1 - cups[i]); sel = []; render(); });
     el.querySelector('#v15-113b-rst').addEventListener('click', () => { cups = [1,1,1,1,1,1,1]; sel = []; render(); });
     window.VIZ_ACTIVE_SET_STAGE = function (st) {
-      sel = [];
+      stCur = st; sel = [];
       if (st === 0) cups = [1,1,1,1,1,1,1];
       else if (st === 1) cups = [0,0,0,0,1,1,1];
       else if (st === 2) cups = [1,0,0,0,0,0,0];
@@ -201,7 +201,7 @@
         <text x="260" y="150" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fbbf24">Gốc 0 (Chẵn)</text>
         ${arcs}
         ${window.SVG_SPRITES.grasshopper(mapX(pos), 122, { scale: 1.05, dir: signs[8] >= 0 ? 1 : -1 })}
-        <text x="${Math.max(52, Math.min(468, mapX(pos))).toFixed(1)}" y="166" text-anchor="middle" font-size="12.2" font-weight="900" fill="#fde047">Đích X = ${pos > 0 ? '+' + pos : pos} (|X| = ${Math.abs(pos)} cm)</text>
+        <text x="${Math.max(52, Math.min(468, mapX(pos))).toFixed(1)}" y="166" text-anchor="middle" font-size="12.2" font-weight="900" fill="#d97706">Đích X = ${pos > 0 ? '+' + pos : pos} (|X| = ${Math.abs(pos)} cm)</text>
         ${cards}
       `;
       svg.querySelectorAll('[data-step]').forEach(g => g.addEventListener('click', () => {
@@ -260,7 +260,7 @@
               fill="${missedCorner ? 'rgba(244,63,94,0.35)' : (isBlack ? 'rgba(30,41,59,0.92)' : 'rgba(226,232,240,0.22)')}"
               stroke="${idx ? '#10b981' : (missedCorner ? '#f43f5e' : 'var(--border)')}" stroke-width="${idx || missedCorner ? 2 : 1}"/>
             <text x="${x + 21}" y="${y + 26}" text-anchor="middle" font-size="12.5" font-weight="900"
-              fill="${idx ? '#fde047' : (missedCorner ? '#fb7185' : 'var(--muted)')}">${idx ? idx : (missedCorner ? '✕' : '')}</text>
+              fill="${idx ? '#d97706' : (missedCorner ? '#fb7185' : 'var(--muted)')}">${idx ? idx : (missedCorner ? '✕' : '')}</text>
           `;
         }
       }
@@ -423,8 +423,8 @@
         <polygon points="${pt(O)} ${pt(B)} ${pt(C)}" fill="${st >= 1 ? 'rgba(16,185,129,0.34)' : 'rgba(148,163,184,0.12)'}" stroke="#10b981" stroke-width="2"/>
         <text x="186" y="84" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">4 cm²</text>
         <text x="178" y="186" text-anchor="middle" font-size="14" font-weight="900" fill="var(--fg)">9 cm²</text>
-        <text x="132" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">${st >= 3 ? '6 cm²' : 'x'}</text>
-        <text x="234" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">${st >= 3 ? '6 cm²' : (st >= 1 ? 'x' : '?')}</text>
+        <text x="132" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#d97706">${st >= 3 ? '6 cm²' : 'x'}</text>
+        <text x="234" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#d97706">${st >= 3 ? '6 cm²' : (st >= 1 ? 'x' : '?')}</text>
         <text x="114" y="46" font-size="11.5" font-weight="800" fill="var(--fg)">A</text>
         <text x="264" y="46" font-size="11.5" font-weight="800" fill="var(--fg)">B</text>
         <text x="283" y="228" font-size="11.5" font-weight="800" fill="var(--fg)">C</text>
@@ -461,11 +461,11 @@
         <polygon points="${pt(O)} ${pt(B)} ${pt(C)}" fill="rgba(245,158,11,0.28)" stroke="#f59e0b" stroke-width="2"/>
         <polygon points="${pt(O)} ${pt(C)} ${pt(D)}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/>
         <polygon points="${pt(O)} ${pt(D)} ${pt(A)}" fill="${st >= 4 ? 'rgba(16,185,129,0.44)' : 'rgba(244,63,94,0.28)'}" stroke="${st >= 4 ? '#10b981' : '#f43f5e'}" stroke-width="2.2"/>
-        <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#fde047" stroke-width="2.5"/>
+        <line x1="${A[0]}" y1="${A[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#d97706" stroke-width="2.5"/>
         <text x="176" y="77" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">6 m²</text>
         <text x="242" y="128" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">15 m²</text>
         <text x="178" y="186" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">20 m²</text>
-        <text x="108" y="142" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fde047">${st >= 4 ? '8 m²' : '?'}</text>
+        <text x="108" y="142" text-anchor="middle" font-size="13.5" font-weight="900" fill="#d97706">${st >= 4 ? '8 m²' : '?'}</text>
         <rect x="322" y="54" width="182" height="164" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="413" y="80" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">QUY TẮC TÍCH CHÉO</text>
         <text x="413" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#38bdf8">6 × 20 = 120</text>
@@ -503,11 +503,11 @@
         ${st >= 2 ? `<polygon points="${pt(A)} ${pt(B)} ${pt(Q)}" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.6"/>` : ''}
         ${st >= 3 ? `<polygon points="${pt(B)} ${pt(C)} ${pt(R)}" fill="rgba(245,158,11,0.26)" stroke="#f59e0b" stroke-width="1.6"/>
                      <polygon points="${pt(C)} ${pt(A)} ${pt(P)}" fill="rgba(168,85,247,0.26)" stroke="#a855f7" stroke-width="1.6"/>` : ''}
-        <polygon points="${pt(P)} ${pt(Q)} ${pt(R)}" class="${st >= 4 ? 'fx-target-pulse' : ''}" fill="${st >= 4 ? 'rgba(16,185,129,0.56)' : 'rgba(250,204,21,0.32)'}" stroke="${st >= 4 ? '#10b981' : '#fde047'}" stroke-width="2.4"/>
+        <polygon points="${pt(P)} ${pt(Q)} ${pt(R)}" class="${st >= 4 ? 'fx-target-pulse' : ''}" fill="${st >= 4 ? 'rgba(16,185,129,0.56)' : 'rgba(250,204,21,0.32)'}" stroke="${st >= 4 ? '#10b981' : '#d97706'}" stroke-width="2.4"/>
         <line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
         <line x1="${B[0]}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
         <line x1="${C[0]}" y1="${C[1]}" x2="${F[0]}" y2="${F[1]}" stroke="var(--fg)" stroke-width="1.35" stroke-dasharray="${st >= 1 ? '5,3' : ''}" opacity="0.72"/>
-        <text x="174" y="184" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">${st >= 4 ? '10' : 'PQR'}</text>
+        <text x="174" y="184" text-anchor="middle" font-size="12.5" font-weight="900" fill="#d97706">${st >= 4 ? '10' : 'PQR'}</text>
         <text x="170" y="41" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">A</text>
         <text x="38" y="252" font-size="11.5" font-weight="850" fill="var(--fg)">B</text>
         <text x="304" y="252" font-size="11.5" font-weight="850" fill="var(--fg)">C</text>
@@ -567,7 +567,7 @@
         <rect x="362" y="50" width="108" height="28" rx="5" fill="${st >= 1 ? 'rgba(250,204,21,0.34)' : 'rgba(244,63,94,0.26)'}" stroke="#fbbf24" stroke-width="2"/>
         <text x="192" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">1 phần (1h)</text>
         <text x="304" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">1 phần (1h)</text>
-        <text x="416" y="69" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047">${st >= 1 ? 'Δt = 1 giờ' : '1 phần (1h)'}</text>
+        <text x="416" y="69" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d97706">${st >= 1 ? 'Δt = 1 giờ' : '1 phần (1h)'}</text>
         <!-- Bar t2 (2 units = 2 hours) -->
         <text x="22" y="114" font-size="11.8" font-weight="900" fill="#34d399">Xe 60 km/h (t₂):</text>
         <rect x="138" y="96" width="108" height="28" rx="5" fill="rgba(16,185,129,0.26)" stroke="#10b981" stroke-width="1.8"/>
@@ -581,7 +581,7 @@
         <text x="22" y="196" font-size="11.5" font-weight="800" fill="#fb7185">Xe buýt 40 km/h:</text>
         <text x="22" y="224" font-size="11.5" font-weight="800" fill="#34d399">Xe buýt 60 km/h:</text>
         ${window.SVG_SPRITES.asphaltRoad(xStart - 12, 206, xStart + roadW + 14, 44)}
-        <line x1="${xStart + roadW}" y1="184" x2="${xStart + roadW}" y2="228" stroke="#fde047" stroke-width="2.4" stroke-dasharray="3 3"/>
+        <line x1="${xStart + roadW}" y1="184" x2="${xStart + roadW}" y2="228" stroke="#d97706" stroke-width="2.4" stroke-dasharray="3 3"/>
         ${window.SVG_SPRITES.bus(p1, 194, { scale: 0.68, dir: 1, color: '#f43f5e', moving: tHr > 0 && d1 < 120 })}
         <text x="${Math.max(154, Math.min(460, p1)).toFixed(1)}" y="177" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fb7185">${d1.toFixed(0)} km</text>
         ${window.SVG_SPRITES.bus(p2, 217, { scale: 0.68, dir: 1, color: '#10b981', moving: tHr > 0 && d2 < 120 })}
@@ -645,7 +645,7 @@
         ${S.cow(346, 145, { scale: 0.92, dir: 1 })}
         ${net >= 8 ? S.cow(426, 145, { scale: 0.86, dir: -1 }) : ''}
         <text x="383" y="169" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--muted)">Thời gian = 72 ÷ ${net}</text>
-        <text x="383" y="192" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">= ${days} ngày!</text>
+        <text x="383" y="192" text-anchor="middle" font-size="15" font-weight="900" fill="#d97706">= ${days} ngày!</text>
 
         <rect x="12" y="216" width="496" height="40" rx="9" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="241" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">Kiểm chứng: 27 bò → 72/(27−15) = 6 ngày ✓ • 23 bò → 72/(23−15) = 9 ngày ✓ • 21 bò → 12 ngày ✓</text>
@@ -694,7 +694,7 @@
           <text x="440" y="203" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fb7185">Quay lại 18 km</text>
         ` : ''}
         <rect x="50" y="216" width="420" height="42" rx="10" fill="var(--card)" stroke="var(--border)"/>
-        <text x="260" y="242" text-anchor="middle" font-size="13.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="242" text-anchor="middle" font-size="13.5" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 4 ? '🎯 AB = 3 × 40 − 18 = 120 − 18 = 102 km!' : 'Quy luật vàng: Thời gian tới Lần gặp 2 gấp đúng 3 lần Lần gặp 1!'}
         </text>
       `;
@@ -739,7 +739,7 @@
         <line x1="258" y1="164" x2="472" y2="164" stroke="var(--border)"/>
         <text x="365" y="189" text-anchor="middle" font-size="12.8" font-weight="900" fill="#34d399">Cả 3 vòi = (5+4+3)/2 = 6 L/h</text>
         <rect x="48" y="220" width="440" height="38" rx="9" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
-        <text x="268" y="244" text-anchor="middle" font-size="13.2" font-weight="900" fill="#fde047">🎯 Thời gian đầy bể = 60 ÷ 6 = 10 giờ (V₁=2, V₂=3, V₃=1 L/h ✓)</text>
+        <text x="268" y="244" text-anchor="middle" font-size="13.2" font-weight="900" fill="#d97706">${st >= 4 ? '🎯 Thời gian đầy bể = 60 ÷ 6 = 10 giờ (V₁=2, V₂=3, V₃=1 L/h ✓)' : 'Cộng 3 phương trình năng suất đôi một rồi chia 2'}</text>
       `;
       el.querySelector('#v15-115d-info').innerHTML = `Cộng 3 cặp chia đôi: <b>(1/12 + 1/15 + 1/20) ÷ 2 = 1/10 bể/giờ</b> ⇒ Đầy bể sau <b>10 giờ</b>.`;
     }
@@ -806,8 +806,8 @@
         <text x="385" y="131" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--fg)">AND = ${Y}</text>
         <!-- LED -->
         <line x1="428" y1="127" x2="452" y2="127" stroke="${wCol(Y)}" stroke-width="3"/>
-        <circle cx="476" cy="127" r="22" fill="${Y ? 'rgba(16,185,129,0.45)' : 'rgba(100,116,139,0.2)'}" stroke="${Y ? '#fde047' : 'var(--border)'}" stroke-width="2.6"/>
-        <text x="476" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="${Y ? '#fde047' : 'var(--muted)'}">Y=${Y}</text>
+        <circle cx="476" cy="127" r="22" fill="${Y ? 'rgba(16,185,129,0.45)' : 'rgba(100,116,139,0.2)'}" stroke="${Y ? '#d97706' : 'var(--border)'}" stroke-width="2.6"/>
+        <text x="476" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="${Y ? '#d97706' : 'var(--muted)'}">Y=${Y}</text>
         <text x="260" y="252" text-anchor="middle" font-size="11.8" font-weight="800" fill="#fbbf24">3 bộ bật đèn LED (Y = 1): (0, 1, 0) • (0, 1, 1) • (1, 0, 0)</text>
       `;
       svg.querySelector('#sw-a').addEventListener('click', () => { A = 1 - A; render(); });
@@ -852,7 +852,7 @@
             fill="${F ? 'rgba(16,185,129,0.36)' : (hi ? 'rgba(244,63,94,0.2)' : 'var(--card)')}"
             stroke="${F ? '#10b981' : (hi ? '#f43f5e' : 'var(--border)')}" stroke-width="${F ? 2.2 : 1.1}"/>
           <text x="${x + 31}" y="${y + 16}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">${A}${B}${C}${D}</text>
-          <text x="${x + 31}" y="${y + 30}" text-anchor="middle" font-size="10.5" font-weight="900" fill="${F ? '#fde047' : 'var(--muted)'}">F=${F}</text>
+          <text x="${x + 31}" y="${y + 30}" text-anchor="middle" font-size="10.5" font-weight="900" fill="${F ? '#d97706' : 'var(--muted)'}">F=${F}</text>
         `;
       }
       svg.innerHTML = `
@@ -894,7 +894,7 @@
           <rect x="${x}" y="94" width="40" height="28" rx="5" fill="var(--card)" stroke="var(--border)"/><text x="${x+20}" y="113" text-anchor="middle" font-size="13" font-weight="900" fill="var(--fg)">${Y[i]}</text>
           <rect x="${x}" y="136" width="40" height="28" rx="5" fill="${st>=1 && xr?'rgba(56,189,248,0.3)':'var(--card)'}" stroke="#38bdf8"/><text x="${x+20}" y="155" text-anchor="middle" font-size="13" font-weight="900" fill="#38bdf8">${st>=1?xr:'?'}</text>
           <rect x="${x}" y="170" width="40" height="28" rx="5" fill="${st>=2 && an?'rgba(245,158,11,0.3)':'var(--card)'}" stroke="#f59e0b"/><text x="${x+20}" y="189" text-anchor="middle" font-size="13" font-weight="900" fill="#fbbf24">${st>=2?an:'?'}</text>
-          <rect x="${x}" y="212" width="40" height="30" rx="5" fill="${st>=3 && orv?'rgba(16,185,129,0.36)':'var(--card)'}" stroke="#10b981" stroke-width="2"/><text x="${x+20}" y="232" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fde047">${st>=3?orv:'?'}</text>
+          <rect x="${x}" y="212" width="40" height="30" rx="5" fill="${st>=3 && orv?'rgba(16,185,129,0.36)':'var(--card)'}" stroke="#10b981" stroke-width="2"/><text x="${x+20}" y="232" text-anchor="middle" font-size="13.5" font-weight="900" fill="#d97706">${st>=3?orv:'?'}</text>
         `;
       }
       svg.innerHTML = `
@@ -1024,7 +1024,7 @@
         <line x1="356" y1="142" x2="488" y2="142" stroke="var(--border)"/>
         <text x="422" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="var(--muted)">I = ∑(xᵢ − 1) = S − k</text>
         <text x="422" y="198" text-anchor="middle" font-size="18" font-weight="900" fill="#10b981">I = ${inv}</text>
-        <text x="260" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">${nums.length === 1 ? '🎯 Khi k = 1: X − 1 = 190 ⇒ X = 191 (Bất kể thứ tự xóa!)' : 'Mỗi bước cả S và k đều giảm 1 nên hiệu S − k = 190 BẤT BIẾN!'}</text>
+        <text x="260" y="252" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">${nums.length === 1 ? '🎯 Khi k = 1: X − 1 = 190 ⇒ X = 191 (Bất kể thứ tự xóa!)' : 'Mỗi bước cả S và k đều giảm 1 nên hiệu S − k = 190 BẤT BIẾN!'}</text>
       `;
       el.querySelector('#v15-213a-info').innerHTML = `Bước ${steps}/19: <b>Tổng S = ${sum}</b>, còn <b>${nums.length} số</b> ⇒ Bất biến <b>I = S − k = ${inv}</b> cố định!`;
     }
@@ -1074,7 +1074,7 @@
         ${boxes}
         <rect x="46" y="172" width="428" height="76" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="199" text-anchor="middle" font-size="12.5" font-weight="800" fill="#38bdf8">P_đầu = (2/1)·(3/2)·(4/3)···(100/99) = 100 = P_cuối = X + 1</text>
-        <text x="260" y="229" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="229" text-anchor="middle" font-size="15" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 3 ? '🎯 X + 1 = 100  ⇒  X = 99!' : 'Gộp theo bất kỳ thứ tự nào cũng giữ P = 100!'}
         </text>
       `;
@@ -1098,16 +1098,16 @@
       svg.innerHTML = `
         <text x="260" y="23" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Phép Xóa |a − b| Trên 1..2025 (2025 = 1 + 4 × 506)</text>
         <rect x="26" y="56" width="66" height="88" rx="10" fill="rgba(16,185,129,0.34)" stroke="#10b981" stroke-width="2.2"/>
-        <text x="59" y="92" text-anchor="middle" font-size="18" font-weight="900" fill="#fde047">1</text>
+        <text x="59" y="92" text-anchor="middle" font-size="18" font-weight="900" fill="#d97706">1</text>
         <text x="59" y="120" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--fg)">Giữ lẻ</text>
         <rect x="108" y="56" width="184" height="88" rx="10" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.8"/>
         <text x="200" y="82" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">Khối #1: (2, 3, 4, 5)</text>
         <text x="200" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">|3−2|=1 &amp; |5−4|=1</text>
-        <text x="200" y="128" text-anchor="middle" font-size="12" font-weight="900" fill="#fde047">${st >= 3 ? '⇒ |1 − 1| = 0!' : '→ Triệt tiêu về 0'}</text>
+        <text x="200" y="128" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">${st >= 3 ? '⇒ |1 − 1| = 0!' : '→ Triệt tiêu về 0'}</text>
         <rect x="308" y="56" width="186" height="88" rx="10" fill="rgba(139,92,246,0.18)" stroke="#a78bfa" stroke-width="1.8"/>
         <text x="401" y="82" text-anchor="middle" font-size="12" font-weight="900" fill="#c4b5fd">... Khối #506 (2022..2025)</text>
         <text x="401" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--fg)">|2023−2022|=1, |2025−2024|=1</text>
-        <text x="401" y="128" text-anchor="middle" font-size="12" font-weight="900" fill="#fde047">${st >= 3 ? '⇒ |1 − 1| = 0!' : '→ Triệt tiêu về 0'}</text>
+        <text x="401" y="128" text-anchor="middle" font-size="12" font-weight="900" fill="#d97706">${st >= 3 ? '⇒ |1 − 1| = 0!' : '→ Triệt tiêu về 0'}</text>
         <rect x="26" y="166" width="468" height="84" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="194" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">• Chiều 1 (Chặn dưới): S₀ = 2025 × 1013 lẻ &amp; |a−b| ≡ a+b (mod 2) ⇒ X lẻ ≥ 1.</text>
         <text x="260" y="224" text-anchor="middle" font-size="14" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fbbf24'}">• Chiều 2 (Đạt dấu bằng): |1 − 0 − 0 − ··· − 0| = 1 ⇒ X_min = 1!</text>
@@ -1156,7 +1156,7 @@
         ${cells}
         <rect x="28" y="182" width="464" height="68" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Chiến thuật đạt 20 bước: Dẫn từng quân 1 từ phải qua trái để luôn đi bước 10 → 01 (ΔW = −1)</text>
-        <text x="260" y="234" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">🎯 Cực đại = W₀ = 8 + 6 + 4 + 2 = 20 nước đi!</text>
+        <text x="260" y="234" text-anchor="middle" font-size="13.5" font-weight="900" fill="#10b981">${moves >= 20 ? '🎯 Cực đại = W₀ = 8 + 6 + 4 + 2 = 20 nước đi!' : 'Nhấp vào ô quân 1 để đi thử: mỗi nước giảm ΔW ≤ −1'}</text>
       `;
       svg.querySelectorAll('[data-i]').forEach(g => g.addEventListener('click', () => {
         const i = +g.getAttribute('data-i');
@@ -1332,9 +1332,9 @@
         <text x="${B[0]}" y="${oy+20}" text-anchor="middle" font-size="12" font-weight="900" fill="#fbbf24">B (β≈26.6°)</text>
         <text x="${C[0]}" y="${oy+20}" text-anchor="middle" font-size="12" font-weight="900" fill="#10b981">C (45°)</text>
         <text x="${D[0]}" y="${oy+20}" text-anchor="middle" font-size="12" font-weight="900" fill="var(--fg)">D</text>
-        <text x="${H[0]+14}" y="${H[1]+6}" font-size="12.5" font-weight="900" fill="#fde047">H</text>
+        <text x="${H[0]+14}" y="${H[1]+6}" font-size="12.5" font-weight="900" fill="#d97706">H</text>
         <rect x="48" y="212" width="424" height="44" rx="10" fill="var(--card)" stroke="var(--border)"/>
-        <text x="260" y="239" text-anchor="middle" font-size="13" font-weight="900" fill="${st >= 4 ? '#10b981' : '#fde047'}">
+        <text x="260" y="239" text-anchor="middle" font-size="13" font-weight="900" fill="${st >= 4 ? '#10b981' : '#d97706'}">
           ${st >= 3 ? '🎯 α + β = ∠CHB + ∠HBC = ∠HCD = 45°  ⇒  Tổng 3 góc = 90°!' : 'CB = 1, CH = √2, CA = 2 ⇒ CB/CH = CH/CA = 1/√2 ⇒ △HCB ~ △ACH'}
         </text>
       `;
@@ -1365,12 +1365,12 @@
       svg.innerHTML = `
         <text x="260" y="22" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">Cắt Ghép Chữ Thập 5 Ô Vuông (10×10 = 100 cm² ⇒ Lõi = 20 cm²)</text>
         <polygon points="${pt(A)} ${pt(B)} ${pt(C)} ${pt(D)}" fill="rgba(56,189,248,0.12)" stroke="var(--border-bright)" stroke-width="2"/>
-        <polygon points="${pt(E)} ${pt(F)} ${pt(G)} ${pt(H)}" fill="${st >= 4 ? 'rgba(16,185,129,0.52)' : 'rgba(250,204,21,0.34)'}" stroke="#fde047" stroke-width="2.4"/>
+        <polygon points="${pt(E)} ${pt(F)} ${pt(G)} ${pt(H)}" fill="${st >= 4 ? 'rgba(16,185,129,0.52)' : 'rgba(250,204,21,0.34)'}" stroke="#d97706" stroke-width="2.4"/>
         <line x1="${A[0]}" y1="${A[1]}" x2="${N[0]}" y2="${N[1]}" stroke="#38bdf8" stroke-width="2"/>
         <line x1="${B[0]}" y1="${B[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#38bdf8" stroke-width="2"/>
         <line x1="${C[0]}" y1="${C[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="#38bdf8" stroke-width="2"/>
         <line x1="${D[0]}" y1="${D[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#38bdf8" stroke-width="2"/>
-        <text x="148" y="135" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">20 cm²</text>
+        <text x="148" y="135" text-anchor="middle" font-size="13" font-weight="900" fill="#d97706">20 cm²</text>
         <!-- Right side 5-square cross schematic -->
         <g transform="translate(310, 56)">
           <rect x="54" y="54" width="48" height="48" rx="4" fill="rgba(16,185,129,0.45)" stroke="#10b981" stroke-width="2"/>
@@ -1378,7 +1378,7 @@
           <rect x="54" y="104" width="48" height="48" rx="4" fill="rgba(56,189,248,0.24)" stroke="#38bdf8" stroke-width="1.6"/>
           <rect x="4" y="54" width="48" height="48" rx="4" fill="rgba(56,189,248,0.24)" stroke="#38bdf8" stroke-width="1.6"/>
           <rect x="104" y="54" width="48" height="48" rx="4" fill="rgba(56,189,248,0.24)" stroke="#38bdf8" stroke-width="1.6"/>
-          <text x="78" y="83" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fde047">20</text>
+          <text x="78" y="83" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d97706">20</text>
           <text x="78" y="174" text-anchor="middle" font-size="11.8" font-weight="900" fill="var(--fg)">Chữ thập 5 × 20 = 100 cm²</text>
         </g>
       `;
@@ -1408,10 +1408,10 @@
         <text x="260" y="22" text-anchor="middle" font-size="12.8" font-weight="900" fill="var(--fg)">JJMO Final: Hình Bình Hành ANCQ (150 cm²) Khóa Cạnh Lõi s = 30/√10</text>
         <polygon points="${pt(A)} ${pt(B)} ${pt(C)} ${pt(D)}" fill="rgba(148,163,184,0.1)" stroke="var(--border-bright)" stroke-width="2"/>
         ${st >= 1 ? `<polygon points="${pt(A)} ${pt(N)} ${pt(C)} ${pt(Q)}" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>` : ''}
-        <polygon points="${pt(E)} ${pt(F)} ${pt(G)} ${pt(H)}" fill="${st >= 4 ? 'rgba(16,185,129,0.5)' : 'rgba(250,204,21,0.32)'}" stroke="#fde047" stroke-width="2.4"/>
+        <polygon points="${pt(E)} ${pt(F)} ${pt(G)} ${pt(H)}" fill="${st >= 4 ? 'rgba(16,185,129,0.5)' : 'rgba(250,204,21,0.32)'}" stroke="#d97706" stroke-width="2.4"/>
         <line x1="${B[0]}" y1="${B[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#f59e0b" stroke-width="1.8"/>
         <line x1="${D[0]}" y1="${D[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#f59e0b" stroke-width="1.8"/>
-        <text x="147" y="138" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">90 cm²</text>
+        <text x="147" y="138" text-anchor="middle" font-size="14" font-weight="900" fill="#d97706">90 cm²</text>
         <rect x="266" y="50" width="232" height="170" rx="11" fill="var(--card)" stroke="var(--border)"/>
         <text x="382" y="76" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fbbf24">TUYỆT CHIÊU HÌNH BÌNH HÀNH</text>
         <text x="382" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--fg)">AQ = NC = 15 − 5 = 10 cm</text>
@@ -1520,8 +1520,8 @@
         return `
           <rect x="28" y="${y}" width="320" height="33" rx="7" fill="${hi ? 'rgba(16,185,129,0.28)' : 'var(--card)'}" stroke="${hi ? '#10b981' : 'var(--border)'}" stroke-width="${hi ? 2.2 : 1.2}"/>
           <text x="42" y="${y + 21}" font-size="12" font-weight="800" fill="var(--fg)">Dòng ${it.r}: &nbsp; ${it.nums}</text>
-          <rect x="358" y="${y}" width="134" height="33" rx="7" fill="var(--card)" stroke="${hi ? '#fde047' : '#38bdf8'}"/>
-          <text x="425" y="${y + 21}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${hi ? '#fde047' : '#38bdf8'}">${it.s}</text>
+          <rect x="358" y="${y}" width="134" height="33" rx="7" fill="var(--card)" stroke="${hi ? '#d97706' : '#38bdf8'}"/>
+          <text x="425" y="${y + 21}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${hi ? '#d97706' : '#38bdf8'}">${it.s}</text>
         `;
       }).join('');
       svg.innerHTML = `
@@ -1605,7 +1605,7 @@
         <text x="294" y="132" font-size="12" font-weight="800" fill="${st>=2?'#38bdf8':'var(--muted)'}">• Xiên trái: 1+2+···+8 = 36 que</text>
         <text x="294" y="158" font-size="12" font-weight="800" fill="${st>=3?'#fbbf24':'var(--muted)'}">• Xiên phải: 1+2+···+8 = 36 que</text>
         <line x1="294" y1="176" x2="482" y2="176" stroke="var(--border)"/>
-        <text x="388" y="206" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">Tổng = 3 × 36 = 108 que!</text>
+        <text x="388" y="206" text-anchor="middle" font-size="15" font-weight="900" fill="#d97706">Tổng = 3 × 36 = 108 que!</text>
       `;
       el.querySelector('#v15-215d-info').innerHTML = `Mỗi hướng có <code>8 × 9 / 2 = 36</code> que diêm (36 tam giác xuôi × 3 que) ⇒ <b>108 que diêm</b>.`;
     }
@@ -1666,7 +1666,7 @@
         return `
           <rect x="${x.toFixed(1)}" y="34" width="29" height="28" rx="5"
             fill="${cur ? 'rgba(250,204,21,0.38)' : (done ? 'rgba(16,185,129,0.18)' : 'var(--card)')}"
-            stroke="${cur ? '#fde047' : (done ? '#10b981' : 'var(--border)')}" stroke-width="${cur ? 2.2 : 1}"/>
+            stroke="${cur ? '#d97706' : (done ? '#10b981' : 'var(--border)')}" stroke-width="${cur ? 2.2 : 1}"/>
           <text x="${(x + 14.5).toFixed(1)}" y="53" text-anchor="middle" font-size="11.5" font-weight="900" fill="var(--fg)">${tk}</text>
         `;
       }).join('');
@@ -1781,7 +1781,7 @@
         ${vTags}
         <text x="344" y="92" font-size="11.5" font-weight="900" fill="#fb7185">✕ 10 Thứ tự BỊ CẤM:</text>
         ${st >= 1 ? bTags : ''}
-        <text x="172" y="246" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">🎯 C₄ = C(8, 4) / 5 = 70 / 5 = 14 thứ tự!</text>
+        <text x="172" y="246" text-anchor="middle" font-size="13" font-weight="900" fill="#d97706">🎯 C₄ = C(8, 4) / 5 = 70 / 5 = 14 thứ tự!</text>
       `;
       el.querySelector('#v15-216c-info').innerHTML = `Trong <code>4! = 24</code> hoán vị: loại <b>10</b> hoán vị phạm mẫu <code>c–a–b</code>, còn <b>C₄ = 14</b> hoán vị tạo được qua Stack.`;
     }

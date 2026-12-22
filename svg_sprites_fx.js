@@ -1333,7 +1333,7 @@
           fill="#ffffff" fill-opacity="${active ? 0.24 : 0.12}" />
         ${topTag ? `<text x="${cx.toFixed(1)}" y="${(y + 24).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--muted)">${topTag}</text>` : ''}
         <text x="${cx.toFixed(1)}" y="${(y + (topTag ? 43 : 35)).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="900" fill="${active ? col : 'var(--fg)'}">${massTxt}</text>
-        ${subTxt ? `<text x="${cx.toFixed(1)}" y="${(y + h - 7).toFixed(1)}" text-anchor="middle" font-size="11.2" font-weight="850" fill="${active ? '#fde047' : 'var(--muted)'}">${subTxt}</text>` : ''}
+        ${subTxt ? `<text x="${cx.toFixed(1)}" y="${(y + h - 7).toFixed(1)}" text-anchor="middle" font-size="11.2" font-weight="850" fill="${active ? '#d97706' : 'var(--muted)'}">${subTxt}</text>` : ''}
       </g>
     `;
   };

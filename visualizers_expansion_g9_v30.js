@@ -1624,7 +1624,7 @@
       });
       const hitCage = cages.find(c => c.m === hitCore);
       svg.innerHTML = `
-        <text x="260" y="21" text-anchor="middle" font-size="12.2" font-weight="900" fill="var(--fg)">10 Lồng Lõi Lẻ Erdős x = 2ᵏ·m Trên {1..20}: Đáp Án 11 Số</text>
+        <text x="260" y="21" text-anchor="middle" font-size="12.2" font-weight="900" fill="var(--fg)">Phân Hoạch 10 Lồng Lõi Lẻ Erdős x = 2ᵏ·m Trên Tập {1..20}</text>
         <rect x="20" y="36" width="238" height="226" rx="10" fill="var(--card-alt)" stroke="var(--border)"/>
         <text x="139" y="51" text-anchor="middle" font-size="9.9" font-weight="800" fill="#0ea5e9">10 lồng xích nhân đôi theo phần lẻ m</text>
         ${boxes}

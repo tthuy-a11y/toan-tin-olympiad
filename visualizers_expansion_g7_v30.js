@@ -104,7 +104,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Tập nghiệm: {−7; −3; −1; 3}</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Đừng quên 2 ước nguyên âm!</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="${isInt ? '#10b981' : '#e11d48'}">${isInt ? 'Thỏa mãn A ∈ ℤ ✓' : 'Không chia hết (loại)'}</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 4 giá trị n</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 4 giá trị n' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-217a-lbl').textContent = `n = ${nVal} (n + 2 = ${denom})`;
       el.querySelector('#v30-217a-info').innerHTML = `Với <code>n = ${nVal}</code>: <code>(2n+9)/(n+2) = ${num}/${denom} = ${valStr}</code> • Có đúng <b>4 giá trị nguyên</b> <code>n ∈ {−7, −3, −1, 3}</code>.`;
@@ -186,7 +186,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Duy nhất x + 6 = 9 ⇒ x = 3</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">234234 = 9 × 26026 ✓</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="${ok ? '#10b981' : '#e11d48'}">${ok ? 'S = 18 chia hết cho 9!' : 'Không chia hết cho 9'}</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: x = 3</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: x = 3' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-217b-lbl').textContent = `x = ${xDig} (2${xDig}42${xDig}4)`;
       el.querySelector('#v30-217b-info').innerHTML = `Số <code>2${xDig}42${xDig}4</code> có tổng chữ số <code>S = ${sumD}</code> (${ok ? '<b>chia hết cho 9 ✓</b>' : `chia 9 dư ${rem}`}) ⇒ Đáp số duy nhất <b>x = 3</b>.`;
@@ -241,7 +241,7 @@
 
         <rect x="18" y="196" width="484" height="68" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="219" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">ƯCLN(1224, 990) = 18 ⇒ p = 1224 ÷ 18 = 68, q = 990 ÷ 18 = 55</text>
-        <text x="260" y="247" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Phân số tối giản 68/55 ⇒ p + q = 68 + 55 = 123</text>
+        <text x="260" y="247" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Phân số tối giản 68/55 ⇒ p + q = 68 + 55 = 123' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-217c-lbl').textContent = `÷ ${cur.d} ⇒ ${cur.p}/${cur.q}`;
       el.querySelector('#v30-217c-info').innerHTML = `<code>990A = 1224 ⇒ A = 1224/990 = 68/55</code> (<code>ƯCLN(68, 55) = 1</code>) ⇒ <code>p + q = 68 + 55 =</code> <b>123</b>.`;
@@ -314,7 +314,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Chữ số thứ ${kPos} là: ${cyc[idx]}</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Với k = 2026: 6×337 + 4</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Ô thứ 4 trong chu kỳ → 5</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Chữ số thứ 2026 là 5</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Chữ số thứ 2026 là 5' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-217d-lbl').textContent = `k = ${kPos} (dư ${r} → ${cyc[idx]})`;
       el.querySelector('#v30-217d-info').innerHTML = `<code>3/7 = 0.(428571)</code> có chu kỳ <code>6</code> • <code>2026 = 6 × 337 + 4</code> ⇒ Chữ số thứ 2026 là chữ số thứ 4 của chu kỳ: <b>5</b>.`;
@@ -389,7 +389,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Tại x = ${xCur}: VT=${lhs}, VP=${rhs}</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.8" font-weight="800" fill="${match ? '#10b981' : '#e11d48'}">${match ? 'VT = VP (Nghiệm đúng ✓)' : 'VT ≠ VP (Không là nghiệm)'}</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Tổng nghiệm: x₁ + x₂ = 4 + 1</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Tổng các nghiệm = 5</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Tổng các nghiệm = 5' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-218a-lbl').textContent = `x = ${xCur}`;
       el.querySelector('#v30-218a-info').innerHTML = `Tại <code>x = ${xCur}</code>: <code>|3x−6| = ${lhs}</code> và <code>x+2 = ${rhs}</code> • Hai nghiệm hợp lệ <code>x₁ = 4, x₂ = 1</code> có tổng <b>5</b>.`;
@@ -460,7 +460,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Chi tiết: ${Math.abs(xCur - 1)} + ${Math.abs(xCur - 4)} + ${Math.abs(xCur - 9)} = ${curP}</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.8" font-weight="800" fill="${opt ? '#10b981' : '#d97706'}">${opt ? 'Đạt cực tiểu tại trung vị!' : 'Lệch khỏi trung vị x = 4'}</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">P(x) ≥ 8 + 0 = 8</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Min P = 8 (tại x = 4)</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Min P = 8 (tại x = 4)' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-218b-lbl').textContent = `x = ${xCur} ⇒ P = ${curP}`;
       el.querySelector('#v30-218b-info').innerHTML = `Ghép cặp <code>(|x−1|+|x−9|) ≥ 8</code> và <code>|x−4| ≥ 0</code> ⇒ <b>Min P = 8</b> tại trung vị <code>x = 4</code>.`;
@@ -523,7 +523,7 @@
 
         <rect x="18" y="196" width="484" height="68" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="219" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">Trạm tại x = ${xPos} km ⇒ S(${xPos}) = ${sVal} km (${inMed ? 'Nằm trong đáy phẳng trung vị [6, 10] ✓' : 'Ngoài đoạn trung vị [6, 10]'})</text>
-        <text x="260" y="247" text-anchor="middle" font-size="12.5" font-weight="900" fill="${st > 3 || inMed ? '#10b981' : '#d97706'}">🎯 Với mọi x ∈ [6, 10]: Min S(x) = 20 + 12 + 4 = 36 km</text>
+        <text x="260" y="247" text-anchor="middle" font-size="12.5" font-weight="900" fill="${st > 3 || inMed ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Với mọi x ∈ [6, 10]: Min S(x) = 20 + 12 + 4 = 36 km' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-218c-lbl').textContent = `x = ${xPos} ⇒ S = ${sVal} km`;
       el.querySelector('#v30-218c-info').innerHTML = `6 mốc chẵn có đoạn trung vị <code>[6, 10]</code> • Tổng khoảng cách nhỏ nhất <code>20 + 12 + 4 =</code> <b>36 km</b>.`;
@@ -587,7 +587,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Đang thử: x = ${vx}, y = ${vy}</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Chạm đáy 0 duy nhất tại (5; 3)</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Tổng cần tìm: x + y = 5 + 3</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 || zero ? '#10b981' : '#d97706'}">🎯 Đáp số: x + y = 8</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 || zero ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: x + y = 8' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-218d-lbl').textContent = `(x=${vx}, y=${vy}) ⇒ A+B=${tot}`;
       el.querySelector('#v30-218d-info').innerHTML = `Cả <code>|x−2y+1| ≥ 0</code> và <code>(y−3)² ≥ 0</code> triệt tiêu đồng thời duy nhất tại <code>y = 3, x = 5</code> ⇒ <code>x + y =</code> <b>8</b>.`;
@@ -669,7 +669,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">x = 3×3 = 9; y = 5×3 = 15</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">z = 7 × 3 = 21</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Thử: 2(9) + 15 − 21 = 12 ✓</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: z = 21</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: z = 21' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-219a-lbl').textContent = `k = ${kVal} ⇒ z = ${z}`;
       el.querySelector('#v30-219a-info').innerHTML = `<code>k = (2x+y−z)/(6+5−7) = 12/4 = 3</code> ⇒ <code>z = 7 × 3 =</code> <b>21</b>.`;
@@ -738,7 +738,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">K6 = 80 | K7 = 120 | K8 = 150</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Kiểm tra: 80:120 = 2:3 ✓</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">120:150 = 4:5 &amp; tổng 350 ✓</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Khối 8: 150 quyển</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Khối 8: 150 quyển' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-219b-lbl').textContent = `${unit} quyển/phần (Tổng ${tot})`;
       el.querySelector('#v30-219b-info').innerHTML = `Quy đồng <code>8 : 12 : 15</code> (35 phần) ⇒ <code>350 ÷ 35 = 10</code> quyển/phần ⇒ Khối 8 góp <code>15 × 10 =</code> <b>150 quyển</b>.`;
@@ -808,7 +808,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--fg)">⇒ Tỉ số = −1, P₂ = (−1)³ = −1</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Quên nhánh tổng = 0 mất 50% điểm!</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Tổng: P₁ + P₂ = 8 − 1 = 7</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: P₁ + P₂ = 7</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: P₁ + P₂ = 7' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-219c-lbl').textContent = br === 1 ? 'Nhánh 1: P₁ = 8' : (br === 2 ? 'Nhánh 2: P₂ = −1' : 'Hợp nhất: P₁ + P₂ = 7');
       el.querySelector('#v30-219c-info').innerHTML = `Nhánh <code>a+b+c ≠ 0</code> cho <code>P₁ = 8</code>; nhánh bẫy <code>a+b+c = 0</code> cho <code>P₂ = −1</code> ⇒ <code>P₁ + P₂ =</code> <b>7</b>.`;
@@ -870,7 +870,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Máy 1 (3 giờ): 4 × 10 = 40 ha</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--fg)">Máy 2: 30 ha | Máy 3: 20 ha</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Tổng: 40 + 30 + 20 = 90 ha ✓</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 40 ha</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 40 ha' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-219d-lbl').textContent = `${pct}% (${(0.9 * pct).toFixed(0)} / 90 ha)`;
       el.querySelector('#v30-219d-info').innerHTML = `<code>3x = 4y = 6z ⇒ x/4 = y/3 = z/2 = 90/9 = 10</code> ⇒ Máy cày nhanh nhất (mất 3h) đạt <b>40 ha</b>.`;
@@ -950,7 +950,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--fg)">• c=5: (5,5,5) — đều duy nhất</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Đã sắp a ≤ b ≤ c tránh trùng</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Tổng số bộ: 4 + 2 + 1 = 7</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 7 tam giác</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 7 tam giác' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-220a-lbl').textContent = `#${idx + 1}: (${a}, ${b}, ${c})`;
       el.querySelector('#v30-220a-info').innerHTML = `Cạnh lớn nhất <code>c ∈ {5, 6, 7}</code> sinh ra đúng <code>4 + 2 + 1 =</code> <b>7 tam giác nguyên</b> không bằng nhau.`;
@@ -1022,7 +1022,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--fg)">Với ∠A nhọn: AM &gt; √34 ≈ 5.83</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Số nguyên chia hết cho 3 là 6</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">Kiểm tra: △ACD có cạnh (10,6,12)</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: AM = 6 cm</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: AM = 6 cm' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-220b-lbl').textContent = `∠A = ${deg}° ⇒ AM ≈ ${amCm} cm`;
       el.querySelector('#v30-220b-info').innerHTML = `Gấp đôi trung tuyến <code>AD = 2·AM</code> đưa hai cạnh <code>6, 10</code> về cùng <code>△ACD</code> ⇒ <code>2 &lt; AM &lt; 8</code> ⇒ <b>AM = 6 cm</b>.`;
@@ -1096,7 +1096,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--fg)">△A₁HB vuông: 12² + 9² = 225</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">A₁B = √225 = 15 km (x = 4 km)</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Bộ ba Pythagore 9 – 12 – 15</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 || opt ? '#10b981' : '#d97706'}">🎯 Min(MA + MB) = 15 km</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 || opt ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Min(MA + MB) = 15 km' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-220c-lbl').textContent = `x = ${xm} km ⇒ ${dist.toFixed(2)} km`;
       el.querySelector('#v30-220c-info').innerHTML = `Đối xứng <code>A → A₁</code> qua sông <code>d</code>: <code>Min(MA+MB) = A₁B = √(12² + (6+3)²) =</code> <b>15 km</b>.`;
@@ -1169,7 +1169,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--fg)">HA = CK = 12 cm; AK = BH = 5 cm</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">d nằm ngoài △ABC ⇒ A giữa H, K</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">HK = HA + AK = 12 + 5 = 17</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: HK = 17 cm</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: HK = 17 cm' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-220d-lbl').textContent = `BH=${bh.toFixed(1)}, CK=${ck.toFixed(1)} ⇒ HK=${hk.toFixed(1)}`;
       el.querySelector('#v30-220d-info').innerHTML = `<code>△BHA = △AKC</code> (cạnh huyền – góc nhọn) ⇒ <code>HK = HA + AK = CK + BH = 12 + 5 =</code> <b>17 cm</b>.`;
@@ -1252,7 +1252,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">P(E) = 1 − 1/8 = 7/8 (0.875)</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Cộng trực tiếp: (4 + 6 + 4)/16</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Tỉ số 14/16 = 7/8 (khớp tuyệt đối!)</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 7/8</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 7/8' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-221a-lbl').textContent = filt === -1 ? 'Tất cả (14/16 = 7/8)' : `k = ${filt} mặt Ngửa`;
       el.querySelector('#v30-221a-info').innerHTML = `Loại 2 chuỗi đồng nhất <code>NNNN, SSSS</code> khỏi <code>16</code> chuỗi ⇒ <code>P = 1 − 2/16 =</code> <b>7/8</b>.`;
@@ -1323,7 +1323,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">P(Đỏ) = 3/12 + 2/12 = 5/12</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">Tránh bẫy lấy trung bình (3/4+1/4)/2</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">vì Túi B có trọng số gấp đôi Túi A!</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 5/12</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 5/12' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-221b-lbl').textContent = face === 0 ? 'Toàn bộ ⇒ 10/24 = 5/12' : `Mặt ${face} chấm (${face < 3 ? 'Túi A: 3/4' : 'Túi B: 1/4'})`;
       el.querySelector('#v30-221b-info').innerHTML = `Nhánh A góp <code>3/12</code> + Nhánh B góp <code>2/12</code> ⇒ Xác suất bốc được bi Đỏ là <b>5/12</b>.`;
@@ -1394,7 +1394,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.6" font-weight="800" fill="#e11d48">Sai lầm phổ biến: chia 2:1 theo tỉ số!</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Chia đúng theo tương lai còn lại:</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">An = (3/4) × 64 = 48 xu vàng</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 48 xu vàng</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 48 xu vàng' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-221c-lbl').textContent = sel === 0 ? 'Tổng hợp 3/4 ⇒ 48 xu' : `Kịch bản #${sel}: ${cases[sel - 1].code}`;
       el.querySelector('#v30-221c-info').innerHTML = `An thắng ở <code>3/4</code> kịch bản đồng khả năng <code>(AA, AB, BA)</code> ⇒ Nhận <code>3/4 × 64 =</code> <b>48 xu vàng</b>.`;
@@ -1479,7 +1479,7 @@
         <text x="388" y="183" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Số tam giác vuông: 4 × 6 = 24</text>
         <text x="388" y="205" text-anchor="middle" font-size="10.6" font-weight="700" fill="var(--muted)">Mỗi △ vuông có duy nhất 1 cạnh huyền</text>
         <text x="388" y="227" text-anchor="middle" font-size="10.8" font-weight="800" fill="#10b981">P = 24 / 56 = (24 ÷ 8)/(56 ÷ 8)</text>
-        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số: 3/7</text>
+        <text x="388" y="251" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số: 3/7' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-221d-lbl').textContent = `#${idx + 1}/24 (△A${subs[u]}A${subs[w]}A${subs[v]})`;
       el.querySelector('#v30-221d-info').innerHTML = `<code>4</code> đường kính × <code>6</code> đỉnh còn lại = <code>24</code> tam giác vuông trên <code>C(8,3) = 56</code> ⇒ <b>3/7</b>.`;
@@ -1555,7 +1555,7 @@
 
         <rect x="18" y="194" width="484" height="70" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">S₁ = P[6] − P[1] = 11 − 4 = 7  |  S₂ = P[8] − P[3] = 16 − 9 = 7</text>
-        <text x="260" y="246" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Đáp số chung cuộc: S₁ + S₂ = 7 + 7 = 14</text>
+        <text x="260" y="246" text-anchor="middle" font-size="12.6" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Đáp số chung cuộc: S₁ + S₂ = 7 + 7 = 14' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-222a-lbl').textContent = `[${L}..${R}] ⇒ P[${R}]−P[${L - 1}] = ${ans}`;
       el.querySelector('#v30-222a-info').innerHTML = `<code>P = [0, 4, 2, 9, 10, 5, 11, 14, 16]</code> • <code>S₁ = 11 − 4 = 7</code> và <code>S₂ = 16 − 9 = 7</code> ⇒ <code>S₁ + S₂ =</code> <b>14</b>.`;
@@ -1629,7 +1629,7 @@
 
         <rect x="18" y="194" width="484" height="70" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="218" text-anchor="middle" font-size="11" font-weight="800" fill="var(--fg)">Đoạn #${idx + 1}/7: A[${i1 + 1}..${i2}] có tổng P[${i2}] − P[${i1}] = ${P[i2]} − ${P[i1]} = ${P[i2] - P[i1]} ⋮ 5 (cùng dư ${M[i1]})</text>
-        <text x="260" y="246" text-anchor="middle" font-size="12.5" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 Dư 0 (4 mốc): C(4,2) = 6  +  Dư 2 (2 mốc): C(2,2) = 1  ⇒  7 đoạn!</text>
+        <text x="260" y="246" text-anchor="middle" font-size="12.5" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 Dư 0 (4 mốc): C(4,2) = 6  +  Dư 2 (2 mốc): C(2,2) = 1  ⇒  7 đoạn!' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-222b-lbl').textContent = `#${idx + 1}/7: A[${i1 + 1}..${i2}] (tổng ${P[i2] - P[i1]})`;
       el.querySelector('#v30-222b-info').innerHTML = `4 mốc dư 0 sinh <code>C(4,2) = 6</code> đoạn; 2 mốc dư 2 sinh <code>C(2,2) = 1</code> đoạn ⇒ <b>7 đoạn con</b>.`;
@@ -1702,7 +1702,7 @@
         ${cells}
         <rect x="18" y="194" width="484" height="70" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="218" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">10, 20, 30, 40, 50 đã gạch ở p=2 (lam) | 15, 45 đã gạch ở p=3 (tím)</text>
-        <text x="260" y="246" text-anchor="middle" font-size="12.4" font-weight="900" fill="${st > 3 ? '#10b981' : '#e11d48'}">🎯 Ở lượt p = 5 chỉ còn đúng 2 hợp số gạch MỚI: 25 (=5×5) và 35 (=5×7)!</text>
+        <text x="260" y="246" text-anchor="middle" font-size="12.4" font-weight="900" fill="${st > 3 ? '#10b981' : '#e11d48'}">${st > 3 ? '🎯 Ở lượt p = 5 chỉ còn đúng 2 hợp số gạch MỚI: 25 (=5×5) và 35 (=5×7)!' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-222c-lbl').textContent = names[pass];
       el.querySelector('#v30-222c-info').innerHTML = `Tối ưu Sàng Eratosthenes bắt đầu từ <code>p² = 25</code> • Lượt <code>p = 5</code> chỉ gạch mới <code>25</code> và <code>35</code> ⇒ <b>2 số</b>.`;
@@ -1771,7 +1771,7 @@
         ${cells}
         <rect x="18" y="194" width="484" height="70" rx="10" fill="var(--card)" stroke="var(--border)"/>
         <text x="260" y="218" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--fg)">Đoạn [${L}..${R}]: π(${R}) = ${pi[R]} (tổng NT) − π(${L - 1}) = ${pi[L - 1]} (ô lam trước ${L}) = ${cnt} ô lục</text>
-        <text x="260" y="246" text-anchor="middle" font-size="12.4" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">🎯 [20..50] gồm {23, 29, 31, 37, 41, 43, 47} ⇒ π(50) − π(19) = 7!</text>
+        <text x="260" y="246" text-anchor="middle" font-size="12.4" font-weight="900" fill="${st > 3 ? '#10b981' : '#d97706'}">${st > 3 ? '🎯 [20..50] gồm {23, 29, 31, 37, 41, 43, 47} ⇒ π(50) − π(19) = 7!' : '🔍 Bước ' + st + '/4: Kéo thanh trượt khảo sát'}</text>
       `;
       el.querySelector('#v30-222d-lbl').textContent = `[${L}..${R}] ⇒ π(${R})−π(${L - 1}) = ${cnt}`;
       el.querySelector('#v30-222d-info').innerHTML = `<code>π(50) = 15</code> và <code>π(19) = 8</code> ⇒ Số lượng số nguyên tố trong <code>[20, 50]</code> là <code>15 − 8 =</code> <b>7</b>.`;

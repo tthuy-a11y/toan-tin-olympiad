@@ -80,7 +80,7 @@
         <!-- Right Binary Register Card -->
         <rect x="292" y="36" width="214" height="126" rx="10" fill="var(--card-alt)" stroke="${diff === 0 ? '#10b981' : 'var(--border)'}" stroke-width="1.8" />
         <text x="399" y="58" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">THANH GHI NHỊ PHÂN 7-BIT</text>
-        <text x="399" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">(${bitStr})₂ = ${curSum} g</text>
+        <text x="399" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#d97706">(${bitStr})₂ = ${curSum} g</text>
         <text x="399" y="108" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--fg)">Số quả cân đang bật: ${cnt} quả</text>
         <text x="399" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="${diff === 0 ? '#10b981' : '#f43f5e'}">
           ${diff === 0 ? `★ CÂN BẰNG: ${cnt} QUẢ CÂN!` : (diff < 0 ? `Thiếu ${-diff} g bên phải` : `Thừa +${diff} g bên phải`)}
@@ -158,7 +158,7 @@
         bars += `
           <rect x="${x}" y="${214 - bh}" width="28" height="${bh}" rx="5"
             fill="${hit ? 'rgba(16,185,129,0.55)' : 'rgba(56,189,248,0.28)'}"
-            stroke="${sel ? '#fde047' : (hit ? '#10b981' : '#38bdf8')}" stroke-width="${sel ? 2.6 : 1.3}" />
+            stroke="${sel ? '#d97706' : (hit ? '#10b981' : '#38bdf8')}" stroke-width="${sel ? 2.6 : 1.3}" />
           <text x="${x + 14}" y="232" text-anchor="middle" font-size="11.5" font-weight="850" fill="var(--fg)">b=${m}</text>
           <text x="${x + 14}" y="${208 - bh}" text-anchor="middle" font-size="11" font-weight="850" fill="${hit ? '#10b981' : 'var(--muted)'}">${val}</text>
         `;
@@ -228,7 +228,7 @@
           fill = ok ? 'rgba(16,185,129,0.32)' : 'rgba(244,63,94,0.14)';
           stroke = ok ? '#10b981' : 'rgba(244,63,94,0.45)';
         }
-        if (n === sel) stroke = '#fde047';
+        if (n === sel) stroke = '#d97706';
         grid += `
           <g data-n="${n}" style="cursor:pointer">
             <rect x="${x}" y="${y}" width="75" height="40" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${n === sel ? 2.4 : 1.3}" />
@@ -650,7 +650,7 @@
         <rect x="284" y="38" width="220" height="206" rx="11" fill="var(--card-alt)" stroke="var(--border)" />
         <text x="394" y="62" text-anchor="middle" font-size="12.5" font-weight="900" fill="#10b981">CÁCH 2: ĐỔI BIẾN ĐỐI XỨNG</text>
         <text x="394" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">Đặt yᵢ = 5 − xᵢ ∈ {0, 1, 2, 3, 4}</text>
-        <text x="394" y="112" text-anchor="middle" font-size="12.2" font-weight="850" fill="#fde047">y₁ + y₂ + y₃ + y₄ = 20 − 14 = 6</text>
+        <text x="394" y="112" text-anchor="middle" font-size="12.2" font-weight="850" fill="#d97706">y₁ + y₂ + y₃ + y₄ = 20 − 14 = 6</text>
         <line x1="300" y1="128" x2="488" y2="128" stroke="var(--border)" />
         <text x="394" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="var(--fg)">• Mọi yᵢ ≥ 0: C(9, 3) = 84</text>
         <text x="394" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#f43f5e">• Loại (6,0,0,0) [4] &amp; (5,1,0,0) [12]</text>
@@ -880,7 +880,7 @@
           <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20"
             fill="${hi ? 'rgba(16,185,129,0.34)' : 'var(--card)'}"
             stroke="${hi ? '#10b981' : 'var(--border-bright)'}" stroke-width="${hi ? 2.6 : 1.5}" />
-          <text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="${hi ? '#fde047' : 'var(--fg)'}">${vals[i]}${hi ? '▲' : ''}</text>
+          <text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="${hi ? '#d97706' : 'var(--fg)'}">${vals[i]}${hi ? '▲' : ''}</text>
         `;
       }
 
@@ -1172,7 +1172,7 @@
           <text x="${x + 76}" y="98" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--muted)">${d.pre}</text>
           <rect x="${x + 16}" y="116" width="120" height="44" rx="8" fill="var(--card-alt)" stroke="${d.on ? d.col : 'var(--border)'}" />
           <text x="${x + 76}" y="143" text-anchor="middle" font-size="14.5" font-weight="900" fill="${d.on ? (exact ? 'var(--fg)' : '#f43f5e') : 'var(--muted)'}">${d.val}</text>
-          ${i < 2 ? `<text x="${x + 160}" y="118" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">➔</text>` : ''}
+          ${i < 2 ? `<text x="${x + 160}" y="118" text-anchor="middle" font-size="15" font-weight="900" fill="#d97706">➔</text>` : ''}
         `;
       }).join('');
 
@@ -1256,7 +1256,7 @@
         <rect x="262" y="28" width="242" height="158" rx="11" fill="var(--card-alt)" stroke="var(--border)" />
         <text x="383" y="50" text-anchor="middle" font-size="12.3" font-weight="900" fill="#38bdf8">KẸP DÂY CHUYỀN (N = ${N})</text>
         <text x="383" y="76" text-anchor="middle" font-size="12" font-weight="850" fill="var(--fg)">Cận dưới: 2(√${N + 1} − 1) = ${low.toFixed(3)}</text>
-        <text x="383" y="102" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fde047">Tổng thực: S = ${exactS.toFixed(4)}</text>
+        <text x="383" y="102" text-anchor="middle" font-size="12.5" font-weight="900" fill="#d97706">Tổng thực: S = ${exactS.toFixed(4)}</text>
         <text x="383" y="128" text-anchor="middle" font-size="12" font-weight="850" fill="${stage >= 3 ? '#10b981' : 'var(--muted)'}">
           ${stage >= 3 ? `Cận trên chặt: 1 + 2(√${N} − 1) = ${high.toFixed(3)}` : `Cận trên chưa tách 1: ${(high + 1).toFixed(3)}`}
         </text>
@@ -1268,8 +1268,8 @@
         <line x1="28" y1="224" x2="492" y2="224" stroke="var(--border-bright)" stroke-width="3" stroke-linecap="round" />
         <circle cx="${xLow.toFixed(1)}" cy="224" r="5.5" fill="#38bdf8" />
         <text x="${xLow.toFixed(1)}" y="246" text-anchor="middle" font-size="11.5" font-weight="900" fill="#38bdf8">${Math.floor(low)}</text>
-        <circle cx="${xS.toFixed(1)}" cy="224" r="6.5" fill="#fde047" stroke="#111827" stroke-width="1.4" />
-        <text x="${xS.toFixed(1)}" y="210" text-anchor="middle" font-size="11.8" font-weight="900" fill="#fde047">S ≈ ${exactS.toFixed(2)}</text>
+        <circle cx="${xS.toFixed(1)}" cy="224" r="6.5" fill="#d97706" stroke="#111827" stroke-width="1.4" />
+        <text x="${xS.toFixed(1)}" y="210" text-anchor="middle" font-size="11.8" font-weight="900" fill="#d97706">S ≈ ${exactS.toFixed(2)}</text>
         ${stage >= 3 ? `
           <circle cx="${xHigh.toFixed(1)}" cy="224" r="5.5" fill="#10b981" />
           <text x="${xHigh.toFixed(1)}" y="246" text-anchor="middle" font-size="11.5" font-weight="900" fill="#10b981">${high.toFixed(1)}</text>

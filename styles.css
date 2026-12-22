@@ -1970,7 +1970,7 @@ code.cs-tok {
   display: none !important;
 }
 
-#view-studio #viz-guide {
+#view-studio #viz-guide.hidden {
   display: none !important;
 }
 
@@ -3514,6 +3514,170 @@ html.light .sol-step-takeaway {
   background: var(--amber-soft);
   color: var(--fg);
   border: 1px dashed rgba(245, 158, 11, 0.6);
+}
+
+/* ==========================================================================
+   8E. V33 — EDITORIAL PROBLEM STATEMENT HIERARCHY & INTERACTIVE VIZ STUDIO
+   ========================================================================== */
+.stmt-editorial-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stmt-editorial-wrap > p {
+  margin: 0;
+  line-height: 1.72;
+}
+
+.stmt-cond-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 3px 0 4px;
+  padding-left: 11px;
+  border-left: 3px solid var(--blue-strong);
+}
+
+.stmt-cond-item {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.64;
+}
+
+html.light .stmt-cond-item {
+  background: #f8fafc;
+}
+
+.stmt-question-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-soft), var(--card-alt) 78%);
+  border: 1.5px solid rgba(14, 165, 233, 0.44);
+  border-left: 4.5px solid var(--blue-strong);
+}
+
+html.light .stmt-question-callout {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.09), #f8fafc 80%);
+}
+
+.stmt-q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.1px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8.5px;
+  border-radius: 6px;
+  background: #0284c7;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.stmt-q-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 650;
+  color: var(--fg);
+  line-height: 1.66;
+}
+
+.stmt-q-text > p {
+  margin: 0;
+}
+
+.ans-format-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 12.1px;
+  color: var(--muted);
+}
+
+.ans-fmt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2.5px 9.5px;
+  border-radius: 999px;
+  background: var(--card-alt);
+  border: 1px solid var(--border-bright);
+  color: var(--fg);
+  font-weight: 750;
+  font-size: 11.8px;
+}
+
+.ans-fmt-couple-tip {
+  font-size: 11.6px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.viz-guide-box {
+  margin-top: 7px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--amber);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.viz-guide-box b {
+  color: var(--fg);
+}
+
+.viz-svg-wrap.viz-zoom-130,
+.viz-svg-wrap.viz-zoom-160 {
+  overflow: auto;
+  max-height: 410px;
+}
+
+.viz-svg-wrap.viz-zoom-130 .viz-svg {
+  width: 130%;
+  max-width: none;
+  max-height: none !important;
+}
+
+.viz-svg-wrap.viz-zoom-160 .viz-svg {
+  width: 160%;
+  max-width: none;
+  max-height: none !important;
+}
+
+.viz-hover-tooltip {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 22;
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--primary);
+  color: var(--fg);
+  font-size: 11.9px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.25);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================
