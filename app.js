@@ -443,6 +443,8 @@
     const savedTheme = localStorage.getItem('olympiad_theme_v1');
     if (savedTheme === 'light' || savedTheme === 'ocean' || savedTheme === 'dark') {
       themeMode = savedTheme;
+    } else if (document.documentElement.classList.contains('light')) {
+      themeMode = 'light';
     }
     const savedScaleIdx = parseInt(localStorage.getItem('olympiad_fscale_v1') || '1', 10);
     if (!Number.isNaN(savedScaleIdx) && savedScaleIdx >= 0 && savedScaleIdx < FONT_SCALES.length) {
@@ -1482,7 +1484,7 @@
 
     if (gradeFilter === 'all') {
       banner.innerHTML = `
-        <div style="font-size:14.5px;font-weight:800;">Toàn Bộ 4 Khối Lớp (Lớp 6 → Lớp 9) — ${problems.length} Chuyên Đề • ${grandTotal} Đề</div>
+        <div style="font-size:17.5px;font-weight:900;">Toàn Bộ 4 Khối Lớp (Lớp 6 → Lớp 9) — ${problems.length} Chuyên Đề • ${grandTotal} Đề</div>
         <span class="badge badge-topic">Đã hoàn thành: ${solvedSet.size} / ${grandTotal} đề${badgeExtra}</span>
       `;
     } else {
@@ -1491,7 +1493,7 @@
       const totalExamsG = countAllExams(gProbs);
       const doneExamsG = countSolvedExamsInGrade(g);
       banner.innerHTML = `
-        <div style="font-size:14.5px;font-weight:800;">Lộ Trình Lớp ${g} — ${gProbs.length} Chuyên Đề (${totalExamsG} Đề) theo 6 Trục Chuyên Môn</div>
+        <div style="font-size:17.5px;font-weight:900;">Lộ Trình Lớp ${g} — ${gProbs.length} Chuyên Đề (${totalExamsG} Đề) theo 6 Trục Chuyên Môn</div>
         <span class="badge badge-topic">Tiến độ Lớp ${g}: ${doneExamsG} / ${totalExamsG} đề${badgeExtra}</span>
       `;
     }
@@ -2242,13 +2244,15 @@
         calloutEl.classList.remove('hidden');
         calloutEl.innerHTML = `
           <div class="exam-formula-callout-top">
-            <span class="exam-formula-tag" title="${String(fEnc.name || '').replace(/"/g, '&quot;')}">📐 Công thức trọng tâm — Đề ${subExam}/4</span>
+            <div class="sol-major-title-wrap">
+              <span class="major-sec-badge badge-sec-2">MỤC 2</span>
+              <span class="exam-formula-tag" title="${String(fEnc.name || '').replace(/"/g, '&quot;')}">Công Thức Trọng Tâm Áp Dụng — Đề ${subExam}/4</span>
+            </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-strip-action" onclick="setSolutionPane('idea')">🧭 Ý tưởng từ gốc</button>
-              <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📖 Bản chất &amp; Ứng dụng →</button>
+              <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📖 Xem Bản chất &amp; Ứng dụng →</button>
             </div>
           </div>
-          <div>${fEnc.examFormulas[subExam]}</div>
+          <div class="exam-formula-body">${fEnc.examFormulas[subExam]}</div>
           ${glossaryBoxCompact}
         `;
       } else {
@@ -2402,13 +2406,30 @@
     return tmp.innerHTML;
   }
 
+  window.jumpToProofAnchor = function (anchorId) {
+    const el = document.getElementById(anchorId);
+    if (!el) return;
+    if (anchorId === 'proof-primer-bridge') {
+      el.classList.remove('hidden');
+      const det = el.querySelector('details');
+      if (det) det.open = true;
+    }
+    if (anchorId === 'final-ans' && el.classList.contains('hidden')) {
+      setWalkthroughStage(4);
+    }
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   function buildProofPrimerBridgeHtml(formattedStrategyHtml, twistNoteHtml) {
     if (!formattedStrategyHtml) return '';
     return `
-      <details class="proof-primer-details" open>
+      <details class="proof-primer-details">
         <summary class="proof-primer-summary">
-          <span>📖 Phần Mở Đầu — Giải Nghĩa Khái Niệm Từ Gốc &amp; Chìa Khóa Mở Bài Toán</span>
-          <span class="proof-primer-toggle-hint">▾ Thu gọn / Mở rộng</span>
+          <span class="sol-major-title-wrap">
+            <span class="major-sec-badge badge-sec-1">MỤC 1</span>
+            <span class="major-sec-heading-text">Giải Nghĩa Khái Niệm Từ Gốc &amp; Chìa Khóa Mở Bài Toán</span>
+          </span>
+          <span class="proof-primer-toggle-hint">▾ Xem giải nghĩa từ gốc</span>
         </summary>
         <div class="proof-primer-inner">
           ${twistNoteHtml || ''}
@@ -2449,7 +2470,8 @@
       <div class="final-ans-detailed">
         <div class="final-ans-top">
           <div class="final-ans-headline">
-            <span class="final-ans-pill">🎯 ĐÁP ÁN CHÍNH THỨC · ĐỀ ${tierNum}/4</span>
+            <span class="major-sec-badge badge-sec-4">MỤC 4</span>
+            <span class="final-ans-section-title">Đáp Án Chính Thức &amp; Kiểm Chứng — Đề ${tierNum}/4</span>
             ${primaryVal ? `<span class="final-ans-primary-val">${primaryVal}</span>` : ''}
           </div>
           ${acceptedHtml ? `<span class="final-ans-accepted-note">Cách nhập đúng: ${acceptedHtml}</span>` : ''}
@@ -2691,8 +2713,6 @@
       botAns.classList.toggle('hidden', currentStage < 4);
       if (primerBridgeEl) {
         primerBridgeEl.classList.toggle('hidden', currentStage < 2);
-        const det = primerBridgeEl.querySelector('details');
-        if (det) det.open = (currentStage >= 3);
       }
       if (calloutDetails) {
         calloutDetails.open = (currentStage >= 3);
@@ -2848,7 +2868,7 @@
       return;
     }
 
-    if (heading) heading.textContent = 'Phương pháp giải:';
+    if (heading) heading.textContent = 'Lời Giải Chi Tiết Từng Bước';
     const safeIdx = (typeof activeSolIdx === 'number' && prob.solutions[activeSolIdx])
       ? activeSolIdx
       : (activeSolIdx === 'all' ? 'all' : 0);
@@ -2926,7 +2946,7 @@
       return;
     }
 
-    if (heading) heading.textContent = 'Phương pháp giải:';
+    if (heading) heading.textContent = 'Lời Giải Chi Tiết Từng Bước';
     const safeIdx = (activeSolIdx === 0 || activeSolIdx === 1) ? activeSolIdx : (activeSolIdx === 'all' ? 'all' : 0);
     tabsEl.innerHTML = `
       <button type="button" class="sol-tab ${safeIdx === 0 ? 'active' : ''}" onclick="setSolTab(0)">${vWays[0].shortTab}</button>
@@ -3491,8 +3511,8 @@
       if (secKey !== lastSection) {
         lastSection = secKey;
         headerRow = `
-          <tr style="background:var(--card-alt);border-top:1.5px solid var(--border-bright);border-bottom:1px solid var(--border);">
-            <td colspan="5" style="padding:8px 10px;font-weight:850;font-size:12.6px;color:var(--primary);">${secKey}</td>
+          <tr style="background:var(--card-alt);border-top:2px solid var(--border-bright);border-bottom:1.5px solid var(--border);">
+            <td colspan="5" style="padding:10px 12px;font-weight:900;font-size:15.5px;color:var(--fg);">${secKey}</td>
           </tr>
         `;
       }

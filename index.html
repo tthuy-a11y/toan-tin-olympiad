@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toán – Tin Olympiad Studio | Lớp 6–9 • 64 Chuyên Đề • 256 Đề Thi, Công Thức &amp; Mô Hình Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
 
@@ -250,15 +250,25 @@
                 <div id="thinking-box" class="thinking-box"></div>
               </div>
 
-              <!-- Ngăn 2: Lời giải (Kèm mở đầu giải nghĩa từ gốc + khung công thức trọng tâm + đa cách giải từng bước) -->
+              <!-- Ngăn 2: Lời giải (Bố cục 4 Mục lớn rõ ràng từ trên xuống dưới: Mục 1 Từ gốc → Mục 2 Công thức → Mục 3 Các bước giải → Mục 4 Đáp án) -->
               <div id="spane-proof" class="sol-subpane hidden">
+                <div id="proof-toc-bar" class="proof-toc-bar" role="navigation" aria-label="Lộ trình 4 mục lớn của lời giải">
+                  <span class="proof-toc-label">Bố cục bài giải:</span>
+                  <button type="button" class="proof-toc-pill" onclick="jumpToProofAnchor('proof-primer-bridge')">① Mở đầu từ gốc</button>
+                  <button type="button" class="proof-toc-pill" onclick="jumpToProofAnchor('exam-formula-callout')">② Công thức</button>
+                  <button type="button" class="proof-toc-pill" onclick="jumpToProofAnchor('sol-steps-anchor')">③ Các bước giải</button>
+                  <button type="button" class="proof-toc-pill" onclick="jumpToProofAnchor('final-ans')">④ Đáp án &amp; Kiểm chứng</button>
+                </div>
+                <div id="proof-primer-bridge" class="proof-primer-bridge hidden"></div>
+                <div id="exam-formula-callout" class="exam-formula-callout"></div>
                 <div id="sol-section">
-                  <div class="sol-header">
-                    <h3 id="sol-section-heading" class="sol-main-heading">Phương pháp giải</h3>
+                  <div id="sol-steps-anchor" class="sol-header">
+                    <div class="sol-major-title-wrap">
+                      <span class="major-sec-badge badge-sec-3">MỤC 3</span>
+                      <h3 id="sol-section-heading" class="sol-main-heading">Lời giải chi tiết từng bước</h3>
+                    </div>
                     <div id="sol-tabs" class="sol-tabs"></div>
                   </div>
-                  <div id="proof-primer-bridge" class="proof-primer-bridge hidden"></div>
-                  <div id="exam-formula-callout" class="exam-formula-callout"></div>
                   <div id="sol-body" class="sol-body-editorial"></div>
                 </div>
               </div>
@@ -523,6 +533,6 @@
   <script src="visualizers_us_intl_teen.js?v=26"></script>
   <script src="visualizers_global_v15_g6_g7.js?v=26"></script>
   <script src="visualizers_global_v15_g8_g9.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>
