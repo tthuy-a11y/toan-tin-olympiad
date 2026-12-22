@@ -3726,6 +3726,55 @@ html.light .stmt-question-callout {
   text-overflow: ellipsis;
 }
 
+.brand-wrap-rel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stem-hub-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 120;
+  min-width: 286px;
+  padding: 11px;
+  border-radius: 13px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--border-bright);
+  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.36);
+}
+
+.stem-hub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.stem-hub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7.5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-bright);
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 12.4px;
+  font-weight: 850;
+  transition: all 0.14s ease;
+}
+
+.stem-hub-link:hover,
+.stem-hub-link.active-portal {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
 /* ==========================================================================
    9. THREE CONSOLIDATED RESPONSIVE & ACCESSIBILITY MEDIA QUERIES
    ========================================================================== */
@@ -3944,11 +3993,34 @@ html.light .stmt-question-callout {
 
   <!-- Thanh Điều Hướng Chính: 4 Không Gian Độc Lập, Không Chồng Chéo Vai Trò -->
   <header class="topbar">
-    <div class="brand" onclick="switchAppView('studio')" style="cursor:pointer;" title="Về Phòng Học & Mô Hình">
-      <div class="brand-logo" aria-hidden="true">∑</div>
-      <div class="brand-text-wrap">
-        <h1 class="brand-title">Toán – Tin Olympiad</h1>
-        <span id="hero-total-pill" class="hero-pill">6–9 • 360 Bài</span>
+    <div class="brand-wrap-rel">
+      <div class="brand" onclick="switchAppView('studio')" style="cursor:pointer;" title="Về Phòng Học & Mô Hình">
+        <div class="brand-logo" aria-hidden="true">∑</div>
+        <div class="brand-text-wrap">
+          <h1 class="brand-title">Toán – Tin Olympiad</h1>
+          <span id="hero-total-pill" class="hero-pill" onclick="event.stopPropagation();toggleStemHubPopover(event)" title="Chuyển nhanh giữa 4 Chuyên trang STEM Olympiad (Toán–Tin • Vật Lí • Hóa Học • Sinh Học)" style="cursor:pointer;">6–9 • 360 Bài ▾</span>
+        </div>
+      </div>
+      <div id="stem-hub-popover" class="stem-hub-popover hidden" onclick="event.stopPropagation()">
+        <div class="popover-title">Hệ Sinh Thái 4 Chuyên Trang STEM Olympiad</div>
+        <div class="stem-hub-grid">
+          <a class="stem-hub-link active-portal" href="https://tthuy-a11y.github.io/toan-tin-olympiad/" target="_blank" rel="noopener">
+            <span>∑ <b>Toán – Tin Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">360 Bài · Đang mở</span>
+          </a>
+          <a class="stem-hub-link" href="https://tthuy-a11y.github.io/vat-li-olympiad/" target="_blank" rel="noopener">
+            <span>⚡ <b>Vật Lí Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">L6–12 · Lab SVG →</span>
+          </a>
+          <a class="stem-hub-link" href="https://tthuy-a11y.github.io/hoa-hoc-olympiad/" target="_blank" rel="noopener">
+            <span>🧪 <b>Hóa Học Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">L6–12 · Lab SVG →</span>
+          </a>
+          <a class="stem-hub-link" href="https://tthuy-a11y.github.io/sinh-hoc-olympiad/" target="_blank" rel="noopener">
+            <span>🧬 <b>Sinh Học Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">L6–12 · Lab SVG →</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -3982,7 +4054,15 @@ html.light .stmt-question-callout {
           <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Hiển thị
         </button>
         <div id="display-popover" class="display-popover hidden" onclick="event.stopPropagation()">
-          <div class="popover-title">Tùy Chỉnh Không Gian Học Tập</div>
+          <div class="popover-title">Tùy Chỉnh Không Gian &amp; Hệ Sinh Thái STEM</div>
+          <div class="popover-row">
+            <span class="tool-label">Chuyển sang chuyên trang môn khác:</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <a class="theme-btn" style="text-align:center;text-decoration:none;" href="https://tthuy-a11y.github.io/vat-li-olympiad/" target="_blank" rel="noopener">⚡ Vật Lí</a>
+              <a class="theme-btn" style="text-align:center;text-decoration:none;" href="https://tthuy-a11y.github.io/hoa-hoc-olympiad/" target="_blank" rel="noopener">🧪 Hóa Học</a>
+              <a class="theme-btn" style="text-align:center;text-decoration:none;grid-column:1 / -1;" href="https://tthuy-a11y.github.io/sinh-hoc-olympiad/" target="_blank" rel="noopener">🧬 Sinh Học Olympiad</a>
+            </div>
+          </div>
           <div class="popover-row">
             <span class="tool-label">Bố cục Phòng học (hoặc kéo vạch giữa 2 cột):</span>
             <div class="tool-cluster" role="group" aria-label="Tỉ lệ khung hình">
@@ -63822,8 +63902,18 @@ window.VARIANT_STAGE_CAPTIONS = {};
 
   window.toggleDisplayPopover = function (e) {
     if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    const hub = document.getElementById('stem-hub-popover');
+    if (hub) hub.classList.add('hidden');
     const pop = document.getElementById('display-popover');
     if (pop) pop.classList.toggle('hidden');
+  };
+
+  window.toggleStemHubPopover = function (e) {
+    if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    const pop = document.getElementById('display-popover');
+    if (pop) pop.classList.add('hidden');
+    const hub = document.getElementById('stem-hub-popover');
+    if (hub) hub.classList.toggle('hidden');
   };
 
   // ==========================================================================
@@ -67611,7 +67701,7 @@ window.VARIANT_STAGE_CAPTIONS = {};
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
     };
-    setTxt('hero-total-pill', `6–9 • ${nExams} Bài`);
+    setTxt('hero-total-pill', `6–9 • ${nExams} Bài ▾`);
     setTxt('tab-cnt-curriculum', String(nProbs));
     setTxt('tab-cnt-vault', String(nExams));
     setTxt('btn-ctx-curriculum', `Lộ trình ${nProbs} CĐ`);
@@ -67754,6 +67844,8 @@ window.VARIANT_STAGE_CAPTIONS = {};
     document.addEventListener('click', () => {
       const pop = document.getElementById('display-popover');
       if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
+      const hub = document.getElementById('stem-hub-popover');
+      if (hub && !hub.classList.contains('hidden')) hub.classList.add('hidden');
     });
 
     window.addEventListener('keydown', (e) => {

@@ -13,11 +13,34 @@
 
   <!-- Thanh Điều Hướng Chính: 4 Không Gian Độc Lập, Không Chồng Chéo Vai Trò -->
   <header class="topbar">
-    <div class="brand" onclick="switchAppView('studio')" style="cursor:pointer;" title="Về Phòng Học & Mô Hình">
-      <div class="brand-logo" aria-hidden="true">∑</div>
-      <div class="brand-text-wrap">
-        <h1 class="brand-title">Toán – Tin Olympiad</h1>
-        <span id="hero-total-pill" class="hero-pill">6–9 • 360 Bài</span>
+    <div class="brand-wrap-rel">
+      <div class="brand" onclick="switchAppView('studio')" style="cursor:pointer;" title="Về Phòng Học & Mô Hình">
+        <div class="brand-logo" aria-hidden="true">∑</div>
+        <div class="brand-text-wrap">
+          <h1 class="brand-title">Toán – Tin Olympiad</h1>
+          <span id="hero-total-pill" class="hero-pill" onclick="event.stopPropagation();toggleStemHubPopover(event)" title="Chuyển nhanh giữa 4 Chuyên trang STEM Olympiad (Toán–Tin • Vật Lí • Hóa Học • Sinh Học)" style="cursor:pointer;">6–9 • 360 Bài ▾</span>
+        </div>
+      </div>
+      <div id="stem-hub-popover" class="stem-hub-popover hidden" onclick="event.stopPropagation()">
+        <div class="popover-title">Hệ Sinh Thái 4 Chuyên Trang STEM Olympiad</div>
+        <div class="stem-hub-grid">
+          <a class="stem-hub-link active-portal" href="https://tthuy-a11y.github.io/toan-tin-olympiad/" target="_blank" rel="noopener">
+            <span>∑ <b>Toán – Tin Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">360 Bài · Đang mở</span>
+          </a>
+          <a class="stem-hub-link" href="https://tthuy-a11y.github.io/vat-li-olympiad/" target="_blank" rel="noopener">
+            <span>⚡ <b>Vật Lí Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">L6–12 · Lab SVG →</span>
+          </a>
+          <a class="stem-hub-link" href="https://tthuy-a11y.github.io/hoa-hoc-olympiad/" target="_blank" rel="noopener">
+            <span>🧪 <b>Hóa Học Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">L6–12 · Lab SVG →</span>
+          </a>
+          <a class="stem-hub-link" href="https://tthuy-a11y.github.io/sinh-hoc-olympiad/" target="_blank" rel="noopener">
+            <span>🧬 <b>Sinh Học Olympiad</b></span>
+            <span style="font-size:11.2px;color:var(--muted);">L6–12 · Lab SVG →</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -51,7 +74,15 @@
           <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Hiển thị
         </button>
         <div id="display-popover" class="display-popover hidden" onclick="event.stopPropagation()">
-          <div class="popover-title">Tùy Chỉnh Không Gian Học Tập</div>
+          <div class="popover-title">Tùy Chỉnh Không Gian &amp; Hệ Sinh Thái STEM</div>
+          <div class="popover-row">
+            <span class="tool-label">Chuyển sang chuyên trang môn khác:</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <a class="theme-btn" style="text-align:center;text-decoration:none;" href="https://tthuy-a11y.github.io/vat-li-olympiad/" target="_blank" rel="noopener">⚡ Vật Lí</a>
+              <a class="theme-btn" style="text-align:center;text-decoration:none;" href="https://tthuy-a11y.github.io/hoa-hoc-olympiad/" target="_blank" rel="noopener">🧪 Hóa Học</a>
+              <a class="theme-btn" style="text-align:center;text-decoration:none;grid-column:1 / -1;" href="https://tthuy-a11y.github.io/sinh-hoc-olympiad/" target="_blank" rel="noopener">🧬 Sinh Học Olympiad</a>
+            </div>
+          </div>
           <div class="popover-row">
             <span class="tool-label">Bố cục Phòng học (hoặc kéo vạch giữa 2 cột):</span>
             <div class="tool-cluster" role="group" aria-label="Tỉ lệ khung hình">

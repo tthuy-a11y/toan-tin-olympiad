@@ -786,8 +786,18 @@
 
   window.toggleDisplayPopover = function (e) {
     if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    const hub = document.getElementById('stem-hub-popover');
+    if (hub) hub.classList.add('hidden');
     const pop = document.getElementById('display-popover');
     if (pop) pop.classList.toggle('hidden');
+  };
+
+  window.toggleStemHubPopover = function (e) {
+    if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+    const pop = document.getElementById('display-popover');
+    if (pop) pop.classList.add('hidden');
+    const hub = document.getElementById('stem-hub-popover');
+    if (hub) hub.classList.toggle('hidden');
   };
 
   // ==========================================================================
@@ -4575,7 +4585,7 @@
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
     };
-    setTxt('hero-total-pill', `6–9 • ${nExams} Bài`);
+    setTxt('hero-total-pill', `6–9 • ${nExams} Bài ▾`);
     setTxt('tab-cnt-curriculum', String(nProbs));
     setTxt('tab-cnt-vault', String(nExams));
     setTxt('btn-ctx-curriculum', `Lộ trình ${nProbs} CĐ`);
@@ -4718,6 +4728,8 @@
     document.addEventListener('click', () => {
       const pop = document.getElementById('display-popover');
       if (pop && !pop.classList.contains('hidden')) pop.classList.add('hidden');
+      const hub = document.getElementById('stem-hub-popover');
+      if (hub && !hub.classList.contains('hidden')) hub.classList.add('hidden');
     });
 
     window.addEventListener('keydown', (e) => {

@@ -3720,6 +3720,55 @@ html.light .stmt-question-callout {
   text-overflow: ellipsis;
 }
 
+.brand-wrap-rel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stem-hub-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 120;
+  min-width: 286px;
+  padding: 11px;
+  border-radius: 13px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--border-bright);
+  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.36);
+}
+
+.stem-hub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.stem-hub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7.5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-bright);
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 12.4px;
+  font-weight: 850;
+  transition: all 0.14s ease;
+}
+
+.stem-hub-link:hover,
+.stem-hub-link.active-portal {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
 /* ==========================================================================
    9. THREE CONSOLIDATED RESPONSIVE & ACCESSIBILITY MEDIA QUERIES
    ========================================================================== */
