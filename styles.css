@@ -803,7 +803,10 @@ html.light .stars-on {
 .formula-primer-drawer code,
 .exam-formula-callout code,
 .formula-encyclopedia-box code,
-.formula-atlas-card code {
+.formula-atlas-card code,
+.proof-primer-bridge code,
+.final-ans-banner code,
+.feedback-msg code {
   font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
   font-size: 1.06em;
   font-weight: 700;
@@ -1620,18 +1623,123 @@ code.cs-tok {
 }
 
 .final-ans-banner {
-  margin-top: 12px;
-  background: var(--primary-soft);
+  margin-top: 14px;
+  background: linear-gradient(145deg, var(--primary-soft), var(--card-alt) 58%);
+  border: 1px solid rgba(16, 185, 129, 0.36);
   border-left: 4px solid var(--primary);
-  border-radius: 10px;
-  padding: 10px 15px;
-  font-size: calc(14.8px * var(--font-scale));
-  font-weight: 800;
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: calc(14.5px * var(--font-scale));
+  font-weight: 600;
+  display: block;
+}
+
+.final-ans-detailed {
   display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.final-ans-top {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 8px;
+}
+
+.final-ans-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.final-ans-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.final-ans-primary-val {
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  font-size: calc(18px * var(--font-scale));
+  font-weight: 900;
+  color: var(--primary);
+  background: var(--card);
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  border-radius: 8px;
+  padding: 2px 11px;
+  line-height: 1.35;
+}
+
+.final-ans-accepted-note {
+  font-size: 11.9px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2.5px 10px;
+}
+
+.final-ans-summary-line {
+  font-size: calc(14.7px * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.66;
+  color: var(--fg);
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.final-ans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.final-ans-detail-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: calc(13.9px * var(--font-scale));
+  line-height: 1.64;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.final-ans-detail-item.final-ans-calc {
+  border-left: 3.5px solid var(--blue);
+}
+
+.final-ans-detail-item.final-ans-verify {
+  border-left: 3.5px solid var(--primary);
+}
+
+.final-ans-detail-label {
+  font-size: 11.5px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.final-ans-calc .final-ans-detail-label {
+  color: var(--blue);
+}
+
+.final-ans-verify .final-ans-detail-label {
+  color: var(--primary);
 }
 
 .next-tier-strip {
@@ -2999,8 +3107,110 @@ html.light .sol-step-card.sol-alt-card {
 html.light .sol-subitem,
 html.light .sol-alt-conclude,
 html.light .concept-primer-card,
-html.light .thinking-roadmap > li {
+html.light .thinking-roadmap > li,
+html.light .final-ans-summary-line,
+html.light .final-ans-detail-item,
+html.light .final-ans-primary-val,
+html.light .final-ans-accepted-note {
   background: #ffffff;
+}
+
+/* ==========================================================================
+   8D. V26 SEAMLESS FIRST-PRINCIPLES PRIMER BRIDGE & STEP TAKEAWAY STRIPS
+   ========================================================================== */
+.proof-primer-bridge {
+  margin: 0 0 11px;
+}
+
+.proof-primer-details {
+  border-radius: 11px;
+  background: var(--card-alt);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-left: 3.5px solid var(--blue);
+  padding: 9px 13px;
+}
+
+.proof-primer-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.2px;
+  font-weight: 850;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.proof-primer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.proof-primer-toggle-hint {
+  font-size: 11.3px;
+  font-weight: 750;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.proof-primer-details[open] .proof-primer-summary {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.proof-primer-inner {
+  font-size: calc(14.5px * var(--font-scale));
+  line-height: 1.68;
+}
+
+.proof-primer-inner .concept-primer-card {
+  margin: 4px 0 8px;
+}
+
+.proof-primer-inner .thinking-roadmap {
+  margin: 6px 0 2px;
+}
+
+.sol-step-takeaway {
+  margin: 8px 0 0;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--card) 72%);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  border-left: 3.5px solid var(--primary);
+  font-size: calc(14.3px * var(--font-scale));
+  line-height: 1.62;
+}
+
+.sol-step-card.sol-step-altway:not(.sol-step-verify) {
+  border-left-color: var(--violet);
+}
+
+.sol-step-card.sol-step-altway:not(.sol-step-verify) .sol-step-badge {
+  background: var(--violet-soft);
+  color: var(--violet);
+  border-color: rgba(139, 92, 246, 0.36);
+}
+
+.sol-subitem-idx {
+  display: inline-block;
+  font-size: 11.8px;
+  font-weight: 850;
+  color: var(--blue);
+  margin-right: 5px;
+}
+
+html.light .proof-primer-details {
+  background: #f8fafc;
+}
+
+html.light .sol-step-takeaway {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), #ffffff 74%);
 }
 
 /* ==========================================================================
@@ -3154,7 +3364,8 @@ html.light .thinking-roadmap > li {
   .problem-strip,
   .variant-ladder-grid,
   .formula-enc-grid,
-  .formula-atlas-grid {
+  .formula-atlas-grid,
+  .final-ans-grid {
     grid-template-columns: 1fr;
   }
   .sol-section-tab {

@@ -1188,7 +1188,7 @@
     autoFitSvgTextOverflow();
     enhanceVisualizerStageFx();
     // 1. Distinguish Computer Science tokens from Mathematical inline expressions
-    const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption, #formula-primer-drawer, #exam-formula-callout, #formula-encyclopedia-box, #formula-atlas-body');
+    const containers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #trap-box, #mindset-box, #hint-box, #viz-stage-caption, #formula-primer-drawer, #exam-formula-callout, #formula-encyclopedia-box, #formula-atlas-body, #proof-primer-bridge, #final-ans, #ans-feedback');
     containers.forEach(box => {
       box.querySelectorAll('code').forEach(c => {
         const txt = (c.textContent || '').trim();
@@ -1218,7 +1218,7 @@
     });
     if (svgLabels.size === 0) return;
 
-    const proofContainers = document.querySelectorAll('#sol-body, #thinking-box');
+    const proofContainers = document.querySelectorAll('#sol-body, #thinking-box, #proof-primer-bridge, #final-ans');
     proofContainers.forEach(box => {
       box.querySelectorAll('code:not(.cs-tok)').forEach(c => {
         const txt = (c.textContent || '').trim();
@@ -2273,13 +2273,18 @@
     const thinkEl = document.getElementById('thinking-box');
     const trapEl = document.getElementById('trap-box');
     const mindsetEl = document.getElementById('mindset-box');
+    const primerBridgeEl = document.getElementById('proof-primer-bridge');
 
     if (!subObj) {
+      const formattedThink = prob.thinkingHtml ? formatThinkingBoxHtml(prob.thinkingHtml) : prob.hintHtml;
       thinkEl.innerHTML = (prob.thinkingHtml
-        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${formatThinkingBoxHtml(prob.thinkingHtml)}`
+        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${formattedThink}`
         : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`) + glossaryBoxOpen;
+      if (primerBridgeEl) {
+        primerBridgeEl.innerHTML = buildProofPrimerBridgeHtml(formattedThink, '');
+      }
       trapEl.innerHTML = prob.trapHtml;
-      document.getElementById('final-ans').innerHTML = `<span>🎯 ${prob.finalAnswerHtml}</span>`;
+      document.getElementById('final-ans').innerHTML = buildDetailedFinalAnswerHtml(prob, null, 1);
       mindsetEl.innerHTML = `
         <div class="mindset-title">Mở rộng Tư duy &amp; Bản chất Toán – Tin</div>
         ${prob.mindsetHtml || '<p style="margin:0;">Hãy chuyển sang Đề 2, 3, 4 trên thanh tiêu đề để rèn khả năng thích ứng khi đề biến đổi cấu trúc.</p>'}
@@ -2300,8 +2305,11 @@
         strategyBody = `<div>${subObj.hintHtml || prob.hintHtml}</div>`;
       }
       thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}${glossaryBoxOpen}`;
+      if (primerBridgeEl) {
+        primerBridgeEl.innerHTML = buildProofPrimerBridgeHtml(strategyBody, twistNote);
+      }
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
-      document.getElementById('final-ans').innerHTML = `<span>🎯 ${subObj.finalAnswerHtml}</span>`;
+      document.getElementById('final-ans').innerHTML = buildDetailedFinalAnswerHtml(prob, subObj, subExam);
       mindsetEl.innerHTML = `
         <div class="mindset-title">Liên Hệ Chuyên Đề &amp; Mở Rộng Tư Duy Toán – Tin</div>
         ${twistNote}
@@ -2394,9 +2402,85 @@
     return tmp.innerHTML;
   }
 
+  function buildProofPrimerBridgeHtml(formattedStrategyHtml, twistNoteHtml) {
+    if (!formattedStrategyHtml) return '';
+    return `
+      <details class="proof-primer-details" open>
+        <summary class="proof-primer-summary">
+          <span>📖 Phần Mở Đầu — Giải Nghĩa Khái Niệm Từ Gốc &amp; Chìa Khóa Mở Bài Toán</span>
+          <span class="proof-primer-toggle-hint">▾ Thu gọn / Mở rộng</span>
+        </summary>
+        <div class="proof-primer-inner">
+          ${twistNoteHtml || ''}
+          ${formattedStrategyHtml}
+        </div>
+      </details>
+    `;
+  }
+
+  function formatDistinctAcceptedAnswers(acceptedList) {
+    if (!Array.isArray(acceptedList) || !acceptedList.length) return [];
+    const seen = new Set();
+    const out = [];
+    acceptedList.forEach(raw => {
+      const s = String(raw || '').trim();
+      if (!s) return;
+      const key = s.toLowerCase().replace(/\s+/g, '');
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (out.length < 3) out.push(s);
+    });
+    return out;
+  }
+
+  function buildDetailedFinalAnswerHtml(prob, subObj, tierNum) {
+    const activeObj = subObj || prob;
+    if (!activeObj) return '';
+    const distinctAccepted = formatDistinctAcceptedAnswers(activeObj.acceptedAnswers);
+    const primaryVal = distinctAccepted[0] || '';
+    const acceptedHtml = distinctAccepted.length
+      ? distinctAccepted.map(a => `<code>${a}</code>`).join(' &nbsp;·&nbsp; ')
+      : '';
+    const calcHtml = activeObj.answerCalcHtml || '';
+    const verifyHtml = activeObj.answerVerifyHtml || '';
+    const hasGrid = Boolean(calcHtml || verifyHtml);
+
+    return `
+      <div class="final-ans-detailed">
+        <div class="final-ans-top">
+          <div class="final-ans-headline">
+            <span class="final-ans-pill">🎯 ĐÁP ÁN CHÍNH THỨC · ĐỀ ${tierNum}/4</span>
+            ${primaryVal ? `<span class="final-ans-primary-val">${primaryVal}</span>` : ''}
+          </div>
+          ${acceptedHtml ? `<span class="final-ans-accepted-note">Cách nhập đúng: ${acceptedHtml}</span>` : ''}
+        </div>
+        <div class="final-ans-summary-line">${activeObj.finalAnswerHtml || ''}</div>
+        ${hasGrid ? `
+          <div class="final-ans-grid">
+            ${calcHtml ? `
+              <div class="final-ans-detail-item final-ans-calc">
+                <div class="final-ans-detail-label">🧮 Chuỗi phép tính cốt lõi ra đáp số</div>
+                <div class="final-ans-detail-body">${calcHtml}</div>
+              </div>
+            ` : ''}
+            ${verifyHtml ? `
+              <div class="final-ans-detail-item final-ans-verify">
+                <div class="final-ans-detail-label">✅ Thử lại &amp; Đối chiếu trực tiếp đề gốc</div>
+                <div class="final-ans-detail-body">${verifyHtml}</div>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
   // Split dense inline <br>• / <br>– bullet clusters inside a <p> into airy spaced sub-items
   function expandInlineBulletParagraph(pEl) {
-    const html = pEl.innerHTML || '';
+    const html = (pEl.innerHTML || '').trim();
+    if (/^(?:<(?:b|strong)>\s*)?(?:✅\s*|Chốt\s+Bước|Kết\s+quả\s+Bước)/i.test(html)) {
+      return [`<div class="sol-step-takeaway">${html}</div>`];
+    }
     const parts = html.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-✓✗★]\s+)/i);
     if (parts.length < 2 || (!parts[0].trim() && parts.length < 3)) return [pEl.outerHTML];
     const lead = parts[0].trim();
@@ -2411,7 +2495,7 @@
   }
 
   // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) OR Alternative Method Card (.sol-alt-card)
-  function formatEditorialSolutionHtml(rawHtml) {
+  function formatEditorialSolutionHtml(rawHtml, wayTag) {
     if (!rawHtml) return '';
     const tmp = document.createElement('div');
     tmp.innerHTML = rawHtml;
@@ -2499,6 +2583,8 @@
     });
 
     const lastStepIdx = groups.map(g => g.type).lastIndexOf('step');
+    const altCls = wayTag ? ' sol-step-altway' : '';
+    const badgePrefix = wayTag ? `${wayTag} · ` : '';
     return groups.map((g, idx) => {
       if (g.type === 'intro') {
         return `<div class="sol-intro-lead">${g.el.outerHTML}</div>`;
@@ -2506,12 +2592,19 @@
       const isVerify = idx === lastStepIdx && /thử lại|kiểm chứng|kiểm tra|kết luận|đối chiếu/i.test(g.subTitle + ' ' + (g.bodyNodes[0] ? g.bodyNodes[0].textContent : ''));
       const bodyHtml = g.bodyNodes.map(el => {
         if (el.tagName === 'P') return expandInlineBulletParagraph(el).join('');
+        if (el.tagName === 'UL' || el.tagName === 'OL') {
+          const lis = Array.from(el.children).filter(c => c.tagName === 'LI');
+          if (lis.length) {
+            const isOl = el.tagName === 'OL';
+            return `<div class="sol-sublist">${lis.map((li, liIdx) => `<div class="sol-subitem">${isOl ? `<span class="sol-subitem-idx">${liIdx + 1}.</span>` : ''}${li.innerHTML}</div>`).join('')}</div>`;
+          }
+        }
         return el.outerHTML;
       }).join('');
       return `
-        <div class="sol-step-card${isVerify ? ' sol-step-verify' : ''}">
+        <div class="sol-step-card${altCls}${isVerify ? ' sol-step-verify' : ''}">
           <div class="sol-step-head">
-            <span class="sol-step-badge">${isVerify ? '✓ ' : ''}BƯỚC ${g.num}</span>
+            <span class="sol-step-badge">${isVerify ? '✓ ' : ''}${badgePrefix}BƯỚC ${g.num}</span>
             ${g.subTitle ? `<span class="sol-step-heading">${g.subTitle}</span>` : ''}
           </div>
           <div class="sol-step-body">${bodyHtml}</div>
@@ -2583,16 +2676,27 @@
     const solPanelCard = document.getElementById('solution-panel-card');
     const fullWrap = document.getElementById('full-solution-wrap');
     const botAns = document.getElementById('final-ans');
+    const primerBridgeEl = document.getElementById('proof-primer-bridge');
+    const calloutDetails = document.querySelector('#exam-formula-callout details');
 
     // SUBTRACTIVE CLEANLINESS: Completely hide Solution Panel Card at Stage 0!
     if (currentStage === 0) {
       if (solPanelCard) solPanelCard.classList.add('hidden');
       fullWrap.classList.add('hidden');
       botAns.classList.add('hidden');
+      if (primerBridgeEl) primerBridgeEl.classList.add('hidden');
     } else {
       if (solPanelCard) solPanelCard.classList.remove('hidden');
       fullWrap.classList.remove('hidden');
       botAns.classList.toggle('hidden', currentStage < 4);
+      if (primerBridgeEl) {
+        primerBridgeEl.classList.toggle('hidden', currentStage < 2);
+        const det = primerBridgeEl.querySelector('details');
+        if (det) det.open = (currentStage >= 3);
+      }
+      if (calloutDetails) {
+        calloutDetails.open = (currentStage >= 3);
+      }
 
       if (currentStage >= 2) {
         if (!subObj) {
@@ -2649,17 +2753,24 @@
     if (includeSolutions) {
       const thinkHtml = formatThinkingBoxHtml(subObj ? subObj.thinkingHtml : prob.thinkingHtml);
       const ways = !subObj
-        ? (prob.solutions || []).map(s => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml)}</div>`).join('')
-        : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml)}</div>` +
-          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml)}</div>` : '');
+        ? (prob.solutions || []).map((s, idx) => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>`).join('')
+        : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml, '')}</div>` +
+          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml, 'CÁCH 2')}</div>` : '');
       const trapHtml = subObj ? (subObj.altMethodAndTrapHtml || prob.trapHtml) : prob.trapHtml;
-      const ansHtml = subObj ? subObj.finalAnswerHtml : prob.finalAnswerHtml;
+      const activeObj = subObj || prob;
+      const ansHtml = activeObj.finalAnswerHtml || '';
+      const calcHtml = activeObj.answerCalcHtml || '';
+      const verifyHtml = activeObj.answerVerifyHtml || '';
       solSection = `
         <div class="p-sec"><h3>1. Phân Tích Ý Tưởng Từ Gốc</h3>${thinkHtml}</div>
         ${fEnc ? `<div class="p-sec"><h3>2. Công Thức Trọng Tâm &amp; Bản Chất</h3><div class="math-block">${fEnc.formulaHtml}</div><div>${(fEnc.examFormulas && fEnc.examFormulas[subExam]) || fEnc.operationHtml}</div></div>` : ''}
         <div class="p-sec"><h3>3. Lời Giải Chi Tiết Từng Bước</h3>${ways}</div>
         <div class="p-trap">${trapHtml}</div>
-        <div class="p-ans">🎯 ${ansHtml}</div>
+        <div class="p-ans">
+          <div>🎯 ${ansHtml}</div>
+          ${calcHtml ? `<div style="margin-top:6px;font-weight:500;font-size:13.5px;"><b>🧮 Chuỗi phép tính cốt lõi:</b> ${calcHtml}</div>` : ''}
+          ${verifyHtml ? `<div style="margin-top:4px;font-weight:500;font-size:13.5px;"><b>✅ Thử lại &amp; Kiểm chứng:</b> ${verifyHtml}</div>` : ''}
+        </div>
       `;
     } else {
       solSection = `
@@ -2761,10 +2872,10 @@
       ? prob.solutions.map((s, idx) => ({ s, idx }))
       : [{ s: prob.solutions[safeIdx], idx: safeIdx }];
 
-    document.getElementById('sol-body').innerHTML = list.map(({ s }) => `
+    document.getElementById('sol-body').innerHTML = list.map(({ s, idx }) => `
       <div class="sol-card">
         <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
-        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml)}</div>
+        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>
       </div>
     `).join('');
   }
@@ -2822,11 +2933,13 @@
       <button type="button" class="sol-tab ${safeIdx === 1 ? 'active' : ''}" onclick="setSolTab(1)">${vWays[1].shortTab}</button>
       <button type="button" class="sol-tab ${safeIdx === 'all' ? 'active' : ''}" onclick="setSolTab('all')">Xem gộp (2)</button>
     `;
-    const list = safeIdx === 'all' ? vWays : [vWays[safeIdx]];
-    document.getElementById('sol-body').innerHTML = list.map(s => `
+    const list = safeIdx === 'all'
+      ? vWays.map((s, idx) => ({ s, idx }))
+      : [{ s: vWays[safeIdx], idx: safeIdx }];
+    document.getElementById('sol-body').innerHTML = list.map(({ s, idx }) => `
       <div class="sol-card">
         <h4 class="sol-card-title"><span>${s.tab} — ${s.title}</span></h4>
-        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml)}</div>
+        <div class="sol-steps-timeline">${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>
       </div>
     `).join('');
   }
@@ -3484,11 +3597,16 @@
       fbNew.style.background = 'var(--primary-soft)';
       fbNew.style.color = 'var(--primary)';
       const badgeTxt = independent ? '★ Tự giải độc lập xuất sắc!' : '✓ Chính xác!';
+      const activeObj = subObj || prob;
+      const quickCalcNote = activeObj && activeObj.answerCalcHtml
+        ? `<div style="width:100%;font-size:13.2px;font-weight:500;color:var(--fg);margin-top:4px;padding-top:6px;border-top:1px dashed rgba(16,185,129,0.35);"><b>🧮 Tóm tắt phép tính chốt:</b> ${activeObj.answerCalcHtml}</div>`
+        : '';
       let nextSprintBtn = '';
       if (sprintItems.length > 0 && sprintIdx < sprintItems.length - 1) {
         nextSprintBtn = `<button type="button" class="btn btn-primary stepper-btn" onclick="jumpSprintSlot(${sprintIdx + 1})">Sang Câu ${sprintIdx + 2}/4 →</button>`;
       }
-      fbNew.innerHTML = `<span>${badgeTxt} Lời giải đa góc nhìn và hình đáp án cuối đã mở để bạn đối chiếu phương pháp.</span>${nextSprintBtn}`;
+      fbNew.innerHTML = `<span>${badgeTxt} Lời giải chi tiết từng bước, đa góc nhìn và khung kiểm chứng đáp số đã mở bên dưới.</span>${nextSprintBtn}${quickCalcNote}`;
+      enhanceMathAndSvgLinks();
       return;
     }
 
