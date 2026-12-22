@@ -1914,8 +1914,10 @@
     stopWalkthroughTimer();
     if (currentStage < 4) {
       viewedSolByExam[currentExamKey()] = true;
+      activeSolIdx = 'all';
       applyStage(4, 'proof');
     } else {
+      activeSolIdx = 0;
       applyStage(0);
     }
   };
@@ -1929,6 +1931,11 @@
     document.querySelectorAll('[data-spane]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-spane') === activeSolPane);
     });
+    const showFullExtras = (activeSolPane === 'proof' && currentStage >= 3);
+    const trapBr = document.getElementById('proof-trap-bridge');
+    const extBr = document.getElementById('proof-extension-bridge');
+    if (trapBr) trapBr.classList.toggle('hidden', !showFullExtras);
+    if (extBr) extBr.classList.toggle('hidden', !showFullExtras);
   }
 
   window.setSolutionPane = function (paneName) {
@@ -2221,6 +2228,14 @@
       `;
     }).join('');
 
+    const deepTopic = (window.DEEP_PEDAGOGY_V32 || {})[prob.id] || {};
+    const condBlock = deepTopic.theoryConditionsHtml
+      ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-bright);"><b>📋 Điều kiện &amp; Quy tắc áp dụng chuẩn:</b><div style="margin-top:3px;">${deepTopic.theoryConditionsHtml}</div></div>`
+      : '';
+    const appBoostBlock = deepTopic.applicationsBoostHtml
+      ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-bright);">${deepTopic.applicationsBoostHtml}</div>`
+      : '';
+
     const cardCls = mode === 'atlas' ? 'formula-atlas-card' : 'formula-enc-wrap';
     return `
       <div class="${cardCls}">
@@ -2236,17 +2251,17 @@
           <div class="formula-symbols-note"><b>🔤 Giải nghĩa ký hiệu:</b> ${f.symbolsHtml}</div>
           <div class="formula-enc-grid">
             <div class="formula-enc-sec formula-enc-sec-op">
-              <div class="formula-enc-sec-title">⚙️ Bản chất Phép tính &amp; Quy tắc thực hành</div>
-              <div>${f.operationHtml}</div>
+              <div class="formula-enc-sec-title">⚙️ Bản chất Lý thuyết &amp; Điều kiện Áp dụng</div>
+              <div>${f.operationHtml}${condBlock}</div>
             </div>
             <div class="formula-enc-sec formula-enc-sec-app">
-              <div class="formula-enc-sec-title">🌍 Ứng dụng Toán – Tin, Khoa học &amp; Đời sống</div>
-              <div>${f.applicationsHtml}</div>
+              <div class="formula-enc-sec-title">🌍 Ứng dụng Thực tiễn (Toán – Tin, Khoa học &amp; Đời sống)</div>
+              <div>${f.applicationsHtml}${appBoostBlock}</div>
             </div>
           </div>
         </div>
         <div class="formula-tier-box">
-          <div class="formula-tier-box-title">🧭 Bản đồ Công thức &amp; Phép biến đổi qua 4 Mức Đề (Không lộ đáp số)</div>
+          <div class="formula-tier-box-title">🧭 Bản đồ Lý thuyết &amp; Phép biến đổi qua 4 Bài Toán Phân Bậc (Không lộ đáp số)</div>
           <div class="formula-tier-list">${tierRowsHtml}</div>
         </div>
       </div>
@@ -2281,12 +2296,12 @@
 
   function renderProblemContent(prob) {
     const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
-    const labels = ['Đề 1: Mẫu', 'Đề 2: Tương tự', 'Đề 3: Mới', 'Đề 4: Khó'];
+    const labels = ['Bài 1: Mẫu', 'Bài 2: Tương tự', 'Bài 3: Vận dụng', 'Bài 4: Nâng cao'];
     const fullTitles = [
-      'Đề 1: Bài mẫu cốt lõi (3 cách giải)',
-      'Đề 2: Bài tương tự & biến đổi cấu trúc',
-      'Đề 3: Đề thi mới tuyển chọn',
-      'Đề 4: Bài toán thử thách nâng cao'
+      'Bài 1: Bài toán mẫu cốt lõi (3 cách giải)',
+      'Bài 2: Bài toán tương tự & biến đổi cấu trúc',
+      'Bài 3: Bài toán vận dụng thực chiến',
+      'Bài 4: Bài toán thử thách nâng cao'
     ];
     const objs = [prob, prob.exam2, prob.exam3, prob.exam4];
     eBtns.forEach((btn, i) => {
@@ -2354,6 +2369,9 @@
     const glossaryBoxCompact = buildSymbolQuickGlossaryHtml(glossarySample, false);
 
     const fEnc = (window.FORMULA_ENCYCLOPEDIA_V22 || {})[prob.id];
+    const deepTopic = (window.DEEP_PEDAGOGY_V32 || {})[prob.id] || {};
+    const deepProb = (deepTopic.problems && deepTopic.problems[subExam]) || {};
+
     const calloutEl = document.getElementById('exam-formula-callout');
     if (calloutEl) {
       if (fEnc && fEnc.examFormulas && fEnc.examFormulas[subExam]) {
@@ -2362,13 +2380,24 @@
           <div class="exam-formula-callout-top">
             <div class="sol-major-title-wrap">
               <span class="major-sec-badge badge-sec-2">MỤC 2</span>
-              <span class="exam-formula-tag" title="${String(fEnc.name || '').replace(/"/g, '&quot;')}">Công Thức Trọng Tâm Áp Dụng — Đề ${subExam}/4</span>
+              <span class="exam-formula-tag" title="${String(fEnc.name || '').replace(/"/g, '&quot;')}">Lý Thuyết Nền Tảng &amp; Quy Tắc Áp Dụng — Bài ${subExam}/4</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📖 Xem Bản chất &amp; Ứng dụng →</button>
+              <button type="button" class="btn-strip-action" onclick="setSolutionPane('formula')">📐 Toàn bộ 4 bài trong chuyên đề →</button>
             </div>
           </div>
-          <div class="exam-formula-body">${fEnc.examFormulas[subExam]}</div>
+          <div class="theory-master-sheet">
+            <div class="theory-theorem-name">📐 ${fEnc.name}</div>
+            <div class="math-block">${fEnc.formulaHtml}</div>
+            <div class="theory-row-box"><b>🔤 Giải nghĩa ký hiệu:</b> ${fEnc.symbolsHtml}</div>
+            <div class="theory-row-box"><b>⚙️ Bản chất lý thuyết (Vì sao đúng?):</b> ${fEnc.operationHtml}</div>
+            ${deepTopic.theoryConditionsHtml ? `<div class="theory-row-box"><b>📋 Điều kiện &amp; Quy tắc áp dụng chuẩn:</b> ${deepTopic.theoryConditionsHtml}</div>` : ''}
+            <div class="theory-specific-apply">
+              <div class="theory-specific-head">🎯 CỤ THỂ HÓA LÝ THUYẾT VÀO BÀI TOÁN NÀY (BÀI ${subExam}/4)</div>
+              <div>${fEnc.examFormulas[subExam]}</div>
+              ${deepProb.theoryApplyHtml ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-bright);">${deepProb.theoryApplyHtml}</div>` : ''}
+            </div>
+          </div>
           ${glossaryBoxCompact}
         `;
       } else {
@@ -2388,34 +2417,52 @@
       if (vMeta && vMeta.title) vizHeadingText = vMeta.title;
     }
     document.getElementById('viz-heading').textContent = vizHeadingText;
-    document.getElementById('viz-code-badge').textContent = `· ${prob.code} · Đề ${subExam}/4`;
+    document.getElementById('viz-code-badge').textContent = `· ${prob.code} · Bài ${subExam}/4`;
 
     const thinkEl = document.getElementById('thinking-box');
     const trapEl = document.getElementById('trap-box');
     const mindsetEl = document.getElementById('mindset-box');
     const primerBridgeEl = document.getElementById('proof-primer-bridge');
+    const trapBridgeEl = document.getElementById('proof-trap-bridge');
+    const extBridgeEl = document.getElementById('proof-extension-bridge');
+
+    const howToThinkBlock = deepProb.howToThinkHtml
+      ? `
+        <div class="deep-pedagogy-subcard deep-think-card">
+          <div class="deep-pedagogy-subhead">🧭 DẤU HIỆU NHẬN DIỆN &amp; CÁCH TƯ DUY THÁO GỠ ĐIỂM NGHẼN</div>
+          <div class="deep-pedagogy-subbody">${deepProb.howToThinkHtml}</div>
+        </div>
+      `
+      : '';
+
+    const fullAppsHtml = (fEnc && fEnc.applicationsHtml ? fEnc.applicationsHtml : '') +
+      (deepTopic.applicationsBoostHtml ? `<div style="margin-top:7px;padding-top:7px;border-top:1px dashed var(--border-bright);">${deepTopic.applicationsBoostHtml}</div>` : '');
+
+    const fullExtHtml = (deepProb.extensionHtml ? `<div>${deepProb.extensionHtml}</div>` : '') +
+      (prob.mindsetHtml ? `<div style="${deepProb.extensionHtml ? 'margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-bright);' : ''}">${prob.mindsetHtml}</div>` : '');
 
     if (!subObj) {
       const formattedThink = prob.thinkingHtml ? formatThinkingBoxHtml(prob.thinkingHtml) : prob.hintHtml;
       thinkEl.innerHTML = (prob.thinkingHtml
-        ? `<div class="thinking-title">Phân tích Ý tưởng &amp; Điểm mở khóa bài toán</div>${formattedThink}`
-        : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}`) + glossaryBoxOpen;
+        ? `<div class="thinking-title">Phân tích Cách Tư Duy &amp; Điểm Mở Khóa Bài Toán</div>${formattedThink}${howToThinkBlock}`
+        : `<div class="thinking-title">Gợi mở Ý tưởng cốt lõi</div>${prob.hintHtml}${howToThinkBlock}`) + glossaryBoxOpen;
       if (primerBridgeEl) {
-        primerBridgeEl.innerHTML = buildProofPrimerBridgeHtml(formattedThink, '');
+        primerBridgeEl.innerHTML = buildProofPrimerBridgeHtml(formattedThink + howToThinkBlock, '');
       }
       trapEl.innerHTML = prob.trapHtml;
       document.getElementById('final-ans').innerHTML = buildDetailedFinalAnswerHtml(prob, null, 1);
       mindsetEl.innerHTML = `
-        <div class="mindset-title">Mở rộng Tư duy &amp; Bản chất Toán – Tin</div>
-        ${prob.mindsetHtml || '<p style="margin:0;">Hãy chuyển sang Đề 2, 3, 4 trên thanh tiêu đề để rèn khả năng thích ứng khi đề biến đổi cấu trúc.</p>'}
+        <div class="mindset-title">Ứng Dụng Thực Tiễn &amp; Mở Rộng / Tổng Quát Hóa Bài Toán</div>
+        ${fullAppsHtml ? `<div class="deep-pedagogy-subcard deep-app-card"><div class="deep-pedagogy-subhead">🌍 ỨNG DỤNG THỰC TIỄN &amp; LIÊN MÔN</div><div class="deep-pedagogy-subbody">${fullAppsHtml}</div></div>` : ''}
+        <div class="deep-pedagogy-subcard deep-ext-card"><div class="deep-pedagogy-subhead">🚀 TỔNG QUÁT HÓA &amp; BÀI TOÁN MỞ RỘNG</div><div class="deep-pedagogy-subbody">${fullExtHtml || '<p style="margin:0;">Hãy chuyển sang Bài 2, 3, 4 trên thanh tiêu đề để rèn khả năng thích ứng khi bài toán biến đổi cấu trúc.</p>'}</div></div>
       `;
     } else {
       const labelIdx = subExam === 4
-        ? 'Đề 4 (Thử thách nâng cao)'
-        : (subExam === 3 ? 'Đề 3 (Đề thi mới)' : 'Đề 2 (Bài tương tự & biến đổi)');
+        ? 'Bài 4 (Thử thách nâng cao)'
+        : (subExam === 3 ? 'Bài 3 (Vận dụng thực chiến)' : 'Bài 2 (Bài tương tự & biến đổi)');
       const twistNote = subObj.twistSummary
-        ? `<p style="margin:0 0 8px;"><b>Điểm biến đổi cốt lõi:</b> ${subObj.twistSummary}</p>`
-        : `<p style="margin:0 0 8px;">Bài thi <b>${subObj.exam}</b> phát triển từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
+        ? `<p style="margin:0 0 8px;"><b>Điểm phát triển từ Bài mẫu:</b> ${subObj.twistSummary}</p>`
+        : `<p style="margin:0 0 8px;">Bài toán <b>${subObj.exam}</b> phát triển từ cấu trúc nền của <b>${prob.topic}</b>.</p>`;
       let strategyBody = '';
       if (subObj.thinkingHtml) {
         strategyBody = formatThinkingBoxHtml(subObj.thinkingHtml);
@@ -2424,16 +2471,48 @@
       } else {
         strategyBody = `<div>${subObj.hintHtml || prob.hintHtml}</div>`;
       }
-      thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}${glossaryBoxOpen}`;
+      thinkEl.innerHTML = `<div class="thinking-title">Phân Tích Cách Tư Duy — ${labelIdx}</div>${twistNote}${strategyBody}${howToThinkBlock}${glossaryBoxOpen}`;
       if (primerBridgeEl) {
-        primerBridgeEl.innerHTML = buildProofPrimerBridgeHtml(strategyBody, twistNote);
+        primerBridgeEl.innerHTML = buildProofPrimerBridgeHtml(strategyBody + howToThinkBlock, twistNote);
       }
       trapEl.innerHTML = subObj.altMethodAndTrapHtml || prob.trapHtml;
       document.getElementById('final-ans').innerHTML = buildDetailedFinalAnswerHtml(prob, subObj, subExam);
       mindsetEl.innerHTML = `
-        <div class="mindset-title">Liên Hệ Chuyên Đề &amp; Mở Rộng Tư Duy Toán – Tin</div>
+        <div class="mindset-title">Ứng Dụng Thực Tiễn &amp; Mở Rộng / Tổng Quát Hóa — ${labelIdx}</div>
         ${twistNote}
-        ${prob.mindsetHtml ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-bright);">${prob.mindsetHtml}</div>` : ''}
+        ${fullAppsHtml ? `<div class="deep-pedagogy-subcard deep-app-card"><div class="deep-pedagogy-subhead">🌍 ỨNG DỤNG THỰC TIỄN &amp; LIÊN MÔN</div><div class="deep-pedagogy-subbody">${fullAppsHtml}</div></div>` : ''}
+        <div class="deep-pedagogy-subcard deep-ext-card"><div class="deep-pedagogy-subhead">🚀 TỔNG QUÁT HÓA &amp; BÀI TOÁN MỞ RỘNG TỪ BÀI NÀY</div><div class="deep-pedagogy-subbody">${fullExtHtml}</div></div>
+      `;
+    }
+
+    const activeTrapHtml = subObj ? (subObj.altMethodAndTrapHtml || prob.trapHtml) : prob.trapHtml;
+    if (trapBridgeEl) {
+      trapBridgeEl.innerHTML = `
+        <div class="proof-extra-head">
+          <span class="major-sec-badge badge-sec-5">MỤC 5</span>
+          <span class="major-sec-heading-text">Sai Lầm Thường Gặp &amp; Bẫy Cần Tránh — Bài ${subExam}/4</span>
+        </div>
+        <div class="trap-box" style="margin:0;">${activeTrapHtml}</div>
+      `;
+    }
+    if (extBridgeEl) {
+      extBridgeEl.innerHTML = `
+        <div class="proof-extra-head">
+          <span class="major-sec-badge badge-sec-6">MỤC 6</span>
+          <span class="major-sec-heading-text">Ứng Dụng Thực Tiễn &amp; Mở Rộng / Tổng Quát Hóa Bài Toán</span>
+        </div>
+        <div class="proof-ext-grid">
+          ${fullAppsHtml ? `
+            <div class="deep-pedagogy-subcard deep-app-card">
+              <div class="deep-pedagogy-subhead">🌍 ỨNG DỤNG THỰC TIỄN (TOÁN – TIN • KHOA HỌC • ĐỜI SỐNG)</div>
+              <div class="deep-pedagogy-subbody">${fullAppsHtml}</div>
+            </div>
+          ` : ''}
+          <div class="deep-pedagogy-subcard deep-ext-card">
+            <div class="deep-pedagogy-subhead">🚀 MỞ RỘNG, TỔNG QUÁT HÓA &amp; BÀI TOÁN TỰ LUYỆN NÂNG CAO (BÀI ${subExam}/4)</div>
+            <div class="deep-pedagogy-subbody">${fullExtHtml}</div>
+          </div>
+        </div>
       `;
     }
 
@@ -2542,13 +2621,13 @@
   function buildProofPrimerBridgeHtml(formattedStrategyHtml, twistNoteHtml) {
     if (!formattedStrategyHtml) return '';
     return `
-      <details class="proof-primer-details">
+      <details class="proof-primer-details" open>
         <summary class="proof-primer-summary">
           <span class="sol-major-title-wrap">
             <span class="major-sec-badge badge-sec-1">MỤC 1</span>
-            <span class="major-sec-heading-text">Giải Nghĩa Khái Niệm Từ Gốc &amp; Chìa Khóa Mở Bài Toán</span>
+            <span class="major-sec-heading-text">Cách Tư Duy, Giải Nghĩa Từ Gốc &amp; Phân Tích Hướng Giải</span>
           </span>
-          <span class="proof-primer-toggle-hint">▾ Xem giải nghĩa từ gốc</span>
+          <span class="proof-primer-toggle-hint">▾ Thu gọn / Mở rộng</span>
         </summary>
         <div class="proof-primer-inner">
           ${twistNoteHtml || ''}
@@ -2590,7 +2669,7 @@
         <div class="final-ans-top">
           <div class="final-ans-headline">
             <span class="major-sec-badge badge-sec-4">MỤC 4</span>
-            <span class="final-ans-section-title">Đáp Án Chính Thức &amp; Kiểm Chứng — Đề ${tierNum}/4</span>
+            <span class="final-ans-section-title">Đáp Án Chính Thức &amp; Kiểm Chứng — Bài ${tierNum}/4</span>
             ${primaryVal ? `<span class="final-ans-primary-val">${primaryVal}</span>` : ''}
           </div>
           ${acceptedHtml ? `<span class="final-ans-accepted-note">Cách nhập đúng: ${acceptedHtml}</span>` : ''}
@@ -2890,7 +2969,10 @@
 
     let solSection = '';
     if (includeSolutions) {
-      const thinkHtml = formatThinkingBoxHtml(subObj ? subObj.thinkingHtml : prob.thinkingHtml);
+      const deepTopicP = (window.DEEP_PEDAGOGY_V32 || {})[prob.id] || {};
+      const deepProbP = (deepTopicP.problems && deepTopicP.problems[subExam]) || {};
+      const thinkHtml = formatThinkingBoxHtml(subObj ? subObj.thinkingHtml : prob.thinkingHtml) +
+        (deepProbP.howToThinkHtml ? `<div style="margin-top:8px;">${deepProbP.howToThinkHtml}</div>` : '');
       const ways = !subObj
         ? (prob.solutions || []).map((s, idx) => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>`).join('')
         : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml, '')}</div>` +
@@ -2900,16 +2982,21 @@
       const ansHtml = activeObj.finalAnswerHtml || '';
       const calcHtml = activeObj.answerCalcHtml || '';
       const verifyHtml = activeObj.answerVerifyHtml || '';
+      const extPrintHtml = (fEnc && fEnc.applicationsHtml ? `<div><b>Ứng dụng thực tiễn:</b> ${fEnc.applicationsHtml}</div>` : '') +
+        (deepTopicP.applicationsBoostHtml ? `<div style="margin-top:5px;">${deepTopicP.applicationsBoostHtml}</div>` : '') +
+        (deepProbP.extensionHtml ? `<div style="margin-top:7px;">${deepProbP.extensionHtml}</div>` : '') +
+        (prob.mindsetHtml ? `<div style="margin-top:5px;">${prob.mindsetHtml}</div>` : '');
       solSection = `
-        <div class="p-sec"><h3>1. Phân Tích Ý Tưởng Từ Gốc</h3>${thinkHtml}</div>
-        ${fEnc ? `<div class="p-sec"><h3>2. Công Thức Trọng Tâm &amp; Bản Chất</h3><div class="math-block">${fEnc.formulaHtml}</div><div>${(fEnc.examFormulas && fEnc.examFormulas[subExam]) || fEnc.operationHtml}</div></div>` : ''}
-        <div class="p-sec"><h3>3. Lời Giải Chi Tiết Từng Bước</h3>${ways}</div>
-        <div class="p-trap">${trapHtml}</div>
+        <div class="p-sec"><h3>1. Cách Tư Duy &amp; Phân Tích Hướng Giải Từ Gốc</h3>${thinkHtml}</div>
+        ${fEnc ? `<div class="p-sec"><h3>2. Lý Thuyết Nền Tảng &amp; Quy Tắc Áp Dụng</h3><div class="math-block">${fEnc.formulaHtml}</div><div><b>Giải nghĩa ký hiệu:</b> ${fEnc.symbolsHtml}</div><div style="margin-top:4px;">${fEnc.operationHtml}</div>${deepTopicP.theoryConditionsHtml ? `<div style="margin-top:4px;"><b>Điều kiện áp dụng:</b> ${deepTopicP.theoryConditionsHtml}</div>` : ''}<div style="margin-top:5px;">${(fEnc.examFormulas && fEnc.examFormulas[subExam]) || ''} ${deepProbP.theoryApplyHtml || ''}</div></div>` : ''}
+        <div class="p-sec"><h3>3. Lời Giải Chi Tiết Từng Bước &amp; Đa Góc Nhìn</h3>${ways}</div>
         <div class="p-ans">
-          <div>🎯 ${ansHtml}</div>
+          <div>🎯 4. ĐÁP ÁN &amp; KIỂM CHỨNG: ${ansHtml}</div>
           ${calcHtml ? `<div style="margin-top:6px;font-weight:500;font-size:13.5px;"><b>🧮 Chuỗi phép tính cốt lõi:</b> ${calcHtml}</div>` : ''}
           ${verifyHtml ? `<div style="margin-top:4px;font-weight:500;font-size:13.5px;"><b>✅ Thử lại &amp; Kiểm chứng:</b> ${verifyHtml}</div>` : ''}
         </div>
+        <div class="p-trap">${trapHtml}</div>
+        ${extPrintHtml ? `<div class="p-sec"><h3>6. Ứng Dụng Thực Tiễn &amp; Mở Rộng / Tổng Quát Hóa Bài Toán</h3>${extPrintHtml}</div>` : ''}
       `;
     } else {
       solSection = `
@@ -3720,6 +3807,7 @@
 
       currentStage = 4;
       activeSolPane = 'proof';
+      activeSolIdx = 'all';
       proofChunksShown = 99;
       if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
         window.VIZ_ACTIVE_SET_STAGE(4);
@@ -3831,19 +3919,19 @@
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
     };
-    setTxt('hero-total-pill', `6–9 • ${nExams} Đề`);
+    setTxt('hero-total-pill', `6–9 • ${nExams} Bài`);
     setTxt('tab-cnt-curriculum', String(nProbs));
     setTxt('tab-cnt-vault', String(nExams));
     setTxt('btn-ctx-curriculum', `Lộ trình ${nProbs} CĐ`);
     setTxt('cur-strip-title', `LỘ TRÌNH ${nProbs} CHUYÊN ĐỀ & BẢN ĐỒ LÀM CHỦ 6 TRỤC CHUYÊN MÔN`);
-    setTxt('vault-strip-title', `KHO LUYỆN ĐỀ ${nExams} ĐỀ • LỌC THEO TRẠNG THÁI, KHỐI LỚP & TRƯỜNG PHÁI`);
-    setTxt('vault-main-heading', `Mục Lục Thực Hành ${nProbs} Chuyên Đề × 4 Mức Đề (${nExams} Đề Thi)`);
-    setTxt('lib-strip-title', `CẨM NANG ${nFormulas} CÔNG THỨC • 5 TRƯỜNG PHÁI KỲ THI & TỦ SÁCH KINH ĐIỂN (11–15 TUỔI)`);
-    setTxt('btn-lib-tab-formulas', `📐 ${nFormulas} Công thức & Ứng dụng`);
+    setTxt('vault-strip-title', `DANH MỤC ${nExams} BÀI TOÁN • LỌC THEO TRẠNG THÁI, KHỐI LỚP & TRƯỜNG PHÁI`);
+    setTxt('vault-main-heading', `Mục Lục Học Sâu ${nProbs} Chuyên Đề × 4 Bài Toán Phân Bậc (${nExams} Bài Toán)`);
+    setTxt('lib-strip-title', `CẨM NANG ${nFormulas} LÝ THUYẾT & CÔNG THỨC • 5 TRƯỜNG PHÁI & TỦ SÁCH KINH ĐIỂN`);
+    setTxt('btn-lib-tab-formulas', `📐 ${nFormulas} Lý thuyết & Ứng dụng`);
     setTxt('btn-lib-tab-books', `${nBooks} Bộ Giáo trình Kinh điển`);
-    setTxt('formula-main-heading', `Bách Khoa ${nFormulas} Công Thức, Bản Chất Phép Tính & Ứng Dụng Thực Tiễn (Lớp 6 – Lớp 9)`);
+    setTxt('formula-main-heading', `Bách Khoa ${nFormulas} Lý Thuyết, Công Thức, Bản Chất & Ứng Dụng Thực Tiễn (Lớp 6 – Lớp 9)`);
     setTxt('books-main-heading', `${nBooks} Bộ Giáo Trình & Tuyển Tập Toán – Tin Thiếu Niên Toàn Cầu (Lớp 6 – Lớp 9)`);
-    setTxt('btn-vmode-catalog-lbl', `📋 Mục Lục ${nExams} Đề`);
+    setTxt('btn-vmode-catalog-lbl', `📋 Danh Mục ${nExams} Bài Toán Theo ${nProbs} Chuyên Đề`);
   }
 
   // Expose shared runtime bridge for Mock Exam Center, Review Notebook & Parametric Infinite Drill (v31)

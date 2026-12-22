@@ -833,237 +833,41 @@
   };
 
   // ==========================================================================
-  // PHẦN 3: 5 THỂ THỨC PHÒNG THI THỬ BẤM GIỜ + SỔ TAY CÂU CẦN ÔN + IN BỘ ĐỀ A4
+  // PHẦN 3: SỔ TAY BÀI TOÁN CẦN ÔN SÂU (KHÔNG BỘ ĐỀ THI THỬ — CHÚ TRỌNG TỪNG BÀI TOÁN)
   // ==========================================================================
-  const MOCK_FORMATS = [
-    {
-      key: 'ams6',
-      badge: 'Việt Nam • Đầu cấp Lớp 6 • 45 Phút',
-      title: 'Đề Thi Thử Tuyển Sinh Lớp 6 Chuyên Hà Nội – Amsterdam & Trần Đại Nghĩa',
-      count: 10,
-      minutes: 45,
-      grades: [6],
-      desc: '10 bài toán điền đáp số chọn lọc đủ 6 trục: Số học đồng dư, Công việc & Chuyển động, Tỉ số diện tích & Khối 3D, Xác suất – Thống kê, Bất biến & Tìm kiếm nhị phân.',
-      domainQuota: { num: 2, alg: 2, geo: 2, comb: 2, prob: 1, cs: 1 }
-    },
-    {
-      key: 'amc8',
-      badge: 'Quốc tế MAA • Chuẩn 25 Câu • 40 Phút',
-      title: 'Đề Thi Thử Quốc Tế MAA AMC 8 (Full 25 Câu Phân Hóa Tăng Dần)',
-      count: 25,
-      minutes: 40,
-      grades: [6, 7, 8],
-      desc: 'Đúng chuẩn 25 câu / 40 phút của Hiệp hội Toán học Hoa Kỳ: Câu 1–10 khởi động nhanh, Câu 11–18 vận dụng liên môn, Câu 19–25 phân hóa Huy chương Vàng.',
-      domainQuota: { num: 5, alg: 4, geo: 5, comb: 4, prob: 4, cs: 3 }
-    },
-    {
-      key: 'hsg78',
-      badge: 'HSG Quận/Tỉnh & UKMT/BAMO • 120 Phút',
-      title: 'Đề Thi Chọn Học Sinh Giỏi Toán THCS Khối Lớp 7 – Lớp 8',
-      count: 6,
-      minutes: 120,
-      grades: [7, 8],
-      desc: '6 bài trọng tâm trải đều 6 trục chuyên môn: Số học Euclid/Chu kỳ, Đa thức Bézout & Tỉ lệ thức, Hình học Đồng dạng – Menelaus, Cực hạn/Đồ thị Euler, Kỳ vọng & Thuật toán.',
-      domainQuota: { num: 1, alg: 1, geo: 1, comb: 1, prob: 1, cs: 1 }
-    },
-    {
-      key: 'chuyen10',
-      badge: 'Tuyển sinh Lớp 10 Chuyên • 150 Phút',
-      title: 'Đề Thi Thử Vào Lớp 10 Chuyên Toán (Cấu Trúc KHTN • ĐHSP • Ams • PTNK)',
-      count: 5,
-      minutes: 150,
-      grades: [9],
-      desc: 'Đúng cấu trúc 5 bài kinh điển 150 phút: Bài 1 Phương trình vô tỉ/Hệ PT & Viète • Bài 2 Số học nghiệm nguyên • Bài 3 BĐT Cauchy–Schwarz/UCT • Bài 4 Hình đường tròn • Bài 5 Tổ hợp Dirichlet.',
-      customBuilder: function (pool, rng) {
-        const g9 = pool.filter(x => x.grade === 9);
-        const pickFrom = (pred, used) => {
-          const cands = g9.filter(x => !used.has(x.key) && pred(x));
-          if (!cands.length) return null;
-          const chosen = rng.pick(cands);
-          used.add(chosen.key);
-          return chosen;
-        };
-        const used = new Set();
-        const items = [
-          pickFrom(x => [401, 410, 412, 417, 418, 420].includes(x.prob.id), used) || pickFrom(x => x.prob.domain === 'alg', used),
-          pickFrom(x => x.prob.domain === 'num', used),
-          pickFrom(x => [414, 419].includes(x.prob.id), used) || pickFrom(x => x.prob.domain === 'alg', used),
-          pickFrom(x => x.prob.domain === 'geo', used),
-          pickFrom(x => x.prob.domain === 'comb' || x.prob.domain === 'prob', used)
-        ].filter(Boolean);
-        while (items.length < 5) {
-          const extra = pickFrom(() => true, used);
-          if (!extra) break;
-          items.push(extra);
-        }
-        return items;
-      }
-    },
-    {
-      key: 'chuyentin',
-      badge: 'Chuyên Tin & Tin Học Trẻ Bảng B • 90 Phút',
-      title: 'Đề Thi Thử Vào 10 Chuyên Tin & Tin Học Trẻ THCS (Tư Duy Thuật Toán)',
-      count: 6,
-      minutes: 90,
-      grades: [6, 7, 8, 9],
-      desc: '6 bài thuật toán cốt lõi giải trên mô hình Toán – Tin: Tìm kiếm nhị phân, Mảng cộng dồn & Stack RPN, Hai con trỏ O(N), Chặt nhị phân kết quả, Cây BST/DFA/Hamming, BFS & Quy hoạch động DP.',
-      customBuilder: function (pool, rng) {
-        const csPool = pool.filter(x => x.prob.domain === 'cs');
-        const usedArch = new Set();
-        const picked = [];
-        // Chọn phân tầng từ Lớp 6 -> Lớp 9 không trùng chuyên đề
-        [6, 7, 8, 8, 9, 9].forEach(g => {
-          const cands = csPool.filter(x => x.grade === g && !usedArch.has(x.prob.id));
-          const fallback = csPool.filter(x => !usedArch.has(x.prob.id));
-          const src = cands.length ? cands : fallback;
-          if (src.length) {
-            const it = rng.pick(src);
-            usedArch.add(it.prob.id);
-            picked.push(it);
-          }
-        });
-        return picked;
-      }
-    }
-  ];
+  let vaultMode = 'catalog'; // 'catalog' | 'review'
 
-  window.MOCK_EXAM_TEMPLATES_V31 = MOCK_FORMATS;
-
-  let vaultMode = 'catalog'; // 'catalog' | 'mock' | 'review'
-  let mockState = null;      // null (lobby) | { format, items, idx, answers, flags, remainingSec, totalSec, paused, submitted, result }
-  let mockTimerHandle = null;
-  let mockHistory = [];
-
-  try {
-    const savedHist = JSON.parse(localStorage.getItem('olympiad_mock_history_v31') || '[]');
-    if (Array.isArray(savedHist)) mockHistory = savedHist.slice(0, 20);
-  } catch (_) {}
-
-  function saveMockHistory() {
-    try { localStorage.setItem('olympiad_mock_history_v31', JSON.stringify(mockHistory.slice(0, 20))); } catch (_) {}
-  }
-
-  function flattenExamPool() {
+  function flattenProblemPool() {
     const probs = window.PROBLEMS_DATA || [];
     const out = [];
     probs.forEach(p => {
-      out.push({
-        key: `${p.id}-1`,
-        probId: p.id,
-        examIdx: 1,
-        grade: p.grade,
-        stars: p.stars || 2,
-        prob: p,
-        title: p.title,
-        examSource: p.exam,
-        statementHtml: p.statementHtml,
-        answerPlaceholder: p.answerPlaceholder,
-        acceptedAnswers: p.acceptedAnswers,
-        answerCalcHtml: p.answerCalcHtml || p.finalAnswerHtml || ''
-      });
+      out.push({ key: p.id + '-1', probId: p.id, examIdx: 1, grade: p.grade, prob: p, title: p.title, examSource: p.exam });
       [2, 3, 4].forEach(exIdx => {
-        const sub = p[`exam${exIdx}`];
+        const sub = p['exam' + exIdx];
         if (!sub) return;
         out.push({
-          key: `${p.id}-${exIdx}`,
+          key: p.id + '-' + exIdx,
           probId: p.id,
           examIdx: exIdx,
           grade: p.grade,
-          stars: exIdx === 4 ? 3 : (p.stars || 2),
           prob: p,
-          title: sub.title || `${p.shortTitle} (Đề ${exIdx})`,
-          examSource: sub.exam || p.exam,
-          statementHtml: sub.statementHtml,
-          answerPlaceholder: sub.answerPlaceholder || p.answerPlaceholder,
-          acceptedAnswers: sub.acceptedAnswers,
-          answerCalcHtml: sub.answerCalcHtml || sub.finalAnswerHtml || ''
+          title: sub.title || (p.shortTitle + ' (Bài ' + exIdx + ')'),
+          examSource: sub.exam || p.exam
         });
       });
     });
     return out;
   }
 
-  function buildExamPaper(format, seed) {
-    const rng = makeSeededRng(seed);
-    const all = flattenExamPool();
-    if (typeof format.customBuilder === 'function') {
-      return format.customBuilder(all, rng);
-    }
-    const eligible = all.filter(x => format.grades.includes(x.grade));
-    const usedArch = new Set();
-    const chosen = [];
-    const quotas = format.domainQuota || {};
-
-    Object.keys(quotas).forEach(dom => {
-      const need = quotas[dom];
-      for (let i = 0; i < need; i++) {
-        let cands = eligible.filter(x => x.prob.domain === dom && !usedArch.has(x.probId));
-        if (!cands.length) {
-          cands = eligible.filter(x => x.prob.domain === dom && !chosen.some(c => c.key === x.key));
-        }
-        if (cands.length) {
-          const it = rng.pick(cands);
-          usedArch.add(it.probId);
-          chosen.push(it);
-        }
-      }
-    });
-
-    while (chosen.length < format.count) {
-      const rem = eligible.filter(x => !chosen.some(c => c.key === x.key));
-      if (!rem.length) break;
-      chosen.push(rng.pick(rem));
-    }
-
-    // Sắp xếp độ khó tăng dần như đề thi thật (Lớp nhỏ -> lớn, Đề 1..3 -> Đề 4)
-    chosen.sort((a, b) => (a.stars - b.stars) || (a.grade - b.grade) || (a.examIdx - b.examIdx));
-    return chosen.slice(0, format.count);
-  }
-
-  function fmtClock(sec) {
-    const s = Math.max(0, Math.floor(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-  }
-
-  function stopMockTimer() {
-    if (mockTimerHandle) {
-      clearInterval(mockTimerHandle);
-      mockTimerHandle = null;
-    }
-  }
-
-  function startMockTimerLoop() {
-    stopMockTimer();
-    mockTimerHandle = setInterval(() => {
-      if (!mockState || mockState.submitted || mockState.paused) return;
-      mockState.remainingSec--;
-      const pill = document.getElementById('mock-live-clock');
-      if (pill) {
-        pill.textContent = `⏱ ${fmtClock(mockState.remainingSec)}`;
-        pill.classList.toggle('warn', mockState.remainingSec <= 300 && mockState.remainingSec > 60);
-        pill.classList.toggle('danger', mockState.remainingSec <= 60);
-      }
-      if (mockState.remainingSec <= 0) {
-        window.submitMockExam(true);
-      }
-    }, 1000);
-  }
-
   window.switchVaultMode = function (mode) {
-    vaultMode = (mode === 'mock' || mode === 'review') ? mode : 'catalog';
+    vaultMode = mode === 'review' ? 'review' : 'catalog';
     const catP = document.getElementById('catalog-panel');
-    const mockP = document.getElementById('mock-exam-panel');
     const revP = document.getElementById('review-notebook-panel');
     if (catP) catP.classList.toggle('hidden', vaultMode !== 'catalog');
-    if (mockP) mockP.classList.toggle('hidden', vaultMode !== 'mock');
     if (revP) revP.classList.toggle('hidden', vaultMode !== 'review');
-
     document.querySelectorAll('[data-vmode]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-vmode') === vaultMode);
     });
-
     window.syncVaultExtendedPanels();
   };
 
@@ -1072,482 +876,23 @@
     const revKeys = rt ? rt.getReviewKeys() : [];
     const badge = document.getElementById('vault-review-badge');
     if (badge) badge.textContent = String(revKeys.length);
-
-    if (vaultMode === 'mock') renderMockPanel();
-    else if (vaultMode === 'review') renderReviewNotebookPanel();
+    if (vaultMode === 'review') renderReviewNotebookPanel();
   };
-
-  window.startMockExam = function (formatKey) {
-    const fmt = MOCK_FORMATS.find(f => f.key === formatKey) || MOCK_FORMATS[0];
-    const items = buildExamPaper(fmt);
-    mockState = {
-      format: fmt,
-      items,
-      idx: 0,
-      answers: {},
-      flags: {},
-      totalSec: fmt.minutes * 60,
-      remainingSec: fmt.minutes * 60,
-      paused: false,
-      submitted: false,
-      result: null
-    };
-    startMockTimerLoop();
-    window.switchVaultMode('mock');
-  };
-
-  window.resetMockToLobby = function () {
-    stopMockTimer();
-    mockState = null;
-    renderMockPanel();
-  };
-
-  window.saveMockCurrentInput = function (val) {
-    if (!mockState || mockState.submitted) return;
-    const item = mockState.items[mockState.idx];
-    if (item) {
-      mockState.answers[item.key] = val;
-      const pill = document.getElementById(`mock-qpill-${mockState.idx}`);
-      if (pill) pill.classList.toggle('answered', String(val || '').trim().length > 0);
-    }
-  };
-
-  window.jumpMockQuestion = function (newIdx) {
-    if (!mockState) return;
-    const inp = document.getElementById('mock-ans-input');
-    if (inp && !mockState.submitted) {
-      const curItem = mockState.items[mockState.idx];
-      if (curItem) mockState.answers[curItem.key] = inp.value;
-    }
-    mockState.idx = Math.max(0, Math.min(mockState.items.length - 1, newIdx));
-    renderMockPanel();
-  };
-
-  window.toggleMockFlag = function () {
-    if (!mockState || mockState.submitted) return;
-    const item = mockState.items[mockState.idx];
-    if (!item) return;
-    mockState.flags[item.key] = !mockState.flags[item.key];
-    renderMockPanel();
-  };
-
-  window.toggleMockPause = function () {
-    if (!mockState || mockState.submitted) return;
-    mockState.paused = !mockState.paused;
-    renderMockPanel();
-  };
-
-  window.insertMockSymbol = function (tok) {
-    const inp = document.getElementById('mock-ans-input');
-    if (!inp) return;
-    if (tok === 'CLEAR') inp.value = '';
-    else inp.value += tok;
-    window.saveMockCurrentInput(inp.value);
-    inp.focus();
-  };
-
-  window.submitMockExam = function (autoTimeUp) {
-    if (!mockState || mockState.submitted) return;
-    const inp = document.getElementById('mock-ans-input');
-    if (inp) {
-      const curItem = mockState.items[mockState.idx];
-      if (curItem) mockState.answers[curItem.key] = inp.value;
-    }
-    stopMockTimer();
-    mockState.submitted = true;
-
-    const rt = window.OLYMPIAD_RUNTIME;
-    const domStats = {};
-    (window.DOMAIN_CATALOG_V15 || []).forEach(d => {
-      domStats[d.key] = { label: d.short || d.label, icon: d.icon || '📘', total: 0, correct: 0 };
-    });
-
-    let correctCnt = 0;
-    const details = mockState.items.map((it, i) => {
-      const userRaw = String(mockState.answers[it.key] || '').trim();
-      const gRes = rt ? rt.gradeAnswer(userRaw, it.acceptedAnswers) : { status: 'wrong' };
-      const ok = gRes.status === 'correct';
-      if (ok) correctCnt++;
-      if (rt) rt.recordExamOutcome(it.key, ok);
-      const dk = it.prob.domain || 'comb';
-      if (!domStats[dk]) domStats[dk] = { label: dk, icon: '📘', total: 0, correct: 0 };
-      domStats[dk].total++;
-      if (ok) domStats[dk].correct++;
-      return {
-        num: i + 1,
-        item: it,
-        userRaw: userRaw || '(Bỏ trống)',
-        status: gRes.status,
-        ok,
-        official: (it.acceptedAnswers && it.acceptedAnswers[0]) || ''
-      };
-    });
-
-    const elapsedSec = Math.max(1, mockState.totalSec - Math.max(0, mockState.remainingSec));
-    const score10 = ((correctCnt / mockState.items.length) * 10).toFixed(1);
-    mockState.result = {
-      autoTimeUp: Boolean(autoTimeUp),
-      correctCnt,
-      totalCnt: mockState.items.length,
-      score10,
-      elapsedSec,
-      domStats,
-      details
-    };
-
-    mockHistory.unshift({
-      date: new Date().toLocaleString('vi-VN'),
-      formatKey: mockState.format.key,
-      title: mockState.format.title,
-      correct: correctCnt,
-      total: mockState.items.length,
-      score10,
-      timeStr: fmtClock(elapsedSec)
-    });
-    mockHistory = mockHistory.slice(0, 20);
-    saveMockHistory();
-
-    if (rt && correctCnt > 0) rt.playSuccessChime();
-    window.syncVaultExtendedPanels();
-  };
-
-  // Xuất Bộ Đề Thi A4 Nhiều Câu (Bản Đề Học Sinh Làm hoặc Bản Hướng Dẫn Chấm)
-  // Đặt @media print bên trong cửa sổ tài liệu in để styles.css giữ nguyên đúng 3 @media!
-  window.printMockExamPacket = function (includeAnswers, optionalFormatKey) {
-    let fmt, items;
-    if (mockState && (!optionalFormatKey || mockState.format.key === optionalFormatKey)) {
-      fmt = mockState.format;
-      items = mockState.items;
-    } else {
-      fmt = MOCK_FORMATS.find(f => f.key === optionalFormatKey) || MOCK_FORMATS[0];
-      items = buildExamPaper(fmt);
-    }
-
-    const qBlocks = items.map((it, idx) => `
-      <div class="q-box">
-        <div class="q-head">
-          <b>Câu ${idx + 1} (${it.prob.code} • ${it.prob.domainShort || ''}):</b>
-          <span class="q-src">[${it.examSource}]</span>
-        </div>
-        <div class="q-stmt">${it.statementHtml}</div>
-        <div class="q-ansline">Đáp số Câu ${idx + 1}: ............................................................</div>
-      </div>
-    `).join('');
-
-    const ansBlocks = includeAnswers ? `
-      <div class="ans-section">
-        <h2>ĐÁP ÁN CHÍNH THỨC &amp; TÓM TẮT PHÉP TÍNH CHẤM</h2>
-        <table>
-          <thead><tr><th style="width:68px;">Câu</th><th style="width:125px;">Đáp số chuẩn</th><th>Tóm tắt phép tính &amp; Phương pháp chốt</th></tr></thead>
-          <tbody>
-            ${items.map((it, idx) => `
-              <tr>
-                <td><b>Câu ${idx + 1}</b><br/><small>${it.prob.code}</small></td>
-                <td><b>${(it.acceptedAnswers && it.acceptedAnswers[0]) || ''}</b></td>
-                <td>${it.answerCalcHtml || ''}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    ` : '';
-
-    const docHtml = [
-      '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"/>',
-      `<title>${fmt.title} — ${includeAnswers ? 'Đề & Đáp Án Chấm' : 'Phiếu Đề Thi A4'}</title>`,
-      '<style>',
-      'body{font-family:"Segoe UI",Arial,sans-serif;color:#0f172a;max-width:820px;margin:20px auto;padding:0 18px;line-height:1.58;font-size:13.8px;}',
-      'h1{font-size:19px;margin:0 0 4px;text-transform:uppercase;}',
-      '.sub{font-size:12.5px;color:#475569;margin-bottom:12px;}',
-      '.student-box{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding:10px 12px;border:1.5px solid #334155;border-radius:8px;margin-bottom:16px;font-weight:600;}',
-      '.q-box{padding:11px 0;border-bottom:1px dashed #cbd5e1;break-inside:avoid;}',
-      '.q-head{margin-bottom:4px;font-size:14px;}',
-      '.q-src{color:#475569;font-size:12px;margin-left:6px;}',
-      '.q-stmt p{margin:5px 0;}',
-      '.math-block{padding:7px 11px;margin:6px 0;background:#f8fafc;border-left:3px solid #0f766e;font-weight:700;}',
-      '.m-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.9em;padding:0 3px;}',
-      '.m-frac .num{border-bottom:1px solid #0f172a;padding:0 2px;}',
-      '.q-ansline{margin-top:8px;font-weight:700;color:#0f766e;}',
-      '.ans-section{margin-top:24px;page-break-before:always;}',
-      'table{width:100%;border-collapse:collapse;font-size:12.8px;}',
-      'th,td{border:1px solid #94a3b8;padding:7px 9px;text-align:left;vertical-align:top;}',
-      'th{background:#f1f5f9;}',
-      '.no-print{display:flex;gap:8px;margin-bottom:14px;}',
-      '@media print{.no-print{display:none!important;}body{margin:0;max-width:100%;}}',
-      '</style></head><body>',
-      '<div class="no-print">',
-      '<button onclick="window.print()" style="padding:8px 16px;font-weight:800;cursor:pointer;">🖨️ In hoặc Lưu PDF A4</button>',
-      '<button onclick="window.close()" style="padding:8px 14px;cursor:pointer;">Đóng cửa sổ</button>',
-      '</div>',
-      `<h1>${fmt.title}</h1>`,
-      `<div class="sub">Thời gian làm bài: <b>${fmt.minutes} phút</b> • Số lượng: <b>${items.length} câu</b> • Toán – Tin Olympiad Studio</div>`,
-      '<div class="student-box"><div>Họ và tên thí sinh: ...............................................</div><div>Lớp: .................</div><div>Điểm: ....... / ' + items.length + '</div></div>',
-      qBlocks,
-      ansBlocks,
-      '<' + '/body><' + '/html>'
-    ].join('');
-
-    const w = window.open('', '_blank');
-    if (w && w.document) {
-      w.document.open();
-      w.document.write(docHtml);
-      w.document.close();
-    } else {
-      // Fallback tải trực tiếp file HTML A4 nếu trình duyệt chặn popup
-      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `De_Thi_${fmt.key}_${includeAnswers ? 'Kem_Dap_An' : 'Ban_De'}_A4.html`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-    return docHtml.length;
-  };
-
-  function renderMockPanel() {
-    const el = document.getElementById('mock-exam-panel');
-    if (!el) return;
-
-    // 1. Màn hình Sảnh chọn 5 Kỳ Thi Chuẩn Mực
-    if (!mockState) {
-      const histHtml = mockHistory.length ? `
-        <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);">
-          <h4 style="margin:0 0 8px;font-size:14.5px;font-weight:900;color:var(--fg);">📊 Lịch Sử Thi Thử Gần Nhất (${mockHistory.length} lần)</h4>
-          <div style="overflow-x:auto;">
-            <table class="catalog-table" style="width:100%;font-size:12.6px;">
-              <thead><tr><th>Thời điểm</th><th>Kỳ thi</th><th>Kết quả</th><th>Điểm hệ 10</th><th>Thời gian</th></tr></thead>
-              <tbody>
-                ${mockHistory.map(h => `
-                  <tr>
-                    <td>${h.date}</td>
-                    <td><b>${h.title}</b></td>
-                    <td><b>${h.correct} / ${h.total}</b> câu</td>
-                    <td style="color:var(--primary);font-weight:850;">${h.score10} / 10</td>
-                    <td>${h.timeStr}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ` : '';
-
-      el.innerHTML = `
-        <div>
-          <h3 class="vault-main-title">⏱️ Phòng Thi Thử Bấm Giờ Theo 5 Thể Thức Kỳ Thi Chuẩn Quốc Tế &amp; Chuyên Việt Nam</h3>
-          <div class="vault-sub-note">Đề thi được rút ngẫu nhiên phân tầng độ khó cân bằng đủ 6 trục chuyên môn, khóa hoàn toàn gợi ý &amp; lời giải trong lúc làm bài, tự động chấm điểm đa dạng thức và phân tích năng lực theo từng trục ngay khi nộp bài.</div>
-
-          <div class="mock-lobby-grid">
-            ${MOCK_FORMATS.map(f => `
-              <div class="mock-format-card">
-                <div>
-                  <div style="font-size:11.3px;font-weight:850;color:var(--primary);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;">${f.badge}</div>
-                  <div style="font-size:15.5px;font-weight:900;color:var(--fg);line-height:1.35;">${f.title}</div>
-                  <div style="font-size:12.6px;color:var(--muted);margin-top:7px;line-height:1.52;">${f.desc}</div>
-                </div>
-                <div style="display:flex;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid var(--border);">
-                  <button type="button" class="btn btn-primary stepper-btn" style="flex:1;" onclick="startMockExam('${f.key}')">▶ Bắt đầu thi (${f.count} câu • ${f.minutes}p)</button>
-                  <button type="button" class="btn stepper-btn" onclick="printMockExamPacket(false, '${f.key}')" title="Xuất phiếu đề thi A4 sạch chưa lộ đáp án">🖨️ Đề A4</button>
-                  <button type="button" class="btn stepper-btn" onclick="printMockExamPacket(true, '${f.key}')" title="Xuất bộ đề kèm biểu điểm đáp án A4 cho giáo viên/phụ huynh">🖨️ Đề + Đáp án</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-          ${histHtml}
-        </div>
-      `;
-      return;
-    }
-
-    // 2. Màn hình Báo Cáo Điểm & Phân Tích 6 Trục Sau Khi Nộp Bài
-    if (mockState.submitted && mockState.result) {
-      const R = mockState.result;
-      const pct = Math.round((R.correctCnt / R.totalCnt) * 100);
-      const medal = pct >= 85 ? '🏆 Huy chương Vàng / Đạt chuẩn Chuyên xuất sắc!'
-        : (pct >= 65 ? '🥈 Khá Giỏi — Nền tảng vững, rà lại các câu bẫy!' : '📘 Cần củng cố — Đã lưu các câu sai vào Sổ Tay Câu Cần Ôn!');
-
-      const axisCards = Object.keys(R.domStats).filter(k => R.domStats[k].total > 0).map(k => {
-        const st = R.domStats[k];
-        const ap = Math.round((st.correct / st.total) * 100);
-        return `
-          <div class="mock-axis-item">
-            <div style="display:flex;justify-content:space-between;font-size:12.6px;font-weight:850;margin-bottom:5px;">
-              <span>${st.icon} ${st.label}</span>
-              <span style="color:${ap >= 75 ? 'var(--primary)' : (ap >= 45 ? 'var(--amber)' : 'var(--rose)')};">${st.correct}/${st.total} (${ap}%)</span>
-            </div>
-            <div style="height:7px;border-radius:99px;background:var(--card);overflow:hidden;">
-              <div style="height:100%;width:${ap}%;background:${ap >= 75 ? '#10b981' : (ap >= 45 ? '#f59e0b' : '#f43f5e')};"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      el.innerHTML = `
-        <div>
-          <div class="mock-active-topbar">
-            <div>
-              <div style="font-size:12px;font-weight:850;color:var(--primary);text-transform:uppercase;">${R.autoTimeUp ? '⏰ Hết giờ tự động thu bài' : '✓ Đã nộp bài & chấm tự động'}</div>
-              <div style="font-size:17px;font-weight:900;color:var(--fg);">${mockState.format.title}</div>
-              <div style="font-size:13px;color:var(--muted);margin-top:2px;">${medal} • Thời gian làm bài: <b>${fmtClock(R.elapsedSec)}</b></div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="mock-timer-pill">Điểm: ${R.correctCnt} / ${R.totalCnt} (${R.score10}/10)</span>
-              <button type="button" class="btn stepper-btn" onclick="printMockExamPacket(true)">🖨️ In Đề + Đáp Án A4</button>
-              <button type="button" class="btn btn-amber stepper-btn" onclick="startMockExam('${mockState.format.key}')">🔄 Thi đề mới cùng kỳ thi</button>
-              <button type="button" class="btn btn-primary stepper-btn" onclick="resetMockToLobby()">← Về danh sách 5 kỳ thi</button>
-            </div>
-          </div>
-
-          <h4 style="margin:8px 0 6px;font-size:14.2px;font-weight:900;color:var(--fg);">🧭 Phân Tích Năng Lực Theo 6 Trục Chuyên Môn Trong Đề Này</h4>
-          <div class="mock-axis-bars">${axisCards}</div>
-
-          <h4 style="margin:14px 0 8px;font-size:14.2px;font-weight:900;color:var(--fg);">📋 Bảng Đối Chiếu Từng Câu &amp; Mở Lời Giải 4 Mục</h4>
-          <div style="overflow-x:auto;">
-            <table class="catalog-table" style="width:100%;font-size:13px;">
-              <thead>
-                <tr>
-                  <th>Câu</th>
-                  <th>Chuyên đề &amp; Nguồn đề</th>
-                  <th>Bài làm của bạn</th>
-                  <th>Đáp số chuẩn</th>
-                  <th>Hành động học sâu</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${R.details.map(d => `
-                  <tr>
-                    <td><b>Câu ${d.num}</b></td>
-                    <td>
-                      <b>${d.item.prob.code}: ${d.item.prob.shortTitle}</b>
-                      <div style="font-size:11.6px;color:var(--muted);">Đề ${d.item.examIdx} • ${d.item.examSource}</div>
-                    </td>
-                    <td style="font-weight:850;color:${d.ok ? 'var(--primary)' : 'var(--rose)'};">
-                      ${d.ok ? '✓ ' : '✗ '}${d.userRaw}
-                    </td>
-                    <td>
-                      <b>${d.official}</b>
-                    </td>
-                    <td>
-                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        <button type="button" class="btn btn-primary stepper-btn" onclick="window.OLYMPIAD_RUNTIME.openExamWithFullSolution(${d.item.probId}, ${d.item.examIdx})">📖 Lời giải 4 Mục</button>
-                        ${!d.ok ? `<button type="button" class="btn stepper-btn" onclick="window.OLYMPIAD_RUNTIME.openExamCleanPractice(${d.item.probId}, ${d.item.examIdx})">🎯 Tự giải lại</button>` : ''}
-                      </div>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // 3. Màn hình Đang Làm Bài Thi Bấm Giờ (Khóa Spoiler 100%)
-    const cur = mockState.items[mockState.idx];
-    const curAns = mockState.answers[cur.key] || '';
-    const isFlagged = Boolean(mockState.flags[cur.key]);
-    const answeredCount = mockState.items.filter(it => String(mockState.answers[it.key] || '').trim().length > 0).length;
-    const warnCls = mockState.remainingSec <= 60 ? 'danger' : (mockState.remainingSec <= 300 ? 'warn' : '');
-
-    el.innerHTML = `
-      <div>
-        <div class="mock-active-topbar">
-          <div>
-            <div style="font-size:11.6px;font-weight:850;color:var(--primary);text-transform:uppercase;">🔒 Chế độ Phòng Thi Chuẩn (Đã khóa Gợi ý &amp; Lời giải) • Đã điền ${answeredCount}/${mockState.items.length} câu</div>
-            <div style="font-size:16px;font-weight:900;color:var(--fg);">${mockState.format.title}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <span id="mock-live-clock" class="mock-timer-pill ${warnCls}">⏱ ${fmtClock(mockState.remainingSec)}</span>
-            <button type="button" class="btn stepper-btn" onclick="toggleMockPause()">${mockState.paused ? '▶ Tiếp tục giờ' : '⏸ Tạm dừng'}</button>
-            <button type="button" class="btn stepper-btn" onclick="printMockExamPacket(false)" title="In bộ đề này ra giấy A4">🖨️ In Đề A4</button>
-            <button type="button" class="btn btn-primary stepper-btn" onclick="submitMockExam(false)">✓ Nộp bài &amp; Chấm điểm</button>
-            <button type="button" class="btn stepper-btn" onclick="resetMockToLobby()">✕ Hủy</button>
-          </div>
-        </div>
-
-        <div class="mock-qnav-grid" role="navigation" aria-label="Danh sách câu hỏi trong đề thi">
-          ${mockState.items.map((it, i) => {
-            const hasA = String(mockState.answers[it.key] || '').trim().length > 0;
-            const flg = Boolean(mockState.flags[it.key]);
-            const cls = [
-              'mock-qpill',
-              i === mockState.idx ? 'current' : '',
-              flg ? 'flagged' : (hasA ? 'answered' : '')
-            ].filter(Boolean).join(' ');
-            return `<button type="button" id="mock-qpill-${i}" class="${cls}" onclick="jumpMockQuestion(${i})">${flg ? '⚑ ' : ''}${i + 1}</button>`;
-          }).join('')}
-        </div>
-
-        ${mockState.paused ? `
-          <div class="mock-question-card" style="text-align:center;padding:34px 20px;">
-            <div style="font-size:18px;font-weight:900;color:var(--amber);margin-bottom:8px;">⏸ Đồng hồ đang tạm dừng</div>
-            <div style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Nội dung câu hỏi tạm ẩn để đảm bảo công bằng thời gian thi.</div>
-            <button type="button" class="btn btn-primary" onclick="toggleMockPause()">▶ Tiếp tục làm bài</button>
-          </div>
-        ` : `
-          <div class="mock-question-card">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-              <div>
-                <span class="badge badge-grade">Câu ${mockState.idx + 1} / ${mockState.items.length}</span>
-                <span class="badge badge-topic">${cur.prob.domainIcon || ''} ${cur.prob.domainShort || ''} • Lớp ${cur.grade}</span>
-                <span class="badge badge-exam">${cur.examSource}</span>
-              </div>
-              <button type="button" class="btn ${isFlagged ? 'btn-amber' : ''} stepper-btn" onclick="toggleMockFlag()">
-                ${isFlagged ? '⚑ Đã đánh dấu xem lại' : '⚐ Đánh dấu xem lại'}
-              </button>
-            </div>
-
-            <div class="statement-flat" style="margin-bottom:14px;">${cur.statementHtml}</div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <input id="mock-ans-input" type="text" class="ans-input" style="flex:1 1 240px;" autocomplete="off"
-                value="${curAns.replace(/"/g, '&quot;')}"
-                placeholder="${(cur.answerPlaceholder || 'Nhập đáp số câu này...').replace(/"/g, '&quot;')}"
-                oninput="saveMockCurrentInput(this.value)"
-                onkeydown="if(event.key==='Enter'){jumpMockQuestion(${Math.min(mockState.items.length - 1, mockState.idx + 1)});}" />
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" class="mkey-btn" onclick="insertMockSymbol('/')">a/b</button>
-                <button type="button" class="mkey-btn" onclick="insertMockSymbol('-')">−</button>
-                <button type="button" class="mkey-btn" onclick="insertMockSymbol('√(')">√</button>
-                <button type="button" class="mkey-btn" onclick="insertMockSymbol('π')">π</button>
-                <button type="button" class="mkey-btn mkey-clear" onclick="insertMockSymbol('CLEAR')">⌫</button>
-              </div>
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
-              <button type="button" class="btn stepper-btn" ${mockState.idx === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="jumpMockQuestion(${mockState.idx - 1})">← Câu trước</button>
-              <span style="font-size:12.4px;color:var(--muted);">Tự động lưu đáp số ngay khi gõ</span>
-              ${mockState.idx < mockState.items.length - 1
-                ? `<button type="button" class="btn btn-primary stepper-btn" onclick="jumpMockQuestion(${mockState.idx + 1})">Câu tiếp theo →</button>`
-                : `<button type="button" class="btn btn-primary stepper-btn" onclick="submitMockExam(false)">✓ Hoàn tất &amp; Nộp bài</button>`}
-            </div>
-          </div>
-        `}
-      </div>
-    `;
-    if (window.OLYMPIAD_RUNTIME && typeof window.OLYMPIAD_RUNTIME.enhanceMath === 'function') {
-      window.OLYMPIAD_RUNTIME.enhanceMath();
-    }
-  }
 
   function renderReviewNotebookPanel() {
     const el = document.getElementById('review-notebook-panel');
     if (!el) return;
     const rt = window.OLYMPIAD_RUNTIME;
     const revKeys = rt ? rt.getReviewKeys() : [];
-    const pool = flattenExamPool();
+    const pool = flattenProblemPool();
     const revItems = revKeys.map(k => pool.find(x => x.key === k)).filter(Boolean);
 
     if (!revItems.length) {
       el.innerHTML = `
         <div style="padding:28px 18px;text-align:center;background:var(--card-alt);border-radius:13px;border:1.5px dashed var(--border-bright);">
-          <div style="font-size:17px;font-weight:900;color:var(--primary);margin-bottom:6px;">✓ Sổ Tay Câu Cần Ôn hiện đang trống!</div>
-          <div style="font-size:13.3px;color:var(--muted);max-width:580px;margin:0 auto 14px;">Khi bạn làm sai trong Phòng Thi Thử Bấm Giờ, thử đáp số chưa đúng từ 2 lần trở lên hoặc mở xem lời giải trước khi tự giải, hệ thống sẽ tự động lưu bài toán vào đây để bạn ôn tập dứt điểm.</div>
-          <button type="button" class="btn btn-primary stepper-btn" onclick="switchVaultMode('mock')">⏱️ Vào Phòng Thi Thử Bấm Giờ →</button>
+          <div style="font-size:17px;font-weight:900;color:var(--primary);margin-bottom:6px;">✓ Sổ Tay Bài Toán Cần Ôn Sâu hiện đang trống!</div>
+          <div style="font-size:13.3px;color:var(--muted);max-width:580px;margin:0 auto 14px;">Khi bạn thử đáp số chưa đúng từ 2 lần trở lên hoặc mở xem lời giải trước khi tự giải, hệ thống tự động lưu bài toán đó vào đây để bạn ôn lại trọn vẹn cách tư duy, lý thuyết áp dụng và mở rộng.</div>
+          <button type="button" class="btn btn-primary stepper-btn" onclick="switchAppView('studio')">Về Phòng học giải bài →</button>
         </div>
       `;
       return;
@@ -1557,32 +902,31 @@
       <div>
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
           <div>
-            <h3 class="vault-main-title">↺ Sổ Tay Câu Cần Ôn Lại (${revItems.length} Đề Đang Đánh Dấu)</h3>
-            <div class="vault-sub-note">Giải lại độc lập không xem gợi ý để chuyển trạng thái từ Cần ôn sang Đã làm chủ, hoặc bấm Xóa nhãn sau khi đã nắm chắc.</div>
+            <h3 class="vault-main-title">↺ Sổ Tay Bài Toán Cần Ôn Sâu (${revItems.length} Bài Đang Đánh Dấu)</h3>
+            <div class="vault-sub-note">Tự giải lại độc lập hoặc mở trọn bộ hồ sơ 6 mục (Cách tư duy, Lý thuyết áp dụng, Lời giải đa cách, Đáp án, Bẫy &amp; Mở rộng).</div>
           </div>
-          <button type="button" class="btn btn-amber stepper-btn" onclick="startReviewSprint()">⚡ Mở phiên luyện 4 câu từ Sổ tay →</button>
+          <button type="button" class="btn btn-amber stepper-btn" onclick="startReviewSprint()">⚡ Luyện lại 4 bài trong sổ tay →</button>
         </div>
-
         <div style="overflow-x:auto;">
           <table class="catalog-table" style="width:100%;font-size:13px;">
             <thead>
               <tr>
                 <th>Mã CĐ</th>
                 <th>Khối &amp; Trục</th>
-                <th>Tên đề cần ôn</th>
+                <th>Bài toán cần ôn sâu</th>
                 <th>Hành động</th>
               </tr>
             </thead>
             <tbody>
               ${revItems.map(it => `
                 <tr>
-                  <td><b>${it.prob.code}</b> • Đề ${it.examIdx}</td>
+                  <td><b>${it.prob.code}</b> • Bài ${it.examIdx}</td>
                   <td>Lớp ${it.grade} • ${it.prob.domainShort || ''}</td>
                   <td><b>${it.title}</b><div style="font-size:11.6px;color:var(--muted);">${it.examSource}</div></td>
                   <td>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                       <button type="button" class="btn btn-primary stepper-btn" onclick="window.OLYMPIAD_RUNTIME.openExamCleanPractice(${it.probId}, ${it.examIdx})">🎯 Tự giải lại</button>
-                      <button type="button" class="btn stepper-btn" onclick="window.OLYMPIAD_RUNTIME.openExamWithFullSolution(${it.probId}, ${it.examIdx})">📖 Xem giải 4 Mục</button>
+                      <button type="button" class="btn stepper-btn" onclick="window.OLYMPIAD_RUNTIME.openExamWithFullSolution(${it.probId}, ${it.examIdx})">📖 Hồ sơ giải 6 Mục</button>
                       <button type="button" class="btn stepper-btn" onclick="window.OLYMPIAD_RUNTIME.clearReviewKey('${it.key}');syncVaultExtendedPanels();">✓ Đã nắm vững</button>
                     </div>
                   </td>
@@ -1595,7 +939,6 @@
     `;
   }
 
-  // Khởi tạo đồng bộ ngay khi DOM sẵn sàng
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       const rt = window.OLYMPIAD_RUNTIME;
