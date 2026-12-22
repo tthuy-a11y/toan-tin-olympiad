@@ -539,10 +539,11 @@
       .toLowerCase()
       .replace(/[−–—]/g, '-')
       .replace(/\s*\/\s*/g, '/')
+      .replace(/\s*;\s*/g, ',')
       .replace(/\s+/g, ' ');
     if (!out.includes('(') && /^\-?\d+,\d+$/.test(out)) {
       out = out.replace(',', '.');
-    } else if (out.includes('(')) {
+    } else if (out.includes('(') || out.includes(',')) {
       out = out.replace(/\s*,\s*/g, ',');
     }
     return out;
@@ -557,6 +558,23 @@
       const sv = stripViDiacritics(nv);
       forms.add(nv);
       forms.add(sv);
+      // Normalize radical forms: "2*sqrt(3)", "2sqrt(3)", "2 căn 3", "2 can 3" <-> "2√3"
+      const radNorm = sv
+        .replace(/\*?\s*(?:sqrt|can)\s*\(\s*(\d+)\s*\)/g, '√$1')
+        .replace(/\*?\s*can\s+(\d+)/g, '√$1')
+        .replace(/√\s*\(\s*(\d+)\s*\)/g, '√$1')
+        .replace(/\s*([+\-])\s*/g, '$1')
+        .replace(/\s+/g, '');
+      if (radNorm && radNorm !== sv) {
+        forms.add(radNorm);
+      }
+      const noSpace = nv.replace(/\s+/g, '');
+      if (noSpace) forms.add(noSpace);
+      // Unordered multi-root / coordinate set canonicalization when comma-separated outside parens
+      if (!nv.includes('(') && nv.includes(',')) {
+        const sortedTokens = nv.split(',').map(x => x.trim()).filter(Boolean).sort().join(',');
+        if (sortedTokens) forms.add(sortedTokens);
+      }
       // Normalize "32 pi" / "32pi" <-> "32π"
       if (/pi\b/.test(sv)) {
         const piForm = nv.replace(/\s*pi\b/g, 'π');
@@ -585,7 +603,7 @@
     addVariant(base);
     const afterColon = base.replace(/^(đáp số|dap so|đs|ds|ans|answer)\s*[:=]\s*/i, '').trim();
     addVariant(afterColon);
-    if (afterColon.includes('=')) {
+    if (afterColon.includes('=') && !afterColon.includes(',')) {
       const rhs = afterColon.split('=').pop().trim();
       if (rhs) addVariant(rhs);
     }
@@ -792,6 +810,9 @@
       renderStrip();
     } else if (activeAppView === 'vault') {
       renderCatalogTable();
+      if (typeof window.syncVaultExtendedPanels === 'function') {
+        window.syncVaultExtendedPanels();
+      }
     } else if (activeAppView === 'library') {
       window.switchLibrarySubTab(libSubTab);
     }
@@ -1654,6 +1675,100 @@
     }
   };
 
+  window.startReviewSprint = function () {
+    const scopeProbs = gradeFilter === 'all'
+      ? problems
+      : problems.filter(p => p.grade === parseInt(gradeFilter, 10));
+    const srcProbs = scopeProbs.length > 0 ? scopeProbs : problems;
+    const reviewList = [];
+    const todoList = [];
+    srcProbs.forEach(p => {
+      [1, 2, 3, 4].forEach(tier => {
+        const key = p.id + '-' + tier;
+        const item = { id: p.id, examNum: tier, code: p.code, shortTitle: p.shortTitle, unsolved: !solvedSet.has(key) };
+        const st = masteryStatusOf(key);
+        if (st === 'review') reviewList.push(item);
+        else if (st === 'todo') todoList.push(item);
+      });
+    });
+    const combined = reviewList.concat(todoList);
+    if (combined.length === 0) {
+      window.startPracticeSprint();
+      return;
+    }
+    const picked = [];
+    const pool = combined.slice();
+    while (picked.length < 4 && pool.length > 0) {
+      const rIdx = picked.length < reviewList.length ? 0 : Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(rIdx, 1)[0]);
+    }
+    sprintItems = picked;
+    sprintIdx = 0;
+    if (sprintItems.length > 0) {
+      window.switchAppView('studio');
+      selectProblem(sprintItems[0].id, sprintItems[0].examNum);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  let mobileVizPinned = false;
+  window.toggleMobilePinViz = function (force) {
+    const vCard = document.getElementById('viz-studio-card');
+    const btn = document.getElementById('btn-mob-pin-viz');
+    if (!vCard) return;
+    mobileVizPinned = typeof force === 'boolean' ? force : !mobileVizPinned;
+    vCard.classList.toggle('mob-viz-pinned', mobileVizPinned);
+    if (btn) {
+      btn.classList.toggle('active', mobileVizPinned);
+      btn.textContent = mobileVizPinned ? '📌 Bỏ ghim' : '📌 Ghim hình';
+    }
+  };
+
+  window.exportProgressJson = function () {
+    const payload = {
+      version: 'v28',
+      exportedAt: new Date().toISOString(),
+      solved: Array.from(solvedSet),
+      mastery: masteryMap,
+      notes: notesMap,
+      mockHistory: JSON.parse(localStorage.getItem('olympiad_mock_history_v28') || '[]')
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'olympiad-toan-tin-progress.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  };
+
+  window.importProgressJson = function (e) {
+    const file = e && e.target && e.target.files ? e.target.files[0] : null;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (Array.isArray(data.solved)) solvedSet = new Set(data.solved.map(String));
+        if (data.mastery && typeof data.mastery === 'object') masteryMap = Object.assign({}, masteryMap, data.mastery);
+        if (data.notes && typeof data.notes === 'object') notesMap = Object.assign({}, notesMap, data.notes);
+        saveSolved();
+        try { localStorage.setItem('olympiad_notes_v18', JSON.stringify(notesMap)); } catch (_) {}
+        if (Array.isArray(data.mockHistory)) {
+          try { localStorage.setItem('olympiad_mock_history_v28', JSON.stringify(data.mockHistory)); } catch (_) {}
+        }
+        renderStrip();
+        syncScratchpadContent();
+        const prob = problems.find(p => p.id === currentId);
+        if (prob) renderProblemContent(prob);
+      } catch (_) {}
+      e.target.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  };
+
   window.jumpSprintSlot = function (idx) {
     if (!sprintItems[idx]) return;
     sprintIdx = idx;
@@ -2070,17 +2185,18 @@
     if (!f) return '';
 
     const shortCode = prob.code.split('•')[1] ? prob.code.split('•')[1].trim() : prob.code;
+    const totalF = Object.keys(enc).length || problems.length;
     let rightActionHtml = '';
     if (mode === 'drawer') {
       rightActionHtml = `
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn-strip-action" onclick="openFormulaAtlasForGrade(${prob.grade})" title="Mở Bách khoa toàn bộ 64 Công thức & Ứng dụng">📚 Bách khoa 64 Công thức</button>
+          <button type="button" class="btn-strip-action" onclick="openFormulaAtlasForGrade(${prob.grade})" title="Mở Bách khoa toàn bộ ${totalF} Công thức & Ứng dụng">📚 Bách khoa ${totalF} Công thức</button>
           <button type="button" class="btn-strip-action" onclick="toggleFormulaDrawer(false)">✕ Thu gọn</button>
         </div>
       `;
     } else if (mode === 'pane') {
       rightActionHtml = `
-        <button type="button" class="btn-strip-action" onclick="openFormulaAtlasForGrade(${prob.grade})">📚 Bách khoa 64 Công thức →</button>
+        <button type="button" class="btn-strip-action" onclick="openFormulaAtlasForGrade(${prob.grade})">📚 Bách khoa ${totalF} Công thức →</button>
       `;
     } else {
       rightActionHtml = `
@@ -2337,6 +2453,9 @@
       nextBtn.textContent = (nxt.grade !== prob.grade) ? `Sang Lớp ${nxt.grade} →` : 'CĐ tiếp →';
     } else {
       nextBtn.textContent = 'CĐ cuối';
+    }
+    if (typeof window.syncParametricDrillForProblem === 'function') {
+      window.syncParametricDrillForProblem(prob.id);
     }
   }
 
@@ -3179,14 +3298,16 @@
   function renderFormulaAtlasPanel() {
     const enc = window.FORMULA_ENCYCLOPEDIA_V22 || {};
     const domains = window.DOMAIN_CATALOG_V15 || [];
+    const totalFormulas = problems.filter(p => Boolean(enc[p.id])).length;
     const fEl = document.getElementById('formula-atlas-filters');
     if (fEl) {
+      const cntG = g => problems.filter(p => p.grade === g && Boolean(enc[p.id])).length;
       const gOpts = [
-        { k: 'all', lbl: 'Tất cả (64)' },
-        { k: '6', lbl: 'Lớp 6 (16)' },
-        { k: '7', lbl: 'Lớp 7 (16)' },
-        { k: '8', lbl: 'Lớp 8 (16)' },
-        { k: '9', lbl: 'Lớp 9 (16)' }
+        { k: 'all', lbl: `Tất cả (${totalFormulas})` },
+        { k: '6', lbl: `Lớp 6 (${cntG(6)})` },
+        { k: '7', lbl: `Lớp 7 (${cntG(7)})` },
+        { k: '8', lbl: `Lớp 8 (${cntG(8)})` },
+        { k: '9', lbl: `Lớp 9 (${cntG(9)})` }
       ];
       const dOpts = [{ k: 'all', lbl: 'Mọi trục chuyên môn' }].concat(
         domains.map(d => ({ k: d.key, lbl: (d.icon || '') + ' ' + (d.short || d.label) }))
@@ -3220,14 +3341,14 @@
       bodyEl.innerHTML = `
         <div style="padding:14px 18px;border-radius:12px;background:var(--card-alt);border:1px dashed var(--border-bright);font-size:14px;color:var(--muted);">
           Không tìm thấy công thức nào khớp bộ lọc hiện tại.
-          <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="setFormulaAtlasGrade('all');setFormulaAtlasDomain('all');onFormulaAtlasSearch('');">↺ Hiện lại toàn bộ 64 công thức</button>
+          <button type="button" class="btn stepper-btn" style="margin-left:10px;" onclick="setFormulaAtlasGrade('all');setFormulaAtlasDomain('all');onFormulaAtlasSearch('');">↺ Hiện lại toàn bộ ${totalFormulas} công thức</button>
         </div>
       `;
       return;
     }
 
     bodyEl.innerHTML = `
-      <div style="font-size:12.6px;font-weight:750;color:var(--muted);margin-bottom:10px;">Đang hiển thị <b>${list.length} / 64</b> chuyên đề công thức &amp; ứng dụng thực tiễn</div>
+      <div style="font-size:12.6px;font-weight:750;color:var(--muted);margin-bottom:10px;">Đang hiển thị <b>${list.length} / ${totalFormulas}</b> chuyên đề công thức &amp; ứng dụng thực tiễn</div>
       <div class="formula-atlas-grid">
         ${list.map(p => buildFormulaEncyclopediaCardHtml(p, 1, 'atlas')).join('')}
       </div>
@@ -3451,9 +3572,10 @@
 
   function renderCatalogTable() {
     const cfEl = document.getElementById('catalog-filters');
+    const grandExams = countAllExams(problems);
     if (cfEl) {
       const gOpts = [
-        { k: 'all', lbl: 'Tất cả (256)' },
+        { k: 'all', lbl: `Tất cả (${grandExams})` },
         { k: '6', lbl: 'Lớp 6' },
         { k: '7', lbl: 'Lớp 7' },
         { k: '8', lbl: 'Lớp 8' },
@@ -3698,7 +3820,107 @@
     }
   };
 
+  function syncDynamicCatalogCounters() {
+    const nProbs = problems.length;
+    const nExams = countAllExams(problems);
+    const nFormulas = Object.keys(window.FORMULA_ENCYCLOPEDIA_V22 || {}).length || nProbs;
+    const nBooks = (window.WORLD_OLYMPIAD_LIBRARY_V15 || []).length || 8;
+
+    document.title = `Toán – Tin Olympiad Studio | Lớp 6–9 • ${nProbs} Chuyên Đề • ${nExams} Đề Thi, Công Thức & Mô Hình Tương Tác`;
+    const setTxt = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+    setTxt('hero-total-pill', `6–9 • ${nExams} Đề`);
+    setTxt('tab-cnt-curriculum', String(nProbs));
+    setTxt('tab-cnt-vault', String(nExams));
+    setTxt('btn-ctx-curriculum', `Lộ trình ${nProbs} CĐ`);
+    setTxt('cur-strip-title', `LỘ TRÌNH ${nProbs} CHUYÊN ĐỀ & BẢN ĐỒ LÀM CHỦ 6 TRỤC CHUYÊN MÔN`);
+    setTxt('vault-strip-title', `KHO LUYỆN ĐỀ ${nExams} ĐỀ • LỌC THEO TRẠNG THÁI, KHỐI LỚP & TRƯỜNG PHÁI`);
+    setTxt('vault-main-heading', `Mục Lục Thực Hành ${nProbs} Chuyên Đề × 4 Mức Đề (${nExams} Đề Thi)`);
+    setTxt('lib-strip-title', `CẨM NANG ${nFormulas} CÔNG THỨC • 5 TRƯỜNG PHÁI KỲ THI & TỦ SÁCH KINH ĐIỂN (11–15 TUỔI)`);
+    setTxt('btn-lib-tab-formulas', `📐 ${nFormulas} Công thức & Ứng dụng`);
+    setTxt('btn-lib-tab-books', `${nBooks} Bộ Giáo trình Kinh điển`);
+    setTxt('formula-main-heading', `Bách Khoa ${nFormulas} Công Thức, Bản Chất Phép Tính & Ứng Dụng Thực Tiễn (Lớp 6 – Lớp 9)`);
+    setTxt('books-main-heading', `${nBooks} Bộ Giáo Trình & Tuyển Tập Toán – Tin Thiếu Niên Toàn Cầu (Lớp 6 – Lớp 9)`);
+    setTxt('btn-vmode-catalog-lbl', `📋 Mục Lục ${nExams} Đề`);
+  }
+
+  // Expose shared runtime bridge for Mock Exam Center, Review Notebook & Parametric Infinite Drill (v31)
+  window.OLYMPIAD_RUNTIME = {
+    getCurrentProblemId: () => currentId,
+    getCurrentSubExam: () => subExam,
+    gradeAnswer: function (rawInputStr, accepted) {
+      const raw = normalizeAns(String(rawInputStr || '').trim());
+      if (!raw) return { status: 'empty', raw: '' };
+      const list = Array.isArray(accepted) ? accepted : [];
+      const userForms = candidateNormForms(rawInputStr);
+      const acceptedForms = new Set();
+      list.forEach(a => candidateNormForms(a).forEach(f => acceptedForms.add(f)));
+      if (userForms.some(uf => acceptedForms.has(uf))) {
+        return { status: 'correct', raw };
+      }
+      for (const uf of userForms) {
+        const uFrac = parseSimpleFraction(uf);
+        if (!uFrac) continue;
+        for (const a of list) {
+          const aFrac = parseSimpleFraction(a);
+          if (aFrac && uFrac.num * aFrac.den === aFrac.num * uFrac.den) {
+            return { status: 'unsimplified', raw: uFrac.raw };
+          }
+        }
+      }
+      return { status: 'wrong', raw };
+    },
+    recordExamOutcome: function (examKey, isCorrect) {
+      if (!examKey) return;
+      if (isCorrect) {
+        solvedSet.add(examKey);
+        if (!masteryMap[examKey] || masteryMap[examKey] === 'review') {
+          masteryMap[examKey] = 'solved';
+        }
+      } else {
+        if (!solvedSet.has(examKey)) {
+          masteryMap[examKey] = 'review';
+        } else {
+          masteryMap[examKey] = 'review';
+        }
+      }
+      saveSolved();
+      renderStrip();
+    },
+    getReviewKeys: function () {
+      return Object.keys(masteryMap).filter(k => masteryMap[k] === 'review');
+    },
+    getMasteryStatus: function (examKey) {
+      return masteryMap[examKey] || (solvedSet.has(examKey) ? 'solved' : 'unsolved');
+    },
+    clearReviewKey: function (examKey) {
+      if (masteryMap[examKey] === 'review') {
+        masteryMap[examKey] = solvedSet.has(examKey) ? 'solved' : '';
+        if (!masteryMap[examKey]) delete masteryMap[examKey];
+        saveSolved();
+        renderStrip();
+      }
+    },
+    openExamWithFullSolution: function (probId, examIdx) {
+      window.switchAppView('studio');
+      selectProblem(probId, examIdx || 1);
+      window.setWalkthroughStage(4);
+      window.setSolutionPane('proof');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    openExamCleanPractice: function (probId, examIdx) {
+      window.switchAppView('studio');
+      selectProblem(probId, examIdx || 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    playSuccessChime: playGentleSuccessChime,
+    enhanceMath: enhanceMathAndSvgLinks
+  };
+
   function bootApp() {
+    syncDynamicCatalogCounters();
     applyThemeClasses();
     applyFontScale();
     applyLayoutMode();

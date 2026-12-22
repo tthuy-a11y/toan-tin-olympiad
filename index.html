@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toán – Tin Olympiad Studio | Lớp 6–9 • 64 Chuyên Đề • 256 Đề Thi, Công Thức &amp; Mô Hình Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <title>Toán – Tin Olympiad Studio | Lớp 6–9 • 90 Chuyên Đề • 360 Đề Thi, Công Thức &amp; Mô Hình Tương Tác</title>
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
 
@@ -17,7 +17,7 @@
       <div class="brand-logo" aria-hidden="true">∑</div>
       <div class="brand-text-wrap">
         <h1 class="brand-title">Toán – Tin Olympiad</h1>
-        <span class="hero-pill">6–9 • 256 Đề</span>
+        <span id="hero-total-pill" class="hero-pill">6–9 • 256 Đề</span>
       </div>
     </div>
 
@@ -29,12 +29,12 @@
       <button type="button" class="win-tab" data-appview="curriculum" onclick="switchAppView('curriculum')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span>Lộ Trình &amp; Năng Lực</span>
-        <span class="win-tab-count">64</span>
+        <span id="tab-cnt-curriculum" class="win-tab-count">64</span>
       </button>
       <button type="button" class="win-tab" data-appview="vault" onclick="switchAppView('vault')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Kho Luyện Đề</span>
-        <span class="win-tab-count">256</span>
+        <span>Kho Đề &amp; Thi Thử</span>
+        <span id="tab-cnt-vault" class="win-tab-count">256</span>
       </button>
       <button type="button" class="win-tab" data-appview="library" onclick="switchAppView('library')">
         <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -83,6 +83,16 @@
               <button type="button" class="theme-btn" style="flex:1;text-align:center;" onclick="printCurrentExamSheet(true)">🖨️ Đề + Giải</button>
             </div>
           </div>
+          <div class="popover-row">
+            <span class="tool-label">Sao lưu / Khôi phục tiến độ &amp; nháp (.json):</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="theme-btn" style="flex:1;text-align:center;" onclick="exportProgressJson()">⬇ Lưu tiến độ</button>
+              <label class="theme-btn" style="flex:1;text-align:center;cursor:pointer;margin:0;">
+                ⬆ Nạp tiến độ
+                <input type="file" accept=".json,application/json" style="display:none;" onchange="importProgressJson(event)" />
+              </label>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -110,7 +120,7 @@
 
           <select id="studio-prob-select" class="studio-prob-select" aria-label="Chọn nhanh chuyên đề trong khối" onchange="selectProblem(parseInt(this.value, 10), 1)"></select>
 
-          <button type="button" class="btn stepper-btn" onclick="switchAppView('curriculum')" title="Xem bản đồ 64 chuyên đề & tiến độ 6 trục">
+          <button type="button" id="btn-ctx-curriculum" class="btn stepper-btn" onclick="switchAppView('curriculum')" title="Xem bản đồ toàn bộ chuyên đề & tiến độ 6 trục">
             Lộ trình 64 CĐ
           </button>
         </div>
@@ -141,6 +151,9 @@
                 </div>
               </div>
               <div class="strip-right-tools">
+                <button type="button" id="btn-param-drill" class="btn-strip-action btn-strip-drill hidden" onclick="toggleParametricDrill()" title="Sinh biến thể tham số số học mới vô hạn kèm lời giải tự động theo tham số">
+                  🎲 Số mới
+                </button>
                 <button type="button" id="btn-scratchpad" class="btn-strip-action" onclick="toggleTextScratchpad()" title="Mở giấy nháp ghi chú tự lưu cho bài toán này">
                   ✎ Nháp
                 </button>
@@ -210,6 +223,9 @@
                 </div>
                 <textarea id="scratchpad-textarea" class="scratchpad-textarea" rows="4" placeholder="Ghi nháp các trường hợp nhỏ, đặt ẩn, lập bảng đồng dư hoặc nháp phép tính tại đây..."></textarea>
               </div>
+
+              <!-- Ngăn Luyện Biến Số Mới Vô Hạn (32 Bộ Sinh Đề Tham Số Tự Động Chấm & Lời Giải Từng Bước) -->
+              <div id="parametric-drill-drawer" class="parametric-drill-drawer hidden"></div>
             </div>
           </article>
 
@@ -334,6 +350,11 @@
             <button type="button" class="sketch-tool-btn" onclick="toggleSketchOverlay(false)" title="Đóng lớp vẽ phụ">✕ Đóng</button>
           </div>
 
+          <!-- Thông báo đồng bộ khi đang mở Phiếu Biến Số Mới (tránh nhầm thông số hình gốc với đề sinh mới) -->
+          <div id="viz-param-sync-banner" class="viz-param-sync-banner hidden">
+            🎲 <b>Đang mở Phiếu Biến Số Mới:</b> Hình tương tác bên dưới minh họa bộ số gốc của Đề mẫu — hãy áp dụng cùng bản chất phương pháp cho bộ tham số mới bên trái!
+          </div>
+
           <!-- Khung Sân Khấu SVG + Lớp Giấy Can Vẽ Đường Phụ Trong Suốt -->
           <div class="viz-stage-container">
             <div id="viz-mount" class="viz-mount-stage"></div>
@@ -367,23 +388,25 @@
 
       <!-- Thanh Chuyển Nhanh Neo Đáy Dành Riêng Cho Tablet & Điện Thoại (< 1100px) -->
       <nav id="mobile-studio-dock" class="mobile-studio-dock" aria-label="Chuyển nhanh khung nhìn trên màn hình nhỏ">
-        <button type="button" class="mob-dock-btn active" data-mobpane="prob" onclick="jumpMobileStudioPane('prob')">Đề &amp; Lời giải</button>
-        <button type="button" class="mob-dock-btn" data-mobpane="viz" onclick="jumpMobileStudioPane('viz')">Mô hình tương tác</button>
+        <button type="button" class="mob-dock-btn active" data-mobpane="prob" onclick="jumpMobileStudioPane('prob')">Đề &amp; Giải</button>
+        <button type="button" class="mob-dock-btn" data-mobpane="viz" onclick="jumpMobileStudioPane('viz')">Mô hình</button>
+        <button type="button" id="btn-mob-pin-viz" class="mob-dock-btn" onclick="toggleMobilePinViz()" title="Ghim mô hình thu gọn lên đầu khung nhìn để vừa đọc lời giải vừa đối chiếu hình">📌 Ghim hình</button>
         <button type="button" class="mob-dock-btn" data-mobpane="pad" onclick="jumpMobileStudioPane('pad')">✎ Nháp</button>
       </nav>
     </section>
 
     <!-- ====================================================================
-         CỬA SỔ 2: LỘ TRÌNH 64 CHUYÊN ĐỀ & BẢN ĐỒ NĂNG LỰC 6 TRỤC CHUYÊN MÔN
+         CỬA SỔ 2: LỘ TRÌNH CHUYÊN ĐỀ & BẢN ĐỒ NĂNG LỰC 6 TRỤC CHUYÊN MÔN
          ==================================================================== -->
     <section id="view-curriculum" class="app-view hidden">
       <div class="card window-panel" style="margin-bottom:16px;">
         <div class="window-strip">
           <div class="window-strip-left">
             <span class="window-dot dot-emerald"></span>
-            <span class="window-strip-title">LỘ TRÌNH 64 CHUYÊN ĐỀ &amp; BẢN ĐỒ LÀM CHỦ 6 TRỤC CHUYÊN MÔN</span>
+            <span id="cur-strip-title" class="window-strip-title">LỘ TRÌNH 64 CHUYÊN ĐỀ &amp; BẢN ĐỒ LÀM CHỦ 6 TRỤC CHUYÊN MÔN</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn stepper-btn" onclick="startReviewSprint()" title="Tạo phiên ôn tập ưu tiên từ các câu cần làm lại hoặc chưa hoàn thành">↺ Ôn câu cần nhớ</button>
             <button type="button" class="btn btn-amber stepper-btn" onclick="startPracticeSprint()" title="Chọn ngẫu nhiên 4 bài phù hợp khối lớp để tự kiểm tra">⚡ Luyện nhanh 4 câu</button>
             <button type="button" class="btn btn-primary stepper-btn" onclick="switchAppView('studio')">Về Phòng học →</button>
           </div>
@@ -413,44 +436,66 @@
     </section>
 
     <!-- ====================================================================
-         CỬA SỔ 3: KHO LUYỆN ĐỀ 256 (MẶC ĐỊNH ẨN ĐÁP ÁN — TỰ LUYỆN KHÔNG LỘ ĐỀ)
+         CỬA SỔ 3: KHO LUYỆN ĐỀ & THI THỬ (MẶC ĐỊNH ẨN ĐÁP ÁN — TỰ LUYỆN KHÔNG LỘ ĐỀ)
          ==================================================================== -->
     <section id="view-vault" class="app-view hidden">
       <div class="card window-panel">
         <div class="window-strip">
           <div class="window-strip-left">
             <span class="window-dot dot-violet"></span>
-            <span class="window-strip-title">KHO LUYỆN ĐỀ 256 ĐỀ • LỌC THEO TRẠNG THÁI, KHỐI LỚP &amp; TRƯỜNG PHÁI</span>
+            <span id="vault-strip-title" class="window-strip-title">KHO LUYỆN ĐỀ 256 ĐỀ • LỌC THEO TRẠNG THÁI, KHỐI LỚP &amp; TRƯỜNG PHÁI</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary stepper-btn" onclick="switchVaultMode('mock')" title="Mở phòng thi thử bấm giờ theo 5 thể thức kỳ thi thực tế">⏱️ Phòng Thi Thử (5 Kỳ Thi)</button>
+            <button type="button" class="btn stepper-btn" onclick="startReviewSprint()" title="Tạo phiên ôn tập 4 câu từ sổ tay câu cần ôn">↺ Ôn câu cần nhớ</button>
             <button type="button" class="btn btn-amber stepper-btn" onclick="startPracticeSprint()">⚡ Luyện nhanh 4 câu</button>
             <button type="button" id="btn-toggle-cat-answers" class="btn stepper-btn" onclick="toggleCatalogSpoilerMode()">👁 Hiện đáp án tra cứu</button>
-            <button type="button" class="btn btn-primary stepper-btn" onclick="switchAppView('studio')">Về Phòng học →</button>
+            <button type="button" class="btn stepper-btn" onclick="switchAppView('studio')">Về Phòng học →</button>
           </div>
+        </div>
+
+        <!-- Thanh 3 Chế Độ Trong Kho Đề & Phòng Thi: Mục Lục Đề • Phòng Thi Thử Bấm Giờ • Sổ Tay Câu Cần Ôn -->
+        <div class="vault-mode-tabs" role="tablist" aria-label="Chọn chế độ trong Kho đề và Phòng thi">
+          <button type="button" class="vault-mode-btn active" data-vmode="catalog" onclick="switchVaultMode('catalog')">
+            <span id="btn-vmode-catalog-lbl">📋 Mục Lục 360 Đề</span>
+          </button>
+          <button type="button" class="vault-mode-btn" data-vmode="mock" onclick="switchVaultMode('mock')">
+            <span>⏱️ Phòng Thi Thử Bấm Giờ (5 Kỳ Thi)</span>
+          </button>
+          <button type="button" class="vault-mode-btn" data-vmode="review" onclick="switchVaultMode('review')">
+            <span>↺ Sổ Tay Câu Cần Ôn</span>
+            <span id="vault-review-badge" class="win-tab-count">0</span>
+          </button>
         </div>
 
         <div id="catalog-panel">
           <div class="vault-header-row">
             <div>
-              <h3 class="vault-main-title">Mục Lục Thực Hành 64 Chuyên Đề × 4 Mức Đề (256 Đề Thi)</h3>
+              <h3 id="vault-main-heading" class="vault-main-title">Mục Lục Thực Hành 64 Chuyên Đề × 4 Mức Đề (256 Đề Thi)</h3>
               <div class="vault-sub-note">Mặc định ẩn đáp số để bạn tự chọn bài luyện tập không sợ lộ kết quả. Bấm tên đề để vào làm bài (Bước 0), hoặc bấm biểu tượng 📖 để mở ngay lời giải.</div>
             </div>
             <div id="catalog-filters" class="vault-filter-bar"></div>
           </div>
           <div id="catalog-body" style="overflow-x:auto;"></div>
         </div>
+
+        <!-- Phòng Thi Thử Bấm Giờ Theo 5 Thể Thức Kỳ Thi Thực Tế + Xuất Bộ Đề A4 -->
+        <div id="mock-exam-panel" class="hidden"></div>
+
+        <!-- Sổ Tay Câu Cần Ôn (Tự động gom các câu làm sai hoặc xem giải trước) -->
+        <div id="review-notebook-panel" class="hidden"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         CỬA SỔ 4: CẨM NANG 64 CÔNG THỨC, 5 TRƯỜNG PHÁI THẾ GIỚI & TỦ SÁCH KINH ĐIỂN
+         CỬA SỔ 4: CẨM NANG CÔNG THỨC, 5 TRƯỜNG PHÁI THẾ GIỚI & TỦ SÁCH KINH ĐIỂN
          ==================================================================== -->
     <section id="view-library" class="app-view hidden">
       <div id="library-panel" class="card window-panel">
         <div class="window-strip">
           <div class="window-strip-left">
             <span class="window-dot dot-amber"></span>
-            <span class="window-strip-title">CẨM NANG 64 CÔNG THỨC • 5 TRƯỜNG PHÁI KỲ THI &amp; TỦ SÁCH KINH ĐIỂN (11–15 TUỔI)</span>
+            <span id="lib-strip-title" class="window-strip-title">CẨM NANG 64 CÔNG THỨC • 5 TRƯỜNG PHÁI KỲ THI &amp; TỦ SÁCH KINH ĐIỂN (11–15 TUỔI)</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="btn-lib-tab-formulas" class="btn stepper-btn" onclick="switchLibrarySubTab('formulas')">📐 64 Công thức &amp; Ứng dụng</button>
@@ -460,11 +505,11 @@
           </div>
         </div>
 
-        <!-- Ngăn 4C: Cẩm Nang 64 Công Thức, Bản Chất Phép Tính & Ứng Dụng Thực Tiễn -->
+        <!-- Ngăn 4C: Cẩm Nang Công Thức, Bản Chất Phép Tính & Ứng Dụng Thực Tiễn -->
         <div id="formulas-atlas-panel" class="hidden">
           <div class="vault-header-row" style="margin-bottom:12px;">
             <div>
-              <h3 class="vault-main-title">Bách Khoa 64 Công Thức, Bản Chất Phép Tính &amp; Ứng Dụng Thực Tiễn (Lớp 6 – Lớp 9)</h3>
+              <h3 id="formula-main-heading" class="vault-main-title">Bách Khoa 64 Công Thức, Bản Chất Phép Tính &amp; Ứng Dụng Thực Tiễn (Lớp 6 – Lớp 9)</h3>
               <div class="vault-sub-note">Tổng hợp định lý cốt lõi, giải nghĩa từng ký hiệu, bản chất phép tính, ứng dụng thực tế (Khoa học Máy tính, Vật lý, Kỹ thuật, Đời sống) và công thức áp dụng cho cả 4 mức đề của từng chuyên đề.</div>
             </div>
             <div id="formula-atlas-filters" class="vault-filter-bar"></div>
@@ -472,10 +517,10 @@
           <div id="formula-atlas-body"></div>
         </div>
 
-        <!-- Ngăn 4A: 8 Bộ Sách Kinh Điển -->
+        <!-- Ngăn 4A: Bộ Sách Kinh Điển -->
         <div id="books-library-panel">
           <div style="margin-bottom:12px;">
-            <h3 class="vault-main-title">8 Bộ Giáo Trình &amp; Tuyển Tập Toán – Tin Thiếu Niên Toàn Cầu (Lớp 6 – Lớp 9)</h3>
+            <h3 id="books-main-heading" class="vault-main-title">8 Bộ Giáo Trình &amp; Tuyển Tập Toán – Tin Thiếu Niên Toàn Cầu (Lớp 6 – Lớp 9)</h3>
             <div class="vault-sub-note">Lọc theo trường phái hoặc khối lớp và bấm vào chuyên đề tiêu biểu để mở trực tiếp ở chế độ tự giải trong Phòng học.</div>
           </div>
           <div id="library-filters" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;"></div>
@@ -496,43 +541,32 @@
 
   </main>
 
-  <script src="data_g6.js?v=22"></script>
-  <script src="data_g7.js?v=22"></script>
-  <script src="data_g8.js?v=22"></script>
-  <script src="data_g9.js?v=22"></script>
-  <script src="data_enrichment_g6_g7.js?v=22"></script>
-  <script src="data_enrichment_g8_g9.js?v=22"></script>
-  <script src="data_new_archetypes_2024_2026.js?v=22"></script>
-  <script src="data_exam3_recent_2024_2026.js?v=22"></script>
-  <script src="data_exam4_challenges.js?v=22"></script>
-  <script src="data_pedagogy_upgrade.js?v=22"></script>
-  <script src="data_spatial_3d_2d_g6_g7.js?v=22"></script>
-  <script src="data_diverse_competitions_2024_2026.js?v=22"></script>
-  <script src="data_us_intl_teen_2026.js?v=22"></script>
-  <script src="data_deep_proof_upgrade_v14.js?v=22"></script>
-  <script src="data_global_traditions_g6_g7_v15.js?v=22"></script>
-  <script src="data_global_traditions_g8_g9_v15.js?v=22"></script>
-  <script src="problems_data.js?v=26"></script>
-  <script src="data_formula_encyclopedia_v22.js?v=26"></script>
-  <script src="data_pedagogy_formula_v22.js?v=26"></script>
-  <script src="data_first_principles_g6_v23.js?v=26"></script>
-  <script src="data_first_principles_g7_v23.js?v=26"></script>
-  <script src="data_first_principles_g8_v23.js?v=26"></script>
-  <script src="data_first_principles_g9_v23.js?v=26"></script>
-  <script src="data_detailed_solutions_g6_v26.js?v=26"></script>
-  <script src="data_detailed_solutions_g7_v26.js?v=26"></script>
-  <script src="data_detailed_solutions_g8_v26.js?v=26"></script>
-  <script src="data_detailed_solutions_g9_v26.js?v=26"></script>
-  <script src="svg_sprites_fx.js?v=26"></script>
-  <script src="visualizers.js?v=26"></script>
-  <script src="visualizers_extra.js?v=26"></script>
-  <script src="visualizers_recent.js?v=26"></script>
-  <script src="visualizers_variants.js?v=26"></script>
-  <script src="visualizers_spatial_3d_2d.js?v=26"></script>
-  <script src="visualizers_diverse_competitions.js?v=26"></script>
-  <script src="visualizers_us_intl_teen.js?v=26"></script>
-  <script src="visualizers_global_v15_g6_g7.js?v=26"></script>
-  <script src="visualizers_global_v15_g8_g9.js?v=26"></script>
-  <script src="app.js?v=27"></script>
+  <script src="core_catalogs.js?v=31"></script>
+  <script src="compiled_data_g6.js?v=31"></script>
+  <script src="compiled_data_g7.js?v=31"></script>
+  <script src="compiled_data_g8.js?v=31"></script>
+  <script src="compiled_data_g9.js?v=31"></script>
+  <script src="data_expansion_g6_v30.js?v=31"></script>
+  <script src="data_expansion_g7_v30.js?v=31"></script>
+  <script src="data_expansion_g8_v30.js?v=31"></script>
+  <script src="data_expansion_g9_v30.js?v=31"></script>
+  <script src="problems_data.js?v=31"></script>
+  <script src="data_formula_encyclopedia_v22.js?v=31"></script>
+  <script src="svg_sprites_fx.js?v=31"></script>
+  <script src="visualizers.js?v=31"></script>
+  <script src="visualizers_extra.js?v=31"></script>
+  <script src="visualizers_recent.js?v=31"></script>
+  <script src="visualizers_variants.js?v=31"></script>
+  <script src="visualizers_spatial_3d_2d.js?v=31"></script>
+  <script src="visualizers_diverse_competitions.js?v=31"></script>
+  <script src="visualizers_us_intl_teen.js?v=31"></script>
+  <script src="visualizers_global_v15_g6_g7.js?v=31"></script>
+  <script src="visualizers_global_v15_g8_g9.js?v=31"></script>
+  <script src="visualizers_expansion_g6_v30.js?v=31"></script>
+  <script src="visualizers_expansion_g7_v30.js?v=31"></script>
+  <script src="visualizers_expansion_g8_v30.js?v=31"></script>
+  <script src="visualizers_expansion_g9_v30.js?v=31"></script>
+  <script src="app.js?v=31"></script>
+  <script src="mock_and_drill_engine_v31.js?v=31"></script>
 </body>
 </html>

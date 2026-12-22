@@ -5,7 +5,7 @@
    • Giải nghĩa tường tận từng ký hiệu, quy tắc thực hiện phép tính & ứng dụng STEM
    ========================================================================== */
 
-window.FORMULA_ENCYCLOPEDIA_V22 = {};
+window.FORMULA_ENCYCLOPEDIA_V22 = window.FORMULA_ENCYCLOPEDIA_V22 || {};
 
 (function () {
   const F = window.FORMULA_ENCYCLOPEDIA_V22;
