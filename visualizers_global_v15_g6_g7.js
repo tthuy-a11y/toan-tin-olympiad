@@ -1552,7 +1552,7 @@
           const layer = Math.max(r, c);
           const x = 32 + c * 22, y = 38 + r * 21;
           grid += `<rect x="${x}" y="${y}" width="20.5" height="19.5" rx="2" fill="${cols[layer]}" fill-opacity="${st >= 3 ? 0.36 : 0.18}" stroke="var(--border)" stroke-width="0.6"/>
-                   <text x="${x+10.2}" y="${y+13.5}" text-anchor="middle" font-size="7.8" font-weight="800" fill="var(--fg)">${(r+1)*(c+1)}</text>`;
+                   <text x="${x+10.2}" y="${y+13.5}" text-anchor="middle" font-size="8.2" font-weight="800" fill="var(--fg)">${(r+1)*(c+1)}</text>`;
         }
       }
       svg.innerHTML = `

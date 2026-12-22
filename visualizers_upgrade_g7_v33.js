@@ -521,7 +521,7 @@
           }
           cells += `
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(cs - 1.2).toFixed(1)}" height="${(cs - 1.2).toFixed(1)}" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>
-            <text x="${(x + cs / 2 - 0.6).toFixed(1)}" y="${(y + 12.6).toFixed(1)}" text-anchor="middle" font-size="7.2" font-weight="800" fill="var(--fg)">${r * c}</text>
+            <text x="${(x + cs / 2 - 0.6).toFixed(1)}" y="${(y + 12.8).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="800" fill="var(--fg)">${r * c}</text>
           `;
         }
       }

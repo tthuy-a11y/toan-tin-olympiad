@@ -26,7 +26,7 @@
 
   function fitFs(rawText, maxFs, maxPx) {
     const len = Math.max(1, String(rawText || '').length);
-    return Math.min(maxFs, Math.floor((maxPx / (len * 0.58)) * 100) / 100);
+    return Math.max(8.2, Math.min(maxFs, Math.floor((maxPx / (len * 0.56)) * 100) / 100));
   }
 
   function svgTxt(x, y, text, opts) {

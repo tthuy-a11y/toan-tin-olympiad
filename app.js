@@ -710,7 +710,7 @@
     });
     const wideBtn = document.getElementById('btn-viz-wide');
     if (wideBtn) {
-      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Cân đối' : '↔ Hình lớn';
+      wideBtn.textContent = layoutMode === 'viz-lg' ? '⚖️ Cân đối' : '↔ Rộng';
     }
     if (sketchOpen) resizeSketchCanvas(true);
   }
@@ -780,7 +780,7 @@
     const btn = document.getElementById('btn-viz-cinema');
     if (card) card.classList.toggle('cinema-open', cinemaOpen);
     if (bd) bd.classList.toggle('hidden', !cinemaOpen);
-    if (btn) btn.textContent = cinemaOpen ? '✕ Thu nhỏ (Esc)' : '⛶ Toàn màn hình';
+    if (btn) btn.textContent = cinemaOpen ? '✕ Đóng (Esc)' : '⛶ Phóng to';
     if (sketchOpen) setTimeout(() => resizeSketchCanvas(true), 50);
   };
 
@@ -1162,28 +1162,29 @@
     }
   }
 
-  function syncSvgStageProgressHud(svg) {
+  function syncSvgStageProgressHud(svg, stOverride) {
     if (!svg) return;
+    const st = typeof stOverride === 'number' ? stOverride : currentStage;
     const ns = 'http://www.w3.org/2000/svg';
     const vb = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) ? svg.viewBox.baseVal.width : 520;
     let hud = svg.querySelector('g[data-v33-stage-hud]');
-    if (hud && hud.getAttribute('data-stage') === String(currentStage)) return;
+    if (hud && hud.getAttribute('data-stage') === String(st)) return;
     if (!hud) {
       hud = document.createElementNS(ns, 'g');
       hud.setAttribute('data-v33-stage-hud', '1');
       hud.setAttribute('pointer-events', 'none');
       svg.appendChild(hud);
     }
-    hud.setAttribute('data-stage', String(currentStage));
+    hud.setAttribute('data-stage', String(st));
     const startX = vb - 34;
     let dotsHtml = '';
     for (let k = 0; k <= 4; k++) {
       const cx = (startX + k * 6.5).toFixed(1);
-      const isCur = k === currentStage;
-      const isDone = k < currentStage;
+      const isCur = k === st;
+      const isDone = k < st;
       const fill = isCur ? '#10b981' : (isDone ? '#0ea5e9' : 'rgba(148,163,184,0.35)');
       const r = isCur ? '2.5' : '1.9';
-      dotsHtml += `<circle cx="${cx}" cy="6.5" r="${r}" fill="${fill}" data-st-dot="${k}-${currentStage}"/>`;
+      dotsHtml += `<circle cx="${cx}" cy="6.5" r="${r}" fill="${fill}" data-st-dot="${k}-${st}"/>`;
     }
     hud.innerHTML = dotsHtml;
   }
@@ -1275,6 +1276,79 @@
     }
   }
 
+  const NON_GEOM_UPPER_RE = /^(?:AND|OR|XOR|NOT|MOD|MIN|MAX|LIFO|FIFO|PUSH|POP|TOP|RPN|BST|DFA|FSM|TBC|UCLN|BCNN|AMC|AIME|IMO|SASMO|IKMC|IMAS|PMWC|ITMO|THCS)$/i;
+  const PURE_UNIT_RE = /^(?:cm²|cm³|cm|m²|m³|m|dm²|dm|km²|km|mm²|mm|ft²|ft|giờ|phút|giây|độ|°)$/i;
+
+  function addSvgLabelTarget(map, key, el) {
+    if (!key || !el) return;
+    if (!map.has(key)) map.set(key, []);
+    const arr = map.get(key);
+    if (arr.indexOf(el) === -1) arr.push(el);
+  }
+
+  function resolveSvgTargetsForToken(rawTxt, svgLabels) {
+    const txt = String(rawTxt || '').trim();
+    if (!txt || txt.length > 32 || PURE_UNIT_RE.test(txt)) return [];
+    const found = [];
+    const pushAll = (arr) => {
+      if (!arr) return;
+      arr.forEach(el => { if (found.indexOf(el) === -1) found.push(el); });
+    };
+
+    if (svgLabels.has(txt)) {
+      pushAll(svgLabels.get(txt));
+      return found;
+    }
+
+    const strippedGeom = txt.replace(/^(?:△|∆|∠|widehat)/, '').trim();
+    if (svgLabels.has(strippedGeom)) {
+      pushAll(svgLabels.get(strippedGeom));
+      return found;
+    }
+
+    // 2-to-4 vertex geometric figure (e.g. AB, BC, EF, ABC, ABCD, BEFG, A'B'C)
+    if (!NON_GEOM_UPPER_RE.test(strippedGeom)) {
+      const pts = strippedGeom.match(/[A-Z][₀₁₂₃₄']*/g);
+      if (pts && pts.join('') === strippedGeom && pts.length >= 2 && pts.length <= 4) {
+        const hitPts = pts.filter(pt => svgLabels.has(pt));
+        if (hitPts.length >= 2 || (pts.length === 2 && hitPts.length >= 1 && svgLabels.size <= 14)) {
+          hitPts.forEach(pt => pushAll(svgLabels.get(pt)));
+          if (found.length) return found;
+        }
+      }
+    }
+
+    // Compound mathematical code token (e.g. "AB = 16 cm", "BD : DC = 1 : 2", "x + y", "(x, y)", "k = 3..100")
+    const coordM = txt.match(/\((-?\d+,\s*-?\d+)\)/);
+    if (coordM && svgLabels.has('(' + coordM[1] + ')')) {
+      pushAll(svgLabels.get('(' + coordM[1] + ')'));
+    }
+
+    const subTokens = txt.match(/[A-Z][₀₁₂₃₄']*|[A-Z]{2,4}|[xyznkmabcdpqrhtv]\b|\b\d{2,5}\b/g) || [];
+    subTokens.forEach(st => {
+      if (PURE_UNIT_RE.test(st) || NON_GEOM_UPPER_RE.test(st)) return;
+      if (svgLabels.has(st)) {
+        pushAll(svgLabels.get(st));
+      } else if (/^[A-Z]{2,4}$/.test(st)) {
+        const pts = st.split('');
+        const hitPts = pts.filter(pt => svgLabels.has(pt));
+        if (hitPts.length >= 2) hitPts.forEach(pt => pushAll(svgLabels.get(pt)));
+      }
+    });
+    return found;
+  }
+
+  function updateAnswerFormatCoupleTip() {
+    const tipEl = document.querySelector('#ans-format-hint .ans-fmt-couple-tip');
+    if (!tipEl) return;
+    const hlCnt = document.querySelectorAll('#p-statement .svg-hl-term').length;
+    if (hlCnt > 0) {
+      tipEl.innerHTML = `💡 Rê chuột vào <b>${hlCnt} ký hiệu gạch chân chấm</b> trong đề để soi vị trí trên mô hình`;
+    } else {
+      tipEl.innerHTML = '💡 Thao tác thanh trượt / nút điều khiển trên mô hình bên phải để kiểm nghiệm trực quan';
+    }
+  }
+
   function enhanceMathAndSvgLinks() {
     autoFitSvgTextOverflow();
     enhanceVisualizerStageFx();
@@ -1288,25 +1362,69 @@
       });
     });
 
-    // 2. Collect meaningful short labels currently visible in the SVG diagram
+    // 2. Collect geometric points, polygons, algebraic variables & milestone values visible in the SVG diagram
     const svg = document.querySelector('#viz-mount svg');
-    if (!svg) return;
+    if (!svg) {
+      updateAnswerFormatCoupleTip();
+      return;
+    }
     const svgLabels = new Map();
     svg.querySelectorAll('text').forEach(t => {
       const raw = (t.textContent || '').trim();
-      if (!raw || raw.length > 14) return;
-      // Extract primary geometric / coordinate / variable token (e.g. "A(0,1)", "B(2,0)", "(1, 2)", "MA", "P(5)", "A", "B", "C", "F", "H", "M")
-      const clean = raw.replace(/★|✓|✗|!/g, '').trim();
-      if (/^([A-Z][₀₁₂₃']?\([^)]+\)|\(-?\d+,\s*-?\d+\)|△[A-Z]{3}|[A-Z]{1,3}|P\(\d\))$/.test(clean)) {
-        if (!svgLabels.has(clean)) svgLabels.set(clean, []);
-        svgLabels.get(clean).push(t);
+      if (!raw || raw.length > 44) return;
+      const clean = raw.replace(/[★✓✗!•]/g, '').trim();
+      if (!clean) return;
+
+      // Exact short geometric / variable / function label
+      if (/^([A-Z][₀₁₂₃₄']*\([^)]+\)|\(-?\d+,\s*-?\d+\)|(?:△|∠)?[A-Z]{1,4}|[A-Z][₀₁₂₃₄']+|[xyznkmabcdpqrhtv]|P\([^)]{1,6}\)|R[₁₂]?|S[₁₂₃₄]?)$/.test(clean) && !NON_GEOM_UPPER_RE.test(clean)) {
+        addSvgLabelTarget(svgLabels, clean, t);
+        const noPre = clean.replace(/^(?:△|∠)/, '');
+        if (noPre !== clean) addSvgLabelTarget(svgLabels, noPre, t);
         const baseLetter = clean.split('(')[0].trim();
-        if (baseLetter && baseLetter.length <= 3 && baseLetter !== clean) {
-          if (!svgLabels.has(baseLetter)) svgLabels.set(baseLetter, []);
-          svgLabels.get(baseLetter).push(t);
+        if (baseLetter && baseLetter.length <= 4 && baseLetter !== clean) {
+          addSvgLabelTarget(svgLabels, baseLetter, t);
         }
       }
+
+      // Leading vertex with coordinate or annotation, e.g. "A (0, 6)", "M (trung điểm)", "H(72/25, 96/25)"
+      const leadPt = clean.match(/^([A-Z][₀₁₂₃₄']*)\s*(?:\([^)]{1,22}\)|[:=])/);
+      if (leadPt && !NON_GEOM_UPPER_RE.test(leadPt[1])) {
+        addSvgLabelTarget(svgLabels, leadPt[1], t);
+      }
+
+      // Coordinate pair inside label
+      const coordM = clean.match(/\((-?\d+,\s*-?\d+)\)/);
+      if (coordM) addSvgLabelTarget(svgLabels, '(' + coordM[1] + ')', t);
+
+      // Segment / triangle / quad mentions inside concise SVG labels (<= 26 chars)
+      if (clean.length <= 26) {
+        const segMatches = clean.match(/(?:△|∠)?[A-Z]{2,4}\b/g) || [];
+        segMatches.forEach(sg => {
+          const core = sg.replace(/^(?:△|∠)/, '');
+          if (!NON_GEOM_UPPER_RE.test(core)) {
+            addSvgLabelTarget(svgLabels, sg, t);
+            addSvgLabelTarget(svgLabels, core, t);
+          }
+        });
+      }
+
+      // Algebraic variable assignments inside SVG labels, e.g. "x = 5", "k = 3", "h = 12 ft", "S₁ = 46"
+      if (clean.length <= 32) {
+        const varEqRe = /\b([xyznkmabcdpqrhtv]|[A-Z][₀₁₂₃₄']*)\s*[=:≈≤≥]/g;
+        let vm;
+        while ((vm = varEqRe.exec(clean)) !== null) {
+          if (!NON_GEOM_UPPER_RE.test(vm[1])) addSvgLabelTarget(svgLabels, vm[1], t);
+        }
+      }
+
+      // Standalone >=2-digit numeric milestones / locker / coin / node labels (e.g. "27", "60", "100", "#12", "2025")
+      const numM = clean.match(/^#?(\d{2,5})(?:₂)?$/);
+      if (numM) {
+        addSvgLabelTarget(svgLabels, numM[1], t);
+        addSvgLabelTarget(svgLabels, clean, t);
+      }
     });
+
     // Attach interactive hover tooltips on clickable/draggable SVG controls
     svg.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell], .viz-drag-handle').forEach(node => {
       if (node.getAttribute('data-v33-tip')) return;
@@ -1321,19 +1439,22 @@
       node.addEventListener('mouseleave', () => showVizHoverTooltip(''));
     });
 
-    if (svgLabels.size === 0) return;
-
     const proofContainers = document.querySelectorAll('#p-statement, #sol-body, #thinking-box, #proof-primer-bridge, #final-ans');
     proofContainers.forEach(box => {
-      box.querySelectorAll('code:not(.cs-tok)').forEach(c => {
+      box.querySelectorAll('.svg-hl-term').forEach(el => {
+        el.classList.remove('svg-hl-term');
+        el.onmouseenter = null;
+        el.onmouseleave = null;
+      });
+      if (svgLabels.size === 0) return;
+      box.querySelectorAll('code:not(.cs-tok), .m-var').forEach(c => {
         const txt = (c.textContent || '').trim();
-        const key = svgLabels.has(txt) ? txt : (txt.startsWith('△') && txt.length === 4 ? txt.slice(1) : null);
-        if (!key) return;
-        if (!svgLabels.has(txt) && !(key.length === 3 && [...key].every(ch => svgLabels.has(ch)))) return;
+        const targets = resolveSvgTargetsForToken(txt, svgLabels);
+        if (!targets.length) return;
         c.classList.add('svg-hl-term');
         c.onmouseenter = () => {
           highlightSvgTargets(txt, true, svgLabels);
-          showVizHoverTooltip(`🔍 Đang soi đối tượng "${txt}" trên mô hình`);
+          showVizHoverTooltip(`🔍 Đang soi "${txt}" trên mô hình trực quan`);
         };
         c.onmouseleave = () => {
           highlightSvgTargets(txt, false, svgLabels);
@@ -1341,6 +1462,8 @@
         };
       });
     });
+
+    updateAnswerFormatCoupleTip();
   }
 
   function highlightSvgTargets(token, on, svgLabels) {
@@ -1350,22 +1473,21 @@
       svg.querySelectorAll('.svg-hl-glow').forEach(el => el.classList.remove('svg-hl-glow'));
       return;
     }
-    const targets = [];
-    if (svgLabels.has(token)) {
-      targets.push(...svgLabels.get(token));
-    } else {
-      const letters = token.replace(/^△|^∠/, '');
-      if (letters.length >= 2 && letters.length <= 3) {
-        [...letters].forEach(ch => {
-          if (svgLabels.has(ch)) targets.push(...svgLabels.get(ch));
-        });
-      }
-    }
+    const targets = resolveSvgTargetsForToken(token, svgLabels);
     targets.forEach(t => {
       t.classList.add('svg-hl-glow');
       const prev = t.previousElementSibling;
-      if (prev && /^(circle|polygon|line|rect|path)$/i.test(prev.tagName)) {
+      if (prev && /^(circle|polygon|line|rect|path|ellipse)$/i.test(prev.tagName)) {
         prev.classList.add('svg-hl-glow');
+      }
+      const pGrp = t.parentElement;
+      if (pGrp && pGrp.tagName && pGrp.tagName.toLowerCase() === 'g' && pGrp.children.length <= 4) {
+        Array.from(pGrp.children).forEach(sib => {
+          if (/^(circle|rect|polygon|path)$/i.test(sib.tagName)) {
+            const w = parseFloat(sib.getAttribute('width') || '0');
+            if (w <= 120) sib.classList.add('svg-hl-glow');
+          }
+        });
       }
     });
   }
@@ -1387,7 +1509,7 @@
         sumEl.textContent = prob.code + ' · Bài ' + subExam + '/4: ' + prob.shortTitle + ' (đang thu gọn đề bài)';
       }
     }
-    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề' : '▴ Thu gọn';
+    if (btnCol) btnCol.textContent = problemCollapsed ? '▾ Hiện đề' : '▴ Gọn';
     if (btnFoc) btnFoc.textContent = problemCollapsed ? '⤡ Hiện lại đề bài' : '⤢ Tập trung lời giải';
   }
 
@@ -1897,6 +2019,93 @@
   // ==========================================================================
   // STUDIO PROBLEM SELECTION, MOUNTING & SYNCHRONIZED STAGE WALKTHROUGH
   // ==========================================================================
+  function isStage0ReadoutSpoilerText(txt, ans0, escAns) {
+    if (!txt) return false;
+    if (/Đáp số|Đáp án|Kết quả cuối|Nghiệm duy nhất/i.test(txt)) return true;
+    if (ans0 && ans0.length >= 2 && escAns) {
+      const re = new RegExp('(⇒|⟹|=|là|được|tổng|bằng|đúng)\\s*' + escAns + '(\\b|°|!|\\.)', 'i');
+      if (re.test(txt)) return true;
+    }
+    return false;
+  }
+
+  function isStage0ButtonSpoilerText(bt, ans0, escAns) {
+    if (!bt) return false;
+    if (/Đáp án|Đáp số|Thắng!|nghiệm chuẩn/i.test(bt)) return true;
+    if (ans0 && ans0.length >= 2 && escAns) {
+      const re = new RegExp('(=|→|⇒|về|tới|đặt|gốc|chốt)[^a-zA-Z0-9]*' + escAns + '(\\b|°|!|\\))', 'i');
+      if (re.test(bt)) return true;
+    }
+    return false;
+  }
+
+  function syncStage0ControlSpoilerGuard(prob) {
+    const mount = document.getElementById('viz-mount');
+    if (!mount || !prob) return;
+    const subObj = getSubExamObj(prob);
+    const activeObj = subObj || prob;
+    const ans0 = String((activeObj.acceptedAnswers || [])[0] || '').trim();
+    const escAns = ans0 ? ans0.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+
+    v24VizMutGuard = true;
+    try {
+      const allSliders = mount.querySelectorAll('input[type="range"]').length;
+      const allSvgClicks = mount.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell], .viz-drag-handle').length;
+      const btns = Array.from(mount.querySelectorAll('button'));
+
+      btns.forEach(btn => {
+        if (!btn.hasAttribute('data-v34-btn-checked')) {
+          btn.setAttribute('data-v34-btn-checked', '1');
+          const origTxt = (btn.textContent || '').trim();
+          if (isStage0ButtonSpoilerText(origTxt, ans0, escAns)) {
+            btn.setAttribute('data-v34-ans-btn', '1');
+            btn.setAttribute('data-v34-orig-html', btn.innerHTML);
+          }
+        }
+      });
+
+      const spoilerBtns = btns.filter(b => b.getAttribute('data-v34-ans-btn') === '1');
+      const nonSpoilerControlCount = allSliders + allSvgClicks + (btns.length - spoilerBtns.length);
+
+      spoilerBtns.forEach((btn, idx) => {
+        const origHtml = btn.getAttribute('data-v34-orig-html') || btn.innerHTML;
+        if (currentStage < 3) {
+          if (nonSpoilerControlCount === 0 && idx === 0) {
+            btn.classList.remove('hidden');
+            btn.disabled = false;
+            btn.textContent = '⚡ Thử cấu hình đặc biệt';
+          } else {
+            btn.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = '🔒 Mở ở Bước 3';
+          }
+        } else {
+          btn.classList.remove('hidden');
+          btn.disabled = false;
+          if (btn.innerHTML !== origHtml) btn.innerHTML = origHtml;
+        }
+      });
+
+      mount.querySelectorAll('.readout-box').forEach(rb => {
+        const curTxt = (rb.textContent || '').trim();
+        const isMaskedMsg = curTxt.indexOf('Chế độ tự khám phá') !== -1;
+        if (!isMaskedMsg) {
+          rb.setAttribute('data-v34-orig-readout', rb.innerHTML);
+        }
+        if (currentStage < 3) {
+          if (!isMaskedMsg && isStage0ReadoutSpoilerText(curTxt, ans0, escAns)) {
+            rb.setAttribute('data-v34-masked', '1');
+            rb.innerHTML = '🧭 <b>Chế độ tự khám phá:</b> Kéo thanh trượt hoặc thao tác trên mô hình để quan sát sự biến thiên và tự dự đoán kết quả trước khi mở lời giải.';
+          }
+        } else if (isMaskedMsg && rb.hasAttribute('data-v34-orig-readout')) {
+          rb.innerHTML = rb.getAttribute('data-v34-orig-readout');
+        }
+      });
+    } finally {
+      releaseVizMutGuardMicrotask();
+    }
+  }
+
   function mountCurrentExamVisualizer(prob) {
     const vizMountEl = document.getElementById('viz-mount');
     const nextKey = prob.id + '-' + subExam;
@@ -1910,7 +2119,76 @@
     } else if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
       window.VIZ_ACTIVE_SET_STAGE(0);
     }
+    syncStage0ControlSpoilerGuard(prob);
   }
+
+  window.resetCurrentVisualizer = function () {
+    stopWalkthroughTimer();
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    activeVizKey = '';
+    vizZoomPct = 100;
+    mountCurrentExamVisualizer(prob);
+    if (currentStage > 0 && typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+      window.VIZ_ACTIVE_SET_STAGE(currentStage);
+    }
+    syncStage0ControlSpoilerGuard(prob);
+    syncStepperUI(prob);
+    enhanceMathAndSvgLinks();
+    triggerControlledVizStageAnim();
+  };
+
+  window.previewVizStageFromProofStep = function (stNum, btnEl) {
+    stopWalkthroughTimer();
+    const prob = problems.find(p => p.id === currentId);
+    if (!prob) return;
+    const st = Math.max(0, Math.min(4, parseInt(stNum, 10) || 1));
+    if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
+      window.VIZ_ACTIVE_SET_STAGE(st);
+    }
+    const curSvg = document.querySelector('#viz-mount svg');
+    if (curSvg) {
+      v24VizMutGuard = true;
+      try { syncSvgStageProgressHud(curSvg, st); } finally { releaseVizMutGuardMicrotask(); }
+    }
+    const pillsEl = document.getElementById('viz-stage-pills');
+    if (pillsEl) {
+      pillsEl.innerHTML = STAGE_PILL_LABELS.map((lbl, idx) => {
+        const cls = idx === st ? 'stage-pill active' : (idx < st ? 'stage-pill done' : 'stage-pill');
+        const ttl = STAGE_PILL_TITLES[idx] || '';
+        return `<button type="button" class="${cls}" title="${ttl}" onclick="setWalkthroughStage(${idx})">${lbl}</button>`;
+      }).join('');
+    }
+    const progFill = document.getElementById('viz-progress-fill');
+    if (progFill) {
+      const pcts = [8, 28, 52, 76, 100];
+      progFill.style.width = (pcts[st] || 8) + '%';
+    }
+    const capEl = document.getElementById('viz-stage-caption');
+    if (capEl) {
+      let arr = VIZ_STAGE_CAPTIONS[prob.vizId] || (window.VIZ_STAGE_CAPTIONS_EXT && window.VIZ_STAGE_CAPTIONS_EXT[prob.vizId]);
+      if (subExam >= 2 && window.VARIANT_STAGE_CAPTIONS) {
+        const vMeta = window.VARIANT_STAGE_CAPTIONS[prob.id + '-' + subExam];
+        if (vMeta && vMeta.caps) arr = vMeta.caps;
+      }
+      capEl.innerHTML = (arr && arr[st])
+        ? arr[st]
+        : `<b>Bước ${st}/4:</b> Quan sát sự thay đổi tương ứng trên mô hình trực quan.`;
+    }
+    document.querySelectorAll('#sol-body .sol-step-card.viz-synced-step').forEach(el => el.classList.remove('viz-synced-step'));
+    document.querySelectorAll('#sol-body .sol-step-viz-sync-btn.active').forEach(el => el.classList.remove('active'));
+    if (btnEl) {
+      btnEl.classList.add('active');
+      const card = btnEl.closest('.sol-step-card');
+      if (card) card.classList.add('viz-synced-step');
+    }
+    enhanceMathAndSvgLinks();
+    triggerControlledVizStageAnim();
+    if (window.innerWidth < 1100 && !mobileVizPinned) {
+      const vCard = document.getElementById('viz-studio-card');
+      if (vCard) vCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
 
   window.selectProblem = function (id, examNum) {
     const prob = problems.find(p => p.id === id);
@@ -2082,6 +2360,7 @@
     if (typeof window.VIZ_ACTIVE_SET_STAGE === 'function') {
       window.VIZ_ACTIVE_SET_STAGE(currentStage);
     }
+    if (prob) syncStage0ControlSpoilerGuard(prob);
     const curSvg = document.querySelector('#viz-mount svg');
     if (curSvg) {
       v24VizMutGuard = true;
@@ -2186,7 +2465,7 @@
     if (!guideEl || !prob) return;
     const mount = document.getElementById('viz-mount');
     const sliders = mount ? mount.querySelectorAll('input[type="range"]').length : 0;
-    const btns = mount ? mount.querySelectorAll('button').length : 0;
+    const btns = mount ? mount.querySelectorAll('button:not(.hidden)').length : 0;
     const drags = mount ? mount.querySelectorAll('.viz-drag-handle').length : 0;
     const clickNodes = mount ? mount.querySelectorAll('[data-idx], [data-n], [data-v], [data-i], [data-bi], [data-nidx], [data-cell]').length : 0;
 
@@ -2195,7 +2474,7 @@
     if (clickNodes > 0) actions.push('<b>Nhấp trực tiếp vào phần tử trên hình</b> để đổi trạng thái');
     if (sliders > 0) actions.push(`<b>Kéo ${sliders > 1 ? sliders + ' thanh trượt' : 'thanh trượt'} tham số</b> để thử nghiệm tức thì`);
     if (btns > 0) actions.push('<b>Bấm nút điều khiển</b> dưới hình để chạy thử kịch bản');
-    actions.push('Dùng dãy <b>0·Gốc → 4·Đáp án</b> (hoặc phím <b>← / →</b>) để xem 5 bước dựng hình &amp; bấm <b>✎ Vẽ lên hình</b> để kẻ đường phụ');
+    actions.push('Dùng dãy <b>0·Gốc → 4·Đáp án</b> (hoặc phím <b>← / →</b>) để xem 5 bước dựng hình, bấm <b>↺</b> để đặt lại &amp; bấm <b>✎ Vẽ phụ</b> để kẻ đường phụ');
 
     const customNote = (subExam === 1 && prob.vizGuideHtml) ? `<div style="margin-bottom:3px;">${prob.vizGuideHtml}</div>` : '';
     guideEl.innerHTML = `${customNote}<div>💡 <b>Hướng dẫn tương tác:</b> ${actions.join(' • ')}.</div>`;
@@ -2411,7 +2690,7 @@
 
   function renderProblemContent(prob) {
     const eBtns = [1, 2, 3, 4].map(n => document.getElementById('btn-exam-' + n));
-    const labels = ['Bài 1: Mẫu', 'Bài 2: Tương tự', 'Bài 3: Vận dụng', 'Bài 4: Nâng cao'];
+    const labels = ['1·Mẫu', '2·Tương tự', '3·Vận dụng', '4·Nâng cao'];
     const fullTitles = [
       'Bài 1: Bài toán mẫu cốt lõi (3 cách giải)',
       'Bài 2: Bài toán tương tự & biến đổi cấu trúc',
@@ -2537,7 +2816,7 @@
       if (vMeta && vMeta.title) vizHeadingText = vMeta.title;
     }
     document.getElementById('viz-heading').textContent = vizHeadingText;
-    document.getElementById('viz-code-badge').textContent = `· ${prob.code} · Bài ${subExam}/4`;
+    document.getElementById('viz-code-badge').textContent = `· ${prob.code.replace(/\s*•\s*/g, '·')}·B${subExam}/4`;
 
     const thinkEl = document.getElementById('thinking-box');
     const trapEl = document.getElementById('trap-box');
@@ -2663,9 +2942,9 @@
     let s = String(rawHtml);
     // 1. Strip redundant standalone meta-bracket headers <p><b>[Đề chính thức...]:</b></p>
     s = s.replace(/<p>\s*<(?:b|strong)>\s*\[[^\]]+\]\s*:?\s*<\/(?:b|strong)>\s*:?\s*<\/p>/gi, '');
-    // 2. Strip inline leading meta-bracket tags [Đề ...]: / [Thử thách ...]:
-    s = s.replace(/<(?:b|strong)>\s*\[(?:Đề|Thử thách|Biến đổi|Bài toán)[^\]]*\]\s*:?\s*<\/(?:b|strong)>\s*:?\s*/gi, '');
-    s = s.replace(/\[(?:Đề|Thử thách|Biến đổi|Bài toán)[^\]]*\]\s*:?\s*/gi, '');
+    // 2. Strip inline leading meta-bracket tags [Đề ...]: / [Thử thách ...]: / [Chuyên đề ...]:
+    s = s.replace(/<(?:b|strong)>\s*\[(?:Đề|Thử thách|Biến đổi|Bài toán|Chuyên đề)[^\]]*\]\s*:?\s*<\/(?:b|strong)>\s*:?\s*(?:<br\s*\/?>\s*)?/gi, '');
+    s = s.replace(/\[(?:Đề|Thử thách|Biến đổi|Bài toán|Chuyên đề)[^\]]*\]\s*:?\s*(?:<br\s*\/?>\s*)?/gi, '');
     // 3. Upgrade inline raw slash fractions inside <code>...</code> to vertical textbook .m-frac
     s = s.replace(/<code>\s*\{(\d+)\s*\/\s*(\d+)\}\s*<\/code>/g,
       '{<span class="m-frac"><span class="num">$1</span><span class="den">$2</span></span>}');
@@ -2738,6 +3017,18 @@
 
   function sanitizeAllStatementsAndVizTitlesAtBoot() {
     const vCap = window.VARIANT_STAGE_CAPTIONS || {};
+    const eCap = window.VIZ_STAGE_CAPTIONS_EXT || {};
+    const normCapArr = (arr) => Array.isArray(arr)
+      ? arr.map(c => String(c || '').replace(/(^|[^\p{L}])Đề\s*([1-4])\b/gu, '$1Bài $2'))
+      : arr;
+
+    Object.keys(VIZ_STAGE_CAPTIONS).forEach(k => {
+      VIZ_STAGE_CAPTIONS[k] = normCapArr(VIZ_STAGE_CAPTIONS[k]);
+    });
+    Object.keys(eCap).forEach(k => {
+      eCap[k] = normCapArr(eCap[k]);
+    });
+
     problems.forEach(p => {
       p.statementHtml = sanitizeStatementMarkup(p.statementHtml);
       p.vizTitle = cleanVizHeadingSpoiler(p.vizTitle, p.acceptedAnswers);
@@ -2746,8 +3037,13 @@
         if (!sub) return;
         sub.statementHtml = sanitizeStatementMarkup(sub.statementHtml);
         const vk = p.id + '-' + ex;
-        if (vCap[vk] && vCap[vk].title) {
-          vCap[vk].title = cleanVizHeadingSpoiler(vCap[vk].title, sub.acceptedAnswers);
+        if (vCap[vk]) {
+          if (vCap[vk].title) {
+            vCap[vk].title = cleanVizHeadingSpoiler(vCap[vk].title, sub.acceptedAnswers);
+          }
+          if (vCap[vk].caps) {
+            vCap[vk].caps = normCapArr(vCap[vk].caps);
+          }
         }
       });
     });
@@ -2759,23 +3055,72 @@
     const tmp = document.createElement('div');
     tmp.innerHTML = cleaned;
     const children = Array.from(tmp.children);
-    if (!children.length) return `<div class="stmt-editorial-wrap"><p>${cleaned}</p></div>`;
+    if (!children.length) {
+      return `
+        <div class="stmt-editorial-wrap">
+          <div class="stmt-question-callout">
+            <span class="stmt-q-badge">🎯 YÊU CẦU</span>
+            <div class="stmt-q-text">${cleaned}</div>
+          </div>
+        </div>
+      `;
+    }
 
-    const qStartRe = /^\s*(?:<(?:b|strong)>\s*(?:Câu\s*hỏi|Yêu\s*cầu)[^<]*<\/(?:b|strong)>\s*:?\s*|(?:Hỏi|Tìm|Tính|Hãy\s+(?:tính|tìm|xác định|cho biết|đếm|chứng minh)|Xác định|Đếm\s+xem|Chứng minh)\b)/i;
+    const stripCauHoiPrefix = (h) => String(h || '')
+      .replace(/^\s*<(?:b|strong)>\s*(?:Câu\s*hỏi|Yêu\s*cầu)\s*:?\s*<\/(?:b|strong)>\s*:?\s*/i, '')
+      .trim();
+
+    const qStartRe = /^\s*(?:<(?:b|strong)>\s*(?:Câu\s*hỏi|Yêu\s*cầu)[^<]*<\/(?:b|strong)>\s*:?\s*|(?:Hỏi|Tìm|Tính|Hãy\s+(?:tính|tìm|xác định|cho biết|đếm|chứng minh|chọn|viết)|Xác\s+định|Đếm\s+xem|Chứng\s+minh|Có\s+(?:tất\s+cả\s+)?bao\s+nhiêu|Cần\s+(?:ít\s+nhất|tối\s+thiểu|lấy|thực\s+hiện|bao\s+nhiêu)|Để\s+chắc\s+chắn)\b)/i;
+    const qTailSentenceRe = /^([\s\S]{16,}[.!?])\s*(?:<br\s*\/?>\s*)?((?:<(?:b|strong)>\s*(?:Câu\s*hỏi|Yêu\s*cầu)[^<]*<\/(?:b|strong)>\s*:?\s*|(?:Hỏi|Tìm|Tính|Hãy\s+(?:tính|tìm|xác định|cho biết|đếm|chứng minh)|Xác\s+định|Chứng\s+minh|Có\s+(?:tất\s+cả\s+)?bao\s+nhiêu|Để\s+chắc\s+chắn|Cần\s+(?:lấy|thực\s+hiện|ít\s+nhất))[\s\S]+))$/i;
+    const qContainsCueRe = /(?:\?\s*$|bao\s+nhiêu|hãy\s+(?:tính|tìm|xác\s+định|cho\s+biết)|tìm\s+giá\s+trị|tính\s+(?:giá\s+trị|diện\s+tích|tổng|hiệu|tích|thể\s+tích|độ\s+dài|chu\s+vi|xác\s+suất|số\s+dư))/i;
+
     const outBlocks = [];
     let questionHtml = '';
 
-    // Check if last <p> is a dedicated target question paragraph (or split final question sentence of a single <p>)
     const lastEl = children[children.length - 1];
-    if (children.length >= 2 && lastEl.tagName === 'P' && qStartRe.test(lastEl.innerHTML || '')) {
-      questionHtml = (lastEl.innerHTML || '').replace(/^\s*<(?:b|strong)>\s*Câu\s*hỏi\s*:?\s*<\/(?:b|strong)>\s*:?\s*/i, '').trim();
-      children.pop();
-    } else if (children.length === 1 && lastEl.tagName === 'P') {
+    // Case 1: Statement ends with a display .math-block preceded by a question <p> (e.g., "Cho x + y = 5. Tìm GTNN của:" + .math-block)
+    if (children.length >= 2 && lastEl.classList && lastEl.classList.contains('math-block')) {
+      const prevEl = children[children.length - 2];
+      if (prevEl && prevEl.tagName === 'P') {
+        const prevH = (prevEl.innerHTML || '').trim();
+        const splitM = prevH.match(qTailSentenceRe);
+        if (splitM) {
+          prevEl.innerHTML = splitM[1].trim();
+          const mathBlockEl = children.pop();
+          questionHtml = stripCauHoiPrefix(splitM[2]) + mathBlockEl.outerHTML;
+        } else if (qStartRe.test(prevH) || qContainsCueRe.test(prevEl.textContent || '') || /:\s*$/.test((prevEl.textContent || '').trim())) {
+          const mathBlockEl = children.pop();
+          const qP = children.pop();
+          questionHtml = stripCauHoiPrefix(qP.innerHTML) + mathBlockEl.outerHTML;
+        }
+      }
+    }
+    // Case 2: Multiple blocks ending with a <p>
+    else if (children.length >= 2 && lastEl.tagName === 'P') {
+      const lastH = (lastEl.innerHTML || '').trim();
+      const lastTxt = (lastEl.textContent || '').trim();
+      const splitM = lastH.match(qTailSentenceRe);
+      if (qStartRe.test(lastH)) {
+        questionHtml = stripCauHoiPrefix(lastH);
+        children.pop();
+      } else if (splitM) {
+        lastEl.innerHTML = splitM[1].trim();
+        questionHtml = stripCauHoiPrefix(splitM[2]);
+      } else if (!/^\s*\([IVX1-9a-d]+\)/i.test(lastTxt) && qContainsCueRe.test(lastTxt)) {
+        questionHtml = stripCauHoiPrefix(lastH);
+        children.pop();
+      }
+    }
+    // Case 3: Single <p> statement (either multi-sentence setup + question, or concise single-sentence question)
+    else if (children.length === 1 && lastEl.tagName === 'P') {
       const fullH = (lastEl.innerHTML || '').trim();
-      const splitM = fullH.match(/^([\s\S]{48,}?[.!])\s+((?:<(?:b|strong)>\s*Câu\s*hỏi[^<]*<\/(?:b|strong)>\s*:?\s*|(?:Hỏi|Tìm|Tính|Hãy\s+(?:tính|tìm|xác định|cho biết|đếm)|Xác định)\s+)[\s\S]+)$/i);
+      const splitM = fullH.match(qTailSentenceRe);
       if (splitM) {
         lastEl.innerHTML = splitM[1].trim();
-        questionHtml = splitM[2].replace(/^\s*<(?:b|strong)>\s*Câu\s*hỏi\s*:?\s*<\/(?:b|strong)>\s*:?\s*/i, '').trim();
+        questionHtml = stripCauHoiPrefix(splitM[2]);
+      } else {
+        questionHtml = stripCauHoiPrefix(fullH);
+        children.pop();
       }
     }
 
@@ -2789,8 +3134,13 @@
       }
       if (el.tagName === 'P') {
         const pHtml = (el.innerHTML || '').trim();
-        const bulletParts = pHtml.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?[•–—\-]\s+)/i);
+        const bulletParts = pHtml.split(/<br\s*\/?>\s*(?=(?:<b>\s*)?(?:[•–—\-]|\([IVX1-9a-d]+\))\s+)/i);
         if (bulletParts.length >= 2) {
+          if (/^\s*(?:<b>\s*)?\([IVX1-9a-d]+\)\s+/i.test(bulletParts[0])) {
+            const items = bulletParts.map(seg => `<div class="stmt-cond-item">${seg.trim()}</div>`).join('');
+            outBlocks.push(`<div class="stmt-cond-list">${items}</div>`);
+            return;
+          }
           if (bulletParts[0].trim()) outBlocks.push(`<p>${bulletParts[0].trim()}</p>`);
           const items = bulletParts.slice(1).map(seg => `<div class="stmt-cond-item">${seg.replace(/^(<b>\s*)?[•–—\-]\s*/i, '$1').trim()}</div>`).join('');
           outBlocks.push(`<div class="stmt-cond-list">${items}</div>`);
@@ -2800,14 +3150,17 @@
       outBlocks.push(el.outerHTML);
     });
 
-    if (questionHtml) {
-      outBlocks.push(`
-        <div class="stmt-question-callout">
-          <span class="stmt-q-badge">🎯 YÊU CẦU</span>
-          <div class="stmt-q-text">${questionHtml}</div>
-        </div>
-      `);
+    // Fallback when question precedes trailing numbered conditions (e.g. 307-2: "Có bao nhiêu..." followed by (I), (II), (III))
+    if (!questionHtml) {
+      questionHtml = 'Xác định đáp số chính xác thỏa mãn đồng thời toàn bộ các điều kiện của bài toán trên.';
     }
+
+    outBlocks.push(`
+      <div class="stmt-question-callout">
+        <span class="stmt-q-badge">🎯 YÊU CẦU</span>
+        <div class="stmt-q-text">${questionHtml}</div>
+      </div>
+    `);
     return `<div class="stmt-editorial-wrap">${outBlocks.join('')}</div>`;
   }
 
@@ -3013,7 +3366,7 @@
   }
 
   // Format editorial proof HTML into crisp Step-Card Timeline (.sol-step-card) OR Alternative Method Card (.sol-alt-card)
-  function formatEditorialSolutionHtml(rawHtml, wayTag) {
+  function formatEditorialSolutionHtml(rawHtml, wayTag, hideSyncBtn) {
     if (!rawHtml) return '';
     const tmp = document.createElement('div');
     tmp.innerHTML = rawHtml;
@@ -3119,11 +3472,16 @@
         }
         return el.outerHTML;
       }).join('');
+      const sNum = parseInt(g.num, 10);
+      const syncBtnHtml = (!wayTag && !hideSyncBtn && sNum >= 1 && sNum <= 4)
+        ? `<button type="button" class="sol-step-viz-sync-btn" data-sync-st="${sNum}" onclick="previewVizStageFromProofStep(${sNum}, this)" title="Minh họa Bước ${sNum}/4 ngay trên mô hình bên phải (vẫn giữ mở trọn lời giải)">👁 Hình B${sNum}</button>`
+        : '';
       return `
         <div class="sol-step-card${altCls}${isVerify ? ' sol-step-verify' : ''}">
           <div class="sol-step-head">
             <span class="sol-step-badge">${isVerify ? '✓ ' : ''}${badgePrefix}BƯỚC ${g.num}</span>
             ${g.subTitle ? `<span class="sol-step-heading">${g.subTitle}</span>` : ''}
+            ${syncBtnHtml}
           </div>
           <div class="sol-step-body">${bodyHtml}</div>
         </div>
@@ -3272,9 +3630,9 @@
       const thinkHtml = formatThinkingBoxHtml(subObj ? subObj.thinkingHtml : prob.thinkingHtml) +
         (deepProbP.howToThinkHtml ? `<div style="margin-top:8px;">${deepProbP.howToThinkHtml}</div>` : '');
       const ways = !subObj
-        ? (prob.solutions || []).map((s, idx) => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '')}</div>`).join('')
-        : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml, '')}</div>` +
-          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml, 'CÁCH 2')}</div>` : '');
+        ? (prob.solutions || []).map((s, idx) => `<div class="p-way"><h4>${s.tab} — ${s.title}</h4>${formatEditorialSolutionHtml(s.bodyHtml, idx >= 1 ? 'CÁCH ' + (idx + 1) : '', true)}</div>`).join('')
+        : `<div class="p-way"><h4>Cách 1: Lời giải chuẩn từng bước</h4>${formatEditorialSolutionHtml(subObj.solutionHtml, '', true)}</div>` +
+          (subObj.secondWayHtml ? `<div class="p-way"><h4>Cách 2: Góc nhìn độc lập &amp; kiểm chứng chéo</h4>${formatEditorialSolutionHtml(subObj.secondWayHtml, 'CÁCH 2', true)}</div>` : '');
       const trapHtml = subObj ? (subObj.altMethodAndTrapHtml || prob.trapHtml) : prob.trapHtml;
       const activeObj = subObj || prob;
       const ansHtml = activeObj.finalAnswerHtml || '';

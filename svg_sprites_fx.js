@@ -1717,7 +1717,7 @@
         <circle cx="0" cy="0" r="10.5" fill="${paint}" stroke="${active ? '#fef08a' : '#94a3b8'}" stroke-width="1.5" />
         <polygon points="0,-6.5 1.8,-2.2 6.4,-1.8 2.8,1.2 3.9,5.8 0,3.3 -3.9,5.8 -2.8,1.2 -6.4,-1.8 -1.8,-2.2"
           fill="${active ? '#fef08a' : '#cbd5e1'}" />
-        ${num !== undefined ? `<text x="0" y="2.6" text-anchor="middle" font-size="7.2" font-weight="900" fill="#0f172a">${num}</text>` : ''}
+        ${num !== undefined ? `<text x="0" y="2.8" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0f172a">${num}</text>` : ''}
       </g>
     `;
   };

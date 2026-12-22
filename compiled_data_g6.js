@@ -45,7 +45,7 @@ window.COMPILED_GRADE_6 = [
     "exam2": {
       "title": "Đề 2 (MATHCOUNTS Chapter): Tìm Tủ Bị Chạm Đúng 3 Lần",
       "exam": "MATHCOUNTS Chapter Round",
-      "statementHtml": "\n          <p>Vẫn với quy tắc <code>100</code> học sinh và <code>100</code> chiếc tủ khóa như Đề 1. Hỏi trong 100 chiếc tủ đó, có <b>bao nhiêu chiếc tủ bị đổi trạng thái ĐÚNG 3 LẦN</b> trong suốt quá trình?</p>\n        ",
+      "statementHtml": "\n          <p>Dọc hành lang trường có <code>100</code> chiếc tủ khóa đánh số từ <code>1</code> đến <code>100</code> ban đầu đều <b>ĐÓNG</b>. Lần lượt <code>100</code> học sinh đi qua: học sinh thứ <code>k</code> (<code>1 ≤ k ≤ 100</code>) đổi trạng thái (Đóng ↔ Mở) tất cả các tủ có số thứ tự chia hết cho <code>k</code>. Hỏi trong <code>100</code> chiếc tủ đó, có <b>bao nhiêu chiếc tủ bị đổi trạng thái ĐÚNG 3 LẦN</b> trong suốt quá trình?</p>\n        ",
       "answerPlaceholder": "Nhập số lượng tủ bị chạm đúng 3 lần...",
       "acceptedAnswers": [
         "4",

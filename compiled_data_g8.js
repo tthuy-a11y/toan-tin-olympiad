@@ -587,7 +587,7 @@ window.COMPILED_GRADE_8 = [
     "exam2": {
       "title": "Đề 2 (AIME & Định Lý Ceva): Tìm Tỉ Số Chia Cạnh Thứ Ba Khi Nối Tia CP",
       "exam": "AIME & Đề HSG Lớp 8–9",
-      "statementHtml": "\n          <p>Giữ nguyên cấu hình Đề 1: Tam giác <code>ABC</code> có <code>BD : DC = 1 : 2</code> trên cạnh <code>BC</code>, <code>AE : EC = 3 : 1</code> trên cạnh <code>AC</code>, hai đoạn <code>AD</code> và <code>BE</code> cắt nhau tại <code>P</code>. Kéo dài tia <code>CP</code> cắt cạnh <code>AB</code> tại <code>F</code>. Tính giá trị tỉ số <span class=\"m-inline\"><span class=\"m-frac\"><span class=\"num\">AF</span><span class=\"den\">FB</span></span></span>.</p>\n        ",
+      "statementHtml": "\n          <p>Cho tam giác <code>ABC</code> có điểm <code>D</code> thuộc cạnh <code>BC</code> sao cho <code>BD : DC = 1 : 2</code> và điểm <code>E</code> thuộc cạnh <code>AC</code> sao cho <code>AE : EC = 3 : 1</code>; hai đoạn thẳng <code>AD</code> và <code>BE</code> cắt nhau tại <code>P</code>. Kéo dài tia <code>CP</code> cắt cạnh <code>AB</code> tại <code>F</code>. Tính giá trị tỉ số <span class=\"m-inline\"><span class=\"m-frac\"><span class=\"num\">AF</span><span class=\"den\">FB</span></span></span>.</p>\n        ",
       "answerPlaceholder": "Nhập giá trị tỉ số AF/FB...",
       "acceptedAnswers": [
         "6",

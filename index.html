@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toán – Tin Olympiad Studio | Lớp 6–9 • 90 Chuyên Đề • 360 Bài Toán Học Sâu 6 Mục &amp; Mô Hình Tương Tác</title>
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
 
@@ -144,10 +144,10 @@
                 <span class="window-dot dot-blue"></span>
                 <span class="window-strip-title">BÀI TOÁN</span>
                 <div class="header-exam-tabs" role="tablist" aria-label="Chọn 4 bài toán phân bậc trong chuyên đề">
-                  <button id="btn-exam-1" type="button" class="hexam-tab active" onclick="switchSubExam(1)">Bài 1: Mẫu</button>
-                  <button id="btn-exam-2" type="button" class="hexam-tab" onclick="switchSubExam(2)">Bài 2: Tương tự</button>
-                  <button id="btn-exam-3" type="button" class="hexam-tab" onclick="switchSubExam(3)">Bài 3: Vận dụng</button>
-                  <button id="btn-exam-4" type="button" class="hexam-tab" onclick="switchSubExam(4)">Bài 4: Nâng cao</button>
+                  <button id="btn-exam-1" type="button" class="hexam-tab active" onclick="switchSubExam(1)">1·Mẫu</button>
+                  <button id="btn-exam-2" type="button" class="hexam-tab" onclick="switchSubExam(2)">2·Tương tự</button>
+                  <button id="btn-exam-3" type="button" class="hexam-tab" onclick="switchSubExam(3)">3·Vận dụng</button>
+                  <button id="btn-exam-4" type="button" class="hexam-tab" onclick="switchSubExam(4)">4·Nâng cao</button>
                 </div>
               </div>
               <div class="strip-right-tools">
@@ -158,7 +158,7 @@
                   ✎ Nháp
                 </button>
                 <button type="button" id="btn-collapse-prob" class="btn-strip-action" onclick="toggleProblemCollapse()" title="Thu gọn tạm đề bài để nâng khung lời giải lên ngang tầm mắt">
-                  ▴ Thu gọn
+                  ▴ Gọn
                 </button>
               </div>
             </div>
@@ -335,14 +335,15 @@
           <div class="window-strip">
             <div class="window-strip-left">
               <span class="window-dot dot-amber"></span>
-              <span class="window-strip-title">MÔ HÌNH TƯƠNG TÁC</span>
+              <span class="window-strip-title">MÔ HÌNH</span>
               <span id="viz-code-badge" class="window-strip-meta"></span>
             </div>
             <div class="viz-zoom-tools">
+              <button type="button" id="btn-viz-reset" class="btn-strip-action" onclick="resetCurrentVisualizer()" title="Đặt lại thanh trượt & tham số mô hình về mặc định của bước đang xem">↺</button>
               <button type="button" id="btn-viz-zoom" class="btn-strip-action" onclick="cycleVizSvgZoom()" title="Phóng cận cảnh chi tiết bên trong khung hình SVG (100% → 130% → 160%)">🔍 100%</button>
-              <button type="button" id="btn-sketch-overlay" class="btn-strip-action" onclick="toggleSketchOverlay()" title="Vẽ phác đường phụ hoặc đánh dấu góc trực tiếp lên hình">✎ Vẽ lên hình</button>
-              <button type="button" id="btn-viz-wide" class="btn-strip-action" onclick="toggleQuickWideViz()" title="Mở rộng kích thước cột hình minh họa">↔ Hình lớn</button>
-              <button type="button" id="btn-viz-cinema" class="btn-strip-action" onclick="toggleVizCinema()" title="Phóng mô hình lên toàn màn hình">⛶ Toàn màn hình</button>
+              <button type="button" id="btn-sketch-overlay" class="btn-strip-action" onclick="toggleSketchOverlay()" title="Vẽ phác đường phụ hoặc đánh dấu góc trực tiếp lên hình">✎ Vẽ phụ</button>
+              <button type="button" id="btn-viz-wide" class="btn-strip-action" onclick="toggleQuickWideViz()" title="Mở rộng kích thước cột hình minh họa">↔ Rộng</button>
+              <button type="button" id="btn-viz-cinema" class="btn-strip-action" onclick="toggleVizCinema()" title="Phóng mô hình lên toàn màn hình">⛶ Phóng to</button>
             </div>
           </div>
 
@@ -545,41 +546,41 @@
 
   </main>
 
-  <script src="core_catalogs.js?v=33"></script>
-  <script src="compiled_data_g6.js?v=33"></script>
-  <script src="compiled_data_g7.js?v=33"></script>
-  <script src="compiled_data_g8.js?v=33"></script>
-  <script src="compiled_data_g9.js?v=33"></script>
-  <script src="data_expansion_g6_v30.js?v=33"></script>
-  <script src="data_expansion_g7_v30.js?v=33"></script>
-  <script src="data_expansion_g8_v30.js?v=33"></script>
-  <script src="data_expansion_g9_v30.js?v=33"></script>
-  <script src="problems_data.js?v=33"></script>
-  <script src="data_formula_encyclopedia_v22.js?v=33"></script>
-  <script src="data_deep_pedagogy_g6_v32.js?v=33"></script>
-  <script src="data_deep_pedagogy_g7_v32.js?v=33"></script>
-  <script src="data_deep_pedagogy_g8_v32.js?v=33"></script>
-  <script src="data_deep_pedagogy_g9_v32.js?v=33"></script>
-  <script src="svg_sprites_fx.js?v=33"></script>
-  <script src="visualizers.js?v=33"></script>
-  <script src="visualizers_extra.js?v=33"></script>
-  <script src="visualizers_recent.js?v=33"></script>
-  <script src="visualizers_variants.js?v=33"></script>
-  <script src="visualizers_spatial_3d_2d.js?v=33"></script>
-  <script src="visualizers_diverse_competitions.js?v=33"></script>
-  <script src="visualizers_us_intl_teen.js?v=33"></script>
-  <script src="visualizers_global_v15_g6_g7.js?v=33"></script>
-  <script src="visualizers_global_v15_g8_g9.js?v=33"></script>
-  <script src="visualizers_expansion_g6_v30.js?v=33"></script>
-  <script src="visualizers_expansion_g7_v30.js?v=33"></script>
-  <script src="visualizers_expansion_g8_v30.js?v=33"></script>
-  <script src="visualizers_expansion_g9_v30.js?v=33"></script>
-  <script src="visualizers_upgrade_g6_v33.js?v=33"></script>
-  <script src="visualizers_upgrade_g7_v33.js?v=33"></script>
-  <script src="visualizers_upgrade_g8_v33.js?v=33"></script>
-  <script src="visualizers_upgrade_g9a_v33.js?v=33"></script>
-  <script src="visualizers_upgrade_g9b_v33.js?v=33"></script>
-  <script src="app.js?v=33"></script>
-  <script src="mock_and_drill_engine_v31.js?v=33"></script>
+  <script src="core_catalogs.js?v=34"></script>
+  <script src="compiled_data_g6.js?v=34"></script>
+  <script src="compiled_data_g7.js?v=34"></script>
+  <script src="compiled_data_g8.js?v=34"></script>
+  <script src="compiled_data_g9.js?v=34"></script>
+  <script src="data_expansion_g6_v30.js?v=34"></script>
+  <script src="data_expansion_g7_v30.js?v=34"></script>
+  <script src="data_expansion_g8_v30.js?v=34"></script>
+  <script src="data_expansion_g9_v30.js?v=34"></script>
+  <script src="problems_data.js?v=34"></script>
+  <script src="data_formula_encyclopedia_v22.js?v=34"></script>
+  <script src="data_deep_pedagogy_g6_v32.js?v=34"></script>
+  <script src="data_deep_pedagogy_g7_v32.js?v=34"></script>
+  <script src="data_deep_pedagogy_g8_v32.js?v=34"></script>
+  <script src="data_deep_pedagogy_g9_v32.js?v=34"></script>
+  <script src="svg_sprites_fx.js?v=34"></script>
+  <script src="visualizers.js?v=34"></script>
+  <script src="visualizers_extra.js?v=34"></script>
+  <script src="visualizers_recent.js?v=34"></script>
+  <script src="visualizers_variants.js?v=34"></script>
+  <script src="visualizers_spatial_3d_2d.js?v=34"></script>
+  <script src="visualizers_diverse_competitions.js?v=34"></script>
+  <script src="visualizers_us_intl_teen.js?v=34"></script>
+  <script src="visualizers_global_v15_g6_g7.js?v=34"></script>
+  <script src="visualizers_global_v15_g8_g9.js?v=34"></script>
+  <script src="visualizers_expansion_g6_v30.js?v=34"></script>
+  <script src="visualizers_expansion_g7_v30.js?v=34"></script>
+  <script src="visualizers_expansion_g8_v30.js?v=34"></script>
+  <script src="visualizers_expansion_g9_v30.js?v=34"></script>
+  <script src="visualizers_upgrade_g6_v33.js?v=34"></script>
+  <script src="visualizers_upgrade_g7_v33.js?v=34"></script>
+  <script src="visualizers_upgrade_g8_v33.js?v=34"></script>
+  <script src="visualizers_upgrade_g9a_v33.js?v=34"></script>
+  <script src="visualizers_upgrade_g9b_v33.js?v=34"></script>
+  <script src="app.js?v=34"></script>
+  <script src="mock_and_drill_engine_v31.js?v=34"></script>
 </body>
 </html>

@@ -1723,8 +1723,8 @@
             if (t === 10 && st >= 4) bg = 'rgba(16,185,129,0.18)';
           }
           pills += `<rect x="${px.toFixed(1)}" y="188" width="18.6" height="39" rx="4" fill="${bg}" stroke="${sel ? col : 'var(--border)'}" stroke-width="${sel ? '1.8' : '1'}"/>`;
-          pills += `<text x="${(px + 9.3).toFixed(1)}" y="203" text-anchor="middle" font-size="7.8" font-weight="800" fill="${col}">${t}</text>`;
-          pills += `<text x="${(px + 9.3).toFixed(1)}" y="221" text-anchor="middle" font-size="7.8" font-weight="900" fill="${col}">${7 * t}</text>`;
+          pills += `<text x="${(px + 9.3).toFixed(1)}" y="203" text-anchor="middle" font-size="8.2" font-weight="800" fill="${col}">${t}</text>`;
+          pills += `<text x="${(px + 9.3).toFixed(1)}" y="221" text-anchor="middle" font-size="8.2" font-weight="900" fill="${col}">${7 * t}</text>`;
         }
 
         const statusCol = allOk ? '#10b981' : '#e11d48';
